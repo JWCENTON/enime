@@ -1,0 +1,7 @@
+# Data sources and licenses
+
+OpenStreetMap: source extract downloaded from https://api.openstreetmap.org/api/0.6/map?bbox=19.927,50.050,19.940,50.058. Copyright OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright. Raw extract and derived sector JSON are retained in assets/world/krakow under ODbL. The game displays attribution and links to the license. The rendered scene includes original artistic reconstruction and compressed gameplay corridor.
+
+Geoportal ORTO/NMT/NMPT: official download services documented at https://www.geoportal.gov.pl/pl/usluga/uslugi-pobierania-wcs/. No verified raster integrated yet. Check dataset-specific reuse requirements before incorporation.
+
+Copernicus Sentinel: https://ewds.climate.copernicus.eu/licences/ec-sentinel. Free and open access subject to legal notice and attribution. No Sentinel imagery integrated yet.

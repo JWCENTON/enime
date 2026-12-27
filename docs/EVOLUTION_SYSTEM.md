@@ -1,3 +1,4 @@
 # Evolution system
 
 Implemented: human, combat-suit/exoskeleton model, light-mech model, energy thresholds, stage-dependent weapon damage and health, flight movement from stage 7. Later stages reuse the light-mech model and need individual mechanical assemblies and transformation animation work.
+Physical model heights in metres: 1.7, 2, 2.8, 4, 7, 12, 18, 30, 50, 80, 120, 200. Camera responds to the stage; independent designs for all twelve tiers remain planned.

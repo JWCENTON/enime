@@ -1,0 +1,48 @@
+import * as THREE from 'three';
+import sector from '../assets/world/krakow/sector.json';
+type Feature={id:string;points:number[][];name:string;height?:number;kind?:string};
+const originX=-80.32,originZ=-54.55;
+const transform=(p:number[])=>new THREE.Vector2(p[0]-originX,-(p[1]-originZ));
+export function createWawel(scene:THREE.Scene){
+  scene.background=new THREE.Color(0x8db5cb);scene.fog=new THREE.Fog(0x8db5cb,75,280);
+  const material=(color:number)=>new THREE.MeshStandardMaterial({color,roughness:.82});
+  const masonry=material(0xd0b798),roof=material(0x803e35),stone=material(0x9d8c75),green=material(0x527a52),roadMat=material(0x626568),waterMat=material(0x267d91),gold=material(0xa58a4d);
+  const group=new THREE.Group();scene.add(group);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(1100,1100),material(0x718862));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;group.add(ground);
+  function polygon(feature:Feature,mat:THREE.Material,height=0,y=0){
+    const pts=feature.points.map(transform);if(pts.length<3)return;
+    const shape=new THREE.Shape(pts);const geo=height?new THREE.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false}):new THREE.ShapeGeometry(shape);
+    const m=new THREE.Mesh(geo,mat);m.rotation.x=-Math.PI/2;m.position.y=y;group.add(m);return m;
+  }
+  function line(feature:Feature,mat:THREE.Material,width:number,y=.015){
+    const vertices:number[]=[];
+    for(let i=1;i<feature.points.length;i++){const a=transform(feature.points[i-1]),b=transform(feature.points[i]),d=b.clone().sub(a).normalize(),n=new THREE.Vector2(-d.y,d.x).multiplyScalar(width/2);
+      for(const p of [a.clone().add(n),a.clone().sub(n),b.clone().add(n),b.clone().add(n),a.clone().sub(n),b.clone().sub(n)])vertices.push(p.x,y,-p.y)}
+    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geometry.computeVertexNormals();const mesh=new THREE.Mesh(geometry,mat);mesh.material.side=THREE.DoubleSide;group.add(mesh);
+  }
+  for(const w of sector.waterways){if(w.points.length>3&&w.points[0][0]===w.points.at(-1)![0]&&w.points[0][1]===w.points.at(-1)![1])polygon(w,waterMat,0,-.015);else if(w.name==='Wisła')line(w,waterMat,65,-.02)}
+  for(const r of sector.roads)line(r,roadMat,['primary','secondary','tertiary'].includes(r.kind)?8:3);
+  const boxGeo=new THREE.BoxGeometry(1,1,1),cylinder=new THREE.CylinderGeometry(.5,.5,1,12),cone=new THREE.ConeGeometry(.5,1,12);
+  function object(geo:THREE.BufferGeometry,mat:THREE.Material,x:number,y:number,z:number,w:number,h:number,d:number){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(w,h,d);group.add(m);return m}
+  // Preserve mapped footprints. The play corridor is a compressed, authored boulevard with clearance for combat.
+  for(const b of sector.buildings){
+    const cx=b.points.reduce((a,p)=>a+p[0],0)/b.points.length-originX,cz=b.points.reduce((a,p)=>a+p[1],0)/b.points.length-originZ;
+    if(Math.abs(cx)<8&&cz<20&&cz>-150)continue;
+    const landmark=/Baszta|Katedr|Bazylika|Skarbiec/.test(b.name);
+    const h=b.height;const hill=landmark?12:0;polygon(b,landmark?stone:masonry,h,hill);
+    if(landmark){const width=Math.max(4,Math.min(14,Math.max(...b.points.map(p=>p[0]))-Math.min(...b.points.map(p=>p[0]))));object(cone,roof,cx,hill+h+width*.29,cz,width,width*.6,width)}
+  }
+  // Original artistic reconstruction of Wawel's hill, curtain walls and roofline.
+  object(new THREE.SphereGeometry(.5,24,12),green,-53,2,-105,100,24,110);
+  object(boxGeo,stone,-37,12,-92,48,13,6);object(boxGeo,masonry,-53,20,-111,48,16,24);object(boxGeo,roof,-53,29,-111,50,3,26);
+  for(const [x,z,h] of [[-25,-80,28],[-70,-95,32],[-48,-132,38],[-78,-125,30]]){
+    object(cylinder,stone,x,12+h/2,z,8,h,8);object(cone,roof,x,12+h+4,z,10,8,10);object(cylinder,gold,x,12+h+8,z,.8,2,.8);
+  }
+  const pathMat=material(0x82858a);const path=new THREE.Mesh(new THREE.PlaneGeometry(11,170),pathMat);path.rotation.x=-Math.PI/2;path.position.set(0,.04,-65);group.add(path);
+  const lamps=new THREE.InstancedMesh(boxGeo,stone,50),lights=new THREE.InstancedMesh(boxGeo,new THREE.MeshBasicMaterial({color:0xffe6aa}),50),dummy=new THREE.Object3D();
+  for(let i=0;i<50;i++){const x=i%2?-6:6,z=10-Math.floor(i/2)*7;dummy.position.set(x,1.8,z);dummy.scale.set(.12,3.6,.12);dummy.updateMatrix();lamps.setMatrixAt(i,dummy.matrix);dummy.position.y=3.65;dummy.scale.set(.35,.25,.35);dummy.updateMatrix();lights.setMatrixAt(i,dummy.matrix)}
+  group.add(lamps,lights);
+  for(let i=0;i<20;i++){const z=10-i*7;object(cylinder,stone,9,1.4,z,.20,2.8,.20);object(new THREE.IcosahedronGeometry(.5,1),green,9,3.2,z,2.5,3.4,2.5)}
+  const carrier=object(boxGeo,material(0x293d54),0,23,-130,15,2.4,6);
+  return {kind:'Kraków — Wawel',update(time:number){group.position.z=time*2.2;carrier.position.x=Math.sin(time*.12)*3}};
+}

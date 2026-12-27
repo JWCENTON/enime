@@ -1,0 +1,74 @@
+[
+  {
+    "name": "soldier",
+    "triangles": 8760,
+    "bytes": 521164,
+    "clips": [
+      "Idle",
+      "Run",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit"
+    ]
+  },
+  {
+    "name": "zombie",
+    "triangles": 6984,
+    "bytes": 358440,
+    "clips": [
+      "Idle",
+      "Run",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit"
+    ]
+  },
+  {
+    "name": "heavy-mutant",
+    "triangles": 7560,
+    "bytes": 381016,
+    "clips": [
+      "Idle",
+      "Run",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit"
+    ]
+  },
+  {
+    "name": "assault-rifle",
+    "triangles": 648,
+    "bytes": 48420,
+    "clips": []
+  },
+  {
+    "name": "minigun",
+    "triangles": 864,
+    "bytes": 63768,
+    "clips": []
+  },
+  {
+    "name": "military-container",
+    "triangles": 1296,
+    "bytes": 93528,
+    "clips": []
+  },
+  {
+    "name": "recruitment-barrier",
+    "triangles": 324,
+    "bytes": 24348,
+    "clips": []
+  },
+  {
+    "name": "rescue-capsule",
+    "triangles": 456,
+    "bytes": 28924,
+    "clips": []
+  }
+]

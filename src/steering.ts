@@ -11,11 +11,11 @@ export function sweptContact(a:Vec,b:Vec,p:Vec,q:Vec,radius:number){
   const t=length?clamp(-(x*dx+y*dy+z*dz)/length,0,1):0;
   return x*x+y*y+z*z>=0&&Math.hypot(x+t*dx,y+t*dy,z+t*dz)<=radius;
 }
-export function steer(t:SteeringThreat,dt:number,player:Vec,velocity:Vec,visible:boolean,scale:number){
+export function steer(t:SteeringThreat,dt:number,player:Vec,velocity:Vec,visible:boolean,scale:number,delayedScout=false){
   t.age+=dt;t.readable=visible?t.readable+dt:0;
   const distance=player.z-t.z;
   if(distance<-.2){t.state='DISENGAGE';t.resolution='MISSED_ATTACK';return}
-  if(t.state==='APPROACH'&&distance<19)t.state='ACQUIRE_TARGET';
+  if(t.state==='APPROACH'&&distance<(t.kind==="scout"&&delayedScout?8.5:19))t.state='ACQUIRE_TARGET';
   if(t.state==='ACQUIRE_TARGET')t.state='TRACK';
   if(t.state==='TRACK'&&distance<9&&t.readable>=1.5){t.state='ATTACK_TELEGRAPH';t.telegraph=t.age}
   if(t.state==='ATTACK_TELEGRAPH'&&t.age-t.telegraph>=.9&&t.readable>=1.5)t.state='COMMIT_ATTACK';
@@ -33,3 +33,5 @@ export function steer(t:SteeringThreat,dt:number,player:Vec,velocity:Vec,visible
   t.vz+=clamp(speed-t.vz,-acceleration*dt,acceleration*dt);
   t.x=clamp(t.x+t.vx*dt,-5.5,5.5);t.y=clamp(t.y+t.vy*dt,.5,9);t.z+=t.vz*dt;
 }
+
+

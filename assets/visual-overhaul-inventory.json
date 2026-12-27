@@ -1,0 +1,44 @@
+[
+  {
+    "name": "kai-armor-kit",
+    "triangles": 9156,
+    "bytes": 288804,
+    "clips": []
+  },
+  {
+    "name": "nova-armor-kit",
+    "triangles": 9156,
+    "bytes": 288816,
+    "clips": []
+  },
+  {
+    "name": "scout-drone",
+    "triangles": 3744,
+    "bytes": 165376,
+    "clips": []
+  },
+  {
+    "name": "scout-drone-lod1",
+    "triangles": 2544,
+    "bytes": 79800,
+    "clips": []
+  },
+  {
+    "name": "scout-drone-lod2",
+    "triangles": 736,
+    "bytes": 34160,
+    "clips": []
+  },
+  {
+    "name": "heavy-drone",
+    "triangles": 6972,
+    "bytes": 310500,
+    "clips": []
+  },
+  {
+    "name": "missile",
+    "triangles": 2340,
+    "bytes": 84816,
+    "clips": []
+  }
+]

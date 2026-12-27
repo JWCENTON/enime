@@ -61,7 +61,7 @@ export class Ascension {
       if(t.hp<=0||t.resolution)continue;
       previousThreats.set(t.id,{x:t.x,y:t.y,z:t.z});
       const readable=visible?visible(t):Math.abs(t.x)<5&&t.z>-30&&t.z<2.8;
-      steer(t,dt,player,velocity,readable,cfg.speed*difficulty);
+      steer(t,dt,player,velocity,readable,cfg.speed*difficulty,this.level===1);
     }
     this.grid.separate(this.threats,dt);for(const t of this.threats)if(!t.resolution&&obstacle?.(t.x,t.y,t.z,t.radius)){t.resolution="ENVIRONMENT_COLLISION";this.bursts.push({x:t.x,y:t.y,z:t.z,age:0,size:.8})}this.grid.rebuild(this.threats);
     for(const b of this.barriers)b.z+=2.2*dt;
@@ -94,6 +94,7 @@ export class Ascension {
     else if(this.time>=cfg.length)this.completed=true;
   }
 }
+
 
 
 

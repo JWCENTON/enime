@@ -1,3 +1,5 @@
-# ENIME engineering instructions
+# ENIME project instructions
 
-Use strict TypeScript and modular Three.js rendering. Keep gameplay settings configurable. Communicate with the owner in Polish and write code and technical documentation in English. Use original assets. Verify builds before reporting completion. Keep development local.
+Owner language: Polish. Source and technical documentation: English.
+
+Permanent direction: ENIME — MECH ASCENSION, original science-fiction evolution shooter. One pilot (Kai or Nova), robotic enemies, gradually earned equipment and mech transformations, unlimited levels, three persistent campaign lives. Threats must originate in the visible forward hemisphere, remain observable before damage, and disengage after passing the player. Preserve the V0.7 military baseline under artifacts/baseline-v0.7. Use original assets and Blender scripts. Do not publish, purchase or introduce third-party protected assets. Verify builds and actual gameplay before claiming completion.

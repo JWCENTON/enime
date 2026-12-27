@@ -1,44 +1,20 @@
 [
   {
-    "name": "kai",
-    "triangles": 10568,
-    "bytes": 599584,
-    "clips": []
-  },
-  {
-    "name": "nova",
-    "triangles": 10856,
-    "bytes": 614016,
-    "clips": []
-  },
-  {
     "name": "scout-drone",
-    "triangles": 960,
-    "bytes": 52940,
+    "triangles": 3564,
+    "bytes": 164024,
     "clips": []
   },
   {
     "name": "heavy-drone",
-    "triangles": 1176,
-    "bytes": 68276,
+    "triangles": 4716,
+    "bytes": 194428,
     "clips": []
   },
   {
     "name": "missile",
-    "triangles": 1188,
-    "bytes": 50592,
-    "clips": []
-  },
-  {
-    "name": "exoskeleton",
-    "triangles": 10020,
-    "bytes": 645652,
-    "clips": []
-  },
-  {
-    "name": "light-mech",
-    "triangles": 10848,
-    "bytes": 719500,
+    "triangles": 1764,
+    "bytes": 67600,
     "clips": []
   }
 ]

@@ -3,6 +3,7 @@ import {Ascension,stageNames,type Pilot,type Save,type Threat} from './ascension
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {stageHeight,regions,regionForLevel} from './campaign';
+import {pilotModel} from './pilot-model';
 import {createWawel} from './wawel';
 import './style.css';
 
@@ -21,7 +22,7 @@ scene.add(new THREE.HemisphereLight(0xc9eaff,0x59645b,1.35));
 const sun=new THREE.DirectionalLight(0xffe6bc,3.2);sun.position.set(-12,23,9);scene.add(sun);
 const cube=new THREE.BoxGeometry(1,1,1),sphere=new THREE.IcosahedronGeometry(.5,1);const city=createWawel(scene);
 const loader=new GLTFLoader();
-const urls=import.meta.glob('../assets/models/{kai,nova,scout-drone,heavy-drone,missile,exoskeleton,light-mech,recruitment-barrier}.glb',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
+const urls=import.meta.glob('../assets/models/{kai,nova,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,scout-drone,heavy-drone,missile,recruitment-barrier}.glb',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
 const assets=new Map<string,Awaited<ReturnType<GLTFLoader['loadAsync']>>>();
 const el=(id:string)=>document.getElementById(id)!;
 const dummy=new THREE.Object3D();
@@ -90,8 +91,8 @@ function render(time:number){
   const size=stageHeight(battle.stage)/1.7;
   const cameraScale=Math.max(1,.48/camera.aspect);
   camera.far=Math.max(300,size*90);camera.fov=Math.min(68,54+Math.log2(size)*2);camera.updateProjectionMatrix();camera.position.set(battle.x*.6,13*cameraScale+battle.y+size*.7,12*cameraScale+size*1.7);camera.lookAt(battle.x*.6,battle.y,-8);camera.updateMatrixWorld();
-  accumulator+=dt;while(accumulator>=1/60){if(!paused){if(invulnerable)battle.hp=battle.maxHp;battle.step(1/60,targetX,targetY,visible)}accumulator-=1/60}
-  setPlayer(battle.stage>=4?'light-mech':battle.stage>=2?'exoskeleton':battle.pilot,'Shoot');
+  accumulator+=dt;while(accumulator>=1/60){if(!paused){if(invulnerable)battle.hp=battle.maxHp;battle.step(1/60,targetX,targetY,visible,(x,y,z,r)=>city.blocked(battle.time,x,y,z,r))}accumulator-=1/60}
+  setPlayer(pilotModel(battle.pilot,battle.stage),'Shoot');
   if(player){player.position.set(battle.x,battle.y,2.5);player.rotation.y=Math.PI;player.scale.setScalar(size*(battle.transform>0?1+.12*Math.sin(battle.transform*9):1));mixer?.update(paused?0:dt)}
   city.update(battle.time);
   for(const kind of ['scout','heavy','missile'] as const)drawBatch(kind==='scout'?'scout-drone':kind==='heavy'?'heavy-drone':'missile',battle.threats.filter(t=>t.kind===kind&&(kind!=="scout"||t.z>-13)).map(t=>({x:t.x,y:t.y+.06*Math.sin(time*.006+t.id),z:t.z,scale:kind==='scout'?.72:kind==='missile'?1.5:1.55,angle:Math.atan2(t.vx,t.vz)})));
@@ -106,11 +107,12 @@ function render(time:number){
   if(battle.ended&&!lastLost){persist();lastLost=true}else if(!battle.ended)lastLost=false;
   renderer.render(scene,camera);
   const sorted=[...frameTimes].sort((a,b)=>a-b),p=(n:number)=>sorted[Math.min(sorted.length-1,Math.floor(sorted.length*n))];
-  const metrics={time:battle.time,stage:battle.stage,city:city.kind,impacts:battle.resolutions.PLAYER_IMPACT,missed:battle.resolutions.MISSED_ATTACK,level:battle.level,lives:battle.lives,hp:battle.hp,enemies:battle.threats.length,missiles:battle.threats.filter(t=>t.kind==='missile').length,models:assets.size,clip:action?.getClip().name,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,p50:p(.5),p95:p(.95),p99:p(.99),webgl:renderer.getContext().getParameter(renderer.getContext().RENDERER)};
+  const metrics={time:battle.time,stage:battle.stage,pilot:battle.pilot,model:currentModel,city:city.kind,impacts:battle.resolutions.PLAYER_IMPACT,missed:battle.resolutions.MISSED_ATTACK,level:battle.level,lives:battle.lives,hp:battle.hp,enemies:battle.threats.length,missiles:battle.threats.filter(t=>t.kind==='missile').length,models:assets.size,clip:action?.getClip().name,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,p50:p(.5),p95:p(.95),p99:p(.99),webgl:renderer.getContext().getParameter(renderer.getContext().RENDERER)};
   if(import.meta.env.DEV){Object.assign(window,{enime:metrics});el('diagnostics').hidden=!showDiagnostics;el('diagnostics').textContent=JSON.stringify(metrics,null,2)}
 }
 Promise.all(Object.entries(urls).map(async([path,url])=>{assets.set(path.split('/').pop()!.replace('.glb',''),await loader.loadAsync(url))})).then(()=>{for(const name of ['scout-drone','heavy-drone','missile','recruitment-barrier'])buildBatch(name,420);loaded=true;el('start').removeAttribute('disabled');el('loading').hidden=true}).catch(e=>{el('loading').textContent=String(e);console.error(e)});
 renderer.setAnimationLoop(render);
+
 
 
 

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "kai-armor",
+    "triangles": 12296,
+    "bytes": 671268,
+    "clips": []
+  },
+  {
+    "name": "kai-exo",
+    "triangles": 13496,
+    "bytes": 745536,
+    "clips": []
+  },
+  {
+    "name": "kai-mech",
+    "triangles": 15800,
+    "bytes": 830760,
+    "clips": []
+  },
+  {
+    "name": "nova-armor",
+    "triangles": 12584,
+    "bytes": 685608,
+    "clips": []
+  },
+  {
+    "name": "nova-exo",
+    "triangles": 13784,
+    "bytes": 752424,
+    "clips": []
+  },
+  {
+    "name": "nova-mech",
+    "triangles": 16088,
+    "bytes": 843236,
+    "clips": []
+  }
+]

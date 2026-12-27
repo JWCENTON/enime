@@ -1,4 +1,4 @@
-export type AttackState='APPROACH'|'ACQUIRE_TARGET'|'TRACK'|'ATTACK_TELEGRAPH'|'COMMIT_ATTACK'|'INTERCEPT'|'IMPACT'|'EXPLODE'|'DESTROYED'|'DISENGAGE';
+export type AttackState='FORMATION'|'REPOSITION'|'ATTACK'|'EVADE'|'EXIT'|'APPROACH'|'ACQUIRE_TARGET'|'TRACK'|'ATTACK_TELEGRAPH'|'COMMIT_ATTACK'|'INTERCEPT'|'IMPACT'|'EXPLODE'|'DESTROYED'|'DISENGAGE';
 export type Resolution='SHOT_DOWN'|'PLAYER_IMPACT'|'MISSED_ATTACK'|'DISENGAGED'|'ENVIRONMENT_COLLISION';
 export interface Vec {x:number;y:number;z:number}
 export interface SteeringThreat extends Vec {
@@ -14,7 +14,7 @@ export function sweptContact(a:Vec,b:Vec,p:Vec,q:Vec,radius:number){
 export function steer(t:SteeringThreat,dt:number,player:Vec,velocity:Vec,visible:boolean,scale:number,delayedScout=false){
   t.age+=dt;t.readable=visible?t.readable+dt:0;
   const distance=player.z-t.z;
-  if(distance<-.2){t.state='DISENGAGE';t.resolution='MISSED_ATTACK';return}
+  if(distance<-.2){t.state='EXIT';t.vx=t.x>=0?3:-3;t.vy=.8;return}
   if(t.state==='APPROACH'&&distance<(t.kind==="scout"&&delayedScout?8.5:19))t.state='ACQUIRE_TARGET';
   if(t.state==='ACQUIRE_TARGET')t.state='TRACK';
   if(t.state==='TRACK'&&distance<9&&t.readable>=1.5){t.state='ATTACK_TELEGRAPH';t.telegraph=t.age}
@@ -33,5 +33,6 @@ export function steer(t:SteeringThreat,dt:number,player:Vec,velocity:Vec,visible
   t.vz+=clamp(speed-t.vz,-acceleration*dt,acceleration*dt);
   t.x=clamp(t.x+t.vx*dt,-5.5,5.5);t.y=clamp(t.y+t.vy*dt,.5,9);t.z+=t.vz*dt;
 }
+
 
 

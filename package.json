@@ -1,10 +1,10 @@
 {
   "name": "enime",
-  "version": "0.9.0",
+  "version": "0.9.2",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node scripts/test.mjs && node scripts/test-mech.mjs && node scripts/test-steering.mjs && node scripts/test-v084.mjs && node scripts/test-v085.mjs && node scripts/test-chapter.mjs",
+    "test": "node scripts/test.mjs && node scripts/test-mech.mjs && node scripts/test-steering.mjs && node scripts/test-v084.mjs && node scripts/test-v085.mjs && node scripts/test-chapter.mjs && node scripts/test-v091.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "dev:lan": "vite --host 0.0.0.0",

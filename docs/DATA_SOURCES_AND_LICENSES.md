@@ -6,3 +6,4 @@ Geoportal ORTO/NMT/NMPT: official download services documented at https://www.ge
 
 Copernicus Sentinel: https://ewds.climate.copernicus.eu/licences/ec-sentinel. Free and open access subject to legal notice and attribution. No Sentinel imagery integrated yet.
 Chapter extracts center-source.osm, north-source.osm, exit-source.osm were obtained from the public OpenStreetMap map API. Derived chapter-sectors.json is ODbL 1.0; source and derivative files are retained. The landmark interpretations are original Blender assets.
+V0.9.2: actual GUGiK ORTO and NMT subsets obtained from official WCS. Retained raw GeoTIFFs, derived PNG/terrain JSON, source and extent documented in docs/WAWEL_RECONSTRUCTION.md. GUGiK attribution is displayed in-game. NMPT and LiDAR are not yet integrated.

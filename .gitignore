@@ -165,3 +165,4 @@ references/
 __pycache__/
 playwright-report/
 test-results/
+.playwright-cache/

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {Ascension} from '../src/ascension.ts';
+import {applyReward,heightLimit,initialProgression} from '../src/progression.ts';
+const b=new Ascension('nova');b.barriers=[];b.threats=[];
+for(let i=0;i<1000;i++){b.spawnThreat('scout');b.threats.at(-1).hp=0;b.step(1/600,0)}
+assert.equal(b.kills,1000);assert.equal(b.physicalHeight,1.7);assert.equal(b.damage,10);assert.equal(b.progression.fireRate,1.5);
+const p=initialProgression();applyReward(p,'rate',1);assert.equal(p.physicalHeight,1.7);const rate=p.fireRate;applyReward(p,'growth',1);assert.equal(p.fireRate,rate);
+for(let i=0;i<10;i++)applyReward(p,'growth',1);assert.equal(p.physicalHeight,heightLimit(1));assert.equal(applyReward(p,'exo',1),false);
+const c=new Ascension('nova');const a=c.barriers[0],other=c.barriers[1];a.unlocked=true;other.unlocked=true;assert(c.collectReward(a));assert(!c.collectReward(other));assert.equal(c.progression.fireRate,1.875);
+c.completed=true;c.next();const restored=new Ascension('kai',1,'HARD',c.persistent());assert.equal(restored.pilot,'nova');assert.equal(restored.progression.fireRate,1.875);assert.equal(restored.level,2);
+restored.hp=0;restored.step(.01,0);assert(restored.retry());assert.equal(restored.progression.fireRate,1.875);
+const skipped=new Ascension();skipped.barriers.forEach(t=>t.z=5);skipped.step(.01,0);assert.equal(skipped.claimedPairs.size,0);
+const migrated=new Ascension('kai',1,'HARD',{version:1,pilot:'nova',level:1,lives:2,stage:6,energy:100,damage:50,lost:false,seed:1});assert.equal(migrated.physicalHeight,2);assert.equal(migrated.damage,10);assert.equal(migrated.lives,2);assert.equal(migrated.pilot,'nova');
+console.log('PASS: 1000 kills without growth or damage, independent upgrades, cap, exclusive rewards, skip, checkpoint, migration');

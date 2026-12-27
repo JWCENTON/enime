@@ -1,0 +1,40 @@
+import {stageHeight} from './campaign.ts';
+export type Reward='rate'|'damage'|'double'|'triple'|'pierce'|'explosive'|'armor'|'health'|'repair'|'shield'|'growth'|'tactical'|'exo'|'mech'|'flight';
+export interface Progression{
+  evolutionStage:number;physicalHeight:number;weaponType:string;weaponLevel:number;fireRate:number;projectileDamage:number;projectileCount:number;armorLevel:number;maxHealth:number;shieldLevel:number;technologyLevel:number;flightUnlocked:boolean;unlockedAbilities:string[];
+}
+export const initialProgression=():Progression=>({evolutionStage:1,physicalHeight:1.7,weaponType:'Pistolet energ.',weaponLevel:1,fireRate:1.5,projectileDamage:10,projectileCount:1,armorLevel:0,maxHealth:100,shieldLevel:0,technologyLevel:0,flightUnlocked:false,unlockedAbilities:[]});
+const caps=[2,2.5,3,4,5,7,10,15,25,40,60,100];
+export const heightLimit=(level:number)=>caps[Math.floor((Math.max(1,level)-1)/5)]??200;
+export const rewardLabels:Record<Reward,string>={rate:'+25% SZYBK.',damage:'+20% DMG',double:'PODWÓJNY STRZAŁ',triple:'POTRÓJNY STRZAŁ',pierce:'PRZEBICIE',explosive:'AMUNICJA WYBUCH.',armor:'PANCERZ +20 HP',health:'MAKS. HP +20',repair:'NAPRAWA',shield:'OSŁONA +30',growth:'WZROST +10%',tactical:'PANCERZ BOJOWY',exo:'EGZOSZKIELET',mech:'LEKKI MECH',flight:'LOT'};
+export const category=(r:Reward)=>['rate','damage','double','triple','pierce','explosive'].includes(r)?'weapon':['armor','health','repair','shield'].includes(r)?'defense':['growth','tactical','exo','mech'].includes(r)?'evolution':'technology';
+export function canReward(p:Progression,r:Reward,level:number){
+ if(r==='rate')return p.fireRate*1.25<=6.01;if(r==='damage')return p.projectileDamage*1.2<=80.01;if(r==='growth')return p.physicalHeight<heightLimit(level)-.01;
+ if(r==='tactical')return p.evolutionStage<2&&heightLimit(level)>=2;
+ if(r==='exo')return p.evolutionStage<3&&heightLimit(level)>=2.8;
+ if(r==='mech')return p.evolutionStage<4&&heightLimit(level)>=4;
+ if(r==='flight')return !p.flightUnlocked&&heightLimit(level)>=18;
+ if(r==='double')return p.projectileCount<2;if(r==='triple')return p.projectileCount<3;
+ if(r==='pierce'||r==='explosive')return !p.unlockedAbilities.includes(r);
+ return true;
+}
+export function applyReward(p:Progression,r:Reward,level:number){
+ if(!canReward(p,r,level))return false;
+ switch(r){
+ case 'rate':p.fireRate*=1.25;p.weaponLevel++;break;
+ case 'damage':p.projectileDamage*=1.2;p.weaponLevel++;break;
+ case 'double':p.projectileCount=2;p.weaponLevel++;break;
+ case 'triple':p.projectileCount=3;p.weaponLevel++;break;
+ case 'pierce':case 'explosive':p.unlockedAbilities.push(r);p.weaponLevel++;break;
+ case 'armor':p.armorLevel++;p.maxHealth+=20;break;
+ case 'health':p.maxHealth+=20;break;
+ case 'shield':p.shieldLevel+=30;break;
+ case 'growth':p.physicalHeight=Math.min(heightLimit(level),p.physicalHeight*1.1);break;
+ case 'tactical':case 'exo':case 'mech':p.evolutionStage=r==='tactical'?2:r==='exo'?3:4;p.physicalHeight=Math.max(p.physicalHeight,stageHeight(p.evolutionStage));break;
+ case 'flight':p.flightUnlocked=true;p.technologyLevel++;break;
+ case 'repair':break;
+ }
+ return true;
+}
+export const firstPairs:readonly [Reward,Reward][]=[['rate','armor'],['growth','double'],['damage','shield'],['tactical','repair'],['triple','health'],['pierce','shield']];
+

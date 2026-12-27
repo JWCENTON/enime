@@ -5,3 +5,4 @@ OpenStreetMap: source extract downloaded from https://api.openstreetmap.org/api/
 Geoportal ORTO/NMT/NMPT: official download services documented at https://www.geoportal.gov.pl/pl/usluga/uslugi-pobierania-wcs/. No verified raster integrated yet. Check dataset-specific reuse requirements before incorporation.
 
 Copernicus Sentinel: https://ewds.climate.copernicus.eu/licences/ec-sentinel. Free and open access subject to legal notice and attribution. No Sentinel imagery integrated yet.
+Chapter extracts center-source.osm, north-source.osm, exit-source.osm were obtained from the public OpenStreetMap map API. Derived chapter-sectors.json is ODbL 1.0; source and derivative files are retained. The landmark interpretations are original Blender assets.

@@ -5,7 +5,7 @@ export interface Progression{
 }
 export const initialProgression=():Progression=>({evolutionStage:1,physicalHeight:1.7,weaponType:'Pistolet energ.',weaponLevel:1,fireRate:1.5,projectileDamage:10,projectileCount:1,armorLevel:0,maxHealth:100,shieldLevel:0,technologyLevel:0,flightUnlocked:false,unlockedAbilities:[]});
 const caps=[2,2.5,3,4,5,7,10,15,25,40,60,100];
-export const heightLimit=(level:number)=>caps[Math.floor((Math.max(1,level)-1)/5)]??200;
+export const heightLimit=(level:number)=>level<=15?2:caps[Math.floor((Math.max(1,level)-1)/5)]??200;
 export const rewardLabels:Record<Reward,string>={rate:'+25% SZYBK.',damage:'+20% DMG',double:'PODWÓJNY STRZAŁ',triple:'POTRÓJNY STRZAŁ',pierce:'PRZEBICIE',explosive:'AMUNICJA WYBUCH.',armor:'PANCERZ +20 HP',health:'MAKS. HP +20',repair:'NAPRAWA',shield:'OSŁONA +30',growth:'WZROST +10%',tactical:'PANCERZ BOJOWY',exo:'EGZOSZKIELET',mech:'LEKKI MECH',flight:'LOT'};
 export const category=(r:Reward)=>['rate','damage','double','triple','pierce','explosive'].includes(r)?'weapon':['armor','health','repair','shield'].includes(r)?'defense':['growth','tactical','exo','mech'].includes(r)?'evolution':'technology';
 export function canReward(p:Progression,r:Reward,level:number){
@@ -15,7 +15,7 @@ export function canReward(p:Progression,r:Reward,level:number){
  if(r==='mech')return p.evolutionStage<4&&heightLimit(level)>=4;
  if(r==='flight')return !p.flightUnlocked&&heightLimit(level)>=18;
  if(r==='double')return p.projectileCount<2;if(r==='triple')return p.projectileCount<3;
- if(r==='pierce'||r==='explosive')return !p.unlockedAbilities.includes(r);
+ if(r==='explosive')return false;if(r==='pierce')return !p.unlockedAbilities.includes(r);
  return true;
 }
 export function applyReward(p:Progression,r:Reward,level:number){
@@ -37,4 +37,5 @@ export function applyReward(p:Progression,r:Reward,level:number){
  return true;
 }
 export const firstPairs:readonly [Reward,Reward][]=[['rate','armor'],['growth','double'],['damage','shield'],['tactical','repair'],['triple','health'],['pierce','shield']];
+
 

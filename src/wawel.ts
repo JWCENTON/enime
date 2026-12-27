@@ -40,7 +40,7 @@ export function createWawel(scene:THREE.Scene){
   for(const [x,z,h] of [[-25,-80,28],[-70,-95,32],[-48,-132,38],[-78,-125,30]]){
     object(cylinder,stone,x,12+h/2,z,8,h,8);object(cone,roof,x,12+h+4,z,10,8,10);object(cylinder,gold,x,12+h+8,z,.8,2,.8);
   }
-  line({id:'route',name:'Bulwar Czerwieński',points:routePoints},asphalt,8,.04);
+  const behind=route.world(0,0,20);line({id:'route',name:'Bulwar Czerwieński',points:[[behind.x+originX,behind.z+originZ],...routePoints]},asphalt,8,.04);
   const paving=new THREE.InstancedMesh(boxGeo,pavingMat,160);const pavingDummy=new THREE.Object3D();for(let i=0;i<160;i++){const f=route.frame(Math.floor(i/2)*2),p=route.world(Math.floor(i/2)*2,i%2?4.2:-4.2,0);pavingDummy.position.set(p.x,.08,p.z);pavingDummy.rotation.y=-f.angle;pavingDummy.scale.set(.24,.16,2);pavingDummy.updateMatrix();paving.setMatrixAt(i,pavingDummy.matrix)}group.add(paving);
   const sidewalk=new THREE.InstancedMesh(boxGeo,pavingMat,160);for(let i=0;i<160;i++){const f=route.frame(Math.floor(i/2)*2),p=route.world(Math.floor(i/2)*2,i%2?5.0:-5.0,0);pavingDummy.position.set(p.x,.02,p.z);pavingDummy.rotation.y=-f.angle;pavingDummy.scale.set(1.4,.08,2);pavingDummy.updateMatrix();sidewalk.setMatrixAt(i,pavingDummy.matrix)}group.add(sidewalk);
   const lamps=new THREE.InstancedMesh(boxGeo,stone,50),lights=new THREE.InstancedMesh(boxGeo,new THREE.MeshBasicMaterial({color:0xffe6aa}),50),dummy=new THREE.Object3D();
@@ -49,8 +49,11 @@ export function createWawel(scene:THREE.Scene){
   for(let i=0;i<20;i++){const p=route.world(i*7,8,0);object(cylinder,stone,p.x,1.4,p.z,.20,2.8,.20);object(new THREE.IcosahedronGeometry(.5,1),green,p.x,3.2,p.z,2.5,3.4,2.5)}
   for(let i=0;i<12;i++){const p=route.world(8+i*12,6.1,0);object(boxGeo,stone,p.x,.5,p.z,1.35,.14,.42);object(boxGeo,stone,p.x,.25,p.z,.12,.5,.38);object(boxGeo,material(0x354c56),p.x+.8,.43,p.z,.33,.85,.33)}
   const carrier=object(boxGeo,material(0x293d54),0,23,-130,15,2.4,6);
-  return {kind:'Kraków — Wawel',route,blocked(time:number,x:number,y:number,z:number,radius:number){return blocked(route.world(time*2.2,x,z-2.5),radius,y,buildings)},update(time:number){const f=route.frame(time*2.2);group.rotation.y=f.angle;const c=Math.cos(f.angle),s=Math.sin(f.angle);group.position.set(-c*f.x-s*f.z,0,s*f.x-c*f.z+2.5);carrier.position.x=Math.sin(time*.12)*3}};
+  return {kind:'Kraków — Wawel',route,local(time:number,x:number,z:number){const f=route.frame(time*2.2),p=route.world(time*2.2-(z-2.5),x,0),dx=p.x-f.x,dz=p.z-f.z,c=Math.cos(f.angle),s=Math.sin(f.angle);return {x:c*dx+s*dz,z:-s*dx+c*dz+2.5}},blocked(time:number,x:number,y:number,z:number,radius:number){return blocked(route.world(time*2.2-(z-2.5),x,0),radius,y,buildings)},update(time:number){const f=route.frame(time*2.2);group.rotation.y=f.angle;const c=Math.cos(f.angle),s=Math.sin(f.angle);group.position.set(-c*f.x-s*f.z,0,s*f.x-c*f.z+2.5);carrier.position.x=Math.sin(time*.12)*3},dispose(){scene.remove(group);group.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();if(!Array.isArray(o.material))o.material.dispose()}})}};
 }
+
+
+
 
 
 

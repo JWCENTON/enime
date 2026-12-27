@@ -8,7 +8,7 @@ export class Route{
     this.length=this.lengths.at(-1)!;
   }
   at(distance:number){
-    const d=Math.max(0,Math.min(this.length,distance));let i=1;while(i<this.lengths.length-1&&this.lengths[i]<d)i++;
+    const d=distance;let i=1;while(i<this.lengths.length-1&&this.lengths[i]<d)i++;
     const a=this.points[i-1],b=this.points[i],t=(d-this.lengths[i-1])/(this.lengths[i]-this.lengths[i-1]);return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t};
   }
   frame(distance:number){
@@ -34,4 +34,5 @@ export function blocked(p:Point,r:number,y:number,buildings:Footprint[]){
   }
   return false;
 }
+
 

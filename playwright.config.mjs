@@ -7,7 +7,9 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:5174',
     viewport: { width: 390, height: 844 },
-    launchOptions: existsSync(localChrome) ? { executablePath: localChrome, args: ['--use-angle=d3d11'] } : {},
+    launchOptions: existsSync(localChrome)
+      ? { executablePath: localChrome, args: ['--use-angle=d3d11'] }
+      : {},
   },
   webServer: {
     command: 'npm run dev -- --port 5174 --strictPort',

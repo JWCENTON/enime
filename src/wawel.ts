@@ -1,57 +1,319 @@
 import * as THREE from 'three';
-import {Route,blocked,footprint,type Footprint} from './navigation';
-import {surfaceTexture} from './surfaces';
-import {buildStreetProps} from './street-props';
-import {terrainMesh,groundHeight,riverMesh} from './wawel-terrain';
+import { Route, blocked, footprint, type Footprint } from './navigation';
+import { surfaceTexture } from './surfaces';
+import { buildStreetProps } from './street-props';
+import { terrainMesh, groundHeight, riverMesh } from './wawel-terrain';
 import routeData from '../assets/world/krakow/wawel-route.json';
 import pois from '../assets/world/krakow/wawel-poi.json';
 import landmarkNames from '../assets/world/krakow/wawel-landmarks.json';
 import sector from '../assets/world/krakow/sector.json';
-type Feature={id:string;points:number[][];name:string;height?:number;kind?:string};
-const originX=-80.32,originZ=-54.55;
-const transform=(p:number[])=>new THREE.Vector2(p[0]-originX,-(p[1]-originZ));
-export function createWawel(scene:THREE.Scene){
-  scene.background=new THREE.Color(0x8db5cb);scene.fog=new THREE.Fog(0x8db5cb,75,280);
-  const material=(color:number)=>new THREE.MeshStandardMaterial({color,roughness:.82});
-  const masonry=material(0xd0b798),roof=material(0x803e35),stone=material(0x9d8c75),green=material(0x527a52),waterMat=material(0x267d91);
-  const pavingMat=new THREE.MeshStandardMaterial({...surfaceTexture("stone"),roughness:.9});const grassMat=new THREE.MeshStandardMaterial({...surfaceTexture("grass"),roughness:.94});grassMat.map!.repeat.set(110,110);const group=new THREE.Group();scene.add(group);const buildings:Footprint[]=[];const routePoints=routeData.points;const route=new Route(routePoints.map(p=>({x:p[0]-originX,z:p[1]-originZ})));
-  group.add(terrainMesh(originX,originZ));const river=riverMesh(originX,originZ);group.add(river.mesh);
-  function polygon(feature:Feature,mat:THREE.Material,height=0,y=0){
-    const pts=feature.points.map(transform);if(pts.length<3)return;
-    const shape=new THREE.Shape(pts);const geo=height?new THREE.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false}):new THREE.ShapeGeometry(shape);
-    const m=new THREE.Mesh(geo,mat);m.rotation.x=-Math.PI/2;const p=feature.points[0];m.position.y=y+groundHeight(p[0],p[1]);group.add(m);return m;
+type Feature = { id: string; points: number[][]; name: string; height?: number; kind?: string };
+const originX = -80.32,
+  originZ = -54.55;
+const transform = (p: number[]) => new THREE.Vector2(p[0] - originX, -(p[1] - originZ));
+export function createWawel(scene: THREE.Scene) {
+  scene.background = new THREE.Color(0x8db5cb);
+  scene.fog = new THREE.Fog(0x8db5cb, 75, 280);
+  const material = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.82 });
+  const masonry = material(0xd0b798),
+    roof = material(0x803e35),
+    stone = material(0x9d8c75),
+    green = material(0x527a52),
+    waterMat = material(0x267d91);
+  const pavingMat = new THREE.MeshStandardMaterial({ ...surfaceTexture('stone'), roughness: 0.9 });
+  const grassMat = new THREE.MeshStandardMaterial({ ...surfaceTexture('grass'), roughness: 0.94 });
+  grassMat.map!.repeat.set(110, 110);
+  const group = new THREE.Group();
+  scene.add(group);
+  const buildings: Footprint[] = [];
+  const routePoints = routeData.points;
+  const route = new Route(routePoints.map((p) => ({ x: p[0] - originX, z: p[1] - originZ })));
+  group.add(terrainMesh(originX, originZ));
+  const river = riverMesh(originX, originZ);
+  group.add(river.mesh);
+  function polygon(feature: Feature, mat: THREE.Material, height = 0, y = 0) {
+    const pts = feature.points.map(transform);
+    if (pts.length < 3) return;
+    const shape = new THREE.Shape(pts);
+    const geo = height
+      ? new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false })
+      : new THREE.ShapeGeometry(shape);
+    const m = new THREE.Mesh(geo, mat);
+    m.rotation.x = -Math.PI / 2;
+    const p = feature.points[0];
+    m.position.y = y + groundHeight(p[0], p[1]);
+    group.add(m);
+    return m;
   }
-  for(const w of sector.waterways){if(w.points.length>3&&w.points[0][0]===w.points.at(-1)![0]&&w.points[0][1]===w.points.at(-1)![1])polygon(w,waterMat,0,-.015);}
-  
-  const boxGeo=new THREE.BoxGeometry(1,1,1),cylinder=new THREE.CylinderGeometry(.5,.5,1,12),cone=new THREE.ConeGeometry(.5,1,12);
-  function object(geo:THREE.BufferGeometry,mat:THREE.Material,x:number,y:number,z:number,w:number,h:number,d:number){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(w,h,d);group.add(m);return m}
-  // Preserve mapped footprints. The play corridor follows the measured pedestrian route.
-  const facadeDetails:{x:number;y:number;z:number;angle:number}[]=[];
-  for(const b of sector.buildings){
-    const cx=b.points.reduce((a,p)=>a+p[0],0)/b.points.length-originX,cz=b.points.reduce((a,p)=>a+p[1],0)/b.points.length-originZ;
+  for (const w of sector.waterways) {
+    if (
+      w.points.length > 3 &&
+      w.points[0][0] === w.points.at(-1)![0] &&
+      w.points[0][1] === w.points.at(-1)![1]
+    )
+      polygon(w, waterMat, 0, -0.015);
+  }
 
-    const landmark=/Baszta|Katedr|Bazylika|Skarbiec/.test(b.name);
-    const h=b.height;const hill=0;if(!landmarkNames.includes(b.name))polygon(b,landmark?stone:masonry,h,hill);buildings.push(footprint(b.points.map(p=>({x:p[0]-originX,z:p[1]-originZ})),h+hill));
-    if(!landmarkNames.includes(b.name)&&route.points.some(p=>Math.hypot(p.x-cx,p.z-cz)<55)){for(let i=1;i<b.points.length;i++){const a=b.points[i-1],e=b.points[i],dx=e[0]-a[0],dz=e[1]-a[1],length=Math.hypot(dx,dz);if(length<2)continue;for(let floor=1;floor<h/3;floor++)for(let n=1;n<Math.ceil(length/2);n++){const t=n/Math.ceil(length/2);facadeDetails.push({x:a[0]-originX+dx*t,y:groundHeight(a[0],a[1])+floor*3,z:a[1]-originZ+dz*t,angle:Math.atan2(dx,dz)})}}}
-    if(landmark&&!landmarkNames.includes(b.name)){const width=Math.max(4,Math.min(14,Math.max(...b.points.map(p=>p[0]))-Math.min(...b.points.map(p=>p[0]))));object(cone,roof,cx,hill+h+groundHeight(cx+originX,cz+originZ)+width*.29,cz,width,width*.6,width)}
+  const boxGeo = new THREE.BoxGeometry(1, 1, 1),
+    cylinder = new THREE.CylinderGeometry(0.5, 0.5, 1, 12),
+    cone = new THREE.ConeGeometry(0.5, 1, 12);
+  function object(
+    geo: THREE.BufferGeometry,
+    mat: THREE.Material,
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+  ) {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    m.scale.set(w, h, d);
+    group.add(m);
+    return m;
   }
-  const facadeWindows=new THREE.InstancedMesh(boxGeo,material(0x324855),facadeDetails.length),facadeFrames=new THREE.InstancedMesh(boxGeo,material(0xa38d76),facadeDetails.length),windowDummy=new THREE.Object3D();facadeDetails.forEach((v,i)=>{windowDummy.position.set(v.x,v.y,v.z);windowDummy.rotation.y=v.angle;windowDummy.scale.set(.12,1.35,.85);windowDummy.updateMatrix();facadeWindows.setMatrixAt(i,windowDummy.matrix);windowDummy.scale.set(.16,.12,1.04);windowDummy.position.y-=.72;windowDummy.updateMatrix();facadeFrames.setMatrixAt(i,windowDummy.matrix)});group.add(facadeWindows,facadeFrames);
-  const pathVertices:number[]=[],pathUv:number[]=[],pathIndices:number[]=[];
-  const rows=Math.ceil(route.length/.4),columns=6;
-  for(let i=0;i<=rows;i++)for(let j=0;j<=columns;j++){
-    const p=route.world(route.length*i/rows,-1.45+2.9*j/columns,0);
-    pathVertices.push(p.x,groundHeight(p.x+originX,p.z+originZ)+.12,p.z);pathUv.push(p.x*.5,p.z*.5);
-    if(i<rows&&j<columns){const a=i*(columns+1)+j,b=a+columns+1;pathIndices.push(a,b,a+1,a+1,b,b+1)}
+  // Preserve mapped footprints. The play corridor follows the measured pedestrian route.
+  const facadeDetails: { x: number; y: number; z: number; angle: number }[] = [];
+  for (const b of sector.buildings) {
+    const cx = b.points.reduce((a, p) => a + p[0], 0) / b.points.length - originX,
+      cz = b.points.reduce((a, p) => a + p[1], 0) / b.points.length - originZ;
+
+    const landmark = /Baszta|Katedr|Bazylika|Skarbiec/.test(b.name);
+    const h = b.height;
+    const hill = 0;
+    if (!landmarkNames.includes(b.name)) polygon(b, landmark ? stone : masonry, h, hill);
+    buildings.push(
+      footprint(
+        b.points.map((p) => ({ x: p[0] - originX, z: p[1] - originZ })),
+        h + hill,
+      ),
+    );
+    if (
+      !landmarkNames.includes(b.name) &&
+      route.points.some((p) => Math.hypot(p.x - cx, p.z - cz) < 55)
+    ) {
+      for (let i = 1; i < b.points.length; i++) {
+        const a = b.points[i - 1],
+          e = b.points[i],
+          dx = e[0] - a[0],
+          dz = e[1] - a[1],
+          length = Math.hypot(dx, dz);
+        if (length < 2) continue;
+        for (let floor = 1; floor < h / 3; floor++)
+          for (let n = 1; n < Math.ceil(length / 2); n++) {
+            const t = n / Math.ceil(length / 2);
+            facadeDetails.push({
+              x: a[0] - originX + dx * t,
+              y: groundHeight(a[0], a[1]) + floor * 3,
+              z: a[1] - originZ + dz * t,
+              angle: Math.atan2(dx, dz),
+            });
+          }
+      }
+    }
+    if (landmark && !landmarkNames.includes(b.name)) {
+      const width = Math.max(
+        4,
+        Math.min(
+          14,
+          Math.max(...b.points.map((p) => p[0])) - Math.min(...b.points.map((p) => p[0])),
+        ),
+      );
+      object(
+        cone,
+        roof,
+        cx,
+        hill + h + groundHeight(cx + originX, cz + originZ) + width * 0.29,
+        cz,
+        width,
+        width * 0.6,
+        width,
+      );
+    }
   }
-  const pathGeometry=new THREE.BufferGeometry();pathGeometry.setAttribute('position',new THREE.Float32BufferAttribute(pathVertices,3));pathGeometry.setAttribute('uv',new THREE.Float32BufferAttribute(pathUv,2));pathGeometry.setIndex(pathIndices);pathGeometry.computeVertexNormals();pavingMat.side=THREE.DoubleSide;group.add(new THREE.Mesh(pathGeometry,pavingMat));
-  const treeGeo=new THREE.IcosahedronGeometry(.5,1),trunks=new THREE.InstancedMesh(cylinder,material(0x5e4937),pois.length),crowns=new THREE.InstancedMesh(treeGeo,green,pois.length*5),branches=new THREE.InstancedMesh(cylinder,material(0x65513c),pois.length*3),dummy=new THREE.Object3D();
-  let trees=0,crownCount=0,branchCount=0;const streets:Parameters<typeof buildStreetProps>[0]=[];const routeSamples=Array.from({length:Math.ceil(route.length/5)+1},(_,i)=>route.at(Math.min(route.length,i*5)));
-  for(const p of pois){
-    const x=p.x-originX,z=p.z-originZ,y=groundHeight(p.x,p.z);
-    const distance=Math.min(...routeSamples.map(q=>Math.hypot(x-q.x,z-q.z)));if(p.kind==='tree'){if(distance<4.2||distance>125)continue;const detail=distance<55;const species=Math.floor(Math.abs(Math.sin(p.x*12.7+p.z*4.3))*3),h=3.0+Math.abs(Math.sin(p.x*7+p.z))*3;dummy.position.set(x,y+h*.35,z);dummy.scale.set(.18,h*.7,.18);dummy.updateMatrix();trunks.setMatrixAt(trees,dummy.matrix);for(let k=0;k<(detail?3:0);k++){const a=k*2.094+p.x*.13;dummy.position.set(x+Math.cos(a)*h*.12,y+h*.63,z+Math.sin(a)*h*.12);dummy.rotation.set(Math.sin(a)*.55,0,-Math.cos(a)*.55);dummy.scale.set(.09,h*.42,.09);dummy.updateMatrix();branches.setMatrixAt(branchCount++,dummy.matrix)}dummy.rotation.set(0,0,0);for(let k=0;k<(detail?5:1);k++){const a=k*1.57+p.z;dummy.position.set(x+Math.cos(a)*h*(k===4?0:.19),y+h*(k===4?.94:.73),z+Math.sin(a)*h*(k===4?0:.19));dummy.scale.set(h*(species===0?.40:species===1?.26:.32),h*(species===0?.42:species===1?.60:.49),h*(species===0?.38:species===1?.25:.30));dummy.updateMatrix();crowns.setMatrixAt(crownCount,dummy.matrix);crowns.setColorAt(crownCount++,new THREE.Color().setHSL(.24+(k%3)*.035,.39,.39+(k%2)*.07))}trees++}
-    else if(distance<55&&(p.kind==='lamp'||p.kind==='bench'||p.kind==='waste_basket'||p.kind==='bicycle_parking'))streets.push({kind:p.kind,x,y,z,angle:Math.sin(p.x*3+p.z)*Math.PI});
+  const facadeWindows = new THREE.InstancedMesh(boxGeo, material(0x324855), facadeDetails.length),
+    facadeFrames = new THREE.InstancedMesh(boxGeo, material(0xa38d76), facadeDetails.length),
+    windowDummy = new THREE.Object3D();
+  facadeDetails.forEach((v, i) => {
+    windowDummy.position.set(v.x, v.y, v.z);
+    windowDummy.rotation.y = v.angle;
+    windowDummy.scale.set(0.12, 1.35, 0.85);
+    windowDummy.updateMatrix();
+    facadeWindows.setMatrixAt(i, windowDummy.matrix);
+    windowDummy.scale.set(0.16, 0.12, 1.04);
+    windowDummy.position.y -= 0.72;
+    windowDummy.updateMatrix();
+    facadeFrames.setMatrixAt(i, windowDummy.matrix);
+  });
+  group.add(facadeWindows, facadeFrames);
+  const pathVertices: number[] = [],
+    pathUv: number[] = [],
+    pathIndices: number[] = [];
+  const rows = Math.ceil(route.length / 0.4),
+    columns = 6;
+  for (let i = 0; i <= rows; i++)
+    for (let j = 0; j <= columns; j++) {
+      const p = route.world((route.length * i) / rows, -1.45 + (2.9 * j) / columns, 0);
+      pathVertices.push(p.x, groundHeight(p.x + originX, p.z + originZ) + 0.12, p.z);
+      pathUv.push(p.x * 0.5, p.z * 0.5);
+      if (i < rows && j < columns) {
+        const a = i * (columns + 1) + j,
+          b = a + columns + 1;
+        pathIndices.push(a, b, a + 1, a + 1, b, b + 1);
+      }
+    }
+  const pathGeometry = new THREE.BufferGeometry();
+  pathGeometry.setAttribute('position', new THREE.Float32BufferAttribute(pathVertices, 3));
+  pathGeometry.setAttribute('uv', new THREE.Float32BufferAttribute(pathUv, 2));
+  pathGeometry.setIndex(pathIndices);
+  pathGeometry.computeVertexNormals();
+  pavingMat.side = THREE.DoubleSide;
+  group.add(new THREE.Mesh(pathGeometry, pavingMat));
+  const treeGeo = new THREE.IcosahedronGeometry(0.5, 1),
+    trunks = new THREE.InstancedMesh(cylinder, material(0x5e4937), pois.length),
+    crowns = new THREE.InstancedMesh(treeGeo, green, pois.length * 5),
+    branches = new THREE.InstancedMesh(cylinder, material(0x65513c), pois.length * 3),
+    dummy = new THREE.Object3D();
+  let trees = 0,
+    crownCount = 0,
+    branchCount = 0;
+  const streets: Parameters<typeof buildStreetProps>[0] = [];
+  const routeSamples = Array.from({ length: Math.ceil(route.length / 5) + 1 }, (_, i) =>
+    route.at(Math.min(route.length, i * 5)),
+  );
+  for (const p of pois) {
+    const x = p.x - originX,
+      z = p.z - originZ,
+      y = groundHeight(p.x, p.z);
+    const distance = Math.min(...routeSamples.map((q) => Math.hypot(x - q.x, z - q.z)));
+    if (p.kind === 'tree') {
+      if (distance < 4.2 || distance > 125) continue;
+      const detail = distance < 55;
+      const species = Math.floor(Math.abs(Math.sin(p.x * 12.7 + p.z * 4.3)) * 3),
+        h = 3.0 + Math.abs(Math.sin(p.x * 7 + p.z)) * 3;
+      dummy.position.set(x, y + h * 0.35, z);
+      dummy.scale.set(0.18, h * 0.7, 0.18);
+      dummy.updateMatrix();
+      trunks.setMatrixAt(trees, dummy.matrix);
+      for (let k = 0; k < (detail ? 3 : 0); k++) {
+        const a = k * 2.094 + p.x * 0.13;
+        dummy.position.set(x + Math.cos(a) * h * 0.12, y + h * 0.63, z + Math.sin(a) * h * 0.12);
+        dummy.rotation.set(Math.sin(a) * 0.55, 0, -Math.cos(a) * 0.55);
+        dummy.scale.set(0.09, h * 0.42, 0.09);
+        dummy.updateMatrix();
+        branches.setMatrixAt(branchCount++, dummy.matrix);
+      }
+      dummy.rotation.set(0, 0, 0);
+      for (let k = 0; k < (detail ? 5 : 1); k++) {
+        const a = k * 1.57 + p.z;
+        dummy.position.set(
+          x + Math.cos(a) * h * (k === 4 ? 0 : 0.19),
+          y + h * (k === 4 ? 0.94 : 0.73),
+          z + Math.sin(a) * h * (k === 4 ? 0 : 0.19),
+        );
+        dummy.scale.set(
+          h * (species === 0 ? 0.4 : species === 1 ? 0.26 : 0.32),
+          h * (species === 0 ? 0.42 : species === 1 ? 0.6 : 0.49),
+          h * (species === 0 ? 0.38 : species === 1 ? 0.25 : 0.3),
+        );
+        dummy.updateMatrix();
+        crowns.setMatrixAt(crownCount, dummy.matrix);
+        crowns.setColorAt(
+          crownCount++,
+          new THREE.Color().setHSL(0.24 + (k % 3) * 0.035, 0.39, 0.39 + (k % 2) * 0.07),
+        );
+      }
+      trees++;
+    } else if (
+      distance < 55 &&
+      (p.kind === 'lamp' ||
+        p.kind === 'bench' ||
+        p.kind === 'waste_basket' ||
+        p.kind === 'bicycle_parking')
+    )
+      streets.push({ kind: p.kind, x, y, z, angle: Math.sin(p.x * 3 + p.z) * Math.PI });
   }
-  trunks.count=trees;crowns.count=crownCount;branches.count=branchCount;trunks.computeBoundingSphere();crowns.computeBoundingSphere();branches.computeBoundingSphere();group.add(trunks,branches,crowns,buildStreetProps(streets));
-  const carrier=object(boxGeo,material(0x293d54),0,23,-130,15,2.4,6);
-  return {cameraBlocked(x:number,y:number,z:number,r:number){const p=group.worldToLocal(new THREE.Vector3(x,y,z));const h=groundHeight(p.x+originX,p.z+originZ);return p.y-r<h||blocked(p,r,p.y-h,buildings)},kind:'Kraków — Wawel',route,groundOffset(distance:number,x:number,z:number){const f=route.at(distance),p=route.world(distance-(z-2.5),x,0);return groundHeight(p.x+originX,p.z+originZ)-groundHeight(f.x+originX,f.z+originZ)},overview(camera:THREE.OrthographicCamera){group.updateMatrixWorld(true);const center=group.localToWorld(new THREE.Vector3(-40-originX,0,-193-originZ));const north=new THREE.Vector3(-1,0,0).transformDirection(group.matrixWorld);camera.up.copy(north);camera.position.set(center.x,600,center.z);camera.lookAt(center);camera.updateMatrixWorld(true)},attachLandmarks(model:THREE.Object3D,dragon?:THREE.Object3D){group.add(model);if(dragon){const p=pois.find(p=>p.name==='Smok Wawelski');if(p){dragon.position.set(p.x-originX,groundHeight(p.x,p.z),p.z-originZ);group.add(dragon)}}},local(time:number,x:number,z:number){const f=route.frame(Math.min(route.length,time)),p=route.world(Math.min(route.length,time)-(z-2.5),x,0),dx=p.x-f.x,dz=p.z-f.z,c=Math.cos(f.angle),s=Math.sin(f.angle);return {x:c*dx+s*dz,z:-s*dx+c*dz+2.5}},blocked(time:number,x:number,y:number,z:number,radius:number){return blocked(route.world(Math.min(route.length,time)-(z-2.5),x,0),radius,y,buildings)},update(time:number){river.material.uniforms.time.value=time/2.2;const f=route.frame(Math.min(route.length,time));group.rotation.y=f.angle;const c=Math.cos(f.angle),s=Math.sin(f.angle);group.position.set(-c*f.x-s*f.z,-groundHeight(f.x+originX,f.z+originZ),s*f.x-c*f.z+2.5);carrier.position.x=Math.sin(time*.12)*3},dispose(){scene.remove(group);group.traverse(o=>{if(o instanceof THREE.Mesh&&!o.userData.sharedAsset){o.geometry.dispose();if(!Array.isArray(o.material))o.material.dispose()}})}};
+  trunks.count = trees;
+  crowns.count = crownCount;
+  branches.count = branchCount;
+  trunks.computeBoundingSphere();
+  crowns.computeBoundingSphere();
+  branches.computeBoundingSphere();
+  group.add(trunks, branches, crowns, buildStreetProps(streets));
+  const carrier = object(boxGeo, material(0x293d54), 0, 23, -130, 15, 2.4, 6);
+  return {
+    cameraBlocked(x: number, y: number, z: number, r: number) {
+      const p = group.worldToLocal(new THREE.Vector3(x, y, z));
+      const h = groundHeight(p.x + originX, p.z + originZ);
+      return p.y - r < h || blocked(p, r, p.y - h, buildings);
+    },
+    kind: 'Kraków — Wawel',
+    route,
+    groundOffset(distance: number, x: number, z: number) {
+      const f = route.at(distance),
+        p = route.world(distance - (z - 2.5), x, 0);
+      return (
+        groundHeight(p.x + originX, p.z + originZ) - groundHeight(f.x + originX, f.z + originZ)
+      );
+    },
+    overview(camera: THREE.OrthographicCamera) {
+      group.updateMatrixWorld(true);
+      const center = group.localToWorld(new THREE.Vector3(-40 - originX, 0, -193 - originZ));
+      const north = new THREE.Vector3(-1, 0, 0).transformDirection(group.matrixWorld);
+      camera.up.copy(north);
+      camera.position.set(center.x, 600, center.z);
+      camera.lookAt(center);
+      camera.updateMatrixWorld(true);
+    },
+    attachLandmarks(model: THREE.Object3D, dragon?: THREE.Object3D) {
+      group.add(model);
+      if (dragon) {
+        const p = pois.find((p) => p.name === 'Smok Wawelski');
+        if (p) {
+          dragon.position.set(p.x - originX, groundHeight(p.x, p.z), p.z - originZ);
+          group.add(dragon);
+        }
+      }
+    },
+    local(time: number, x: number, z: number) {
+      const f = route.frame(Math.min(route.length, time)),
+        p = route.world(Math.min(route.length, time) - (z - 2.5), x, 0),
+        dx = p.x - f.x,
+        dz = p.z - f.z,
+        c = Math.cos(f.angle),
+        s = Math.sin(f.angle);
+      return { x: c * dx + s * dz, z: -s * dx + c * dz + 2.5 };
+    },
+    blocked(time: number, x: number, y: number, z: number, radius: number) {
+      return blocked(
+        route.world(Math.min(route.length, time) - (z - 2.5), x, 0),
+        radius,
+        y,
+        buildings,
+      );
+    },
+    update(time: number) {
+      river.material.uniforms.time.value = time / 2.2;
+      const f = route.frame(Math.min(route.length, time));
+      group.rotation.y = f.angle;
+      const c = Math.cos(f.angle),
+        s = Math.sin(f.angle);
+      group.position.set(
+        -c * f.x - s * f.z,
+        -groundHeight(f.x + originX, f.z + originZ),
+        s * f.x - c * f.z + 2.5,
+      );
+      carrier.position.x = Math.sin(time * 0.12) * 3;
+    },
+    dispose() {
+      scene.remove(group);
+      group.traverse((o) => {
+        if (o instanceof THREE.Mesh && !o.userData.sharedAsset) {
+          o.geometry.dispose();
+          if (!Array.isArray(o.material)) o.material.dispose();
+        }
+      });
+    },
+  };
 }

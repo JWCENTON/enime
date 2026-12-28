@@ -1,7 +1,15 @@
 # Open blockers and limitations
 No known blocker prevents local development. The game uses existing Krakow geography and does not expand the chapter. True continuous geography between all later sector boundaries, complex building gates, detailed muzzle skeletal calibration, additional mobile-device measurements and production visual acceptance remain outstanding. Review measured pacing and gameplay evidence before release. The hardware desktop and SwiftShader benchmarks are not phone measurements.
 
-- Footprint 295376289 intersects the measured path from roughly 347 to 355 m, and footprint 85151350 intersects the end near 580 m. Accurate architectural passage data or a verified authored opening is still needed.
+- Historical V0.9.4 finding (resolved for surface gameplay in V0.9.4.1): footprint 295376289 intersected the old path from roughly 347 to 355 m, and footprint 85151350 intersected its endpoint near 580 m.
 - Later sectors use independent local route frames and flat terrain where elevation data is unavailable. Equipment, pilot and lives transition successfully; seamless geographically continuous streaming across all boundaries is still unverified.
 - Render-derived visibility is an intentional fairness input. Headless simulation supplies deterministic semantic visibility; it does not verify every screen occlusion.
 - Physical-device performance, full chapter campaign balancing and commercial visual approval remain outstanding.
+
+## V0.9.4.1 resolution
+
+The old first-sector route/building intersections are closed for surface gameplay. The verified OSM underground stair/cave is bypassed and the mislocated cathedral endpoint is replaced with the real street entry. No footprint was removed. All 15 centerlines pass continuous movement regression. Interior tunnel reconstruction would require licensed measured passage geometry and elevation; it is outside this surface correction. See GEOGRAPHIC_COLLISION_REVIEW.md.
+
+Remaining: full state encapsulation, complexity warnings, mobile hardware validation, larger crowd performance, continuous geographic streaming between sectors and commercial graphics approval. No known technical blocker prevents local development or GitHub synchronization.
+
+The final load tests expose significant 1% lows above 25 drones at DPR 1 and a 750 ms frame during sector transition. Profile caps at native/high-DPR displays require physical-device validation. These are measured performance acceptance gaps; the benchmark tooling and raw evidence are complete.

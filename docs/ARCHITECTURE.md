@@ -40,3 +40,14 @@ The V0.9.4 source tree also includes InputController, SaveGameService, HUDContro
 | ascension.ts | 131 | 805 | 810 |
 
 Raw baseline lines are misleading because multiple statements shared single lines. main.ts now composes and coordinates services; Ascension remains an oversized session orchestrator, despite smaller step responsibilities and extracted deterministic algorithms. SRP is still incomplete: Ascension owns player, enemy and reward lifecycle together. OCP is incomplete: some reward and enemy-specific cases require modification of orchestration and presentation code. Public arrays and progression weaken encapsulation; renderer controllers consume a broad Ascension interface (ISP debt). Dependency inversion improved through WorldFactory and SaveStorage. No circular runtime dependencies were reported by dependency-cruiser. The optional readability observation gates attacks; a render-camera angle may affect visibility eligibility, but cannot rotate, translate or integrate existing world entities.
+
+## V0.9.4.1 hardening
+
+| File | V0.9.4 | V0.9.4.1 |
+|---|---:|---:|
+| main.ts | 480 | 454 |
+| ascension.ts | 810 | 553 |
+
+PlayerMovementSystem validates continuous motion. DamageSystem owns shield/armor calculations; RewardSystem owns exclusive claimed-pair state and RewardPlanner plans offers. WeaponSystem owns aim, cooldown and shot count. ProjectileCombatSystem resolves swept collisions and bounded splash. DroneMovementSystem owns spatial separation and flight update; ThreatFactory owns spawn construction. CombatResolutionSystem resolves contacts and retires entities exactly once. CampaignEncounterSystem owns encounter scheduling and multipart boss lifecycle including unsuccessful spawn retry. CheckpointService owns cloned entry snapshots. GameplayView restricts renderer/HUD access to read-only state and removes their dependency on mutable simulation commands. Developer scenarios are installed only in development. RoadSurfaceIndex accelerates repeated exact road-height membership; DroneGrid uses numeric cell keys and reuses the order map across four separation passes.
+
+Remaining violations: Ascension still owns mutable session data, orchestrates many systems and has public fields for existing tests and development controls. It remains slightly above the review file threshold. Legacy Battle is accessed by scripts/test.mjs and scripts/balance.mjs only; shared difficulty is config/difficulty.ts. city.ts and models.ts are inactive legacy visual code. They remain preserved for compatibility/history. Large Wawel/chapter generators and legacy Battle require further responsibility extraction; complex reward/physics state transitions remain explicit. No warning suppression was added. Presentation uses a narrower view, but a fully private entity store and deeply immutable read model remain future work.

@@ -5,6 +5,10 @@ Independent world physics, architecture extraction, deterministic encounter dist
 
 Implemented and verified locally and in CI. See docs/CURRENT_STATUS.md and docs/OPEN_BLOCKERS.md for evidence and outstanding acceptance limitations. V0.9.5 remains planned.
 
+## V0.9.4.1 — Architecture hardening
+
+Continuous player collision, corrected surface route, responsibility extraction, benchmark matrix and browser regressions. Remaining constraints are tracked in the technical documentation.
+
 ## V0.9.5 — Advanced gameplay and balance
 - More intelligent enemy formations and additional drone behaviours.
 - Advanced boss encounters and meaningful weapon combinations.

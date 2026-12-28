@@ -39,3 +39,87 @@ Node V8 coverage from all nine test suites, including rendering files that are n
 | Overall | 47.41% (2,856/6,024) | 78.46% (714/910) |
 
 Rewards are measured by their shared rules module; collection integration is also exercised in Ascension. Rendering execution is verified separately using Playwright and actual captures, and is not included in Node coverage. The per-module JSON summary is coverage/coverage-summary.json. Overall function coverage is 82.44%. The long-term coverage objectives remain unmet for the entire project; critical branch coverage is below 90%. No failing rule or test has been suppressed.
+
+# V0.9.4.1 sustained population review
+
+The V0.9.4 0–7 active enemy sample cannot be compared directly with the historical V0.9.3 population of approximately 140. This release adds deterministic sustained population benchmarks. Run npm run benchmark on the running development server. Default: 60 s per load, 5 s warmup, Intel UHD 620 (ANGLE D3D11), 390x844, DPR 1, MEDIUM, seed 12345, normal simulation time. The benchmark maintains population through the normal spawn and resolution path, disables normal authored waves, and uses test invulnerability to prevent early termination; no AI or collision calculation is skipped. All profiles currently share the same effective pixel ratio at DPR 1. Environment options: ENIME_BENCHMARK_SECONDS, ENIME_BENCHMARK_COUNTS, ENIME_BENCHMARK_PROFILES, ENIME_BENCHMARK_DPR, ENIME_BENCHMARK_VARIANT and ENIME_BENCHMARK_OUTPUT. Supported variants: scout, heavy, projectiles, explosions, mixed, dense, boss, transition. Raw frame intervals and entity/CPU/render resource samples are saved in artifacts/v0.9.4.1/benchmark*.
+
+## Sustained pre-optimization series
+
+This series was captured during hardening before the road-surface index, grid-key optimization and final responsibility extraction. Each row represents an independent approximately 60-second run with 5-second warmup. Rendering CPU time includes scene update, submission and HUD; it is not GPU hardware timing. The 1% low is calculated as the inverse mean of the slowest 1% of measured frame intervals.
+
+| Target drones | Mean active | Mean visible | Frames | p50 ms | p95 ms | p99 ms | Max ms | Mean FPS | 1% low FPS |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.00 | 0.00 | 3600 | 16.7 | 16.8 | 16.8 | 33.3 | 59.98 | 56.68 |
+| 10 | 9.97 | 9.97 | 3355 | 16.7 | 33.3 | 33.4 | 50.0 | 55.90 | 28.68 |
+| 25 | 24.95 | 24.91 | 3074 | 16.7 | 33.4 | 33.4 | 50.0 | 51.22 | 29.43 |
+| 50 | 49.93 | 47.51 | 2518 | 16.7 | 33.4 | 33.5 | 50.1 | 41.94 | 26.33 |
+| 100 | 99.88 | 89.26 | 1822 | 33.3 | 49.9 | 50.1 | 50.8 | 30.35 | 19.94 |
+| 150 | 149.82 | 130.96 | 937 | 66.6 | 83.4 | 83.4 | 83.5 | 15.61 | 11.98 |
+| 200 | 199.81 | 173.64 | 375 | 166.6 | 183.4 | 199.9 | 216.7 | 6.24 | 4.80 |
+| 300 | 299.66 | 258.80 | 229 | 266.6 | 300.0 | 316.6 | 350.0 | 3.81 | 3.00 |
+
+Machine-readable summary, including simulation/render CPU time, draw calls, triangles, heap, long-frame counts, geometries and textures: [benchmark-before.json](evidence/v0.9.4.1/benchmark-before.json). The raw files are local artifacts, excluded from Git. The 150-drone sample is much closer to the historical ~140 population, but has a different environment, model mix and simulation revision, so no direct V0.9.3 speedup factor is asserted. At 200 and 300 the CPU simulation dominates; the frame clock caps catch-up at 150 ms to avoid a spiral, so simulation progresses slower than wall time on those loads. The raw frame timestamps still reflect actual elapsed time.
+
+## Final 60-second comparison
+
+The optimized final replay uses the corrected 604.212 m route, the same desktop GPU, resolution, DPR, profile, seed and 5-second warmup. The pre-optimization source used the first outdoor candidate route and included a different surrounding mesh budget. The comparison therefore measures total release-path improvement rather than isolating one optimization. Final visible counts use screen-space center visibility and exclude offscreen scout draw overscan; the earlier before/after short series counts draw candidates. Occlusion by every environmental mesh is not measured.
+
+| Drones | Before FPS | Final FPS | Actual mean active | Screen-visible mean | Frames | p50 ms | p95 ms | p99 ms | max ms | 1% low FPS |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 59.98 | 59.72 | 0.00 | 0.00 | 3584 | 16.70 | 16.80 | 16.90 | 50.10 | 39.35 |
+| 10 | 55.90 | 59.77 | 9.97 | 9.97 | 3587 | 16.70 | 16.80 | 16.90 | 33.50 | 42.54 |
+| 25 | 51.22 | 59.80 | 24.95 | 24.90 | 3589 | 16.70 | 16.80 | 16.80 | 66.70 | 43.72 |
+| 50 | 41.94 | 58.55 | 49.93 | 47.15 | 3514 | 16.70 | 16.80 | 33.30 | 50.10 | 29.16 |
+| 100 | 30.35 | 52.34 | 99.88 | 87.60 | 3141 | 16.70 | 33.40 | 33.40 | 50.10 | 26.85 |
+| 150 | 15.61 | 39.01 | 149.81 | 127.44 | 2341 | 33.20 | 33.40 | 50.00 | 66.70 | 19.18 |
+| 200 | 6.24 | 39.66 | 199.76 | 167.49 | 2380 | 16.80 | 33.40 | 50.00 | 66.80 | 17.34 |
+| 300 | 3.81 | 24.72 | 299.65 | 244.76 | 1484 | 33.40 | 66.70 | 133.30 | 166.70 | 6.77 |
+
+| Drones | Mean CPU simulation ms | Mean rendering/submission ms | Mean draw calls | Mean triangles | Heap MB | Long >33 / >50 / >100 ms |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.25 | 6.70 | 86.22 | 239732 | 93.35 | 12 / 1 / 0 |
+| 10 | 0.67 | 7.19 | 97.66 | 249020 | 82.39 | 14 / 0 / 0 |
+| 25 | 1.04 | 6.48 | 100.15 | 262796 | 86.82 | 8 / 1 / 0 |
+| 50 | 1.59 | 6.08 | 101.71 | 291117 | 89.25 | 85 / 1 / 0 |
+| 100 | 4.90 | 9.44 | 103.90 | 347614 | 94.02 | 447 / 3 / 0 |
+| 150 | 11.30 | 11.62 | 104.66 | 405198 | 92.26 | 1213 / 15 / 0 |
+| 200 | 12.56 | 9.88 | 104.15 | 463828 | 86.21 | 1140 / 21 / 0 |
+| 300 | 28.45 | 10.21 | 104.04 | 580375 | 102.59 | 1356 / 213 / 26 |
+
+Final per-frame raw data: artifacts/v0.9.4.1/benchmark-final. Committed machine-readable summary including resource counts: [benchmark-final.json](evidence/v0.9.4.1/benchmark-final.json). Short optimized comparison: [benchmark-after.json](evidence/v0.9.4.1/benchmark-after.json).
+
+## Graphics profile checks at DPR 2
+
+These are 10-second exploratory samples after a five-second warmup; no claim of sustained 60-second validation for these specific profiles.
+
+| Profile | Population | Drawing buffer | Mean FPS | p95 ms | p99 ms | 1% low FPS |
+|---|---:|---|---:|---:|---:|---:|
+| HIGH | 50 | 585×1266 | 38.44 | 33.40 | 33.60 | 23.89 |
+| LOW | 50 | 390×844 | 55.21 | 33.30 | 33.40 | 29.91 |
+| MEDIUM | 50 | 487×1055 | 39.07 | 33.40 | 33.50 | 23.95 |
+| ULTRA | 50 | 780×1688 | 37.84 | 33.40 | 50.10 | 16.01 |
+| HIGH | 150 | 585×1266 | 33.94 | 33.40 | 50.00 | 19.97 |
+| LOW | 150 | 390×844 | 45.22 | 33.40 | 33.50 | 23.03 |
+| MEDIUM | 150 | 487×1055 | 30.15 | 50.00 | 50.10 | 19.96 |
+| ULTRA | 150 | 780×1688 | 19.57 | 66.70 | 83.20 | 12.02 |
+
+## Additional scenarios
+
+All were measured for about 10 seconds after warmup. Boss and transition use an explicitly primed encounter cursor before the measurement to avoid artificially replaying all historical waves at once.
+
+| Scenario | Mean active | Mean visible or draw candidates | Mean FPS | p95 ms | p99 ms | max ms | Max projectiles | Max explosion effects |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| heavy | 24.95 | 20.26 | 53.12 | 33.40 | 33.40 | 50.00 | 2 | 3 |
+| projectiles | 49.87 | 49.87 | 59.80 | 16.80 | 16.80 | 33.40 | 36 | 12 |
+| explosions | 49.88 | 41.28 | 42.53 | 33.40 | 33.50 | 50.10 | 1 | 9 |
+| mixed | 49.93 | 46.75 | 52.61 | 33.40 | 50.00 | 116.50 | 1 | 6 |
+| dense | 49.95 | 48.24 | 60.00 | 16.80 | 16.80 | 17.20 | 1 | 6 |
+| boss | 2.86 | 2.86 | 60.00 | 16.80 | 16.80 | 17.30 | 1 | 1 |
+| transition | 20.80 | 20.80 | 51.81 | 16.80 | 50.00 | 750.00 | 2 | 8 |
+
+Raw profile and additional-scenario measurements remain in their corresponding artifact directories. See [benchmark-profiles.json](evidence/v0.9.4.1/benchmark-profiles.json) and [benchmark-extras.json](evidence/v0.9.4.1/benchmark-extras.json).
+
+At DPR 1 all four profiles have the same actual drawing buffer, 390x844. In the 60-second series, 25 drones was the largest tested load with 1% low at least 30 FPS and p95/p99 approximately 16.8 ms. At 50 the average was 58.55 FPS but 1% low 29.16 FPS. The 150 and 200 samples exceeded 30 average FPS while their 1% lows remained below 20; 300 failed even the average 30 FPS target. This identifies the tested stability budget without claiming a continuous population limit or phone performance. At DPR 2, the largest tested count reaching 30 average FPS in the short samples was 150 for LOW, MEDIUM and HIGH, and 50 for ULTRA. None of those highest short samples sustained a 30 FPS 1% low. Hardware GPU, resolution, absolute population and frame intervals are documented in the tables. The direct transition still causes a frame spike of 750 ms; The spike is measured in elapsed frame time and scene-update/render submission, while isolated shader compilation and GPU allocation costs remain unmeasured.
+
+Every final load ran for at least 60 seconds after warmup. The committed summary contains the individual elapsed frame-time samples for both full 60-second series, allowing independent percentile recomputation. Subsequent benchmark runs default to a timestamped output folder to protect evidence. The reported screen-visible count uses projection bounds and minimum projected silhouette size, not occlusion-culling of every environmental mesh. Actual geometry/texture counts are renderer resource counts; VRAM and GPU execution times are not directly measured. No mobile performance is claimed.

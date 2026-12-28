@@ -28,3 +28,8 @@
 - Separate presentation-only skinned pilot models and original selection portrait concept art.
 - Fixed route-distance vegetation LOD, detailed street furniture and named-feature landmark placement.
 - Hardware WebGL profiling and complete first-sector gameplay recordings.
+
+## 0.9.4.1
+- Correct outdoor OSM route and continuous player collision; retain valid buildings.
+- Further extract movement, combat, AI, weapon, reward, campaign and checkpoint responsibilities; restrict presentation state access.
+- Sustained drone-population benchmarks and expanded regression/browser verification.

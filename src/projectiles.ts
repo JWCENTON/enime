@@ -16,24 +16,3 @@ export function impactTime(a: Vec, b: Vec, c: Vec, d: Vec, radius: Vec): number 
   const t = (-dot - Math.sqrt(disc)) / speed;
   return t >= 0 && t <= 1 ? t : undefined;
 }
-export function shotVelocity(
-  origin: Vec,
-  targets: { x: number; y: number; z: number; radius: number; hp: number; resolution?: string }[],
-  speed = 30,
-) {
-  // Stay within the selected lane. Only the vertical component is corrected.
-  let nearest: (typeof targets)[number] | undefined;
-  for (const t of targets)
-    if (
-      t.hp > 0 &&
-      !t.resolution &&
-      t.z < origin.z - 1 &&
-      Math.abs(t.x - origin.x) < t.radius + 0.28 &&
-      (!nearest || t.z > nearest.z)
-    )
-      nearest = t;
-  const vy = nearest
-    ? Math.max(-12, Math.min(12, ((nearest.y - origin.y) * speed) / (origin.z - nearest.z)))
-    : 0;
-  return { x: 0, y: vy, z: -speed };
-}

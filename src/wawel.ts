@@ -1,15 +1,15 @@
 import * as THREE from 'three';
-import { Route, blocked, footprint, type Footprint } from './navigation';
+import { geographicWorld, WAWEL_ORIGIN } from './world/geography';
+import { applyWorldView, disposeOwnedWorld } from './rendering/world-view';
 import { surfaceTexture } from './surfaces';
 import { buildStreetProps } from './street-props';
 import { terrainMesh, groundHeight, riverMesh } from './wawel-terrain';
-import routeData from '../assets/world/krakow/wawel-route.json';
 import pois from '../assets/world/krakow/wawel-poi.json';
 import landmarkNames from '../assets/world/krakow/wawel-landmarks.json';
 import sector from '../assets/world/krakow/sector.json';
 type Feature = { id: string; points: number[][]; name: string; height?: number; kind?: string };
-const originX = -80.32,
-  originZ = -54.55;
+const originX = WAWEL_ORIGIN.x,
+  originZ = WAWEL_ORIGIN.z;
 const transform = (p: number[]) => new THREE.Vector2(p[0] - originX, -(p[1] - originZ));
 export function createWawel(scene: THREE.Scene) {
   scene.background = new THREE.Color(0x8db5cb);
@@ -25,9 +25,8 @@ export function createWawel(scene: THREE.Scene) {
   grassMat.map!.repeat.set(110, 110);
   const group = new THREE.Group();
   scene.add(group);
-  const buildings: Footprint[] = [];
-  const routePoints = routeData.points;
-  const route = new Route(routePoints.map((p) => ({ x: p[0] - originX, z: p[1] - originZ })));
+  const world = geographicWorld(1),
+    route = world.route;
   group.add(terrainMesh(originX, originZ));
   const river = riverMesh(originX, originZ);
   group.add(river.mesh);
@@ -83,12 +82,7 @@ export function createWawel(scene: THREE.Scene) {
     const h = b.height;
     const hill = 0;
     if (!landmarkNames.includes(b.name)) polygon(b, landmark ? stone : masonry, h, hill);
-    buildings.push(
-      footprint(
-        b.points.map((p) => ({ x: p[0] - originX, z: p[1] - originZ })),
-        h + hill,
-      ),
-    );
+
     if (
       !landmarkNames.includes(b.name) &&
       route.points.some((p) => Math.hypot(p.x - cx, p.z - cz) < 55)
@@ -245,18 +239,10 @@ export function createWawel(scene: THREE.Scene) {
   return {
     cameraBlocked(x: number, y: number, z: number, r: number) {
       const p = group.worldToLocal(new THREE.Vector3(x, y, z));
-      const h = groundHeight(p.x + originX, p.z + originZ);
-      return p.y - r < h || blocked(p, r, p.y - h, buildings);
+      return world.solid(p, r);
     },
     kind: 'Kraków — Wawel',
     route,
-    groundOffset(distance: number, x: number, z: number) {
-      const f = route.at(distance),
-        p = route.world(distance - (z - 2.5), x, 0);
-      return (
-        groundHeight(p.x + originX, p.z + originZ) - groundHeight(f.x + originX, f.z + originZ)
-      );
-    },
     overview(camera: THREE.OrthographicCamera) {
       group.updateMatrixWorld(true);
       const center = group.localToWorld(new THREE.Vector3(-40 - originX, 0, -193 - originZ));
@@ -276,44 +262,13 @@ export function createWawel(scene: THREE.Scene) {
         }
       }
     },
-    local(time: number, x: number, z: number) {
-      const f = route.frame(Math.min(route.length, time)),
-        p = route.world(Math.min(route.length, time) - (z - 2.5), x, 0),
-        dx = p.x - f.x,
-        dz = p.z - f.z,
-        c = Math.cos(f.angle),
-        s = Math.sin(f.angle);
-      return { x: c * dx + s * dz, z: -s * dx + c * dz + 2.5 };
-    },
-    blocked(time: number, x: number, y: number, z: number, radius: number) {
-      return blocked(
-        route.world(Math.min(route.length, time) - (z - 2.5), x, 0),
-        radius,
-        y,
-        buildings,
-      );
-    },
     update(time: number) {
       river.material.uniforms.time.value = time / 2.2;
-      const f = route.frame(Math.min(route.length, time));
-      group.rotation.y = f.angle;
-      const c = Math.cos(f.angle),
-        s = Math.sin(f.angle);
-      group.position.set(
-        -c * f.x - s * f.z,
-        -groundHeight(f.x + originX, f.z + originZ),
-        s * f.x - c * f.z + 2.5,
-      );
+      applyWorldView(group, world, time);
       carrier.position.x = Math.sin(time * 0.12) * 3;
     },
     dispose() {
-      scene.remove(group);
-      group.traverse((o) => {
-        if (o instanceof THREE.Mesh && !o.userData.sharedAsset) {
-          o.geometry.dispose();
-          if (!Array.isArray(o.material)) o.material.dispose();
-        }
-      });
+      disposeOwnedWorld(scene, group);
     },
   };
 }

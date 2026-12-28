@@ -1,16 +1,8 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import type { Progression } from './progression';
-export function weaponModel(p: Progression, level: number) {
-  if (p.projectileCount >= 3) return 'weapon-triple-pistol';
-  if (p.projectileCount === 2) return 'weapon-dual-pistol';
-  if (level >= 50 && p.weaponLevel >= 15) return 'weapon-plasma';
-  if (level >= 35 && p.weaponLevel >= 12) return 'weapon-minigun';
-  if (level >= 25 && p.weaponLevel >= 9) return 'weapon-railgun';
-  if (level >= 15 && p.weaponLevel >= 7) return 'weapon-assault';
-  if (level >= 8 && p.weaponLevel >= 5) return 'weapon-smg';
-  return p.weaponLevel > 1 ? 'weapon-reinforced-pistol' : 'weapon-pistol';
-}
+import { weaponModel, weaponMount } from './config/weapons';
+export { weaponModel };
 export class WeaponAssemblySystem {
   private player?: THREE.Object3D;
   private model?: THREE.Object3D;
@@ -35,7 +27,7 @@ export class WeaponAssemblySystem {
       if (!asset) return;
       if (this.model) this.player.remove(this.model);
       this.model = asset.scene.clone(true);
-      this.model.position.set(0, 0.98, 0.3);
+      this.model.position.set(0, weaponMount.height, weaponMount.forward);
       this.player.add(this.model);
       this.sockets = [];
       this.model.traverse((o) => {
@@ -46,11 +38,19 @@ export class WeaponAssemblySystem {
     }
     if (fire) this.recoil = 0.07;
     this.recoil = Math.max(0, this.recoil - dt * 0.3);
-    if (this.model) this.model.position.z = 0.3 - this.recoil;
+    if (this.model) this.model.position.z = weaponMount.forward - this.recoil;
     if (this.sockets[0]) {
       this.sockets[0].add(this.flash);
       this.flash.visible = this.recoil > 0.045;
     }
+  }
+  aim(direction: { x: number; y: number; z: number }) {
+    if (!this.model) return;
+    const yaw = Math.atan2(-direction.x, -direction.z);
+    const pitch = -Math.atan2(direction.y, Math.hypot(direction.x, direction.z));
+    this.model.rotation.set(pitch, yaw, 0, 'YXZ');
+    const torso = this.player?.getObjectByName('spine');
+    if (torso) torso.rotation.y = yaw * 0.45;
   }
   offsets() {
     if (!this.player) return [];

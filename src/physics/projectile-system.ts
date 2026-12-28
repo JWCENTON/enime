@@ -1,0 +1,92 @@
+import { combatConfig } from '../config/combat.ts';
+import { impactTime } from '../projectiles.ts';
+import type { Vec } from '../steering.ts';
+import { add, distance, scale, subtract } from './vector.ts';
+
+export interface Projectile extends Vec {
+  power: number;
+  vx?: number;
+  vy?: number;
+  vz?: number;
+  penetration?: number;
+  hitIds?: number[];
+  remainingRange?: number;
+}
+
+export interface Collider {
+  id: number;
+  position: Vec;
+  previous: Vec;
+  radius: Vec;
+  alive(): boolean;
+  hit(damage: number, position: Vec): void;
+}
+
+export function projectileVelocity(projectile: Projectile): Vec {
+  return {
+    x: projectile.vx ?? 0,
+    y: projectile.vy ?? 0,
+    z: projectile.vz ?? -combatConfig.projectileSpeed,
+  };
+}
+
+function interpolate(a: Vec, b: Vec, t: number): Vec {
+  return add(a, scale(subtract(b, a), t));
+}
+
+export function firstSolidImpact(
+  a: Vec,
+  b: Vec,
+  solid: (point: Vec, radius: number) => boolean,
+): number {
+  const count = Math.max(1, Math.ceil(distance(a, b) / 0.2));
+  for (let i = 1; i <= count; i++) {
+    if (!solid(interpolate(a, b, i / count), combatConfig.projectileRadius)) continue;
+    let low = (i - 1) / count,
+      high = i / count;
+    for (let n = 0; n < 6; n++) {
+      const mid = (low + high) / 2;
+      if (solid(interpolate(a, b, mid), combatConfig.projectileRadius)) high = mid;
+      else low = mid;
+    }
+    return high;
+  }
+  return Infinity;
+}
+
+/** Integrates only previously captured world velocity; no route or camera dependency. */
+export function advanceProjectile(
+  projectile: Projectile,
+  dt: number,
+  colliders: readonly Collider[],
+  solid: (point: Vec, radius: number) => boolean,
+  exactImpact?: (a: Vec, b: Vec, radius: number) => number,
+): boolean {
+  const start = { x: projectile.x, y: projectile.y, z: projectile.z };
+  const displacement = scale(projectileVelocity(projectile), dt);
+  const remaining = projectile.remainingRange ?? combatConfig.projectileRange;
+  if (remaining <= 1e-7) return false;
+  const length = distance(start, add(start, displacement));
+  const end = add(start, scale(displacement, length > remaining ? remaining / length : 1));
+  const blockedAt = Math.min(
+    firstSolidImpact(start, end, solid),
+    exactImpact?.(start, end, combatConfig.projectileRadius) ?? Infinity,
+  );
+  const hits: { target: Collider; time: number }[] = [];
+  for (const target of colliders) {
+    if (!target.alive() || projectile.hitIds?.includes(target.id)) continue;
+    const time = impactTime(start, end, target.previous, target.position, target.radius);
+    if (time !== undefined && time < blockedAt) hits.push({ target, time });
+  }
+  hits.sort((a, b) => a.time - b.time);
+  for (const { target, time } of hits) {
+    if (!target.alive()) continue;
+    target.hit(projectile.power, interpolate(start, end, time));
+    if ((projectile.penetration ?? 0) <= 0) return false;
+    projectile.penetration = (projectile.penetration ?? 0) - 1;
+    (projectile.hitIds ??= []).push(target.id);
+  }
+  Object.assign(projectile, end);
+  projectile.remainingRange = remaining - distance(start, end);
+  return blockedAt === Infinity && projectile.remainingRange > 1e-7;
+}

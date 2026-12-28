@@ -5,15 +5,15 @@ export default defineConfig({
   testDir: './tests/e2e',
   timeout: 90000,
   use: {
-    baseURL: 'http://localhost:5174',
+    baseURL: 'http://localhost:5173',
     viewport: { width: 390, height: 844 },
     launchOptions: existsSync(localChrome)
       ? { executablePath: localChrome, args: ['--use-angle=d3d11'] }
       : {},
   },
   webServer: {
-    command: 'npm run dev -- --port 5174 --strictPort',
-    url: 'http://localhost:5174',
+    command: 'npm run dev -- --port 5173 --strictPort',
+    url: 'http://localhost:5173',
     reuseExistingServer: true,
   },
 });

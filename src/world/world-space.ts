@@ -1,0 +1,168 @@
+import { Route, blocked, type Footprint } from '../navigation.ts';
+import type { Vec } from '../steering.ts';
+import { sweptFootprint } from '../physics/footprint-sweep.ts';
+
+export const VIEW_PLAYER_Z = 2.5;
+export type GroundSampler = (x: number, z: number) => number;
+export interface WorldFactory {
+  (level: number): WorldSpace;
+}
+
+/** Fixed sector coordinates; the view transform is a rigid translation and rotation. */
+export class WorldSpace {
+  private readonly cells = new Map<string, Footprint[]>();
+  private readonly cellSize = 16;
+  private cachedDistance = NaN;
+  private cachedFrame = { x: 0, z: 0, angle: 0, height: 0, c: 1, s: 0 };
+  readonly route: Route;
+  readonly ground: GroundSampler;
+  private readonly roadHalfWidth: number;
+  private readonly roadRise: number;
+
+  constructor(
+    route: Route,
+    ground: GroundSampler = () => 0,
+    footprints: readonly Footprint[] = [],
+    roadHalfWidth = 0,
+    roadRise = 0,
+  ) {
+    this.route = route;
+    this.ground = ground;
+    this.roadHalfWidth = roadHalfWidth;
+    this.roadRise = roadRise;
+    for (const footprint of footprints) {
+      for (let x = this.cell(footprint.minX); x <= this.cell(footprint.maxX); x++) {
+        for (let z = this.cell(footprint.minZ); z <= this.cell(footprint.maxZ); z++) {
+          const key = x + ',' + z;
+          const entries = this.cells.get(key) ?? [];
+          entries.push(footprint);
+          this.cells.set(key, entries);
+        }
+      }
+    }
+  }
+
+  private cell(value: number) {
+    return Math.floor(value / this.cellSize);
+  }
+
+  forward(distance: number): Vec {
+    const { angle } = this.route.frame(distance);
+    return { x: Math.sin(angle), y: 0, z: -Math.cos(angle) };
+  }
+
+  at(distance: number, lane = 0, height = 0): Vec {
+    const point = this.route.world(distance, lane, 0);
+    return { ...point, y: this.surfaceHeight(point.x, point.z) + height };
+  }
+
+  // The offset is rigid in the local tangent frame, never a new route sample.
+  offset(distance: number, lane: number, height: number, forward: number): Vec {
+    const point = this.at(distance, lane, height);
+    const direction = this.forward(distance);
+    return { x: point.x + direction.x * forward, y: point.y, z: point.z + direction.z * forward };
+  }
+
+  private frame(distance: number) {
+    if (distance !== this.cachedDistance) {
+      const f = this.route.frame(distance);
+      this.cachedFrame = {
+        ...f,
+        height: this.ground(f.x, f.z),
+        c: Math.cos(f.angle),
+        s: Math.sin(f.angle),
+      };
+      this.cachedDistance = distance;
+    }
+    return this.cachedFrame;
+  }
+  toView(distance: number, point: Vec): Vec {
+    const f = this.frame(distance),
+      dx = point.x - f.x,
+      dz = point.z - f.z;
+    return {
+      x: f.c * dx + f.s * dz,
+      y: point.y - f.height,
+      z: -f.s * dx + f.c * dz + VIEW_PLAYER_Z,
+    };
+  }
+  vectorToView(distance: number, vector: Vec): Vec {
+    const f = this.frame(distance);
+    return { x: f.c * vector.x + f.s * vector.z, y: vector.y, z: -f.s * vector.x + f.c * vector.z };
+  }
+  surfaceHeight(x: number, z: number) {
+    const terrain = this.ground(x, z);
+    if (this.roadRise === 0) return terrain;
+    const points = this.route.points;
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1],
+        b = points[i],
+        dx = b.x - a.x,
+        dz = b.z - a.z,
+        len = dx * dx + dz * dz;
+      const t = len ? Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / len)) : 0;
+      if (Math.hypot(x - a.x - t * dx, z - a.z - t * dz) <= this.roadHalfWidth)
+        return terrain + this.roadRise;
+    }
+    return terrain;
+  }
+  sweepFootprints(a: Vec, b: Vec, radius: number): number {
+    let first = Infinity;
+    const visited = new Set<Footprint>();
+    for (
+      let x = this.cell(Math.min(a.x, b.x) - radius);
+      x <= this.cell(Math.max(a.x, b.x) + radius);
+      x++
+    ) {
+      for (
+        let z = this.cell(Math.min(a.z, b.z) - radius);
+        z <= this.cell(Math.max(a.z, b.z) + radius);
+        z++
+      ) {
+        for (const footprint of this.cells.get(x + ',' + z) ?? []) {
+          if (visited.has(footprint)) continue;
+          visited.add(footprint);
+          first = Math.min(first, sweptFootprint(a, b, radius, footprint, this.ground));
+        }
+      }
+    }
+    return first;
+  }
+  lineClear(a: Vec, b: Vec): boolean {
+    const dx = b.x - a.x,
+      dy = b.y - a.y,
+      dz = b.z - a.z,
+      count = Math.max(2, Math.ceil(Math.hypot(dx, dy, dz)));
+    for (let i = 1; i < count; i++) {
+      const t = i / count;
+      if (this.solid({ x: a.x + dx * t, y: a.y + dy * t, z: a.z + dz * t }, 0.02)) return false;
+    }
+    return true;
+  }
+  solid(point: Vec, radius: number): boolean {
+    const height = this.ground(point.x, point.z);
+    if (point.y - radius < height) return true;
+    if (
+      point.y - radius < height + this.roadRise &&
+      point.y - radius < this.surfaceHeight(point.x, point.z)
+    )
+      return true;
+    for (let x = this.cell(point.x - radius); x <= this.cell(point.x + radius); x++) {
+      for (let z = this.cell(point.z - radius); z <= this.cell(point.z + radius); z++) {
+        const entries = this.cells.get(x + ',' + z);
+        if (entries && blocked(point, radius, point.y - height, entries)) return true;
+      }
+    }
+    return false;
+  }
+}
+
+/** Explicit flat test fixture and fallback beyond the authored chapter. */
+export function straightWorld(length: number) {
+  return new WorldSpace(
+    new Route([
+      { x: 0, z: VIEW_PLAYER_Z },
+      { x: 0, z: VIEW_PLAYER_Z - length },
+    ]),
+  );
+}

@@ -1,0 +1,80 @@
+import { stageNames, type Ascension } from '../ascension.ts';
+import { regionForLevel } from '../campaign';
+import { rewardLabels, rewardDetails } from '../progression';
+
+export class HUDController {
+  private readonly nodes = new Map<string, HTMLElement>();
+  private element(id: string) {
+    let node = this.nodes.get(id);
+    if (!node) {
+      node = document.getElementById(id)!;
+      this.nodes.set(id, node);
+    }
+    return node;
+  }
+  private text(id: string, value: string) {
+    const node = this.element(id);
+    if (node.textContent !== value) node.textContent = value;
+  }
+  private hidden(id: string, value: boolean) {
+    const node = this.element(id);
+    if (node.hidden !== value) node.hidden = value;
+  }
+  private width(id: string, value: number) {
+    const node = this.element(id),
+      percent = Math.max(0, Math.min(100, value)).toFixed(2) + '%';
+    if (node.style.width !== percent) node.style.width = percent;
+  }
+  update(battle: Ascension, previewArmor: number) {
+    const parts = battle.threats.filter((t) => t.bossPart);
+    this.hidden('boss-hud', !parts.length);
+    this.text('boss-name', battle.bossName.toUpperCase());
+    this.width(
+      'boss-health',
+      parts.length
+        ? (100 * parts.reduce((a, t) => a + t.hp, 0)) / parts.reduce((a, t) => a + t.max, 0)
+        : 0,
+    );
+    this.text(
+      'level',
+      'SEKTOR ' + battle.level + ' · ' + (battle.sector?.location ?? regionForLevel(battle.level)),
+    );
+    this.text('radio', battle.sector?.radio ?? '');
+    this.hidden('radio', battle.time > 5);
+    this.text(
+      'chapter-title',
+      battle.level === 15 ? 'Kraków opuszczony · Kierunek Miechów' : 'Sektor zabezpieczony',
+    );
+    this.text('stage', stageNames[Math.min(9, battle.stage - 1)]);
+    this.text(
+      'energy',
+      battle.progression.weaponType + ' · ' + battle.progression.projectileCount + '×',
+    );
+    this.text(
+      'upgrades',
+      'PANCERZ ' +
+        Math.max(previewArmor, battle.progression.armorLevel) +
+        ' · DMG ' +
+        battle.damage.toFixed(1) +
+        ' · ' +
+        battle.progression.fireRate.toFixed(2) +
+        '/s · OSŁONA ' +
+        Math.ceil(battle.shield),
+    );
+    this.width('hp', (100 * battle.hp) / battle.maxHp);
+    this.text('hearts', '♥'.repeat(battle.lives) + '♡'.repeat(3 - battle.lives));
+    this.width('progress', (100 * battle.routeDistanceMeters) / battle.routeLengthMeters);
+    this.hidden('notice', battle.transform <= 0);
+    this.text(
+      'notice',
+      battle.rewardNotice
+        ? rewardLabels[battle.rewardNotice as keyof typeof rewardLabels] +
+            ' · ' +
+            rewardDetails[battle.rewardNotice as keyof typeof rewardDetails]
+        : 'EWOLUCJA • ' + stageNames[Math.min(9, battle.stage - 1)],
+    );
+    this.hidden('defeat', !battle.ended);
+    this.text('retry', battle.lives ? 'Ponów sektor' : 'Nowa kampania');
+    this.hidden('complete', !battle.completed);
+  }
+}

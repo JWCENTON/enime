@@ -1,6 +1,21 @@
 import { routeLengthMeters, TRAVEL_SPEED_METERS_PER_SECOND } from './route-metrics.ts';
-import { impactTime, shotVelocity } from './projectiles.ts';
-import { director, krakow, validPair, canTrack, type Sector } from './krakow.ts';
+import { combatConfig, playerConfig, rewardConfig, droneProfiles } from './config/combat.ts';
+import { muzzleLength, weaponMount } from './config/weapons.ts';
+import { WorldSpace, straightWorld, type WorldFactory } from './world/world-space.ts';
+import { advanceProjectile, type Collider, type Projectile } from './physics/projectile-system.ts';
+import { AimController } from './physics/aim-controller.ts';
+import {
+  add,
+  clamp,
+  distance,
+  dot,
+  normalize,
+  rightOf,
+  scale,
+  subtract,
+} from './physics/vector.ts';
+import { updateFlight, exitFlight, type FlightThreat } from './ai/drone-ai.ts';
+import { director, krakow, validPair, type Sector } from './krakow.ts';
 import {
   initialProgression,
   applyReward,
@@ -12,11 +27,11 @@ import {
 } from './progression.ts';
 import { stageHeight } from './campaign.ts';
 import { DroneGrid } from './drone-grid.ts';
-import { steer, sweptContact, type SteeringThreat, type Resolution } from './steering.ts';
-import { levelConfig, type Difficulty } from './battle.ts';
+import { sweptContact, type Vec, type Resolution } from './steering.ts';
+import { levelConfig, type Difficulty } from './config/difficulty.ts';
 export type Pilot = 'kai' | 'nova';
 export type ThreatKind = 'scout' | 'heavy' | 'missile';
-export interface Threat extends SteeringThreat {
+export interface Threat extends FlightThreat {
   id: number;
   hp: number;
   max: number;
@@ -27,23 +42,16 @@ export interface Barrier {
   id: number;
   pair: number;
   reward: Reward;
+  y: number;
+  lane: number;
+  distanceMeters: number;
   x: number;
   z: number;
   hp: number;
   max: number;
   unlocked: boolean;
 }
-export interface Bolt {
-  x: number;
-  y: number;
-  z: number;
-  power: number;
-  vx?: number;
-  vy?: number;
-  vz?: number;
-  penetration?: number;
-  hitIds?: number[];
-}
+export type Bolt = Projectile;
 export interface Energy {
   x: number;
   y: number;
@@ -101,6 +109,7 @@ export class Ascension {
   time = 0;
   totalTime = 0;
   kills = 0;
+  shotsFired = 0;
   x = 0;
   y = 0;
   ended = false;
@@ -129,6 +138,10 @@ export class Ascension {
   entry!: Save;
   private nextId = 0;
   private seed: number;
+  private levelSeed = 0;
+  world!: WorldSpace;
+  private readonly worldFactory: WorldFactory;
+  readonly aim = new AimController();
   private fire = 0;
   private spawn = 0;
   private missile = false;
@@ -140,7 +153,14 @@ export class Ascension {
     seed = 12345,
     difficulty: Difficulty = 'HARD',
     saved?: Save | LegacySave,
+    worldFactory: WorldFactory = (level) =>
+      straightWorld(
+        level <= 15
+          ? routeLengthMeters(level)
+          : levelConfig(level).length * TRAVEL_SPEED_METERS_PER_SECOND,
+      ),
   ) {
+    this.worldFactory = worldFactory;
     this.difficulty = difficulty;
     this.pilot = saved?.pilot ?? pilot;
     this.seed = saved?.seed ?? seed;
@@ -161,7 +181,8 @@ export class Ascension {
         );
       }
     }
-    if (this.progression.evolutionStage <= 2) this.progression.physicalHeight = 1.7;
+    if (this.progression.evolutionStage <= 2)
+      this.progression.physicalHeight = playerConfig.humanHeight;
     this.startLevel();
     this.entry = this.save();
     this.ended = saved?.lost ?? false;
@@ -186,9 +207,7 @@ export class Ascension {
     return this.progression.flightUnlocked;
   }
   get routeLengthMeters() {
-    return this.sector
-      ? routeLengthMeters(this.level)
-      : this.config.length * TRAVEL_SPEED_METERS_PER_SECOND;
+    return this.world.route.length;
   }
   get sector(): Sector | undefined {
     return krakow[this.level - 1];
@@ -203,7 +222,23 @@ export class Ascension {
     this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0;
     return this.seed / 4294967296;
   }
+  get playerFoot(): Vec {
+    return this.world.at(this.routeDistanceMeters, this.x, this.y);
+  }
+  get playerCenter(): Vec {
+    return add(this.playerFoot, {
+      x: 0,
+      y: this.physicalHeight * combatConfig.bodyCenterRatio,
+      z: 0,
+    });
+  }
+  get forward(): Vec {
+    return this.world.forward(this.routeDistanceMeters);
+  }
+
   startLevel() {
+    this.levelSeed = this.seed;
+    this.world = this.worldFactory(this.level);
     this.time = 0;
     this.routeDistanceMeters = 0;
     this.x = 0;
@@ -214,7 +249,7 @@ export class Ascension {
     this.bossName = '';
     this.bossAttack = 0;
     if (this.sector) {
-      this.progression.physicalHeight = 1.7;
+      this.progression.physicalHeight = playerConfig.humanHeight;
       this.progression.evolutionStage = Math.min(2, this.progression.evolutionStage);
       this.progression.flightUnlocked = false;
     }
@@ -229,99 +264,106 @@ export class Ascension {
     this.orbs = [];
     this.bursts = [];
     this.fire = 0;
+    this.shotsFired = 0;
     this.spawn = 0;
     this.missile = false;
     this.heavy = false;
     this.boss = false;
-    for (let i = 0; i < 150; i++)
+    this.aim.reset(this.forward);
+    for (let i = 0; i < combatConfig.initialScouts; i++) {
       this.spawnThreat(
         'scout',
-        -18 - Math.floor(i / 10) * 1.4 - this.random() * 1.5,
-        ((i % 10) - 4.5) * 0.85 + (this.random() - 0.5) * 0.7,
-        0.8 + this.random() * 4.2,
+        -22 - Math.floor(i / 6) * 3 - this.random() * 1.5,
+        ((i % 6) - 2.5) * 1.5 + (this.random() - 0.5) * 0.8,
+        1 + this.random() * 4,
       );
+    }
+    this.prepareRewards();
+  }
+
+  private prepareRewards() {
     if (this.chapter) {
-      const schedule = director(this.level).advance(this.config.length);
-      for (const event of schedule)
-        if (event.kind === 'choice') {
-          const pair = validPair(event.offers, (r) => canReward(this.progression, r, this.level));
-          if (pair) {
-            const id = ++this.nextId;
-            for (let i = 0; i < 2; i++) {
-              const hp = Math.max(
-                10,
-                Math.round(this.damage * this.progression.projectileCount * 2),
-              );
-              this.barriers.push({
-                id: ++this.nextId,
-                pair: id,
-                reward: pair[i],
-                x: i ? 2.4 : -2.4,
-                z: -10 - event.at * 2.2,
-                hp,
-                max: hp,
-                unlocked: false,
-              });
-            }
-          }
-        }
-    } else
-      for (let i = 0; i < firstPairs.length; i++) {
-        const pair = firstPairs[i].map((r, j) =>
+      for (const event of director(this.level).advance(this.config.length)) {
+        if (event.kind !== 'choice') continue;
+        const pair = validPair(event.offers, (r) => canReward(this.progression, r, this.level));
+        if (pair) this.addRewardPair(pair, 12.5 + event.at * TRAVEL_SPEED_METERS_PER_SECOND, 2);
+      }
+    } else {
+      firstPairs.forEach((offers, i) => {
+        const pair = offers.map((r, j) =>
           canReward(this.progression, r, this.level) ? r : j === 0 ? 'repair' : 'health',
         ) as Reward[];
-        if (this.level > 1 && i === 3 && canReward(this.progression, 'exo', this.level))
-          pair[0] = 'exo';
-        if (this.level > 1 && i === 4 && canReward(this.progression, 'mech', this.level))
-          pair[0] = 'mech';
-        for (let j = 0; j < 2; j++) {
-          const hp = Math.max(
-            10,
-            Math.round(this.damage * this.progression.projectileCount * (2 + i * 0.35)),
-          );
-          this.barriers.push({
-            id: ++this.nextId,
-            pair: i,
-            reward: pair[j],
-            x: j === 0 ? -2.4 : 2.4,
-            z: -10 - i * 18,
-            hp,
-            max: hp,
-            unlocked: false,
-          });
-        }
-      }
+        if (i === 3 && canReward(this.progression, 'exo', this.level)) pair[0] = 'exo';
+        if (i === 4 && canReward(this.progression, 'mech', this.level)) pair[0] = 'mech';
+        this.addRewardPair(pair, 12.5 + i * 18, 2 + i * 0.35);
+      });
+    }
   }
+
+  private addRewardPair(offers: readonly Reward[], distanceMeters: number, hits: number) {
+    const pair = ++this.nextId;
+    for (let i = 0; i < offers.length; i++) {
+      const lane = i ? combatConfig.capsuleLane : -combatConfig.capsuleLane;
+      const position = this.world.at(distanceMeters, lane, combatConfig.capsuleHeight);
+      const hp = Math.max(10, Math.round(this.damage * this.progression.projectileCount * hits));
+      this.barriers.push({
+        ...position,
+        id: ++this.nextId,
+        pair,
+        reward: offers[i],
+        lane,
+        distanceMeters,
+        hp,
+        max: hp,
+        unlocked: false,
+      });
+    }
+  }
+
   spawnThreat(kind: ThreatKind, z = -40, x = (this.random() - 0.5) * 8, y = 1 + this.random() * 2) {
-    if (this.threats.length >= (kind === 'scout' ? 416 : 420)) return;
+    if (
+      this.threats.length >=
+      (kind === 'scout' ? combatConfig.maxThreats - 4 : combatConfig.maxThreats)
+    )
+      return;
+    const gap = Math.max(17.5, 2.5 - z);
+    const forecast = Math.min(gap * 0.4, 14);
+    let position = this.world.offset(this.routeDistanceMeters + forecast, x, y, gap - forecast);
+    if (dot(subtract(position, this.playerCenter), this.forward) < gap * 0.65)
+      position = this.world.offset(this.routeDistanceMeters, x, y, gap);
+    const radius = droneProfiles[kind].radius;
+    position.y = Math.max(position.y, this.world.ground(position.x, position.z) + y);
+    for (let n = 0; n < 12 && this.world.solid(position, radius); n++) position.y += 1.2;
+    if (this.world.solid(position, radius)) return;
+    const predicted = this.world.at(this.routeDistanceMeters + gap * 0.42, 0, 1.3);
+    const direction = normalize(subtract(predicted, position));
     const hp =
-      kind === 'scout'
-        ? scoutHealth(this.level)
-        : (kind === 'missile' ? 70 : 300) * this.config.health;
-    this.threats.push({
+      kind === 'scout' ? scoutHealth(this.level) : droneProfiles[kind].health * this.config.health;
+    const threat: Threat = {
+      ...position,
       id: ++this.nextId,
       kind,
-      x,
-      y,
-      z: Math.min(-15, z),
-      vx: -x * 0.025,
-      vy: 0,
-      vz: 0,
+      vx: direction.x,
+      vy: direction.y,
+      vz: direction.z,
       hp,
       max: hp,
       age: 0,
       readable: 0,
       telegraph: 0,
       state: 'APPROACH',
-      radius: kind === 'scout' ? 0.42 : kind === 'heavy' ? 0.95 : 0.65,
-      target: { x: 0, y: 1, z: 2.5 },
-      startGap: 2.5 - Math.min(-15, z),
-    });
+      radius,
+      target: predicted,
+      startGap: distance(position, this.playerCenter),
+      approachDirection: direction,
+    };
+    this.threats.push(threat);
+    return threat;
   }
   evolve(stage: number) {
     if (stage <= this.stage || (this.sector && stage > 2)) return;
     this.progression.evolutionStage = stage;
-    this.progression.physicalHeight = stage <= 2 ? 1.7 : stageHeight(stage);
+    this.progression.physicalHeight = stage <= 2 ? playerConfig.humanHeight : stageHeight(stage);
     this.transform = 2;
   }
   collectReward(b: Barrier) {
@@ -337,9 +379,9 @@ export class Ascension {
     this.claimedPairs.add(b.pair);
     this.rewardNotice = b.reward;
     this.transform = 2;
-    if (b.reward === 'repair') this.hp = Math.min(this.maxHp, this.hp + 35);
+    if (b.reward === 'repair') this.hp = Math.min(this.maxHp, this.hp + rewardConfig.repairHealth);
     else if (this.maxHp > health) this.hp += this.maxHp - health;
-    if (b.reward === 'shield') this.shield += 30;
+    if (b.reward === 'shield') this.shield += rewardConfig.shieldStrength;
     if (this.physicalHeight > before) this.transform = 2;
     return true;
   }
@@ -351,10 +393,12 @@ export class Ascension {
       lives: this.lives,
       progression: structuredClone(this.progression),
       lost: this.ended,
-      seed: this.seed,
+      seed: this.levelSeed,
     };
   }
   persistent(): Save {
+    if (this.completed)
+      return { ...this.save(), level: this.level + 1, seed: this.seed, lost: false };
     return { ...this.entry, lives: this.lives, lost: this.ended };
   }
   retry() {
@@ -369,95 +413,71 @@ export class Ascension {
     if (!this.completed) return false;
     const x = this.x,
       y = this.y;
-    const remain = this.threats.filter((t) => !t.resolution && t.z < -8).slice(0, 40);
     this.level++;
+    // Geographic sectors currently have separate surveyed origins; do not carry
+    // old world coordinates into an unrelated local coordinate system.
     this.startLevel();
     this.x = x;
     this.y = y;
-    this.threats = this.threats.slice(0, 90);
-    for (const t of remain)
-      this.threats.push({
-        ...t,
-        bossPart: undefined,
-        state: 'APPROACH',
-        readable: 0,
-        telegraph: 0,
-      });
     this.entry = this.save();
     return true;
   }
-  step(
-    dt: number,
-    targetX: number,
-    targetY = 0,
-    visible?: (t: Threat) => boolean,
-    obstacle?: (x: number, y: number, z: number, radius: number) => boolean,
-    map?: (p: { x: number; y: number; z: number }) => { x: number; y: number; z: number },
-    muzzles?: { x: number; y: number; z: number }[],
-    visibleRangeMeters = 140,
-  ) {
-    if (this.ended || this.completed) return;
-    const previousDistance = this.routeDistanceMeters;
+
+  private advancePlayer(dt: number, targetX: number, targetY: number) {
+    const previous = this.playerCenter;
+    const lane = this.x;
     this.routeDistanceMeters = Math.min(
       this.routeLengthMeters,
       this.routeDistanceMeters + dt * TRAVEL_SPEED_METERS_PER_SECOND,
     );
-    const travelled = this.routeDistanceMeters - previousDistance;
     this.time += dt;
     this.totalTime += dt;
     this.transform = Math.max(0, this.transform - dt);
-    const previousPlayer = { x: this.x, y: this.y + this.physicalHeight * 0.59, z: 2.5 };
-    this.x += Math.max(-8 * dt, Math.min(8 * dt, Math.max(-3.7, Math.min(3.7, targetX)) - this.x));
-    this.y += Math.max(
-      -5 * dt,
-      Math.min(5 * dt, (this.flying ? Math.max(0, Math.min(5, targetY)) : 0) - this.y),
+    this.x += clamp(
+      clamp(targetX, -combatConfig.maxLane, combatConfig.maxLane) - this.x,
+      -combatConfig.lateralSpeed * dt,
+      combatConfig.lateralSpeed * dt,
     );
-    if (
-      obstacle?.(
-        this.x,
-        this.y + this.physicalHeight * 0.59,
-        2.5,
-        (0.45 * this.physicalHeight) / 1.7,
-      )
-    )
-      this.x = previousPlayer.x;
+    this.y += clamp((this.flying ? clamp(targetY, 0, 5) : 0) - this.y, -5 * dt, 5 * dt);
+    if (this.world.solid(this.playerCenter, combatConfig.playerRadius)) this.x = lane;
+    return previous;
+  }
+
+  private advanceEncounter(dt: number, difficulty: number) {
     const cfg = this.config;
-    const difficulty =
-      this.difficulty === 'NORMAL' ? 0.78 : this.difficulty === 'NIGHTMARE' ? 1.25 : 1;
     if (this.chapter) {
       for (const event of this.chapter.advance(this.time)) {
         if (event.kind === 'wave') {
           for (let i = 0; i < event.count; i++) {
             const lane =
               event.formation === 'left'
-                ? -2.8
+                ? -4
                 : event.formation === 'right'
-                  ? 2.8
+                  ? 4
                   : event.formation === 'split'
                     ? i % 2
-                      ? -2.8
-                      : 2.8
+                      ? -4
+                      : 4
                     : 0;
             this.spawnThreat(
               'scout',
-              -Math.max(65, visibleRangeMeters * 0.65) - Math.floor(i / 5) * 2,
-              lane + ((i % 5) - 2) * event.spacing,
+              -combatConfig.spawnGap - Math.floor(i / 5) * 2,
+              lane + ((i % 5) - 2) * event.spacing + (i >= 5 ? (i % 2 ? 3 : -3) : 0),
               1 + this.random() * 3,
             );
           }
-        } else if (event.kind === 'choice') {
         } else if (event.kind === 'boss') {
           this.bossName = event.boss;
           this.bossParts = [...event.parts];
           for (let i = 0; i < 2; i++) {
-            this.spawnThreat('heavy', -25, i ? -2 : 2, 1.3);
-            const part = this.threats.at(-1);
+            const part = this.spawnThreat('heavy', -25, i ? -2 : 2, 2);
             if (part) {
               part.bossPart = event.parts[i];
               part.hp = part.max = 100 + this.level * 15;
             }
           }
-        } else this.spawnThreat(event.kind, -32, event.kind === 'missile' ? -2.5 : 0, 1.4);
+        } else if (event.kind !== 'choice')
+          this.spawnThreat(event.kind, -32, event.kind === 'missile' ? -2.5 : 0, 2);
       }
       if (this.bossName && !this.bossCore) {
         this.bossAttack -= dt;
@@ -471,326 +491,311 @@ export class Ascension {
           );
         }
       }
-    } else {
-      this.spawn -= dt;
-      if (this.spawn <= 0) {
-        this.spawnThreat('scout');
-        this.spawn = 1 / (cfg.throughput * difficulty);
-      }
-      if (this.time >= 12 && !this.missile) {
-        this.spawnThreat('missile', -30, -2.5, 1.4);
-        this.missile = true;
-      }
-      if (this.time >= 22 && !this.heavy) {
-        this.spawnThreat('heavy', -25, 0, 1.5);
-        this.heavy = true;
-      }
-      if (cfg.boss && this.time >= 34 && !this.boss) {
-        this.spawnThreat('heavy', -36, 0, 2.2);
-        this.boss = true;
-      }
+      return;
     }
-    const player = { x: this.x, y: this.y + this.physicalHeight * 0.59, z: 2.5 };
-    const velocity = {
-      x: (player.x - previousPlayer.x) / dt,
-      y: (player.y - previousPlayer.y) / dt,
-      z: 0,
-    };
-    const previousThreats = new Map<number, { x: number; y: number; z: number }>();
-    let activeScouts = this.threats.filter(
+    this.spawn -= dt;
+    if (this.spawn <= 0) {
+      this.spawnThreat('scout');
+      this.spawn = 1 / (cfg.throughput * difficulty);
+    }
+    if (this.time >= 12 && !this.missile) {
+      this.spawnThreat('missile', -30, -2.5, 1.4);
+      this.missile = true;
+    }
+    if (this.time >= 22 && !this.heavy) {
+      this.spawnThreat('heavy', -25, 0, 1.5);
+      this.heavy = true;
+    }
+    if (cfg.boss && this.time >= 34 && !this.boss) {
+      this.spawnThreat('heavy', -36, 0, 2.2);
+      this.boss = true;
+    }
+  }
+
+  private advanceDrones(
+    dt: number,
+    previousPlayer: Vec,
+    difficulty: number,
+    visible?: (t: Threat) => boolean,
+  ) {
+    const player = this.playerCenter,
+      forward = this.forward;
+    const velocity = scale(subtract(player, previousPlayer), 1 / dt);
+    const previous = new Map<number, Vec>();
+    let active = this.threats.filter(
       (t) =>
         t.kind === 'scout' &&
-        t.state !== 'APPROACH' &&
-        t.state !== 'REPOSITION' &&
-        t.state !== 'EXIT' &&
-        !t.resolution,
+        !t.resolution &&
+        ['TRACK', 'ATTACK_TELEGRAPH', 'INTERCEPT'].includes(t.state),
     ).length;
     for (const t of this.threats) {
       if (t.hp <= 0 || t.resolution) continue;
-      previousThreats.set(t.id, { x: t.x, y: t.y, z: t.z });
-      const readable = visible ? visible(t) : Math.abs(t.x) < 5 && t.z > -30 && t.z < 2.8;
-      if (t.state === 'EXIT') {
-        t.age += dt;
-        t.x += t.vx * dt;
-        t.y += t.vy * dt;
-        t.z += dt * 2;
-        if (Math.abs(t.x) > 9 || t.z > 12) t.resolution = 'MISSED_ATTACK';
-        continue;
-      }
+      previous.set(t.id, { x: t.x, y: t.y, z: t.z });
+      const delta = subtract(t, player),
+        ahead = dot(delta, forward);
+      const gap = distance(t, player);
+      const readable =
+        ahead > 0 &&
+        (visible ? visible(t) : gap < 50 && ahead > gap * 0.55) &&
+        (gap > 20 || this.world.lineClear(player, t));
       if (t.bossPart) {
         t.age += dt;
         t.readable = readable ? t.readable + dt : 0;
-        t.z = Math.min(-7, t.z + dt * 1.6);
         continue;
       }
-      if (
-        this.sector &&
-        t.kind === 'scout' &&
-        (t.state === 'APPROACH' || t.state === 'REPOSITION')
-      ) {
-        const gap = player.z - t.z;
-        if (!canTrack(this.sector, t.startGap, gap, t.readable, activeScouts)) {
-          t.age += dt;
-          t.readable = readable ? t.readable + dt : 0;
-          const reserveGap = Math.max(2, t.startGap * (1 - this.sector.trackAfter) - 0.02);
-          if (gap > reserveGap) t.z += Math.min(dt * cfg.speed, gap - reserveGap);
-          else {
-            t.state = 'REPOSITION';
-            t.z -= dt * 0.45;
-            t.x = Math.max(-5, Math.min(5, t.x + Math.sin(t.age * 1.6 + t.id) * dt * 0.6));
-            t.y = Math.max(0.65, Math.min(6, t.y + Math.cos(t.age * 1.2 + t.id) * dt * 0.3));
-          }
-          continue;
-        }
-        t.state = 'ACQUIRE_TARGET';
-        activeScouts++;
-      }
-      steer(t, dt, player, velocity, readable, cfg.speed * difficulty, this.level === 1);
+      const wasApproaching = t.state === 'APPROACH' || t.state === 'REPOSITION';
+      updateFlight(t, dt, {
+        player,
+        velocity,
+        forward,
+        readable,
+        speedScale: this.config.speed * difficulty,
+        trackAfter: this.sector?.trackAfter ?? 0.68,
+        mayTrack:
+          t.kind !== 'scout' ||
+          active <
+            Math.max(
+              4 + Math.floor((4 * this.routeDistanceMeters) / this.routeLengthMeters),
+              this.sector?.activeLimit ?? 4,
+            ),
+      });
+      if (wasApproaching && t.state === 'TRACK') active++;
     }
     this.grid.separate(this.threats, dt);
-    for (const t of this.threats)
-      if (!t.resolution && !t.bossPart && obstacle?.(t.x, t.y, t.z, t.radius)) {
-        const previous = previousThreats.get(t.id);
-        if (previous) {
-          t.x = previous.x;
-          t.z = previous.z;
-          t.y = Math.min(9, previous.y + dt * 2);
-          if (obstacle?.(t.x, t.y, t.z, t.radius)) {
-            t.resolution = 'ENVIRONMENT_COLLISION';
-            this.bursts.push({ x: t.x, y: t.y, z: t.z, age: 0, size: 0.8 });
-          }
-        } else {
-          t.resolution = 'ENVIRONMENT_COLLISION';
-          this.bursts.push({ x: t.x, y: t.y, z: t.z, age: 0, size: 0.8 });
-        }
-      }
-    this.grid.rebuild(this.threats);
-    for (const b of this.barriers) b.z += travelled;
-    this.fire -= dt;
-    if (this.fire <= 0) {
-      this.fire = 1 / this.progression.fireRate;
-      for (let i = 0; i < this.progression.projectileCount; i++) {
-        const socket = muzzles?.[i],
-          origin = {
-            x: this.x + (socket?.x ?? (i - (this.progression.projectileCount - 1) / 2) * 0.3),
-            y: this.y + (socket?.y ?? this.physicalHeight * 0.59),
-            z: 2.5 + (socket?.z ?? -0.9),
-          };
-        const velocity = shotVelocity(origin, this.threats);
-        // Capsule takes priority only when directly in the player's chosen lane.
-        if (
-          this.barriers.some(
-            (t) =>
-              t.hp > 0 &&
-              Math.abs(t.x - origin.x) < 0.7 &&
-              t.z < origin.z &&
-              t.z > origin.z - visibleRangeMeters,
-          )
-        )
-          velocity.y = 0;
-        this.bolts.push({
-          ...origin,
-          power: this.damage,
-          vx: velocity.x,
-          vy: velocity.y,
-          vz: velocity.z,
-          penetration: this.progression.unlockedAbilities.includes('pierce') ? 1 : 0,
-          hitIds: [],
-        });
-      }
-    }
-    const project = map ?? ((p: { x: number; y: number; z: number }) => p);
-    for (let i = this.bolts.length - 1; i >= 0; i--) {
-      const b = this.bolts[i],
-        old = { x: b.x, y: b.y, z: b.z };
-      b.x += (b.vx ?? 0) * dt;
-      b.y += (b.vy ?? 0) * dt;
-      b.z += (b.vz ?? -30) * dt;
-      const a = project(old),
-        end = project(b);
-      let blockedAt = Infinity;
-      if (obstacle) {
-        const steps = Math.max(
-          1,
-          Math.ceil(Math.hypot(b.x - old.x, b.y - old.y, b.z - old.z) / 0.5),
-        );
-        for (let n = 1; n <= steps; n++) {
-          const q = n / steps;
-          if (
-            obstacle(
-              old.x + (b.x - old.x) * q,
-              old.y + (b.y - old.y) * q,
-              old.z + (b.z - old.z) * q,
-              0.04,
-            )
-          ) {
-            blockedAt = q;
-            break;
-          }
-        }
-      }
-      const hits: { target: Threat | Barrier; time: number }[] = [];
-      const check = (
-        v: Threat | Barrier,
-        radius: { x: number; y: number; z: number },
-        previous: { x: number; y: number; z: number },
-        current: { x: number; y: number; z: number },
-      ) => {
-        if (v.hp <= 0 || b.hitIds?.includes(v.id) || ('resolution' in v && v.resolution)) return;
-        const t = impactTime(a, end, project(previous), project(current), radius);
-        if (t !== undefined && t < blockedAt) hits.push({ target: v, time: t });
-      };
-      for (const t of this.threats) {
-        const tolerance = Math.min(0.18, Math.max(0, (2.5 - t.z) * 0.003));
-        check(
-          t,
-          { x: t.radius + 0.13 + tolerance, y: t.radius + 0.18 + tolerance, z: t.radius + 0.2 },
-          previousThreats.get(t.id) ?? t,
-          t,
-        );
-      }
-      for (const t of this.barriers)
-        check(
-          t,
-          { x: 0.92, y: 1.13, z: 0.92 },
-          { x: t.x, y: 1.08, z: t.z - travelled },
-          { x: t.x, y: 1.08, z: t.z },
-        );
-      hits.sort((a, b) => a.time - b.time);
-      let consumed = false;
-      for (const hit of hits) {
-        const v = hit.target;
-        if (v.hp <= 0) continue;
-        v.hp -= b.power;
-        if ('kind' in v && v.kind === 'scout' && v.hp <= 0) {
-          const neighbour = this.grid
-            .nearby(v)
-            .filter(
-              (t) =>
-                t !== v &&
-                t.kind === 'scout' &&
-                t.hp > 0 &&
-                !t.resolution &&
-                Math.hypot(t.x - v.x, t.y - v.y, t.z - v.z) <= 1.5,
-            )
-            .sort(
-              (a, c) =>
-                Math.hypot(a.x - v.x, a.y - v.y, a.z - v.z) -
-                Math.hypot(c.x - v.x, c.y - v.y, c.z - v.z),
-            )[0];
-          if (neighbour) {
-            neighbour.hp -= this.level === 1 ? neighbour.hp : b.power * 0.5;
-            this.bursts.push({
-              x: neighbour.x,
-              y: neighbour.y,
-              z: neighbour.z,
-              age: 0,
-              size: 0.55,
-            });
-          }
-        }
-        this.bursts.push({
-          x: v.x,
-          y: 'y' in v ? v.y : 1,
-          z: v.z,
-          age: 0,
-          size: 'unlocked' in v && v.hp <= 0 ? 0.8 : undefined,
-        });
-        if ((b.penetration ?? 0) > 0) {
-          b.penetration!--;
-          (b.hitIds ??= []).push(v.id);
-        } else {
-          consumed = true;
-          break;
-        }
-      }
-      if (consumed || blockedAt < Infinity || b.z < 2.5 - visibleRangeMeters)
-        this.bolts.splice(i, 1);
-    }
     for (const t of this.threats) {
-      if (t.hp <= 0 && !t.resolution) {
-        if (t.bossPart && this.chapter) {
-          this.chapter.destroyPart(t.bossPart);
-          this.bossParts = this.bossParts.filter((p) => p !== t.bossPart);
-          if (t.bossPart === 'core') {
-            this.bossCore = true;
-            this.hp = Math.min(this.maxHp, this.hp + 25);
-            this.rewardNotice = 'repair';
-            this.transform = 2;
-          } else if (!this.bossParts.length) {
-            this.spawnThreat('heavy', -15, 0, 1.2);
-            const core = this.threats.at(-1);
-            if (core) {
-              core.bossPart = 'core';
-              core.hp = core.max = 200 + this.level * 25;
-            }
-          }
-        }
-        t.resolution = 'SHOT_DOWN';
-        t.state = 'DESTROYED';
-        this.kills++;
-        this.bursts.push({ x: t.x, y: t.y, z: t.z, age: 0, size: t.kind === 'scout' ? 0.8 : 2 });
-        if (t.kind === 'missile')
-          for (const other of this.threats)
-            if (
-              other !== t &&
-              !other.resolution &&
-              Math.hypot(other.x - t.x, other.y - t.y, other.z - t.z) < 3
-            )
-              other.hp -= 35;
+      if (t.resolution || t.bossPart) continue;
+      const floor = this.world.ground(t.x, t.z) + t.radius + combatConfig.droneFloorClearance;
+      t.y = Math.max(t.y, floor);
+      if (!this.world.solid(t, t.radius)) continue;
+      const old = previous.get(t.id);
+      if (old) {
+        t.x = old.x;
+        t.z = old.z;
+        t.y = old.y + dt * 3;
+        t.vy = Math.max(t.vy, 2);
       }
+      if (!old || this.world.solid(t, t.radius)) {
+        t.resolution = 'ENVIRONMENT_COLLISION';
+        this.effect(t, 0.8);
+      }
+    }
+    this.grid.rebuild(this.threats);
+    return previous;
+  }
+
+  private aimAndFire(dt: number) {
+    const forward = this.forward;
+    const size = this.physicalHeight / 1.7;
+    const base = add(
+      add(this.playerFoot, { x: 0, y: weaponMount.height * size, z: 0 }),
+      scale(forward, weaponMount.forward * size),
+    );
+    const targets = [
+      ...this.barriers.map((t) => ({
+        id: t.id,
+        position: t,
+        radius: 0.92,
+        priority: Math.abs(t.lane - this.x) < 0.85,
+        alive: t.hp > 0,
+      })),
+      ...this.threats.map((t) => ({
+        id: t.id,
+        position: t,
+        radius: t.radius,
+        priority: false,
+        alive: t.hp > 0 && !t.resolution,
+      })),
+    ];
+    const direction = this.aim.update(base, forward, targets, dt);
+    this.fire -= dt;
+    if (this.fire > 0) return;
+    this.fire = 1 / this.progression.fireRate;
+    this.shotsFired++;
+    const right = normalize(rightOf(direction));
+    for (let i = 0; i < this.progression.projectileCount; i++) {
+      const offset = (i - (this.progression.projectileCount - 1) / 2) * weaponMount.spacing * size;
+      const origin = add(
+        add(base, scale(right, offset)),
+        scale(direction, muzzleLength(this.progression, this.level) * size),
+      );
+      const velocity = scale(direction, combatConfig.projectileSpeed);
+      this.bolts.push({
+        ...origin,
+        power: this.damage,
+        vx: velocity.x,
+        vy: velocity.y,
+        vz: velocity.z,
+        remainingRange: combatConfig.projectileRange,
+        penetration: this.progression.unlockedAbilities.includes('pierce') ? 1 : 0,
+        hitIds: [],
+      });
+    }
+  }
+
+  private advanceShots(
+    dt: number,
+    previous: Map<number, Vec>,
+    obstacle?: (x: number, y: number, z: number, radius: number) => boolean,
+  ) {
+    const player = this.playerCenter;
+    const colliders: Collider[] = [];
+    for (const t of this.threats) {
+      const tolerance = Math.min(0.18, distance(player, t) * 0.003);
+      colliders.push({
+        id: t.id,
+        position: t,
+        previous: previous.get(t.id) ?? t,
+        radius: {
+          x: t.radius + 0.13 + tolerance,
+          y: t.radius + 0.18 + tolerance,
+          z: t.radius + 0.2,
+        },
+        alive: () => t.hp > 0 && !t.resolution,
+        hit: (power, point) => this.hitThreat(t, power, point),
+      });
+    }
+    for (const t of this.barriers)
+      colliders.push({
+        id: t.id,
+        position: t,
+        previous: t,
+        radius: { x: combatConfig.capsuleRadius, y: 1.13, z: combatConfig.capsuleRadius },
+        alive: () => t.hp > 0,
+        hit: (power, point) => {
+          t.hp -= power;
+          this.effect(point, t.hp <= 0 ? 0.8 : undefined);
+        },
+      });
+    const solid = (p: Vec, r: number) => this.world.solid(p, r) || !!obstacle?.(p.x, p.y, p.z, r);
+    this.bolts = this.bolts.filter((b) =>
+      advanceProjectile(b, dt, colliders, solid, (a, b, r) => this.world.sweepFootprints(a, b, r)),
+    );
+  }
+
+  private hitThreat(t: Threat, power: number, point: Vec) {
+    t.hp -= power;
+    this.effect(point);
+    if (t.kind !== 'scout' || t.hp > 0) return;
+    const nearby = this.grid
+      .nearby(t)
+      .filter(
+        (other) =>
+          other !== t &&
+          other.kind === 'scout' &&
+          other.hp > 0 &&
+          !other.resolution &&
+          distance(other, t) <= combatConfig.scoutSplashRadius,
+      )
+      .sort((a, b) => distance(a, t) - distance(b, t))[0];
+    if (nearby) {
+      nearby.hp -= this.level === 1 ? nearby.hp : power * 0.5;
+      this.effect(nearby, 0.55);
+    }
+  }
+  private effect(point: Vec, size?: number, impact = false) {
+    this.bursts.push({ x: point.x, y: point.y, z: point.z, age: 0, size, impact });
+  }
+
+  private resolveDeath(t: Threat) {
+    if (t.bossPart && this.chapter) {
+      this.chapter.destroyPart(t.bossPart);
+      this.bossParts = this.bossParts.filter((p) => p !== t.bossPart);
+      if (t.bossPart === 'core') {
+        this.bossCore = true;
+        this.hp = Math.min(this.maxHp, this.hp + 25);
+        this.rewardNotice = 'repair';
+        this.transform = 2;
+      } else if (!this.bossParts.length) {
+        const core = this.spawnThreat('heavy', -15, 0, 1.2);
+        if (core) {
+          core.bossPart = 'core';
+          core.hp = core.max = 200 + this.level * 25;
+        }
+      }
+    }
+    t.resolution = 'SHOT_DOWN';
+    t.state = 'DESTROYED';
+    this.kills++;
+    this.effect(t, t.kind === 'scout' ? 0.8 : 2);
+    if (t.kind === 'missile')
+      for (const other of this.threats)
+        if (other !== t && !other.resolution && distance(other, t) < 3) other.hp -= 35;
+  }
+
+  private resolveContacts(previous: Map<number, Vec>, previousPlayer: Vec, difficulty: number) {
+    const player = this.playerCenter,
+      forward = this.forward;
+    for (const t of this.threats) {
+      if (t.hp <= 0 && !t.resolution) this.resolveDeath(t);
       if (t.resolution) continue;
-      const previous = previousThreats.get(t.id);
+      const old = previous.get(t.id);
       const warned =
-        t.readable >= 1.5 &&
+        t.readable >= combatConfig.contactWarningSeconds &&
         t.telegraph > 0 &&
-        t.age - t.telegraph >= 0.9 &&
+        t.age - t.telegraph >= combatConfig.telegraphSeconds &&
         t.state === 'INTERCEPT';
-      const radius = (0.45 * this.physicalHeight) / 1.7 + t.radius;
+      const radius = (combatConfig.playerRadius * this.physicalHeight) / 1.7 + t.radius;
       if (
-        previous &&
-        previous.z <= player.z &&
+        old &&
+        dot(subtract(old, previousPlayer), forward) >= -0.1 &&
         warned &&
-        sweptContact(previous, t, previousPlayer, player, radius)
+        sweptContact(old, t, previousPlayer, player, radius)
       ) {
-        const impact =
-          (t.kind === 'missile' ? 35 : t.kind === 'heavy' ? 25 : 7) * cfg.damage * difficulty;
+        const impact = droneProfiles[t.kind].impact * this.config.damage * difficulty;
         const absorbed = Math.min(this.shield, impact);
         this.shield -= absorbed;
         this.hp -=
-          Math.max(0, impact - absorbed) * (1 - Math.min(0.5, this.progression.armorLevel * 0.05));
+          Math.max(0, impact - absorbed) *
+          (1 -
+            Math.min(
+              rewardConfig.maxArmorReduction,
+              this.progression.armorLevel * rewardConfig.armorReduction,
+            ));
         t.state = 'EXPLODE';
         t.resolution = 'PLAYER_IMPACT';
-        this.bursts.push({
-          x: t.x,
-          y: t.y,
-          z: t.z,
-          age: 0,
-          size: t.kind === 'scout' ? 1 : 2.4,
-          impact: true,
-        });
-      } else if (t.z > player.z + 0.2 && t.state !== 'EXIT') {
-        t.state = 'EXIT';
-        t.vx = t.x >= 0 ? 3 : -3;
-        t.vy = 0.8;
-      }
+        this.effect(t, t.kind === 'scout' ? 1 : 2.4, true);
+      } else if (!t.bossPart && t.state !== 'EXIT' && dot(subtract(t, player), forward) < -0.7)
+        exitFlight(t, forward);
     }
     for (const t of this.threats) if (t.resolution) this.resolutions[t.resolution]++;
     this.threats = this.threats.filter((t) => !t.resolution);
+  }
+
+  private collectNearbyRewards() {
     for (const b of this.barriers) {
       if (b.hp <= 0) b.unlocked = true;
       if (
         b.unlocked &&
         !this.claimedPairs.has(b.pair) &&
-        Math.abs(b.x - this.x) < 1.1 &&
-        b.z >= 1 &&
-        b.z < 3.6
+        Math.abs(b.lane - this.x) < 1.1 &&
+        Math.abs(b.distanceMeters - this.routeDistanceMeters) < 1.5
       ) {
-        if (this.collectReward(b)) this.bursts.push({ x: b.x, y: 1, z: b.z, age: 0, size: 1.2 });
+        if (this.collectReward(b)) this.effect(b, 1.2);
       }
     }
-    this.barriers = this.barriers.filter((b) => !this.claimedPairs.has(b.pair) && b.z < 4);
-    this.bursts = this.bursts.filter((b) => (b.age += dt) < 0.65);
+    this.barriers = this.barriers.filter(
+      (b) => !this.claimedPairs.has(b.pair) && b.distanceMeters > this.routeDistanceMeters - 2,
+    );
+  }
+
+  step(
+    dt: number,
+    targetX: number,
+    targetY = 0,
+    visible?: (t: Threat) => boolean,
+    obstacle?: (x: number, y: number, z: number, radius: number) => boolean,
+  ) {
+    if (this.ended || this.completed || dt <= 0) return;
+    const previousPlayer = this.advancePlayer(dt, targetX, targetY);
+    const difficulty =
+      this.difficulty === 'NORMAL' ? 0.78 : this.difficulty === 'NIGHTMARE' ? 1.25 : 1;
+    this.advanceEncounter(dt, difficulty);
+    const previous = this.advanceDrones(dt, previousPlayer, difficulty, visible);
+    this.aimAndFire(dt);
+    this.advanceShots(dt, previous, obstacle);
+    this.resolveContacts(previous, previousPlayer, difficulty);
+    this.collectNearbyRewards();
+    this.bursts = this.bursts.filter((b) => (b.age += dt) < combatConfig.deathEffectSeconds);
     if (this.hp <= 0) {
       this.hp = 0;
       this.ended = true;

@@ -1,3 +1,4 @@
+import { playerConfig, rewardConfig } from './config/combat.ts';
 import { stageHeight } from './campaign.ts';
 export type Reward =
   | 'rate'
@@ -31,14 +32,14 @@ export interface Progression {
 }
 export const initialProgression = (): Progression => ({
   evolutionStage: 1,
-  physicalHeight: 1.7,
+  physicalHeight: playerConfig.humanHeight,
   weaponType: 'Pistolet energ.',
   weaponLevel: 1,
-  fireRate: 1.5,
-  projectileDamage: 10,
-  projectileCount: 1,
+  fireRate: playerConfig.initialFireRate,
+  projectileDamage: playerConfig.initialDamage,
+  projectileCount: playerConfig.initialProjectiles,
   armorLevel: 0,
-  maxHealth: 100,
+  maxHealth: playerConfig.initialHealth,
   shieldLevel: 0,
   technologyLevel: 0,
   flightUnlocked: false,
@@ -72,8 +73,9 @@ export const category = (r: Reward) =>
         ? 'evolution'
         : 'technology';
 export function canReward(p: Progression, r: Reward, level: number) {
-  if (r === 'rate') return p.fireRate * 1.25 <= 6.01;
-  if (r === 'damage') return p.projectileDamage * 1.2 <= 80.01;
+  if (r === 'rate') return p.fireRate * rewardConfig.rateMultiplier <= rewardConfig.maxRate;
+  if (r === 'damage')
+    return p.projectileDamage * rewardConfig.damageMultiplier <= rewardConfig.maxDamage;
   if (r === 'tactical') return p.evolutionStage < 2 && heightLimit(level) >= 2;
   if (r === 'exo') return p.evolutionStage < 3 && heightLimit(level) >= 2.8;
   if (r === 'mech') return p.evolutionStage < 4 && heightLimit(level) >= 4;
@@ -88,11 +90,11 @@ export function applyReward(p: Progression, r: Reward, level: number) {
   if (!canReward(p, r, level)) return false;
   switch (r) {
     case 'rate':
-      p.fireRate *= 1.25;
+      p.fireRate *= rewardConfig.rateMultiplier;
       p.weaponLevel++;
       break;
     case 'damage':
-      p.projectileDamage *= 1.2;
+      p.projectileDamage *= rewardConfig.damageMultiplier;
       p.weaponLevel++;
       break;
     case 'double':
@@ -110,13 +112,13 @@ export function applyReward(p: Progression, r: Reward, level: number) {
       break;
     case 'armor':
       p.armorLevel++;
-      p.maxHealth += 20;
+      p.maxHealth += rewardConfig.armorHealth;
       break;
     case 'health':
-      p.maxHealth += 20;
+      p.maxHealth += rewardConfig.armorHealth;
       break;
     case 'shield':
-      p.shieldLevel += 30;
+      p.shieldLevel += rewardConfig.shieldStrength;
       break;
 
     case 'tactical':
@@ -124,7 +126,9 @@ export function applyReward(p: Progression, r: Reward, level: number) {
     case 'mech':
       p.evolutionStage = r === 'tactical' ? 2 : r === 'exo' ? 3 : 4;
       p.physicalHeight =
-        p.evolutionStage <= 2 ? 1.7 : Math.max(p.physicalHeight, stageHeight(p.evolutionStage));
+        p.evolutionStage <= 2
+          ? playerConfig.humanHeight
+          : Math.max(p.physicalHeight, stageHeight(p.evolutionStage));
       break;
     case 'flight':
       p.flightUnlocked = true;

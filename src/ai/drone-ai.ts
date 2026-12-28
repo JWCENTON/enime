@@ -1,0 +1,122 @@
+import { combatConfig, droneProfiles, flightConfig } from '../config/combat.ts';
+import type { SteeringThreat, Vec } from '../steering.ts';
+import {
+  add,
+  approach,
+  distance,
+  dot,
+  normalize,
+  rightOf,
+  scale,
+  subtract,
+} from '../physics/vector.ts';
+
+export interface FlightThreat extends SteeringThreat {
+  startGap: number;
+  approachDirection?: Vec;
+  exitAge?: number;
+}
+export interface FlightContext {
+  player: Vec;
+  velocity: Vec;
+  forward: Vec;
+  readable: boolean;
+  speedScale: number;
+  trackAfter: number;
+  mayTrack: boolean;
+}
+
+/** World-space flight. The player tangent is only used to determine forward fairness. */
+export function updateFlight(threat: FlightThreat, dt: number, context: FlightContext) {
+  const { player, velocity, forward, readable, speedScale, trackAfter, mayTrack } = context;
+  const profile = droneProfiles[threat.kind];
+  threat.age += dt;
+  threat.readable = readable ? threat.readable + dt : 0;
+  const delta = subtract(threat, player);
+  const gap = distance(threat, player);
+  const ahead = dot(delta, forward);
+  if (threat.state === 'EXIT') {
+    threat.exitAge = (threat.exitAge ?? 0) + dt;
+    move(threat, dt, { x: threat.vx, y: threat.vy, z: threat.vz });
+    if (gap > flightConfig.exitRange || threat.exitAge > flightConfig.exitSeconds)
+      threat.resolution = 'MISSED_ATTACK';
+    return;
+  }
+  if (ahead < -flightConfig.behindThreshold) {
+    exitFlight(threat, forward);
+    return;
+  }
+  const preparing = threat.state === 'APPROACH' || threat.state === 'REPOSITION';
+  const trigger =
+    threat.kind === 'scout' ? threat.startGap * (1 - trackAfter) : flightConfig.heavyTrackRange;
+  if (preparing && gap <= Math.max(flightConfig.minimumTrackRange, trigger) && mayTrack)
+    threat.state = 'TRACK';
+  if (preparing && threat.state !== 'TRACK') {
+    const direction = threat.approachDirection ?? normalize(subtract(player, threat));
+    const desired =
+      gap < flightConfig.repositionRange
+        ? scale(rightOf(forward), threat.vx < 0 ? -2 : 2)
+        : scale(direction, profile.approachSpeed);
+    move(
+      threat,
+      dt,
+      approach(
+        { x: threat.vx, y: threat.vy, z: threat.vz },
+        desired,
+        dt * flightConfig.approachAcceleration,
+      ),
+    );
+    return;
+  }
+  if (
+    threat.state === 'TRACK' &&
+    gap < flightConfig.telegraphRange &&
+    threat.readable >= combatConfig.contactWarningSeconds
+  ) {
+    threat.state = 'ATTACK_TELEGRAPH';
+    threat.telegraph = threat.age;
+  }
+  if (
+    threat.state === 'ATTACK_TELEGRAPH' &&
+    threat.age - threat.telegraph >= combatConfig.telegraphSeconds &&
+    readable
+  )
+    threat.state = 'INTERCEPT';
+  const committed = threat.state === 'INTERCEPT';
+  const predicted = add(
+    player,
+    scale(velocity, committed ? flightConfig.commitPrediction : flightConfig.trackPrediction),
+  );
+  threat.target = predicted;
+  const speed = (committed ? profile.attackSpeed : profile.trackingSpeed) * speedScale;
+  const desired = scale(
+    normalize(subtract(predicted, threat)),
+    Math.min(flightConfig.maxSpeed, speed),
+  );
+  move(
+    threat,
+    dt,
+    approach(
+      { x: threat.vx, y: threat.vy, z: threat.vz },
+      desired,
+      dt * (committed ? flightConfig.commitAcceleration : flightConfig.trackAcceleration),
+    ),
+  );
+}
+function move(threat: FlightThreat, dt: number, velocity: Vec) {
+  threat.vx = velocity.x;
+  threat.vy = velocity.y;
+  threat.vz = velocity.z;
+  threat.x += velocity.x * dt;
+  threat.y += velocity.y * dt;
+  threat.z += velocity.z * dt;
+}
+export function exitFlight(threat: FlightThreat, forward: Vec) {
+  threat.state = 'EXIT';
+  threat.exitAge = 0;
+  const side = rightOf(forward),
+    sign = dot({ x: threat.vx, y: threat.vy, z: threat.vz }, side) < 0 ? -1 : 1;
+  threat.vx = side.x * sign * 3 - forward.x * 2;
+  threat.vy = 0.8;
+  threat.vz = side.z * sign * 3 - forward.z * 2;
+}

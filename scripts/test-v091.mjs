@@ -1,12 +1,22 @@
 import assert from 'node:assert/strict';
-import { impactTime, shotVelocity } from '../src/projectiles.ts';
+import { impactTime } from '../src/projectiles.ts';
+import { AimController } from '../src/physics/aim-controller.ts';
+import { scale } from '../src/physics/vector.ts';
 import { Ascension } from '../src/ascension.ts';
 for (const fps of [15, 30, 60, 120]) {
   const dt = 1 / fps;
   let start = { x: 0, y: 1, z: 0 },
     target = { x: 0, y: 1.6, z: -5 },
     hit = false;
-  const v = shotVelocity(start, [{ ...target, hp: 10, radius: 0.5 }]);
+  const v = scale(
+    new AimController().update(
+      start,
+      { x: 0, y: 0, z: -1 },
+      [{ id: 1, position: target, radius: 0.5, priority: false, alive: true }],
+      1,
+    ),
+    30,
+  );
   for (let f = 0; f < fps; f++) {
     const end = { x: start.x + v.x * dt, y: start.y + v.y * dt, z: start.z + v.z * dt },
       next = { ...target, z: target.z + dt };
@@ -20,7 +30,12 @@ for (const fps of [15, 30, 60, 120]) {
   assert(hit, 'CCD at ' + fps);
 }
 assert.equal(
-  shotVelocity({ x: 0, y: 1, z: 0 }, [{ x: 3, y: 4, z: -10, hp: 10, radius: 0.4 }]).y,
+  new AimController().update(
+    { x: 0, y: 1, z: 0 },
+    { x: 0, y: 0, z: -1 },
+    [{ id: 1, position: { x: 3, y: 4, z: -10 }, radius: 0.4, priority: false, alive: true }],
+    1,
+  ).y,
   0,
 );
 const b = new Ascension();

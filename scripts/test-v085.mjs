@@ -5,6 +5,8 @@ const b = new Ascension('nova');
 b.barriers = [];
 b.threats = [];
 for (let i = 0; i < 1000; i++) {
+  b.threats = [];
+  b.bolts = [];
   b.spawnThreat('scout');
   b.threats.at(-1).hp = 0;
   b.step(1 / 600, 0);

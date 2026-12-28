@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { Ascension } from '../src/ascension.ts';
+import { combatConfig } from '../src/config/combat.ts';
 const b = new Ascension('nova');
 assert.equal(b.pilot, 'nova');
 assert.equal(b.lives, 3);
-assert.equal(b.threats.length, 150);
+assert.equal(b.threats.length, combatConfig.initialScouts);
 assert.equal(b.stage, 1);
 b.step(1 / 60, 0);
 assert.equal(b.bolts.length, 1);

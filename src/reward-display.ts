@@ -63,7 +63,7 @@ export function rewardModel(r: Reward) {
   return group;
 }
 export class RewardOverlay {
-  private nodes = new Map<number, HTMLElement>();
+  private nodes = new Map<number, { root: HTMLElement; hp: HTMLElement; previous: string }>();
   constructor(private root: HTMLElement) {}
   update(
     items: {
@@ -88,22 +88,27 @@ export class RewardOverlay {
         item.y > this.root.clientHeight - 85
       )
         continue;
-      let node = this.nodes.get(item.id);
-      if (!node) {
-        node = document.createElement('div');
-        node.className = 'reward-card';
-        this.root.append(node);
-        this.nodes.set(item.id, node);
+      let entry = this.nodes.get(item.id);
+      if (!entry) {
+        const root = document.createElement('div'),
+          title = document.createElement('strong'),
+          details = document.createElement('span'),
+          hp = document.createElement('small');
+        root.className = 'reward-card';
+        root.dataset.category = category(item.reward);
+        title.textContent = rewardLabels[item.reward];
+        details.textContent = rewardDetails[item.reward];
+        root.append(title, details, hp);
+        this.root.append(root);
+        entry = { root, hp, previous: '' };
+        this.nodes.set(item.id, entry);
       }
-      node.dataset.category = category(item.reward);
-      node.replaceChildren();
-      const title = document.createElement('strong');
-      title.textContent = rewardLabels[item.reward];
-      const details = document.createElement('span');
-      details.textContent = rewardDetails[item.reward];
-      const hp = document.createElement('small');
-      hp.textContent = item.unlocked ? 'ZBIERZ' : 'OSŁONA ' + Math.ceil(item.hp) + ' HP';
-      node.append(title, details, hp);
+      const node = entry.root,
+        value = item.unlocked ? 'ZBIERZ' : 'OSŁONA ' + Math.ceil(item.hp) + ' HP';
+      if (entry.previous !== value) {
+        entry.hp.textContent = value;
+        entry.previous = value;
+      }
       node.style.left = Math.max(80, Math.min(this.root.clientWidth - 80, item.x)) + 'px';
       node.style.top = item.y + 'px';
       node.hidden = false;
@@ -125,7 +130,7 @@ export class RewardOverlay {
     }
     for (const [id, node] of this.nodes)
       if (!active.has(id)) {
-        node.remove();
+        node.root.remove();
         this.nodes.delete(id);
       }
   }

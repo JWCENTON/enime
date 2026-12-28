@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import chapterData from '../assets/world/krakow/chapter-sectors.json';
-import { Route, blocked, footprint, type Footprint } from './navigation';
+import { geographicWorld } from './world/geography';
+import { applyWorldView, disposeOwnedWorld } from './rendering/world-view';
 import { surfaceTexture } from './surfaces';
 export const chapterSectors = chapterData;
 export function createChapterSector(
@@ -11,8 +12,8 @@ export function createChapterSector(
   const data = chapterData[Math.max(0, Math.min(14, level - 1))];
   const group = new THREE.Group();
   scene.add(group);
-  const route = new Route(data.route.map((p) => ({ x: p[0], z: p[1] })));
-  const obstacles: Footprint[] = [];
+  const world = geographicWorld(Math.min(15, level)),
+    route = world.route;
   const morning = level <= 5,
     damaged = level >= 6 && level <= 10;
   scene.background = new THREE.Color(morning ? 0x9ebdce : damaged ? 0x778497 : 0x687d98);
@@ -94,12 +95,7 @@ export function createChapterSector(
           });
         }
     }
-    obstacles.push(
-      footprint(
-        b.points.map((p) => ({ x: p[0], z: p[1] })),
-        b.height,
-      ),
-    );
+
     const x = b.points.reduce((s, p) => s + p[0], 0) / b.points.length,
       z = b.points.reduce((s, p) => s + p[1], 0) / b.points.length;
     const w = Math.min(
@@ -208,43 +204,17 @@ export function createChapterSector(
       group.add(tram);
     }
   }
-  function distance(t: number) {
-    return Math.min(route.length, Math.max(0, t));
-  }
   return {
     cameraBlocked(x: number, y: number, z: number, r: number) {
-      const p = group.worldToLocal(new THREE.Vector3(x, y, z));
-      return p.y - r < 0 || blocked(p, r, p.y, obstacles);
+      return world.solid(group.worldToLocal(new THREE.Vector3(x, y, z)), r);
     },
     kind: data.name,
     route,
-    local(t: number, x: number, z: number) {
-      const f = route.frame(distance(t)),
-        p = route.world(distance(t) - (z - 2.5), x, 0),
-        dx = p.x - f.x,
-        dz = p.z - f.z,
-        c = Math.cos(f.angle),
-        s = Math.sin(f.angle);
-      return { x: c * dx + s * dz, z: -s * dx + c * dz + 2.5 };
-    },
-    blocked(t: number, x: number, y: number, z: number, r: number) {
-      return blocked(route.world(distance(t) - (z - 2.5), x, 0), r, y, obstacles);
-    },
-    update(t: number) {
-      const f = route.frame(distance(t));
-      group.rotation.y = f.angle;
-      const c = Math.cos(f.angle),
-        s = Math.sin(f.angle);
-      group.position.set(-c * f.x - s * f.z, 0, s * f.x - c * f.z + 2.5);
+    update(distance: number) {
+      applyWorldView(group, world, distance);
     },
     dispose() {
-      scene.remove(group);
-      group.traverse((o) => {
-        if (o instanceof THREE.Mesh && !o.userData.sharedAsset) {
-          o.geometry.dispose();
-          if (!Array.isArray(o.material)) o.material.dispose();
-        }
-      });
+      disposeOwnedWorld(scene, group);
     },
   };
 }

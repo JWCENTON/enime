@@ -81,9 +81,5 @@ export class DroneGrid<T extends SteeringThreat> {
         }
       }
     }
-    for (const t of items) {
-      t.x = Math.max(-5.5, Math.min(5.5, t.x));
-      t.y = Math.max(0.5, Math.min(9, t.y));
-    }
   }
 }

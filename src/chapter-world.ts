@@ -216,8 +216,8 @@ export function* buildChapterSector(
     update(distance: number) {
       applyWorldView(group, world, distance);
     },
-    dispose() {
-      disposeOwnedWorld(scene, group);
+    dispose(deferred = false) {
+      disposeOwnedWorld(scene, group, deferred);
     },
   };
 }

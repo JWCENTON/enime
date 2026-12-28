@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createWawel } from '../wawel';
 import { buildChapterSector, createChapterSector } from '../chapter-world';
 import type { AssetManager } from './asset-manager';
+import { disposeOwnedWorld } from './world-view';
 
 type Chapter = ReturnType<typeof createChapterSector>;
 const yieldTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -38,6 +39,8 @@ export class WorldManager {
     this.pending = job;
     void this.prepareWorld(job, renderer, camera).catch((error) => {
       console.error('Sector preparation failed', error);
+      for (const child of [...job.scene.children])
+        if (child instanceof THREE.Group) disposeOwnedWorld(job.scene, child, true);
       if (this.pending === job) this.cancelPreparation();
     });
   }
@@ -51,6 +54,11 @@ export class WorldManager {
     let next = builder.next();
     while (!next.done) {
       await yieldTask();
+      if (job.cancelled) {
+        for (const child of [...job.scene.children])
+          if (child instanceof THREE.Group) disposeOwnedWorld(job.scene, child, true);
+        return;
+      }
       next = builder.next();
     }
     const world = next.value;
@@ -114,7 +122,7 @@ export class WorldManager {
     if (level === 1) this.attachLandmarks();
     // Detach immediately, defer resource deletion outside the transition frame.
     previous.group.removeFromParent();
-    this.retired.push(() => previous.dispose());
+    this.retired.push(() => previous.dispose(true));
     this.transitionMs = performance.now() - start;
     setTimeout(() => this.retired.shift()?.(), 100);
   }

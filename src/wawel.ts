@@ -268,8 +268,8 @@ export function createWawel(scene: THREE.Scene) {
       applyWorldView(group, world, time);
       carrier.position.x = Math.sin(time * 0.12) * 3;
     },
-    dispose() {
-      disposeOwnedWorld(scene, group);
+    dispose(deferred = false) {
+      disposeOwnedWorld(scene, group, deferred);
     },
   };
 }

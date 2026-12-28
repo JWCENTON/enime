@@ -9,7 +9,7 @@ export function applyWorldView(group: THREE.Group, world: WorldSpace, distance: 
 }
 
 /** Dispose only sector-owned resources; shared imported assets remain in the asset repository. */
-export function disposeOwnedWorld(_scene: THREE.Scene, group: THREE.Group) {
+export function disposeOwnedWorld(_scene: THREE.Scene, group: THREE.Group, deferred = false) {
   const geometries = new Set<THREE.BufferGeometry>(),
     materials = new Set<THREE.Material>(),
     textures = new Set<THREE.Texture>();
@@ -26,7 +26,16 @@ export function disposeOwnedWorld(_scene: THREE.Scene, group: THREE.Group) {
     if (object instanceof THREE.InstancedMesh) object.dispose();
   });
   group.removeFromParent();
-  geometries.forEach((geometry) => geometry.dispose());
-  textures.forEach((texture) => texture.dispose());
-  materials.forEach((material) => material.dispose());
+  const resources = [...geometries, ...textures, ...materials];
+  if (!deferred) {
+    resources.forEach((resource) => resource.dispose());
+    return;
+  }
+  let cursor = 0;
+  const disposeBatch = () => {
+    const stop = Math.min(cursor + 24, resources.length);
+    while (cursor < stop) resources[cursor++].dispose();
+    if (cursor < resources.length) setTimeout(disposeBatch, 16);
+  };
+  setTimeout(disposeBatch, 16);
 }

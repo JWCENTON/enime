@@ -104,3 +104,19 @@ assert.equal(sectorObjectives(2, 80, 100).medal, 'gold');
 assert.equal(sectorObjectives(1, 80, 100).medal, 'silver');
 assert.equal(sectorObjectives(0, 20, 100).medal, 'bronze');
 console.log('PASS: visible sniper/carrier payload origin, one launch, optional medal criteria');
+
+import { AttackSlots } from '../../src/ai/attack-slots.ts';
+import { campaignWaveArchetype } from '../../src/config/enemy-archetypes.ts';
+const scout = { kind: 'scout', hp: 10, state: 'TRACK' };
+const heavy = { kind: 'heavy', hp: 300, state: 'TRACK' };
+const slots = new AttackSlots(2, [scout, heavy]);
+assert(slots.available(scout));
+assert(!slots.available(heavy));
+assert(slots.available({ kind: 'missile' }));
+slots.reserve(scout);
+assert(!slots.available(scout));
+for (let wave = 0; wave < 32; wave++) {
+  const types = Array.from({ length: 12 }, (_, i) => campaignWaveArchetype(15, i, wave));
+  assert(types.filter((t) => archetypes[t].body === 'heavy').length <= 1);
+}
+console.log('PASS: independent scout/heavy attack budgets and bounded escort waves');

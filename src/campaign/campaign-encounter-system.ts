@@ -1,4 +1,4 @@
-import { archetypes, waveArchetype } from '../config/enemy-archetypes.ts';
+import { archetypes, campaignWaveArchetype } from '../config/enemy-archetypes.ts';
 import { BossController, type SpawnThreat } from './boss-controller.ts';
 export type { SpawnThreat } from './boss-controller.ts';
 import type { Event, Formation, Sector } from './encounter-types.ts';
@@ -67,7 +67,7 @@ export class CampaignEncounterSystem {
     switch (event.kind) {
       case 'wave':
         for (let i = 0; i < event.count; i++) {
-          const archetype = waveArchetype(this.level, i, Math.floor(event.at / 4));
+          const archetype = campaignWaveArchetype(this.level, i, Math.floor(event.at / 4));
           spawn(
             archetypes[archetype].body,
             -combatConfig.spawnGap -

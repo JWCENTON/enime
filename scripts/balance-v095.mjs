@@ -103,6 +103,7 @@ function attempt(b, strategy) {
     upgrades,
     equipment: structuredClone(b.progression),
     resolutions: { ...b.resolutions },
+    damageSources: b.combatStatistics,
   };
 }
 for (const strategy of strategies)

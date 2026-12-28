@@ -3,6 +3,7 @@ import type { Threat } from '../ascension.ts';
 import type { WorldSpace } from '../world/world-space.ts';
 import { DroneGrid } from '../drone-grid.ts';
 import { updateFlight } from './drone-ai.ts';
+import { AttackSlots } from './attack-slots.ts';
 import { distance, dot, scale, subtract } from '../physics/vector.ts';
 import type { Vec } from '../steering.ts';
 export interface DroneFrame {
@@ -29,12 +30,7 @@ export class DroneMovementSystem {
     const { player, previousPlayer, forward, world, visible } = frame;
     const velocity = scale(subtract(player, previousPlayer), 1 / dt);
     const previous = new Map<number, Vec>();
-    let active = threats.filter(
-      (t) =>
-        t.kind === 'scout' &&
-        !t.resolution &&
-        ['TRACK', 'ATTACK_TELEGRAPH', 'INTERCEPT'].includes(t.state),
-    ).length;
+    const slots = new AttackSlots(frame.activeLimit, threats);
     for (const t of threats) {
       if (t.hp <= 0 || t.resolution) continue;
       previous.set(t.id, { x: t.x, y: t.y, z: t.z });
@@ -58,9 +54,9 @@ export class DroneMovementSystem {
         readable,
         speedScale: frame.speedScale,
         trackAfter: frame.trackAfter,
-        mayTrack: t.kind !== 'scout' || active < frame.activeLimit,
+        mayTrack: slots.available(t),
       });
-      if (wasApproaching && t.state === 'TRACK') active++;
+      if (wasApproaching && t.state === 'TRACK') slots.reserve(t);
     }
     this.grid.separate(threats, dt);
     for (const t of threats) this.resolveEnvironment(t, world, previous.get(t.id), dt, effect);

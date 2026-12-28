@@ -40,3 +40,15 @@ export function waveArchetype(level: number, index: number, wave: number): Arche
     ? choices[(wave + Math.floor(index / 3)) % choices.length][1]
     : 'scout';
 }
+
+/** Heavy hulls lead occasional escort waves; the remaining slots are light craft. */
+export function campaignWaveArchetype(level: number, index: number, wave: number): Archetype {
+  const heavy: Archetype[] = ['heavy'];
+  if (level >= 6) heavy.push('shield');
+  if (level >= 10) heavy.push('carrier');
+  if (level >= 13) heavy.push('elite');
+  if (level >= 5 && wave % 4 === 0 && index === 0)
+    return heavy[Math.floor(wave / 4) % heavy.length];
+  const variant = waveArchetype(level, index, wave);
+  return archetypes[variant].body === 'heavy' ? 'scout' : variant;
+}

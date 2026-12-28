@@ -10,6 +10,7 @@ import {
 } from './config/enemy-archetypes.ts';
 import { combatConfig, playerConfig } from './config/combat.ts';
 import { WeaponSystem } from './systems/weapon-system.ts';
+import { CombatStats } from './systems/combat-stats.ts';
 import { CombatResolutionSystem } from './systems/combat-resolution-system.ts';
 import { DroneMovementSystem } from './ai/drone-movement-system.ts';
 import { sectorObjectives } from './campaign/sector-objectives.ts';
@@ -101,6 +102,10 @@ export class Ascension {
   private readonly movement = new PlayerMovementSystem();
   private readonly droneMovement = new DroneMovementSystem();
   private readonly combatResolution = new CombatResolutionSystem();
+  private readonly combatStats = new CombatStats();
+  get combatStatistics() {
+    return this.combatStats.snapshot();
+  }
   private readonly encounters = new CampaignEncounterSystem();
   private readonly checkpoints = new CheckpointService();
   private readonly weapons = new WeaponSystem();
@@ -240,6 +245,7 @@ export class Ascension {
     this.x = 0;
     this.y = 0;
     this.encounters.reset(this.level);
+    this.combatStats.reset();
     if (this.sector) {
       this.progression.physicalHeight = playerConfig.humanHeight;
       this.progression.evolutionStage = Math.min(2, this.progression.evolutionStage);
@@ -538,6 +544,7 @@ export class Ascension {
     t.resolution = 'SHOT_DOWN';
     t.state = 'DESTROYED';
     this.kills++;
+    this.combatStats.kill(t);
     this.effect(t, t.kind === 'scout' ? 0.8 : 2);
     if (t.kind === 'missile')
       for (const other of this.threats)
@@ -561,6 +568,11 @@ export class Ascension {
           { hp: this.hp, shield: this.shield },
           this.progression.armorLevel,
           impact,
+        );
+        this.combatStats.impact(
+          t,
+          Math.min(this.hp, Math.max(0, this.hp - result.hp)),
+          Math.max(0, this.shield - result.shield),
         );
         this.hp = result.hp;
         this.shield = result.shield;

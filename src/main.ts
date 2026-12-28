@@ -197,14 +197,22 @@ el('retry').addEventListener('click', () => {
     el('defeat').hidden = true;
   }
 });
-el('next').addEventListener('click', () => {
+let nextRequested = false;
+function advanceSector() {
+  if (battle.completed && battle.level < 15 && !worldManager.ready(battle.level + 1)) {
+    nextRequested = true;
+    worldManager.prepare(battle.level + 1, renderer, camera);
+    return;
+  }
+  nextRequested = false;
   if (battle.next()) {
     worldManager.switch(battle.level);
     input.x = battle.x;
     input.y = battle.y;
     persist();
   }
-});
+}
+el('next').addEventListener('click', advanceSector);
 el('skip-intro').addEventListener('click', () => {
   intro = 0;
   el('skip-intro').hidden = true;
@@ -335,6 +343,9 @@ function render(time: number) {
   });
   const simulationMs = performance.now() - simulationStarted;
   const renderingStarted = performance.now();
+  if (battle.level < 15 && battle.routeDistanceMeters / battle.routeLengthMeters >= 0.7)
+    worldManager.prepare(battle.level + 1, renderer, camera);
+  if (nextRequested && battle.completed && worldManager.ready(battle.level + 1)) advanceSector();
   worldManager.current.update(battle.routeDistanceMeters);
   cameraController.prepare(battle);
   character.update(battle, previewArmor, dt, paused);
@@ -374,6 +385,8 @@ function render(time: number) {
   if (import.meta.env.DEV) {
     const timing = clock.percentiles();
     const metrics = {
+      transitionMs: worldManager.transitionMs,
+      preparationMs: worldManager.preparationMs,
       simulationMs,
       renderingMs: performance.now() - renderingStarted,
       geometries: renderer.info.memory.geometries,

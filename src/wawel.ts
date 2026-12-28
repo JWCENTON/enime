@@ -237,6 +237,7 @@ export function createWawel(scene: THREE.Scene) {
   group.add(trunks, branches, crowns, buildStreetProps(streets));
   const carrier = object(boxGeo, material(0x293d54), 0, 23, -130, 15, 2.4, 6);
   return {
+    group,
     cameraBlocked(x: number, y: number, z: number, r: number) {
       const p = group.worldToLocal(new THREE.Vector3(x, y, z));
       return world.solid(p, r);

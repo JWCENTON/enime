@@ -4,7 +4,7 @@ import { geographicWorld } from './world/geography';
 import { applyWorldView, disposeOwnedWorld } from './rendering/world-view';
 import { surfaceTexture } from './surfaces';
 export const chapterSectors = chapterData;
-export function createChapterSector(
+export function* buildChapterSector(
   scene: THREE.Scene,
   level: number,
   model: (name: string) => THREE.Object3D | undefined,
@@ -67,7 +67,9 @@ export function createChapterSector(
   strip(-4.7, 1.4, pavingMat, 0.04);
   strip(4.7, 1.4, pavingMat, 0.04);
   const windows: { x: number; y: number; z: number; angle: number }[] = [];
+  let buildingIndex = 0;
   for (const b of data.buildings) {
+    if (++buildingIndex % 8 === 0) yield;
     const pts = b.points.map((p) => new THREE.Vector2(p[0], -p[1]));
     if (pts.length < 4) continue;
     const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts), {
@@ -208,6 +210,7 @@ export function createChapterSector(
     cameraBlocked(x: number, y: number, z: number, r: number) {
       return world.solid(group.worldToLocal(new THREE.Vector3(x, y, z)), r);
     },
+    group,
     kind: data.name,
     route,
     update(distance: number) {
@@ -217,4 +220,15 @@ export function createChapterSector(
       disposeOwnedWorld(scene, group);
     },
   };
+}
+
+export function createChapterSector(
+  scene: THREE.Scene,
+  level: number,
+  model: (name: string) => THREE.Object3D | undefined,
+) {
+  const builder = buildChapterSector(scene, level, model);
+  let step = builder.next();
+  while (!step.done) step = builder.next();
+  return step.value;
 }

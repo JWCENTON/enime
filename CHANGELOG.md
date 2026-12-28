@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.4
+- Independent world coordinates for ordinary projectiles, drones, capsules and static geography; swept target and obstacle collision, and aim independent of locomotion.
+- Deterministic encounter director distributed across the measured route and terrain-conforming contact shadows.
+- Extracted rendering, asset ownership, input, HUD, clock, AI and persistence modules; validated legacy checkpoints and retained life consumption.
+- Added strict TypeScript quality gates, coverage, dependency analysis, regression scenarios, browser profiling and reproducible capture scripts.
+- Preserved the Krakow chapter and pilot identity; documented outstanding geographic transitions, route/building intersections and commercial-quality work.
+
 ## 0.8.1
 - New Mech Ascension game loop, pilot selection, drone swarm, missile and energy upgrades.
 - Seven new Blender GLB models, development preview controls, campaign checkpoints.

@@ -9,3 +9,5 @@ Chapter extracts center-source.osm, north-source.osm, exit-source.osm were obtai
 V0.9.2: actual GUGiK ORTO and NMT subsets obtained from official WCS. Retained raw GeoTIFFs, derived PNG/terrain JSON, source and extent documented in docs/WAWEL_RECONSTRUCTION.md. GUGiK attribution is displayed in-game. NMPT and LiDAR are not yet integrated.
 
 V0.9.3 uses the complete measured route length rather than fitting travel to an authored duration. The Wawel terrain imagery is used to classify surface appearance near the camera and provide distant context. Detailed surface textures, character portraits and equipment are original generated assets.
+
+V0.9.4 uses the same source OSM footprints, route polylines and GUGiK elevation grid. World physics and the rendering root use the same local origin and rigid view transform. No new regions or external geographical sources were integrated for this release.

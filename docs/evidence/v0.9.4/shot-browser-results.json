@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "distance": 5,
+      "hp": 0,
+      "resolution": "SHOT_DOWN",
+      "time": 0.3333333333333333
+    },
+    {
+      "distance": 10,
+      "hp": 0,
+      "resolution": "SHOT_DOWN",
+      "time": 0.3333333333333333
+    },
+    {
+      "distance": 20,
+      "hp": 0,
+      "resolution": "SHOT_DOWN",
+      "time": 0.6000000000000002
+    },
+    {
+      "distance": 30,
+      "hp": 0,
+      "resolution": "SHOT_DOWN",
+      "time": 0.9333333333333346
+    },
+    {
+      "distance": 40,
+      "hp": 0,
+      "resolution": "SHOT_DOWN",
+      "time": 2.3999999999999964
+    },
+    {
+      "distance": 50,
+      "hp": 0,
+      "resolution": "SHOT_DOWN",
+      "time": 2.7333333333333285
+    }
+  ],
+  "errors": []
+}

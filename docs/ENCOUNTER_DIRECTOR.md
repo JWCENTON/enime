@@ -1,0 +1,8 @@
+# Encounter director
+
+The first sector is 580.318 m at 2.2 m/s, approximately 263.78 simulation seconds. The authored schedule uses the measured duration, which is deterministically related to route distance. The initial formation has 24 scouts (previously 150). Waves are released roughly every 4.5 seconds at a 34 m approach gap instead of 65–182 m. Enemy composition and counts increase with the progress phases; heavy drone timing is 44% of the sector. The final wave is distinct. HP and ordinary one-shot behavior on Level 1 are preserved.
+
+The director is a pure schedule cursor plus multipart boss completion state. All reward choice positions are preplanned. No hidden adaptive difficulty cancels player upgrades. The pacing simulations use actual geographic route, collision and flight code with a geometric forward-observation approximation. Browser playthroughs are the separate visual evidence.
+
+## Measured first-sector pacing
+Baseline fixture (three seeds, older road-relative simulation): maximum near-field inactivity 57.90–69.90 seconds; cumulative inactivity 162.20–177.87 seconds. Revised geographic simulation (three seeds each, balanced and defensive, same actual world physics): maximum near-field inactivity 8.03–12.53 seconds; cumulative inactivity 44.17–62.43 seconds. All six completed 580.318 m at approximately 263.8 simulation seconds. Balanced final HP 26–40; defensive final HP 60.1–81.15, including earned armor. The sample uses a 25 m forward near-field and a lateral bound of 12 m, not a count of occlusion-tested rendered pixels. Detailed data: artifacts/v0.9.4/encounter-results.json and baseline/simulation.json. The 12-second goal is approximately reached; one seed exceeded it by 0.53 seconds.

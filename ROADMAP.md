@@ -1,17 +1,14 @@
-# ENIME roadmap
+# Roadmap
 
-## V0.9.3 — current local vertical slice
-- Original KAI/NOVA pilots, drones and capsule reward choices.
-- Meter-based geographic route traversal, 15 measured Krakow routes, three persistent campaign lives.
-- Actual OSM building outlines and Wawel GUGiK terrain data.
-- Fixed human height, independent weapon and armor upgrades.
-- Detailed procedural near surfaces, route-aware camera, vegetation and street objects.
-- Unit and browser verification, full recorded first-sector traversal, development diagnostics.
+## V0.9.4
+Independent world physics, architecture extraction, deterministic encounter distribution, save validation, terrain-aware shadows, regression protection and quality tooling. No campaign expansion.
 
-## Remaining production work
-- Connect all chapter boundaries in one geographic coordinate system and verify every real street junction.
-- Increase landmark fidelity, improve human anatomy, texture and animation quality.
-- Integrate additional surveyed terrain and source-derived surface widths where available.
-- Measure performance on real mobile GPUs, refine LOD and asset streaming.
-- Validate campaign balance across complete consecutive runs.
-- Obtain owner visual and gameplay acceptance before commercial packaging.
+Implemented and verified locally and in CI. See docs/CURRENT_STATUS.md and docs/OPEN_BLOCKERS.md for evidence and outstanding acceptance limitations. V0.9.5 remains planned.
+
+## V0.9.5 — Advanced gameplay and balance
+- More intelligent enemy formations and additional drone behaviours.
+- Advanced boss encounters and meaningful weapon combinations.
+- Improved difficulty progression and continuous campaign balancing simulations.
+
+## V0.9.6 — Commercial visual quality
+Primary benchmark: Sky Force Reloaded. Improve tree models, shoreline geometry, river rendering, building facades, recognizable Wawel architecture and an original professional Wawel Dragon model. Improve weapon visibility, explosions, mechanical debris, projectile trails, lighting, atmosphere, environmental destruction, character presentation and professional UI. Preserve original ENIME visual identity and asset rights.

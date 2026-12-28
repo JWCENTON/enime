@@ -1,3 +1,4 @@
+import { campaignRegistry } from './campaign/campaign-registry.ts';
 import { playerConfig, rewardConfig } from './config/combat.ts';
 import { stageHeight } from './campaign.ts';
 export type Reward =
@@ -49,7 +50,7 @@ export const initialProgression = (): Progression => ({
 });
 const caps = [2, 2.5, 3, 4, 5, 7, 10, 15, 25, 40, 60, 100];
 export const heightLimit = (level: number) =>
-  level <= 15 ? 2 : (caps[Math.floor((Math.max(1, level) - 1) / 5)] ?? 200);
+  campaignRegistry.isAuthored(level) ? 2 : (caps[Math.floor((Math.max(1, level) - 1) / 5)] ?? 200);
 export const rewardLabels: Record<Reward, string> = {
   rate: 'SZYBKOSTRZELNOŚĆ',
   damage: 'SILNIEJSZE POCISKI',
@@ -77,9 +78,16 @@ export const category = (r: Reward) =>
         ? 'evolution'
         : 'technology';
 export function canReward(p: Progression, r: Reward, level: number) {
-  if (r === 'rate') return p.fireRate * rewardConfig.rateMultiplier <= rewardConfig.maxRate;
+  if (r === 'rate')
+    return (
+      p.fireRate * rewardConfig.rateMultiplier <=
+      (campaignRegistry.isAuthored(level) ? rewardConfig.chapterMaxRate : rewardConfig.maxRate)
+    );
   if (r === 'damage')
-    return p.projectileDamage * rewardConfig.damageMultiplier <= rewardConfig.maxDamage;
+    return (
+      p.projectileDamage * rewardConfig.damageMultiplier <=
+      (campaignRegistry.isAuthored(level) ? rewardConfig.chapterMaxDamage : rewardConfig.maxDamage)
+    );
   if (r === 'tactical') return p.evolutionStage < 2 && heightLimit(level) >= 2;
   if (r === 'exo') return p.evolutionStage < 3 && heightLimit(level) >= 2.8;
   if (r === 'mech') return p.evolutionStage < 4 && heightLimit(level) >= 4;

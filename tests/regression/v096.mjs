@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { Route } from '../../src/navigation.ts';
+import { Route, footprint } from '../../src/navigation.ts';
 import { RouteValidator } from '../../src/world/route-validator.ts';
 import { geographicWorld } from '../../src/world/geography.ts';
 import { WorldSpace } from '../../src/world/world-space.ts';
@@ -67,8 +67,8 @@ for (const slope of [-0.2, 0, 0.2]) {
     const combat = new ProjectileCombatSystem();
     let bolts = [shot];
     for (let i = 0; i < fps && bolts.length; i++) bolts = combat.advance(bolts, 1 / fps, frame);
-    assert.equal(target.hp, 0);
-    assert.equal(high.hp, 10);
+    assert.equal(target.hp, 10);
+    assert.equal(high.hp, 0);
     assert.equal(combat.resolutions.DRONE_HIT, 1);
   }
 }
@@ -178,3 +178,57 @@ for (let level = 1; level <= 15; level++) {
   assert(Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z) < 1e-8);
 }
 console.log('PASS: explicit endless-mode confirmation survives reload; inverse view transform');
+
+// An intervening hill is presentation terrain; a mapped solid footprint is still an obstacle.
+for (const wall of [false, true]) {
+  const ridge = new WorldSpace(
+    route,
+    (_x, z) => (z < -4 && z > -8 ? 12 : 0),
+    wall
+      ? [
+          footprint(
+            [
+              { x: -2, z: -5 },
+              { x: 2, z: -5 },
+              { x: 2, z: -6 },
+              { x: -2, z: -6 },
+            ],
+            5,
+          ),
+        ]
+      : [],
+  );
+  const target = { ...ridge.at(12, 0, 7), id: 100, kind: 'scout', hp: 10, max: 10, vx: 0, vz: 1 };
+  const shot = new WeaponSystem().fire(
+    1,
+    ridge.at(0),
+    ridge.forward(0),
+    initialProgression(),
+    1,
+    [],
+  )[0];
+  const effects = [];
+  const combat = new ProjectileCombatSystem();
+  const remaining = combat.advance([shot], 1, {
+    player: ridge.at(0),
+    world: ridge,
+    previous: new Map(),
+    threats: [target],
+    barriers: [],
+    level: 1,
+    nearby: () => [],
+    effect: (point) => effects.push(point),
+  });
+  assert.equal(remaining.length, 0);
+  assert.equal(target.hp, wall ? 10 : 0);
+  assert.equal(combat.resolutions[wall ? 'BUILDING_HIT' : 'DRONE_HIT'], 1);
+  if (!wall) assert.equal(effects[0].y, target.y);
+}
+const capped = initialProgression();
+for (let i = 0; i < 30; i++) {
+  applyReward(capped, 'rate', 1);
+  applyReward(capped, 'damage', 1);
+}
+assert(capped.fireRate <= 3.7 && capped.projectileDamage <= 36);
+assert(applyReward(capped, 'rate', 16));
+console.log('PASS: XZ ridge and solid footprint, altitude-aligned impact, chapter upgrade budget');

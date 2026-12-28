@@ -18,6 +18,20 @@ const median = (a) => {
   const values = [...a].filter((v) => v !== null && Number.isFinite(v)).sort((a, b) => a - b);
   return values.length ? values[Math.floor(values.length / 2)] : null;
 };
+function aggregateDamage(attempts) {
+  const result = {};
+  for (const attempt of attempts)
+    for (const [kind, values] of Object.entries(attempt.damageSources ?? {})) {
+      const totals = (result[kind] ??= { kills: 0, impacts: 0, healthDamage: 0, shieldDamage: 0 });
+      for (const key of Object.keys(totals)) totals[key] += values[key] ?? 0;
+    }
+  return result;
+}
+function rewards(attempts) {
+  const result = {};
+  for (const a of attempts) for (const r of a.upgrades) result[r] = (result[r] ?? 0) + 1;
+  return result;
+}
 const summary = strategies.map((strategy) => {
   const runs = [...campaigns.get(strategy).values()];
   const attempts = runs.flatMap((r) => r.attempts);
@@ -32,6 +46,18 @@ const summary = strategies.map((strategy) => {
       completed: completed.length,
       conditionalCompletion: reached.length ? completed.length / reached.length : null,
       medianHealth: median(sectorAttempts.map((a) => a.remainingHealth)),
+      medianFirstDamage: median(sectorAttempts.map((a) => a.firstDamage)),
+      medianElapsed: median(sectorAttempts.map((a) => a.elapsed)),
+      medianDamage: median(sectorAttempts.map((a) => a.damage)),
+      medianKills: median(sectorAttempts.map((a) => a.kills)),
+      medianNominalDps: median(
+        sectorAttempts.map(
+          (a) => a.equipment.projectileDamage * a.equipment.fireRate * a.equipment.projectileCount,
+        ),
+      ),
+      medianMaxInactivity: median(sectorAttempts.map((a) => a.maxInactivity)),
+      damageSources: aggregateDamage(sectorAttempts),
+      rewards: rewards(sectorAttempts),
       medianGuardianSeconds: median(sectorAttempts.map((a) => a.guardianSeconds)),
       medianFirstUpgrade: median(sectorAttempts.map((a) => a.firstUpgrade)),
       deaths: sectorAttempts.filter((a) => a.remainingHealth <= 0).length,
@@ -42,6 +68,9 @@ const summary = strategies.map((strategy) => {
     runs: runs.length,
     campaignCompletions: runs.filter((r) => r.complete).length,
     medianLives: median(runs.map((r) => r.lives)),
+    livesConsumed: runs.reduce((total, r) => total + 3 - r.lives, 0),
+    damageSources: aggregateDamage(attempts),
+    rewards: rewards(attempts),
     medianDistance: median(attempts.map((a) => a.distance)),
     perSector,
   };

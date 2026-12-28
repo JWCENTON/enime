@@ -72,6 +72,47 @@ function updateHoming(projectile: Projectile, dt: number, colliders: readonly Co
   Object.assign(projectile, { vx: velocity.x, vy: velocity.y, vz: velocity.z });
 }
 
+function orderedHits(
+  projectile: Projectile,
+  start: Vec,
+  end: Vec,
+  colliders: readonly Collider[],
+  blockedAt: number,
+) {
+  const hits: { target: Collider; time: number }[] = [];
+  for (const target of colliders) {
+    if (!target.alive() || projectile.hitIds?.includes(target.id)) continue;
+    const time = impactTime(start, end, target.previous, target.position, target.radius);
+    if (
+      time !== undefined &&
+      time < blockedAt &&
+      (target.acceptsImpact?.(interpolate(start, end, time)) ?? true)
+    )
+      hits.push({ target, time });
+  }
+  hits.sort((a, b) => a.time - b.time);
+  return hits;
+}
+
+/** Resolve ordered swept hits, respecting solids and the projectile penetration budget. */
+function resolveProjectileHits(
+  projectile: Projectile,
+  start: Vec,
+  end: Vec,
+  colliders: readonly Collider[],
+  blockedAt: number,
+) {
+  const hits = orderedHits(projectile, start, end, colliders, blockedAt);
+  for (const { target, time } of hits) {
+    if (!target.alive()) continue;
+    target.hit(projectile.power, interpolate(start, end, time), projectile);
+    if ((projectile.penetration ?? 0) <= 0) return false;
+    projectile.penetration = (projectile.penetration ?? 0) - 1;
+    (projectile.hitIds ??= []).push(target.id);
+  }
+  return true;
+}
+
 /** Integrates world velocity; only explicitly homing shots may steer. */
 export function advanceProjectile(
   projectile: Projectile,
@@ -91,25 +132,7 @@ export function advanceProjectile(
     firstSolidImpact(start, end, solid),
     exactImpact?.(start, end, combatConfig.projectileRadius) ?? Infinity,
   );
-  const hits: { target: Collider; time: number }[] = [];
-  for (const target of colliders) {
-    if (!target.alive() || projectile.hitIds?.includes(target.id)) continue;
-    const time = impactTime(start, end, target.previous, target.position, target.radius);
-    if (
-      time !== undefined &&
-      time < blockedAt &&
-      (target.acceptsImpact?.(interpolate(start, end, time)) ?? true)
-    )
-      hits.push({ target, time });
-  }
-  hits.sort((a, b) => a.time - b.time);
-  for (const { target, time } of hits) {
-    if (!target.alive()) continue;
-    target.hit(projectile.power, interpolate(start, end, time), projectile);
-    if ((projectile.penetration ?? 0) <= 0) return false;
-    projectile.penetration = (projectile.penetration ?? 0) - 1;
-    (projectile.hitIds ??= []).push(target.id);
-  }
+  if (!resolveProjectileHits(projectile, start, end, colliders, blockedAt)) return false;
   Object.assign(projectile, end);
   projectile.remainingRange = remaining - distance(start, end);
   return blockedAt === Infinity && projectile.remainingRange > 1e-7;

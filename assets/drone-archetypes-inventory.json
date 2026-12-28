@@ -1,0 +1,58 @@
+[
+  {
+    "name": "drone-flanker",
+    "triangles": 2976,
+    "bytes": 113512,
+    "clips": [
+      "Hover"
+    ]
+  },
+  {
+    "name": "drone-kamikaze",
+    "triangles": 3336,
+    "bytes": 113284,
+    "clips": [
+      "Hover"
+    ]
+  },
+  {
+    "name": "drone-hunter",
+    "triangles": 3696,
+    "bytes": 112392,
+    "clips": [
+      "Hover"
+    ]
+  },
+  {
+    "name": "drone-shield",
+    "triangles": 5796,
+    "bytes": 198604,
+    "clips": [
+      "Hover"
+    ]
+  },
+  {
+    "name": "drone-sniper",
+    "triangles": 3192,
+    "bytes": 128720,
+    "clips": [
+      "Hover"
+    ]
+  },
+  {
+    "name": "drone-carrier",
+    "triangles": 5436,
+    "bytes": 206160,
+    "clips": [
+      "Hover"
+    ]
+  },
+  {
+    "name": "drone-elite",
+    "triangles": 5220,
+    "bytes": 187120,
+    "clips": [
+      "Hover"
+    ]
+  }
+]

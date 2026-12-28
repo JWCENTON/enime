@@ -4,6 +4,7 @@ import type { Threat } from '../ascension.ts';
 import { rewardModel, RewardOverlay } from '../reward-display';
 import { BatchRenderer, type RenderInstance } from './batch-renderer';
 import { ShadowSystem } from './shadow-system';
+import { DroneModules } from './drone-modules';
 
 type Label = { sprite: THREE.Sprite; canvas: HTMLCanvasElement; hp: number };
 const scoutNames = ['scout-drone', 'scout-drone-lod1', 'scout-drone-lod2'];
@@ -14,6 +15,7 @@ export class EntityRenderer {
   private readonly game: HTMLElement;
   private readonly batches: BatchRenderer;
   private readonly shadowSystem: ShadowSystem;
+  private readonly modules: DroneModules;
   private readonly rewardOverlay: RewardOverlay;
   private readonly rewards = new Map<number, THREE.Group>();
   private readonly labels = new Map<number, Label>();
@@ -33,6 +35,7 @@ export class EntityRenderer {
     this.game = game;
     this.batches = batches;
     this.shadowSystem = new ShadowSystem(scene);
+    this.modules = new DroneModules(scene);
     this.rewardOverlay = new RewardOverlay(game);
     this.hitboxes = new THREE.InstancedMesh(
       new THREE.SphereGeometry(1, 8, 6),
@@ -77,6 +80,7 @@ export class EntityRenderer {
     diagnostics: boolean,
     overview: boolean,
   ) {
+    this.modules.update(battle, time);
     this.updateDebug(battle, diagnostics);
     this.shadowSystem.update(battle.world, battle.routeDistanceMeters, [
       { ...battle.playerFoot, radius: (battle.physicalHeight / 1.7) * 0.95 },

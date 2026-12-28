@@ -1,0 +1,30 @@
+[
+  {
+    "name": "kai-preview",
+    "triangles": 13944,
+    "bytes": 873908,
+    "clips": [
+      "Idle",
+      "Run",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit"
+    ]
+  },
+  {
+    "name": "nova-preview",
+    "triangles": 14232,
+    "bytes": 882888,
+    "clips": [
+      "Idle",
+      "Run",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit"
+    ]
+  }
+]

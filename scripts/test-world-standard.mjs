@@ -28,3 +28,13 @@ const traversal=new Ascension();traversal.threats=[];traversal.barriers=[];
 while(!traversal.completed){traversal.hp=traversal.maxHp;traversal.step(.25,0,0,()=>false);assert(traversal.time<300)}
 assert.equal(traversal.routeDistanceMeters,traversal.routeLengthMeters);
 console.log('PASS: all measured lengths match source geometry; completion at physical endpoint');
+
+const obstructed=new Ascension();obstructed.threats=[];obstructed.barriers=[];
+obstructed.spawnThreat('scout',-20,0,1.0);const protectedTarget=obstructed.threats.at(-1);protectedTarget.hp=10;
+obstructed.bolts=[{x:0,y:1,z:2.5,power:10,vz:-30}];
+for(let step=0;step<40;step++)obstructed.step(1/60,0,0,()=>true,(_x,_y,z)=>z>-9&&z<-8);
+assert.equal(protectedTarget.hp,10);
+console.log('PASS: an intervening solid obstacle blocks the projectile');
+
+const legacyHuman=new Ascension('nova',1,'HARD',{version:2,pilot:'nova',level:20,lives:2,progression:{...initialProgression(),physicalHeight:3.1},lost:false,seed:1});
+assert.equal(legacyHuman.physicalHeight,1.7);

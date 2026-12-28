@@ -18,3 +18,6 @@
 - Remove growth rewards and preserve fixed human height; use screen-space reward cards and category-specific geometry.
 - Extend projectile targeting and lifetime to the visible battlefield, with swept hit and obstruction checks.
 - Improve route-aware camera tracking, terrain-relative entity positions and drone LOD projection.
+- Separate presentation-only skinned pilot models and original selection portrait concept art.
+- Fixed route-distance vegetation LOD, detailed street furniture and named-feature landmark placement.
+- Hardware WebGL profiling and complete first-sector gameplay recordings.

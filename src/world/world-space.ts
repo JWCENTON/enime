@@ -66,7 +66,7 @@ export class WorldSpace {
 
   private frame(distance: number) {
     if (distance !== this.cachedDistance) {
-      const f = this.route.frame(distance);
+      const f = { ...this.route.frame(distance), angle: this.route.viewAngle(distance) };
       this.cachedFrame = {
         ...f,
         height: this.ground(f.x, f.z),
@@ -130,21 +130,24 @@ export class WorldSpace {
     }
     return true;
   }
-  solid(point: Vec, radius: number): boolean {
+  solidKind(point: Vec, radius: number): 'TERRAIN_HIT' | 'BUILDING_HIT' | undefined {
     const height = this.ground(point.x, point.z);
-    if (point.y - radius < height) return true;
+    if (point.y - radius < height) return 'TERRAIN_HIT';
     if (
       point.y - radius < height + this.roadRise &&
       point.y - radius < this.surfaceHeight(point.x, point.z)
     )
-      return true;
+      return 'TERRAIN_HIT';
     for (let x = this.cell(point.x - radius); x <= this.cell(point.x + radius); x++) {
       for (let z = this.cell(point.z - radius); z <= this.cell(point.z + radius); z++) {
         const entries = this.cells.get(x + ',' + z);
-        if (entries && blocked(point, radius, point.y - height, entries)) return true;
+        if (entries && blocked(point, radius, point.y - height, entries)) return 'BUILDING_HIT';
       }
     }
-    return false;
+    return undefined;
+  }
+  solid(point: Vec, radius: number): boolean {
+    return this.solidKind(point, radius) !== undefined;
   }
 }
 

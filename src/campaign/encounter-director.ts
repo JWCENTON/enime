@@ -26,7 +26,7 @@ export function encounterSchedule(sector: Sector): Event[] {
   ];
   if (duration >= 75) pairs.push(['repair', 'armor']);
   const events: Event[] = pairs.map((offers, i) => ({
-    at: [level === 1 ? 5 : 0, duration * 0.35, duration * 0.68, duration * 0.84][i],
+    at: [level === 1 ? 5 : 0, duration * 0.35, duration * 0.68, duration * 0.76][i],
     kind: 'choice',
     id: sector.routeId + '-' + i,
     offers,

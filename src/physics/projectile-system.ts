@@ -4,6 +4,14 @@ import { impactTime } from '../projectiles.ts';
 import type { Vec } from '../steering.ts';
 import { add, approach, distance, normalize, scale, subtract } from './vector.ts';
 
+export type ProjectileResolution =
+  | 'DRONE_HIT'
+  | 'CAPSULE_HIT'
+  | 'BUILDING_HIT'
+  | 'TERRAIN_HIT'
+  | 'RANGE_EXPIRED'
+  | 'PIERCING_CONTINUE';
+export type ProjectileEvent = (reason: ProjectileResolution, point: Vec) => void;
 export interface Projectile extends Vec {
   power: number;
   homingTarget?: number;
@@ -18,10 +26,12 @@ export interface Projectile extends Vec {
 }
 
 export interface Collider {
+  kind?: 'DRONE_HIT' | 'CAPSULE_HIT';
   id: number;
   position: Vec;
   previous: Vec;
   radius: Vec;
+  yaw?: number;
   alive(): boolean;
   acceptsImpact?(position: Vec): boolean;
   hit(damage: number, position: Vec, projectile: Projectile): void;
@@ -82,7 +92,21 @@ function orderedHits(
   const hits: { target: Collider; time: number }[] = [];
   for (const target of colliders) {
     if (!target.alive() || projectile.hitIds?.includes(target.id)) continue;
-    const time = impactTime(start, end, target.previous, target.position, target.radius);
+    const relative = (p: Vec, center: Vec) => {
+      const delta = subtract(p, center),
+        angle = target.yaw ?? 0;
+      const c = Math.cos(angle),
+        s = Math.sin(angle);
+      return { x: c * delta.x - s * delta.z, y: delta.y, z: s * delta.x + c * delta.z };
+    };
+    const zero = { x: 0, y: 0, z: 0 };
+    const time = impactTime(
+      relative(start, target.previous),
+      relative(end, target.position),
+      zero,
+      zero,
+      target.radius,
+    );
     if (
       time !== undefined &&
       time < blockedAt &&
@@ -101,12 +125,19 @@ function resolveProjectileHits(
   end: Vec,
   colliders: readonly Collider[],
   blockedAt: number,
+  event?: ProjectileEvent,
 ) {
   const hits = orderedHits(projectile, start, end, colliders, blockedAt);
   for (const { target, time } of hits) {
     if (!target.alive()) continue;
-    target.hit(projectile.power, interpolate(start, end, time), projectile);
-    if ((projectile.penetration ?? 0) <= 0) return false;
+    const point = interpolate(start, end, time);
+    target.hit(projectile.power, point, projectile);
+    event?.(target.kind ?? 'DRONE_HIT', point);
+    if ((projectile.penetration ?? 0) <= 0) {
+      Object.assign(projectile, point);
+      return false;
+    }
+    event?.('PIERCING_CONTINUE', point);
     projectile.penetration = (projectile.penetration ?? 0) - 1;
     (projectile.hitIds ??= []).push(target.id);
   }
@@ -120,20 +151,33 @@ export function advanceProjectile(
   colliders: readonly Collider[],
   solid: (point: Vec, radius: number) => boolean,
   exactImpact?: (a: Vec, b: Vec, radius: number) => number,
+  event?: ProjectileEvent,
+  solidKind?: (point: Vec, radius: number) => 'BUILDING_HIT' | 'TERRAIN_HIT' | undefined,
 ): boolean {
   const start = { x: projectile.x, y: projectile.y, z: projectile.z };
   updateHoming(projectile, dt, colliders);
   const displacement = scale(projectileVelocity(projectile), dt);
   const remaining = projectile.remainingRange ?? combatConfig.projectileRange;
-  if (remaining <= 1e-7) return false;
+  if (remaining <= 1e-7) {
+    event?.('RANGE_EXPIRED', start);
+    return false;
+  }
   const length = distance(start, add(start, displacement));
   const end = add(start, scale(displacement, length > remaining ? remaining / length : 1));
   const blockedAt = Math.min(
     firstSolidImpact(start, end, solid),
     exactImpact?.(start, end, combatConfig.projectileRadius) ?? Infinity,
   );
-  if (!resolveProjectileHits(projectile, start, end, colliders, blockedAt)) return false;
+  if (!resolveProjectileHits(projectile, start, end, colliders, blockedAt, event)) return false;
+  if (blockedAt !== Infinity) {
+    const point = interpolate(start, end, blockedAt);
+    Object.assign(projectile, point);
+    event?.(solidKind?.(point, combatConfig.projectileRadius) ?? 'BUILDING_HIT', point);
+    return false;
+  }
   Object.assign(projectile, end);
   projectile.remainingRange = remaining - distance(start, end);
-  return blockedAt === Infinity && projectile.remainingRange > 1e-7;
+  const alive = projectile.remainingRange > 1e-7;
+  if (!alive) event?.('RANGE_EXPIRED', end);
+  return alive;
 }

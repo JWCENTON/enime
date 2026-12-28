@@ -4,7 +4,8 @@ import { groundHeight } from './terrain-height.ts';
 import wawel from '../../assets/world/krakow/wawel-route.json' with { type: 'json' };
 import sector from '../../assets/world/krakow/sector.json' with { type: 'json' };
 import chapters from '../../assets/world/krakow/chapter-sectors.json' with { type: 'json' };
-import { routeLengthMeters } from '../route-metrics.ts';
+import { TRAVEL_SPEED_METERS_PER_SECOND } from '../route-metrics.ts';
+import { levelConfig } from '../config/difficulty.ts';
 
 export const WAWEL_ORIGIN = Object.freeze({ x: -80.32, z: -54.55 });
 
@@ -19,8 +20,8 @@ export function geographicWorld(level: number): WorldSpace {
       0.12,
     );
   }
-  const data = chapters[Math.min(chapters.length - 1, level - 1)];
-  if (!data) return straightWorld(routeLengthMeters(level));
+  const data = chapters[level - 1];
+  if (!data) return straightWorld(levelConfig(level).length * TRAVEL_SPEED_METERS_PER_SECOND);
   const point = (p: number[]) => ({ x: p[0], z: p[1] });
   return new WorldSpace(
     new Route(data.route.map(point)),

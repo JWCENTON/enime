@@ -4,7 +4,7 @@ export type TargetingMode =
   'FORWARD_ONLY' | 'FIXED_SPREAD' | 'AIM_ASSIST' | 'AUTO_TARGET' | 'HOMING' | 'AUTONOMOUS_TURRET';
 export const targetingConfig = Object.freeze({
   defaultMode: 'FORWARD_ONLY' as TargetingMode,
-  verticalTolerance: 4,
+  verticalTolerance: 0.18,
   homingTurnRate: 2.5,
 });
 /** Technology is explicitly earned; no level, damage or armor automatically unlocks targeting. */

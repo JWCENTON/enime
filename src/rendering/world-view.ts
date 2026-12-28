@@ -3,7 +3,7 @@ import type { WorldSpace } from '../world/world-space.ts';
 
 export function applyWorldView(group: THREE.Group, world: WorldSpace, distance: number) {
   const translation = world.toView(distance, { x: 0, y: 0, z: 0 });
-  group.rotation.set(0, world.route.frame(distance).angle, 0);
+  group.rotation.set(0, world.route.viewAngle(distance), 0);
   group.position.set(translation.x, translation.y, translation.z);
   group.updateWorldMatrix(true, false);
 }

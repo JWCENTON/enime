@@ -72,7 +72,7 @@ export class BossController {
   }
   private spawnPendingParts(spawn: SpawnThreat) {
     this.pendingParts = this.pendingParts.filter((id) => {
-      const part = spawn('heavy', -25, this.parts_.indexOf(id) % 2 ? -2 : 2, 2);
+      const part = spawn('heavy', -25, this.parts_.indexOf(id) % 2 ? -2 : 2, 1.2);
       if (!part) return true;
       part.bossPart = id;
       part.hp = part.max = 100 + this.level * 15;

@@ -44,9 +44,12 @@ export class WeaponAssemblySystem {
       this.flash.visible = this.recoil > 0.045;
     }
   }
-  aim(direction: { x: number; y: number; z: number }) {
+  aim(direction: { x: number; y: number; z: number }, rootYaw = Math.PI) {
     if (!this.model) return;
-    const yaw = Math.atan2(-direction.x, -direction.z);
+    const yaw = Math.atan2(
+      Math.sin(Math.atan2(direction.x, direction.z) - rootYaw),
+      Math.cos(Math.atan2(direction.x, direction.z) - rootYaw),
+    );
     const pitch = -Math.atan2(direction.y, Math.hypot(direction.x, direction.z));
     this.model.rotation.set(pitch, yaw, 0, 'YXZ');
     const torso = this.player?.getObjectByName('spine');

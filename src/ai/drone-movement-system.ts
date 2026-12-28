@@ -1,7 +1,7 @@
-import { combatConfig } from '../config/combat.ts';
 import type { Threat } from '../ascension.ts';
 import type { WorldSpace } from '../world/world-space.ts';
 import { DroneGrid } from '../drone-grid.ts';
+import { moveGuardian } from '../campaign/sector-guardian-controller.ts';
 import { updateFlight } from './drone-ai.ts';
 import { AttackSlots } from './attack-slots.ts';
 import { distance, dot, scale, subtract } from '../physics/vector.ts';
@@ -44,6 +44,7 @@ export class DroneMovementSystem {
       if (t.bossPart) {
         t.age += dt;
         t.readable = readable ? t.readable + dt : 0;
+        moveGuardian(t, world, dt);
         continue;
       }
       const wasApproaching = t.state === 'APPROACH' || t.state === 'REPOSITION';
@@ -71,7 +72,7 @@ export class DroneMovementSystem {
     effect: (point: Vec, size: number) => void,
   ) {
     if (t.resolution || t.bossPart) return;
-    t.y = Math.max(t.y, world.ground(t.x, t.z) + t.radius + combatConfig.droneFloorClearance);
+    t.y = Math.max(t.y, world.surfaceHeight(t.x, t.z) + t.radius + 0.06);
     if (!world.solid(t, t.radius)) return;
     if (old) {
       t.x = old.x;

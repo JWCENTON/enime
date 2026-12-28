@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { campaignRegistry } from '../campaign/campaign-registry';
 import { createWawel } from '../wawel';
 import { buildChapterSector, createChapterSector } from '../chapter-world';
 import type { AssetManager } from './asset-manager';
@@ -25,7 +26,7 @@ export class WorldManager {
     if (castle) this.current.attachLandmarks(castle, this.assets.clone('smok'));
   }
   prepare(level: number, renderer: THREE.WebGLRenderer, camera: THREE.Camera) {
-    if (level < 2 || level > 15 || this.pending?.level === level) return;
+    if (level < 2 || level > campaignRegistry.lastLevel || this.pending?.level === level) return;
     this.cancelPreparation();
     const staging = new THREE.Scene();
     for (const light of this.scene.children.filter((c) => c instanceof THREE.Light))
@@ -116,7 +117,7 @@ export class WorldManager {
       this.current =
         level === 1
           ? createWawel(this.scene)
-          : createChapterSector(this.scene, Math.min(15, level), (name) => this.assets.clone(name));
+          : createChapterSector(this.scene, level, (name) => this.assets.clone(name));
     }
     this.level = level;
     if (level === 1) this.attachLandmarks();

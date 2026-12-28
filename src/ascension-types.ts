@@ -9,6 +9,7 @@ export interface Threat extends FlightThreat {
   max: number;
   startGap: number;
   bossPart?: string;
+  guardianStrafe?: number;
   payloadReleased?: boolean;
 }
 export interface Barrier {

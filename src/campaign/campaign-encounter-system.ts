@@ -1,4 +1,5 @@
 import { archetypes, campaignWaveArchetype } from '../config/enemy-archetypes.ts';
+import { SectorGuardianController } from './sector-guardian-controller.ts';
 import { BossController, type SpawnThreat } from './boss-controller.ts';
 export type { SpawnThreat } from './boss-controller.ts';
 import type { Event, Formation, Sector } from './encounter-types.ts';
@@ -33,9 +34,10 @@ export class CampaignEncounterSystem {
   private missile = false;
   private heavy = false;
   private boss = false;
+  private readonly guardian = new SectorGuardianController();
   private readonly bossController = new BossController();
   get bossName() {
-    return this.bossController.name;
+    return this.bossController.name || this.guardian.name;
   }
   get bossParts() {
     return this.bossController.parts;
@@ -50,6 +52,7 @@ export class CampaignEncounterSystem {
     this.nextSpawn = 0;
     this.missile = this.heavy = this.boss = false;
     this.bossController.reset(level);
+    this.guardian.reset(level);
   }
   // Scenario setup consumes historical schedule entries before timed measurement begins.
   primeScenario(time: number) {
@@ -59,6 +62,7 @@ export class CampaignEncounterSystem {
     if (this.director) {
       for (const event of this.director.advance(time)) this.event(event, spawn, random);
       this.bossController.advance(dt, spawn, random);
+      this.guardian.advance(time, this.sector!.duration, dt, spawn);
       return;
     }
     this.advanceFallback(time, dt, difficulty, spawn);
@@ -115,10 +119,13 @@ export class CampaignEncounterSystem {
     }
   }
   destroyPart(id: string, spawn: SpawnThreat) {
+    if (id === 'guardian') return this.guardian.destroy();
     if (!this.director?.destroyPart(id)) return false;
     return this.bossController.resolvePart(id, spawn);
   }
   canFinish(routeEnd: boolean) {
-    return this.director ? this.director.canFinish(routeEnd) : routeEnd;
+    return this.director
+      ? this.director.canFinish(routeEnd) && (!!this.sector?.boss || this.guardian.complete)
+      : routeEnd;
   }
 }

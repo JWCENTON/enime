@@ -14,6 +14,7 @@ import { CombatStats } from './systems/combat-stats.ts';
 import { CombatResolutionSystem } from './systems/combat-resolution-system.ts';
 import { DroneMovementSystem } from './ai/drone-movement-system.ts';
 import { sectorObjectives } from './campaign/sector-objectives.ts';
+import { terrainSlopeDirection } from './physics/terrain-slope-sampler.ts';
 import { prepareAimTargets } from './physics/aim-targets.ts';
 import { chapterCombatScale, krakowDifficulty } from './config/krakow-difficulty.ts';
 import { CampaignEncounterSystem } from './campaign/campaign-encounter-system.ts';
@@ -28,7 +29,8 @@ export { scoutHealth } from './ai/threat-factory.ts';
 
 import { add, distance } from './physics/vector.ts';
 
-import { krakow, type Sector } from './krakow.ts';
+import type { Sector } from './krakow.ts';
+import { campaignRegistry } from './campaign/campaign-registry.ts';
 import { initialProgression, heightLimit, type Reward } from './progression.ts';
 import { stageHeight } from './campaign.ts';
 
@@ -143,7 +145,7 @@ export class Ascension {
     saved?: Save | LegacySave,
     worldFactory: WorldFactory = (level) =>
       straightWorld(
-        level <= 15
+        campaignRegistry.isAuthored(level)
           ? routeLengthMeters(level)
           : levelConfig(level).length * TRAVEL_SPEED_METERS_PER_SECOND,
       ),
@@ -205,7 +207,7 @@ export class Ascension {
     return this.world.route.length;
   }
   get sector(): Sector | undefined {
-    return krakow[this.level - 1];
+    return campaignRegistry.sector(this.level);
   }
   get config() {
     const cfg = levelConfig(this.level);
@@ -362,6 +364,13 @@ export class Ascension {
   persistent(): Save {
     return this.checkpoints.persistent(this.save(), this.completed, this.seed);
   }
+  restart() {
+    if (this.completed || this.ended) return false;
+    this.lives = Math.max(0, this.lives - 1);
+    this.ended = true;
+    this.hp = 0;
+    return this.retry();
+  }
   retry() {
     if (!this.ended || !this.lives) return false;
     const e = this.checkpoints.restore();
@@ -501,13 +510,16 @@ export class Ascension {
       (point, size) => this.effect(point, size),
     );
   }
+  get projectileResolutions() {
+    return { ...this.projectileCombat.resolutions };
+  }
   private aimAndFire(dt: number) {
     const targets = prepareAimTargets(this.progression, this.x, this.barriers, this.threats);
     this.bolts.push(
       ...this.weapons.fire(
         dt,
         this.playerFoot,
-        this.forward,
+        terrainSlopeDirection(this.world, this.routeDistanceMeters, this.x),
         this.progression,
         this.level,
         targets,

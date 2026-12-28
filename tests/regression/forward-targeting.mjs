@@ -50,14 +50,17 @@ function shoot(threats, barriers = [], obstacle) {
 }
 const outside = drone(1, 2, 1),
   inside = drone(2, 0, 1),
-  elevated = drone(3, 0, 3.5);
+  elevated = drone(3, 0, 1.25);
 assert.equal(shoot([outside]).length, 1);
 assert.equal(outside.hp, 100);
 assert.equal(shoot([inside]).length, 0);
 assert.equal(inside.hp, 90);
 assert.equal(shoot([elevated]).length, 0);
 assert.equal(elevated.hp, 90);
-const blocked = drone(4, 0, 3.5);
+const tooHigh = drone(5, 0, 3.5);
+assert.equal(shoot([tooHigh]).length, 1);
+assert.equal(tooHigh.hp, 100);
+const blocked = drone(4, 0, 1.25);
 shoot([blocked], [], (_x, _y, z) => z < -4 && z > -5);
 assert.equal(blocked.hp, 100);
 const barriers = [-2.4, 2.4].map((x, i) => ({ id: i + 10, x, y: 1, z: -10, hp: 20, max: 20 }));

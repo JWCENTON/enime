@@ -1,0 +1,94 @@
+import type { Archetype } from '../config/enemy-archetypes.ts';
+import type { SpawnThreat } from './boss-controller.ts';
+import type { Threat } from '../ascension-types.ts';
+import type { WorldSpace } from '../world/world-space.ts';
+import { terrainSlopeDirection } from '../physics/terrain-slope-sampler.ts';
+import { add, distance, normalize, rightOf, scale, subtract } from '../physics/vector.ts';
+
+const profiles: Readonly<
+  Record<
+    number,
+    { name: string; archetype: Archetype; hp: number; strafe: number; interval: number }
+  >
+> = {
+  1: { name: 'SENTINEL', archetype: 'heavy', hp: 130, strafe: 0.6, interval: 9 },
+  2: { name: 'RAVEN', archetype: 'flanker', hp: 160, strafe: 1.4, interval: 8 },
+  3: { name: 'LANCER', archetype: 'sniper', hp: 190, strafe: 0.8, interval: 7 },
+  4: { name: 'BASTION', archetype: 'shield', hp: 220, strafe: 0.5, interval: 7 },
+  6: { name: 'WRAITH', archetype: 'hunter', hp: 250, strafe: 1.8, interval: 7 },
+  7: { name: 'FORGE', archetype: 'carrier', hp: 280, strafe: 0.7, interval: 6 },
+  8: { name: 'VORTEX', archetype: 'elite', hp: 320, strafe: 2, interval: 6 },
+  9: { name: 'PHANTOM', archetype: 'flanker', hp: 350, strafe: 2.2, interval: 6 },
+  11: { name: 'AEGIS', archetype: 'shield', hp: 400, strafe: 1, interval: 5 },
+  12: { name: 'BALLISTA', archetype: 'sniper', hp: 440, strafe: 1.5, interval: 5 },
+  13: { name: 'HIVE', archetype: 'carrier', hp: 480, strafe: 1.2, interval: 5 },
+  14: { name: 'WARDEN', archetype: 'elite', hp: 520, strafe: 2.5, interval: 4 },
+};
+
+/** A surviving guardian remains a physical target until its health is exhausted. */
+export class SectorGuardianController {
+  private profile?: (typeof profiles)[number];
+  private threat?: Threat;
+  private defeated = false;
+  private cooldown = 0;
+  reset(level: number) {
+    this.profile = profiles[level];
+    this.threat = undefined;
+    this.defeated = false;
+    this.cooldown = 0;
+  }
+  get name() {
+    return this.threat ? (this.profile?.name ?? '') : '';
+  }
+  get complete() {
+    return this.defeated;
+  }
+  advance(time: number, duration: number, dt: number, spawn: SpawnThreat) {
+    if (!this.profile || this.defeated || time < duration) return;
+    if (!this.threat) {
+      const threat = spawn('heavy', -24, 0, 1.2, this.profile.archetype);
+      if (!threat) return;
+      threat.bossPart = 'guardian';
+      threat.guardianStrafe = this.profile.strafe;
+      threat.hp = threat.max = this.profile.hp;
+      this.threat = threat;
+      this.cooldown = this.profile.interval;
+    }
+    if (this.threat.readable < 1.5 || (this.cooldown -= dt) > 0) return;
+    this.cooldown = this.profile.interval;
+    spawn('missile', -28, 0, 1.2);
+  }
+  destroy() {
+    if (!this.threat || this.defeated) return false;
+    this.defeated = true;
+    return true;
+  }
+}
+
+export function moveGuardian(threat: Threat, world: WorldSpace, dt: number) {
+  const distanceMeters = world.route.length;
+  const player = world.at(distanceMeters, 0, 1.05);
+  const forward = terrainSlopeDirection(world, distanceMeters, 0);
+  const side = rightOf(forward);
+  const target = add(
+    add(player, scale(forward, 10)),
+    scale(
+      side,
+      (threat.bossPart?.endsWith('L') ? -2 : threat.bossPart?.endsWith('R') ? 2 : 0) +
+        Math.sin(threat.age * 0.7) * (threat.guardianStrafe ?? 0.3),
+    ),
+  );
+  const delta = subtract(target, threat);
+  const speed = Math.min(3.2, distance(target, threat) * 1.5);
+  let velocity = scale(normalize(delta), speed);
+  const next = add(threat, scale(velocity, dt));
+  if (
+    world.solid(next, threat.radius) ||
+    world.sweepFootprints(threat, next, threat.radius) !== Infinity
+  ) {
+    velocity = { x: 0, y: 2.5, z: 0 };
+  }
+  const position = add(threat, scale(velocity, dt));
+  if (!world.solid(position, threat.radius)) Object.assign(threat, position);
+  Object.assign(threat, { vx: velocity.x, vy: velocity.y, vz: velocity.z });
+}

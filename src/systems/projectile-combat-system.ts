@@ -1,10 +1,15 @@
-import { targetingConfig } from '../config/targeting.ts';
+import { projectileHull } from '../config/projectile-hulls.ts';
 import { combatConfig } from '../config/combat.ts';
 import type { Threat, Barrier } from '../ascension.ts';
 import type { WorldSpace } from '../world/world-space.ts';
 import type { Vec } from '../steering.ts';
 import { distance } from '../physics/vector.ts';
-import { advanceProjectile, type Collider, type Projectile } from '../physics/projectile-system.ts';
+import {
+  advanceProjectile,
+  type Collider,
+  type Projectile,
+  type ProjectileResolution,
+} from '../physics/projectile-system.ts';
 export interface ProjectileFrame {
   player: Vec;
   world: WorldSpace;
@@ -18,20 +23,25 @@ export interface ProjectileFrame {
 }
 /** Construct current collision targets and resolve bounded splash damage. */
 export class ProjectileCombatSystem {
+  readonly resolutions: Record<ProjectileResolution, number> = {
+    DRONE_HIT: 0,
+    CAPSULE_HIT: 0,
+    BUILDING_HIT: 0,
+    TERRAIN_HIT: 0,
+    RANGE_EXPIRED: 0,
+    PIERCING_CONTINUE: 0,
+  };
   advance(bolts: Projectile[], dt: number, frame: ProjectileFrame) {
     if (!bolts.length) return bolts;
     const colliders: Collider[] = [];
     for (const t of frame.threats) {
-      const tolerance = Math.min(0.18, distance(frame.player, t) * 0.003);
       colliders.push({
         id: t.id,
+        kind: 'DRONE_HIT',
         position: t,
         previous: frame.previous.get(t.id) ?? t,
-        radius: {
-          x: t.radius + 0.13 + tolerance,
-          y: t.radius + targetingConfig.verticalTolerance,
-          z: t.radius + 0.2,
-        },
+        radius: projectileHull(t.kind, t.archetype),
+        yaw: Math.atan2(t.vx || 0, t.vz || 0),
         alive: () => t.hp > 0 && !t.resolution,
         acceptsImpact: (point) => frame.world.lineClear(point, t),
         hit: (power, point, projectile) => this.hit(t, power, point, frame, projectile),
@@ -40,6 +50,7 @@ export class ProjectileCombatSystem {
     for (const t of frame.barriers)
       colliders.push({
         id: t.id,
+        kind: 'CAPSULE_HIT',
         position: t,
         previous: t,
         radius: { x: combatConfig.capsuleRadius, y: 1.13, z: combatConfig.capsuleRadius },
@@ -52,7 +63,18 @@ export class ProjectileCombatSystem {
     const solid = (p: Vec, r: number) =>
       frame.world.solid(p, r) || !!frame.obstacle?.(p.x, p.y, p.z, r);
     return bolts.filter((b) =>
-      advanceProjectile(b, dt, colliders, solid, (a, b, r) => frame.world.sweepFootprints(a, b, r)),
+      advanceProjectile(
+        b,
+        dt,
+        colliders,
+        solid,
+        (a, b, r) => frame.world.sweepFootprints(a, b, r),
+        (reason, point) => {
+          this.resolutions[reason]++;
+          if (reason === 'TERRAIN_HIT' || reason === 'BUILDING_HIT') frame.effect(point);
+        },
+        (point, r) => frame.world.solidKind(point, r),
+      ),
     );
   }
   private hit(
@@ -85,7 +107,7 @@ export class ProjectileCombatSystem {
         .sort((a, b) => distance(a, t) - distance(b, t));
       for (const other of candidates.slice(0, projectile.explosive ? 3 : 1)) {
         other.hp -= power * (projectile.explosive ? 0.5 : 0.4);
-        frame.effect(other, projectile.explosive ? 0.8 : 0.35);
+        frame.effect(other);
       }
     }
     if (t.kind !== 'scout' || t.hp > 0 || projectile.explosive || projectile.electric) return;
@@ -102,7 +124,7 @@ export class ProjectileCombatSystem {
       .sort((a, b) => distance(a, t) - distance(b, t))[0];
     if (nearby) {
       nearby.hp -= frame.level === 1 ? nearby.hp : power * 0.5;
-      frame.effect(nearby, 0.55);
+      frame.effect(nearby);
     }
   }
 }

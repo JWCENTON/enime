@@ -64,6 +64,8 @@ function advanceApproach(threat: FlightThreat, dt: number, context: FlightContex
       gap < flightConfig.repositionRange
         ? scale(rightOf(forward), threat.vx < 0 ? -2 : 2)
         : scale(direction, profile.approachSpeed);
+    // Descend into the pilot's engagement plane before the attack warning.
+    if (gap < 18) desired.y = Math.max(-2, Math.min(2, (player.y - threat.y) * 0.8));
     move(
       threat,
       dt,

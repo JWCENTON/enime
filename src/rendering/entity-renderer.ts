@@ -2,6 +2,7 @@ import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { BossRenderer } from './boss-renderer';
+import { projectileHull } from '../config/projectile-hulls';
 import type { Threat } from '../ascension.ts';
 import { rewardModel, RewardOverlay } from '../reward-display';
 import { BatchRenderer, type RenderInstance } from './batch-renderer';
@@ -142,8 +143,12 @@ export class EntityRenderer {
   private updateDebug(battle: GameplayView, enabled: boolean) {
     const targets = enabled
       ? [
-          ...battle.threats.map((t) => ({ ...t, r: t.radius })),
-          ...battle.barriers.map((t) => ({ ...t, r: 0.92 })),
+          ...battle.threats.map((t) => ({
+            ...t,
+            hull: projectileHull(t.kind, t.archetype),
+            angle: Math.atan2(t.vx, t.vz),
+          })),
+          ...battle.barriers.map((t) => ({ ...t, hull: { x: 0.92, y: 1.13, z: 0.92 }, angle: 0 })),
         ]
       : [];
     this.hitboxes.count = Math.min(targets.length, this.hitboxes.instanceMatrix.count);
@@ -151,8 +156,12 @@ export class EntityRenderer {
       const t = targets[i],
         p = battle.world.toView(battle.routeDistanceMeters, t);
       this.dummy.position.set(p.x, p.y, p.z);
-      this.dummy.rotation.set(0, 0, 0);
-      this.dummy.scale.setScalar(t.r);
+      this.dummy.rotation.set(
+        0,
+        t.angle + battle.world.route.viewAngle(battle.routeDistanceMeters),
+        0,
+      );
+      this.dummy.scale.set(t.hull.x, t.hull.y, t.hull.z);
       this.dummy.updateMatrix();
       this.hitboxes.setMatrixAt(i, this.dummy.matrix);
     }
@@ -204,7 +213,12 @@ export class EntityRenderer {
     const scoutCounts = [0, 0, 0];
     const variants = new Map<string, RenderInstance[]>();
     const specialized = (t: Threat, scale: number) => {
-      if (!t.archetype || t.archetype === 'scout' || t.archetype === 'heavy' || t.bossPart)
+      if (
+        !t.archetype ||
+        t.archetype === 'scout' ||
+        t.archetype === 'heavy' ||
+        (t.bossPart && t.bossPart !== 'guardian')
+      )
         return false;
       const name = 'drone-' + t.archetype;
       const items = variants.get(name) ?? [];
@@ -252,7 +266,10 @@ export class EntityRenderer {
       draw(
         kind === 'heavy' ? 'heavy-drone' : 'missile',
         battle.threats
-          .filter((t) => t.kind === kind && !t.bossPart && !detailed.has(t.id))
+          .filter(
+            (t) =>
+              t.kind === kind && (!t.bossPart || t.bossPart === 'guardian') && !detailed.has(t.id),
+          )
           .map((t) => this.instance(t, time, kind === 'missile' ? 1.5 : 1.55)),
       );
     for (const name of specializedNames) draw('drone-' + name, variants.get('drone-' + name) ?? []);

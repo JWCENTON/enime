@@ -9,10 +9,15 @@ export function* buildChapterSector(
   level: number,
   model: (name: string) => THREE.Object3D | undefined,
 ) {
-  const data = chapterData[Math.max(0, Math.min(14, level - 1))];
+  const data = chapterData[level - 1] ?? {
+    name: 'Arena treningowa NEXUS',
+    buildings: [],
+    route: [],
+    origin: [0, 0],
+  };
   const group = new THREE.Group();
   scene.add(group);
-  const world = geographicWorld(Math.min(15, level)),
+  const world = geographicWorld(level),
     route = world.route;
   const morning = level <= 5,
     damaged = level >= 6 && level <= 10;

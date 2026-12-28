@@ -64,7 +64,7 @@ export class BatchRenderer {
     this.hoverFrames.set(name, frames);
   }
   draw(name: string, items: readonly RenderInstance[], world: WorldSpace, distance: number) {
-    const angle = world.route.frame(distance).angle;
+    const angle = world.route.viewAngle(distance);
     const animation = this.hoverFrames.get(name);
     for (const mesh of this.meshes.get(name) ?? []) {
       mesh.count = Math.min(items.length, mesh.instanceMatrix.count);

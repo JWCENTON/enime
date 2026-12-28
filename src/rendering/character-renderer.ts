@@ -6,7 +6,7 @@ import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { ArmorAssembly } from '../armor-assembly';
 import { WeaponAssemblySystem } from '../weapon-assembly';
 import { pilotModel } from '../pilot-model';
-import { runningFireClip } from './running-fire-clip';
+import { CharacterLocomotionController } from './character-locomotion-controller';
 
 export class CharacterRenderer {
   private readonly scene: THREE.Scene;
@@ -14,9 +14,10 @@ export class CharacterRenderer {
   private readonly armor = new ArmorAssembly();
   private readonly weapon = new WeaponAssemblySystem();
   private mixer?: THREE.AnimationMixer;
-  private action?: THREE.AnimationAction;
   private modelName = '';
   private priorShots = 0;
+  private readonly locomotion = new CharacterLocomotionController();
+  private activeClip = '';
   player?: THREE.Object3D;
   constructor(scene: THREE.Scene, assets: Map<string, GLTF>) {
     this.scene = scene;
@@ -34,13 +35,11 @@ export class CharacterRenderer {
     this.player = clone(asset.scene);
     this.scene.add(this.player);
     this.mixer = new THREE.AnimationMixer(this.player);
-    const animation =
-      clip === 'RunningFire'
-        ? runningFireClip(asset.animations)
-        : (asset.animations.find((a) => a.name === clip) ?? asset.animations[0]);
-    if (animation) {
-      this.action = this.mixer.clipAction(animation);
-      this.action.play();
+    this.activeClip = clip;
+    if (clip === 'RunningFire') this.locomotion.attach(this.mixer, asset.animations);
+    else {
+      const animation = asset.animations.find((a) => a.name === clip) ?? asset.animations[0];
+      if (animation) this.mixer.clipAction(animation).play();
     }
     this.modelName = name;
     this.weapon.attach(this.player);
@@ -67,9 +66,15 @@ export class CharacterRenderer {
     if (!this.player) return;
     const foot = battle.world.toView(battle.routeDistanceMeters, battle.playerFoot);
     this.player.position.set(foot.x, foot.y, foot.z);
-    this.player.rotation.y = Math.PI;
+    const heading = battle.world.vectorToView(
+      battle.routeDistanceMeters,
+      battle.world.forward(battle.routeDistanceMeters),
+    );
+    this.player.rotation.y = Math.atan2(heading.x, heading.z);
     this.player.scale.setScalar(battle.physicalHeight / 1.7);
+    this.locomotion.beforeAnimation();
     this.mixer?.update(paused ? 0 : dt);
+    this.locomotion.update(battle, this.player, paused ? 0 : dt);
     this.armor.update(
       Math.max(previewArmor, battle.progression.armorLevel, battle.stage === 2 ? 2 : 0),
       1,
@@ -82,7 +87,8 @@ export class CharacterRenderer {
       dt,
       battle.shotsFired > this.priorShots,
     );
-    this.weapon.aim(battle.world.vectorToView(battle.routeDistanceMeters, battle.aim.direction));
+    const direction = battle.world.vectorToView(battle.routeDistanceMeters, battle.aim.direction);
+    this.weapon.aim(direction, this.player.rotation.y);
     this.priorShots = battle.shotsFired;
     this.player.updateMatrixWorld(true);
   }
@@ -99,6 +105,6 @@ export class CharacterRenderer {
     return this.armor.ready;
   }
   get clip() {
-    return this.action?.getClip().name;
+    return this.activeClip;
   }
 }

@@ -19,7 +19,7 @@ export class BossRenderer {
     private readonly assets: Map<string, GLTF>,
   ) {}
   update(battle: GameplayView, time: number) {
-    const parts = battle.threats.filter((t) => t.bossPart);
+    const parts = battle.threats.filter((t) => t.bossPart && t.bossPart !== 'guardian');
     if (!parts.length) {
       this.model?.removeFromParent();
       this.model = undefined;

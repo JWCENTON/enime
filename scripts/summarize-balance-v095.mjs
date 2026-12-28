@@ -8,6 +8,20 @@ const records = readdirSync(base)
   );
 const mean = (rows, key) =>
   rows.length ? rows.reduce((s, r) => s + (r[key] ?? 0), 0) / rows.length : null;
+function counts(values) {
+  const result = {};
+  for (const value of values) result[value] = (result[value] ?? 0) + 1;
+  return result;
+}
+function sourceTotals(rows) {
+  const result = {};
+  for (const row of rows)
+    for (const [kind, values] of Object.entries(row.damageSources ?? {})) {
+      const item = (result[kind] ??= { kills: 0, impacts: 0, healthDamage: 0, shieldDamage: 0 });
+      for (const field of Object.keys(item)) item[field] += values[field] ?? 0;
+    }
+  return result;
+}
 const summary = [];
 for (const strategy of [...new Set(records.map((r) => r.strategy))]) {
   const attempts = records.filter((r) => r.strategy === strategy);
@@ -42,6 +56,11 @@ for (const strategy of [...new Set(records.map((r) => r.strategy))]) {
         'firstUpgrade',
       ),
       rewards: [...new Set(rows.flatMap((r) => r.upgrades))],
+      rewardCounts: counts(rows.flatMap((r) => r.upgrades)),
+      abilityCounts: counts(rows.flatMap((r) => r.equipment?.unlockedAbilities ?? [])),
+      damageSources: sourceTotals(rows),
+      deaths: rows.filter((r) => !r.completed && r.remainingHealth <= 0).length,
+      timedOut: rows.filter((r) => !r.completed && r.remainingHealth > 0).length,
     });
   }
 }

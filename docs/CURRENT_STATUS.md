@@ -1,4 +1,6 @@
-# Current status — V0.9.4.1
+# Current status — V0.9.5 active development
+
+The V0.9.4.1 material below is historical; current release evidence and scope are tracked in ACTIVE_TASK.md.
 
 The active game uses world-space simulation and a rigid camera-space view transform. Ordinary bullets retain their launch velocity and physical range. Drones keep their own positions and velocities; the player tangent is used for fair forward acquisition. The world, rendering and fixed simulation clock are independently owned. The campaign still covers Krakow's fifteen existing sectors. Save schema version 2 and legacy migration remain supported.
 

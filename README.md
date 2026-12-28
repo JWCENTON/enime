@@ -1,6 +1,6 @@
 # ENIME — Mech Ascension
 
-Current version: V0.9.4.1 (npm 0.9.4+1). Original science-fiction arcade shooter, set in Krakow in 2087.
+Current development version: V0.9.5 (npm 0.9.5). Original science-fiction arcade shooter, set in Krakow in 2087.
 
 ## Local development
 
@@ -9,7 +9,7 @@ Current version: V0.9.4.1 (npm 0.9.4+1). Original science-fiction arcade shooter
 - Run npm run quality for compilation, lint, formatting, dependency cycles, tests and production build. Use npm run test:coverage, npm run test:e2e and npm run benchmark for separate verification.
 - Stop the server with Ctrl+C in its terminal.
 
-Choose KAI or NOVA. Drag horizontally or use A/D / arrow keys to move; firing is automatic. Destroy the selected capsule shield and collect the equipment. Eliminations do not grant automatic progression, and the human pilot is 1.7 m tall. Campaign checkpoints preserve equipment, identity and three lives.
+Choose KAI or NOVA. Drag horizontally or use A/D / arrow keys to move; firing is automatic and ordinary weapons fire directly forward. Destroy the selected capsule shield and collect the equipment. Eliminations do not grant automatic progression, and the human pilot is 1.7 m tall. Campaign checkpoints preserve equipment, identity and three lives.
 
 Development-only controls include F3 diagnostics, F4 evolution preview, F6 heavy drone, F7 missile, F8 sector preview, F9 invulnerability and F10 geographic overview. The captureRate query parameter and shot scenario hook are development verification tools.
 
@@ -17,4 +17,4 @@ Development-only controls include F3 diagnostics, F4 evolution preview, F6 heavy
 
 The V0.7 baseline is preserved in artifacts/baseline-v0.7. Original models are generated with Blender 5.3.1. The geographic pipeline and data provenance are documented under docs/ and tools/geography/. The Wawel route measures 604.212 m along the imported OSM path.
 
-See docs/ARCHITECTURE.md, docs/CURRENT_STATUS.md and docs/PERFORMANCE.md for architecture, verification and remaining limitations. See ROADMAP.md for outstanding production work.
+See docs/ARCHITECTURE.md, docs/CURRENT_STATUS.md and docs/PERFORMANCE.md for architecture, verification and remaining limitations. See ROADMAP.md and docs/ACTIVE_TASK.md for outstanding production work; measured balance is in docs/BALANCE_REPORT.md.

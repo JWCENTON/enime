@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.5 — development milestone
+- Forward-only standard firing, explicit targeting modes and bounded aerial collision tolerance.
+- Nine configurable drone archetypes, seven new original animated GLB hulls, physical sniper/carrier payloads, bounded heavy escort waves, and independent boss component presentation.
+- Configurable shield durability, transparent capsule HUD and cracks, weapon synergies, optional medals and explicit recovery choices.
+- Incremental sector preparation and budgeted resource destruction; measured performance, repeated balance simulations and browser regressions. Remaining acceptance gaps are tracked in docs/ACTIVE_TASK.md.
+
 ## 0.9.4
 - Independent world coordinates for ordinary projectiles, drones, capsules and static geography; swept target and obstacle collision, and aim independent of locomotion.
 - Deterministic encounter director distributed across the measured route and terrain-conforming contact shadows.

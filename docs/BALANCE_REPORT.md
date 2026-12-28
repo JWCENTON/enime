@@ -78,3 +78,20 @@ The full repeated final configuration matrix is still required to establish stat
 | Advanced | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
 
 All 20 successful runs retained all three lives. Raw evidence: `artifacts/v0.9.5/balance/continuous-1798473741578/`. Advanced/aggressive can now genuinely finish the chapter, but the beginner and balanced objectives remain unmet. The six baseline policies were held stable, including a sinusoidal balanced movement baseline that prefers weapon choices. The separate adaptive diagnostic exercises health-aware choices. The data indicates that sustained direct offensive lane targeting is too dominant relative to less precise or defense-oriented policies; Further balance experiments should preserve deliberate forward-only aiming and use the same strategy policies. No campaign expansion or forced losses were introduced.
+
+## Final isolated matrix — completed
+
+All 9000 final attempts completed in `artifacts/v0.9.5/balance/isolated-1798473718121/` (100 deterministic seeds per strategy per sector). Combined with the two earlier matrices, 27000 isolated attempts were executed. Each isolated attempt starts with a basic pistol, so late-sector results deliberately stress fresh equipment and differ from retained-progression runs.
+
+| Strategy | S1 | S2 | S3 | S4 | S5–15 |
+|---|---:|---:|---:|---:|---:|
+| Idle | 0% | 0% | 0% | 0% | 0% |
+| Beginner | 27% | 3% | 0% | 0% | 0% |
+| Aggressive | 100% | 100% | 0% | 4% | 0% |
+| Defensive | 100% | 99% | 74% | 63% | 0% |
+| Balanced | 100% | 100% | 0% | 0% | 0% |
+| Advanced | 100% | 100% | 0% | 9% | 0% |
+
+S1 mean remaining health: idle 0, beginner 8.55, aggressive 100, advanced 100, defensive 137.50 (armor raises maximum), balanced 91.34. S1 mean first upgrade 10.03 s among non-idle strategies; attack damage begins on average at 26.95 s for idle and 96.67 s for advanced. Maximum no-active-entity interval for advanced 5.57 s in S1; actual visible-screen engagement gaps require separate browser analysis. Per-strategy, per-sector damage source totals, enemy kills/impacts, health/shield damage, reward selection frequencies, ability frequencies, first damage/upgrade times, remaining vitality and lives are included in [final isolated balance](evidence/v0.9.5/final-isolated-balance.json) and [final continuous balance](evidence/v0.9.5/final-continuous-balance.json). Raw JSONL remains in local artifacts.
+
+Continuous campaigns provide the relevant evidence for normal late-sector progression: advanced and aggressive each completed 10/10 with three lives, balanced and defensive did not clear sector 5, idle did not clear sector 1. Beginner targets and strategy parity are not achieved. Keep the current forward-only mechanic; further balance work remains open.

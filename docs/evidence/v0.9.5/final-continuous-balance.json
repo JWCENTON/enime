@@ -21,7 +21,24 @@
         "double",
         "damage",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "rate": 10,
+        "double": 10,
+        "damage": 10,
+        "repair": 10
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 3535,
+          "impacts": 29,
+          "healthDamage": 85.25999999999993,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -42,7 +59,35 @@
         "rate",
         "damage",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "rate": 20,
+        "damage": 10,
+        "repair": 10
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 1278,
+          "impacts": 57,
+          "healthDamage": 135.65999999999977,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 711,
+          "impacts": 40,
+          "healthDamage": 95.19999999999985,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 0,
+          "impacts": 10,
+          "healthDamage": 85,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -63,7 +108,41 @@
         "damage",
         "rate",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "damage": 20,
+        "rate": 10,
+        "repair": 10
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 857,
+          "impacts": 79,
+          "healthDamage": 210.13999999999973,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 245,
+          "impacts": 15,
+          "healthDamage": 63.84,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 220,
+          "impacts": 19,
+          "healthDamage": 50.539999999999935,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -84,7 +163,55 @@
         "pierce",
         "rate",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "pierce": 10,
+        "rate": 10,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 774,
+          "impacts": 4,
+          "healthDamage": 12.879999999999995,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 109,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 119,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 100,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -105,7 +232,61 @@
         "rate",
         "damage",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "rate": 10,
+        "damage": 10,
+        "repair": 10
+      },
+      "abilityCounts": {
+        "pierce": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 1613,
+          "impacts": 93,
+          "healthDamage": 429.66000000000025,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 66,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 181,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 185,
+          "impacts": 2,
+          "healthDamage": 11.087999999999994,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 99,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -126,7 +307,62 @@
         "explosive",
         "repair",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "explosive": 10,
+        "repair": 20,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 1489,
+          "impacts": 61,
+          "healthDamage": 307.4400000000003,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 116,
+          "impacts": 4,
+          "healthDamage": 32.25600000000002,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 120,
+          "impacts": 10,
+          "healthDamage": 60.48000000000002,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 18,
+          "impacts": 2,
+          "healthDamage": 23.400000000000006,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 95,
+          "impacts": 13,
+          "healthDamage": 65.52000000000007,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -146,7 +382,61 @@
       "rewards": [
         "repair",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 30,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 3378,
+          "impacts": 39,
+          "healthDamage": 212.9399999999998,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 300,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 80,
+          "impacts": 6,
+          "healthDamage": 117,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 260,
+          "impacts": 9,
+          "healthDamage": 58.96800000000006,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 279,
+          "impacts": 1,
+          "healthDamage": 5.459999999999994,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 70,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -167,7 +457,69 @@
         "triple",
         "repair",
         "electricity"
-      ]
+      ],
+      "rewardCounts": {
+        "triple": 10,
+        "repair": 20,
+        "electricity": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 2653,
+          "impacts": 19,
+          "healthDamage": 111.71999999999991,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 230,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 70,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 190,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 190,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 180,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 42,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 21,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -188,7 +540,69 @@
         "armor",
         "repair",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "armor": 10,
+        "repair": 20,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 2566,
+          "impacts": 11,
+          "healthDamage": 65.835,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 220,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 60,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 190,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 200,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 176,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 50,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -208,7 +622,74 @@
       "rewards": [
         "repair",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 20,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 485,
+          "impacts": 43,
+          "healthDamage": 274.51200000000006,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 40,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 28,
+          "impacts": 2,
+          "healthDamage": 20.428799999999995,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 11,
+          "impacts": 10,
+          "healthDamage": 319.2000000000001,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -228,7 +709,74 @@
       "rewards": [
         "repair",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 30,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 1644,
+          "impacts": 39,
+          "healthDamage": 264.53700000000003,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 92,
+          "impacts": 8,
+          "healthDamage": 86.82240000000002,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 90,
+          "impacts": 3,
+          "healthDamage": 24.418800000000005,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 99,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 28,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 80,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "carrier": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 39,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -248,7 +796,74 @@
       "rewards": [
         "armor",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "armor": 20,
+        "repair": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 928,
+          "impacts": 85,
+          "healthDamage": 578.3400000000001,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 61,
+          "impacts": 9,
+          "healthDamage": 73.4832,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 50,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 50,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 33,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 32,
+          "impacts": 2,
+          "healthDamage": 13.608000000000004,
+          "shieldDamage": 0
+        },
+        "carrier": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -268,7 +883,80 @@
       "rewards": [
         "repair",
         "armor"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 30,
+        "armor": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 2067,
+          "impacts": 20,
+          "healthDamage": 127.68000000000029,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 40,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 110,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 110,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 120,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 74,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "carrier": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "elite": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -288,7 +976,80 @@
       "rewards": [
         "repair",
         "armor"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 30,
+        "armor": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 2131,
+          "impacts": 95,
+          "healthDamage": 624.1200000000003,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 130,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 40,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 130,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 91,
+          "impacts": 3,
+          "healthDamage": 20.79000000000002,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 89,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "carrier": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 41,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "elite": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "advanced",
@@ -308,7 +1069,86 @@
       "rewards": [
         "repair",
         "armor"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 30,
+        "armor": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 2806,
+          "impacts": 85,
+          "healthDamage": 559.6290000000008,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 50,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 160,
+          "impacts": 10,
+          "healthDamage": 98.78399999999999,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 157,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 160,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 90,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "carrier": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "elite": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 55,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -330,7 +1170,24 @@
         "double",
         "damage",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "rate": 10,
+        "double": 10,
+        "damage": 10,
+        "repair": 10
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 3511,
+          "impacts": 28,
+          "healthDamage": 82.31999999999994,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -351,7 +1208,35 @@
         "rate",
         "damage",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "rate": 20,
+        "damage": 10,
+        "repair": 10
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 1291,
+          "impacts": 45,
+          "healthDamage": 107.0999999999998,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 720,
+          "impacts": 42,
+          "healthDamage": 99.95999999999981,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 0,
+          "impacts": 7,
+          "healthDamage": 59.5,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -372,7 +1257,41 @@
         "damage",
         "rate",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "damage": 20,
+        "rate": 10,
+        "repair": 10
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 861,
+          "impacts": 78,
+          "healthDamage": 207.47999999999973,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 249,
+          "impacts": 11,
+          "healthDamage": 46.816,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 222,
+          "impacts": 15,
+          "healthDamage": 39.89999999999995,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -393,7 +1312,55 @@
         "pierce",
         "rate",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "pierce": 10,
+        "rate": 10,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 777,
+          "impacts": 4,
+          "healthDamage": 12.879999999999995,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 109,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 120,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 100,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -414,7 +1381,61 @@
         "rate",
         "damage",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "rate": 10,
+        "damage": 10,
+        "repair": 10
+      },
+      "abilityCounts": {
+        "pierce": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 1608,
+          "impacts": 100,
+          "healthDamage": 462.00000000000034,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 73,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 181,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 185,
+          "impacts": 2,
+          "healthDamage": 11.087999999999994,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 99,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -435,7 +1456,62 @@
         "explosive",
         "repair",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "explosive": 10,
+        "repair": 20,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 1489,
+          "impacts": 58,
+          "healthDamage": 292.3200000000003,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 120,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 120,
+          "impacts": 10,
+          "healthDamage": 60.48000000000002,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 18,
+          "impacts": 2,
+          "healthDamage": 23.400000000000006,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 95,
+          "impacts": 12,
+          "healthDamage": 60.480000000000075,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 35,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -455,7 +1531,61 @@
       "rewards": [
         "repair",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 30,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 3391,
+          "impacts": 38,
+          "healthDamage": 207.47999999999973,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 300,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 271,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 280,
+          "impacts": 1,
+          "healthDamage": 5.459999999999994,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 70,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 81,
+          "impacts": 4,
+          "healthDamage": 78,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -476,7 +1606,69 @@
         "triple",
         "repair",
         "electricity"
-      ]
+      ],
+      "rewardCounts": {
+        "triple": 10,
+        "repair": 20,
+        "electricity": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 2656,
+          "impacts": 32,
+          "healthDamage": 188.15999999999985,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 230,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 70,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 190,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 191,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 180,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 43,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 18,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -497,7 +1689,69 @@
         "armor",
         "repair",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "armor": 10,
+        "repair": 20,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 2554,
+          "impacts": 20,
+          "healthDamage": 119.69999999999999,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 220,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 61,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 190,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 200,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 174,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 50,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -517,7 +1771,74 @@
       "rewards": [
         "repair",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 20,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 487,
+          "impacts": 43,
+          "healthDamage": 274.512,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 40,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 29,
+          "impacts": 1,
+          "healthDamage": 10.214399999999998,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 11,
+          "impacts": 10,
+          "healthDamage": 319.2000000000001,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -537,7 +1858,74 @@
       "rewards": [
         "repair",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 30,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 1642,
+          "impacts": 42,
+          "healthDamage": 284.8860000000001,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 92,
+          "impacts": 8,
+          "healthDamage": 86.82240000000002,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 38,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 90,
+          "impacts": 2,
+          "healthDamage": 16.279200000000003,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 93,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 79,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "carrier": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -557,7 +1945,74 @@
       "rewards": [
         "armor",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "armor": 20,
+        "repair": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 936,
+          "impacts": 86,
+          "healthDamage": 585.1440000000001,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 61,
+          "impacts": 9,
+          "healthDamage": 73.48320000000001,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 50,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 42,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 24,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 28,
+          "impacts": 1,
+          "healthDamage": 6.804000000000002,
+          "shieldDamage": 0
+        },
+        "carrier": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -577,7 +2032,80 @@
       "rewards": [
         "repair",
         "armor"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 30,
+        "armor": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 2060,
+          "impacts": 20,
+          "healthDamage": 127.68000000000029,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 40,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 110,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 110,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 120,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 70,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "carrier": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "elite": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -597,7 +2125,80 @@
       "rewards": [
         "repair",
         "armor"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 30,
+        "armor": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 2157,
+          "impacts": 91,
+          "healthDamage": 597.6600000000003,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 130,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 40,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 130,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 96,
+          "impacts": 3,
+          "healthDamage": 20.79000000000002,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 89,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "carrier": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 35,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "elite": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "aggressive",
@@ -617,7 +2218,86 @@
       "rewards": [
         "repair",
         "armor"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 30,
+        "armor": 10
+      },
+      "abilityCounts": {
+        "pierce": 10,
+        "explosive": 10,
+        "electricity": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 2851,
+          "impacts": 72,
+          "healthDamage": 474.51600000000064,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 50,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 160,
+          "impacts": 10,
+          "healthDamage": 98.78399999999999,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 165,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "shield": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "sniper": {
+          "kills": 160,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 90,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "carrier": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "elite": {
+          "kills": 20,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 51,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 30,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "balanced",
@@ -639,7 +2319,24 @@
         "double",
         "damage",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "rate": 10,
+        "double": 10,
+        "damage": 10,
+        "repair": 10
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 3289,
+          "impacts": 138,
+          "healthDamage": 405.7199999999997,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "balanced",
@@ -660,7 +2357,35 @@
         "rate",
         "damage",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "rate": 20,
+        "damage": 10,
+        "repair": 10
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 1238,
+          "impacts": 104,
+          "healthDamage": 247.5199999999997,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 602,
+          "impacts": 93,
+          "healthDamage": 221.33999999999995,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 0,
+          "impacts": 10,
+          "healthDamage": 85,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "balanced",
@@ -681,7 +2406,41 @@
         "damage",
         "rate",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "damage": 23,
+        "rate": 13,
+        "repair": 9
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 857,
+          "impacts": 201,
+          "healthDamage": 529.0119999999998,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 281,
+          "impacts": 26,
+          "healthDamage": 110.656,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 215,
+          "impacts": 42,
+          "healthDamage": 111.71999999999987,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 0,
+          "impacts": 13,
+          "healthDamage": 123.5,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 4,
+      "timedOut": 0
     },
     {
       "strategy": "balanced",
@@ -702,7 +2461,55 @@
         "pierce",
         "rate",
         "damage"
-      ]
+      ],
+      "rewardCounts": {
+        "pierce": 10,
+        "rate": 10,
+        "damage": 10
+      },
+      "abilityCounts": {
+        "pierce": 10
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 646,
+          "impacts": 69,
+          "healthDamage": 220.02800000000016,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 88,
+          "impacts": 5,
+          "healthDamage": 16.099999999999994,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 107,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 90,
+          "impacts": 5,
+          "healthDamage": 19.320000000000004,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 2,
+      "timedOut": 0
     },
     {
       "strategy": "balanced",
@@ -721,7 +2528,53 @@
       "firstUpgrade": 4.999999999999989,
       "rewards": [
         "rate"
-      ]
+      ],
+      "rewardCounts": {
+        "rate": 24
+      },
+      "abilityCounts": {
+        "pierce": 24
+      },
+      "damageSources": {
+        "scout": {
+          "kills": 836,
+          "impacts": 75,
+          "healthDamage": 315.62000000000154,
+          "shieldDamage": 0
+        },
+        "heavy": {
+          "kills": 46,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 82,
+          "impacts": 3,
+          "healthDamage": 0.5520000000003442,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 59,
+          "impacts": 15,
+          "healthDamage": 69.18400000000048,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 22,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        },
+        "missile": {
+          "kills": 10,
+          "impacts": 0,
+          "healthDamage": 0,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 24,
+      "timedOut": 0
     },
     {
       "strategy": "beginner",
@@ -743,7 +2596,24 @@
         "double",
         "damage",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "rate": 22,
+        "double": 22,
+        "damage": 22,
+        "repair": 4
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 5199,
+          "impacts": 764,
+          "healthDamage": 2193.959999999999,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 18,
+      "timedOut": 0
     },
     {
       "strategy": "beginner",
@@ -762,7 +2632,27 @@
       "firstUpgrade": 4.999999999999992,
       "rewards": [
         "rate"
-      ]
+      ],
+      "rewardCounts": {
+        "rate": 18
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 438,
+          "impacts": 90,
+          "healthDamage": 209.8200000000003,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 96,
+          "impacts": 99,
+          "healthDamage": 228.30000000000035,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 12,
+      "timedOut": 0
     },
     {
       "strategy": "defensive",
@@ -783,7 +2673,23 @@
         "armor",
         "shield",
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "armor": 20,
+        "shield": 10,
+        "repair": 10
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 2888,
+          "impacts": 182,
+          "healthDamage": 349.86000000000035,
+          "shieldDamage": 155.82000000000008
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "defensive",
@@ -803,7 +2709,28 @@
       "rewards": [
         "repair",
         "shield"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 30,
+        "shield": 10
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 328,
+          "impacts": 399,
+          "healthDamage": 564.4619999999989,
+          "shieldDamage": 322.44000000000005
+        },
+        "flanker": {
+          "kills": 194,
+          "impacts": 277,
+          "healthDamage": 483.76799999999906,
+          "shieldDamage": 121.73999999999997
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "defensive",
@@ -823,7 +2750,40 @@
       "rewards": [
         "repair",
         "shield"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 30,
+        "shield": 10
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 172,
+          "impacts": 367,
+          "healthDamage": 801.9288000000017,
+          "shieldDamage": 85.188
+        },
+        "kamikaze": {
+          "kills": 29,
+          "impacts": 115,
+          "healthDamage": 285.46919999999983,
+          "shieldDamage": 172.252
+        },
+        "flanker": {
+          "kills": 58,
+          "impacts": 73,
+          "healthDamage": 136.45800000000025,
+          "shieldDamage": 42.56
+        },
+        "missile": {
+          "kills": 0,
+          "impacts": 10,
+          "healthDamage": 119.69999999999999,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 0,
+      "timedOut": 0
     },
     {
       "strategy": "defensive",
@@ -843,7 +2803,46 @@
       "rewards": [
         "repair",
         "shield"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 24,
+        "shield": 9
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 34,
+          "impacts": 337,
+          "healthDamage": 876.9815999999995,
+          "shieldDamage": 110.71599999999998
+        },
+        "flanker": {
+          "kills": 0,
+          "impacts": 55,
+          "healthDamage": 118.81799999999998,
+          "shieldDamage": 45.07999999999999
+        },
+        "kamikaze": {
+          "kills": 9,
+          "impacts": 34,
+          "healthDamage": 120.55680000000004,
+          "shieldDamage": 41.21600000000001
+        },
+        "hunter": {
+          "kills": 0,
+          "impacts": 45,
+          "healthDamage": 116.89080000000047,
+          "shieldDamage": 34.77600000000001
+        },
+        "heavy": {
+          "kills": 0,
+          "impacts": 12,
+          "healthDamage": 111.60120000000043,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 3,
+      "timedOut": 0
     },
     {
       "strategy": "defensive",
@@ -862,7 +2861,39 @@
       "firstUpgrade": 4.999999999999989,
       "rewards": [
         "repair"
-      ]
+      ],
+      "rewardCounts": {
+        "repair": 27
+      },
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 27,
+          "impacts": 298,
+          "healthDamage": 1103.4395999999997,
+          "shieldDamage": 114.63600000000001
+        },
+        "heavy": {
+          "kills": 0,
+          "impacts": 21,
+          "healthDamage": 299.63399999999984,
+          "shieldDamage": 0
+        },
+        "kamikaze": {
+          "kills": 0,
+          "impacts": 25,
+          "healthDamage": 153.11400000000003,
+          "shieldDamage": 0
+        },
+        "hunter": {
+          "kills": 0,
+          "impacts": 16,
+          "healthDamage": 76.68,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 27,
+      "timedOut": 0
     },
     {
       "strategy": "idle",
@@ -879,7 +2910,19 @@
       "maxInactivity": 0,
       "firstDamage": 26.94333333333384,
       "firstUpgrade": null,
-      "rewards": []
+      "rewards": [],
+      "rewardCounts": {},
+      "abilityCounts": {},
+      "damageSources": {
+        "scout": {
+          "kills": 4923,
+          "impacts": 1050,
+          "healthDamage": 2999.9999999999995,
+          "shieldDamage": 0
+        }
+      },
+      "deaths": 30,
+      "timedOut": 0
     }
   ]
 }

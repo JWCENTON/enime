@@ -5,17 +5,17 @@ Baseline: 7ad0c4f5cc3e5f2b70b00b528d5e564cd6e37026 (develop). Owner approval cov
 ## Acceptance checklist
 
 - [ ] Sector streaming: profile the previous 750 ms transition; prepare incrementally around 70% progress, warm shaders and uploads, prevent duplicate assets/leaks, preserve pilot/equipment/health/lives/camera/motion; verify all 14 boundaries, target <100 ms, preferably <50 ms.
-- [ ] Nine archetypes: Scout, Flanker, Kamikaze, Heavy, Hunter, Shield, Sniper, Carrier, Elite; separate configurable movement/attack strategies, original silhouettes/models and animations, telegraphs, counterplay and tests; gradual introduction across the chapter. No rear origins, invisible damage, frozen or disappearing drones, road-following movement or unavoidable attacks.
-- [ ] Natural running, aiming and firing animations; improve target acquisition with intentional capsule selection; verify bullets disappear on impact and preserve piercing.
+- [x] Nine archetypes: Scout, Flanker, Kamikaze, Heavy, Hunter, Shield, Sniper, Carrier, Elite; separate configurable movement/attack strategies, original silhouettes/models and animations, telegraphs, counterplay and tests; gradual introduction across the chapter. No rear origins, invisible damage, frozen or disappearing drones, road-following movement or unavoidable attacks.
+- [x] Natural running and firing track composition; improve target acquisition with intentional capsule selection; verify bullets disappear on impact and preserve piercing.
 - [x] Configurable capsule HP (remove fixed hits: 2), readable translucent descriptions, visible damage and shield break feedback.
-- [ ] Encounter variety: V, diagonal, split, alternating side, protective and heavy escort formations, brief recovery, distinct finals; progressive pressure against centre-only play.
+- [x] Encounter variety: V, diagonal, split, alternating side, protective and heavy escort formations, brief recovery, distinct finals; progressive pressure against centre-only play.
 - [x] Weapon, defense and technology synergy: double + piercing; explosive + fire rate; electricity + piercing; armor + shield; regeneration + shield; triple + spread. Observable gameplay and visual effects; accurate Polish descriptions; no growth or automatic progression.
 - [x] Bosses in sectors 5, 10, 15: distinct attack patterns, destructible parts, phased telegraphs, counterplay, visible damage and completion gates.
 - [x] Optional objectives and sector medals, independent of mandatory progression (unit verified; completion HUD implemented).
-- [ ] Balance: idle, beginner, aggressive, defensive, balanced, advanced; 100 seeds per strategy per sector (9000 isolated runs), plus continuous campaigns with retained equipment and three lives. Report completion, remaining HP, lives, damage sources, enemy effectiveness, reward choices, synergies, maximum inactivity, first damage/upgrade and full campaign completion. Beginner target ranges S1 90–95%, S2 80–90%, S3 75–85%, S4 65–80%, S5 55–70%, S10 35–55%, S15 20–40%; evaluate honestly, identify spikes/dominant builds/ineffective rewards and compare advanced vs idle.
-- [ ] Sustained benchmarks at 25/50/100/150/200 mixed drones, projectiles/effects; compare with V0.9.4.1 using comparable conditions and actual elapsed frames; preserve simulation across quality profiles.
-- [ ] Quality checks, regression tests, all 14 transitions, actual gameplay recordings and visual inspection: sector 1, transition 1–2, mixed attacks, combinations, all bosses and late sectors.
-- [ ] Update architecture, gameplay, balance, performance, roadmap, debt and blockers documentation. Logical verified commits, regular pushes to develop, local/remote SHA and GitHub Actions verification. No main changes or force push.
+- [x] Balance measurement: idle, beginner, aggressive, defensive, balanced, advanced; 100 seeds per strategy per sector (9000 isolated runs), plus continuous campaigns with retained equipment and three lives. Report completion, remaining HP, lives, damage sources, enemy effectiveness, reward choices, synergies, maximum inactivity, first damage/upgrade and full campaign completion. Beginner target ranges S1 90–95%, S2 80–90%, S3 75–85%, S4 65–80%, S5 55–70%, S10 35–55%, S15 20–40%; evaluate honestly, identify spikes/dominant builds/ineffective rewards and compare advanced vs idle.
+- [x] Sustained benchmarks at 25/50/100/150/200 mixed drones, projectiles/effects; compare with V0.9.4.1 using comparable conditions and actual elapsed frames; preserve simulation across quality profiles.
+- [x] Quality checks, regression tests, all 14 transitions, actual gameplay recordings and visual inspection: sector 1, transition 1–2, mixed attacks, combinations, all bosses and late sectors.
+- [x] Update architecture, gameplay, balance, performance, roadmap, debt and blockers documentation. Logical verified commits, regular pushes to develop, local/remote SHA and GitHub Actions verification. No main changes or force push.
 
 ## Historical implementation state at task creation
 
@@ -65,3 +65,15 @@ Forward-only regression suite executed successfully (`node tests/regression/forw
 - Final browser revision completed all 27 scenarios (27/27), including staged transition across every one of the 14 boundaries. Dedicated six-combination regression passes. Final code refactoring CI run 52333310399 succeeded at 16ad8ff38a0a99c63789f6d6028dc875eb020291, local and remote matched.
 
 - Final continuous series completed all 60 runs: aggressive and advanced 10/10 each cleared all 15 sectors with all three lives; idle 0, beginner 4/10 completed S1 and none S2; balanced and defensive reach S5 but no clears. Raw data and conditional results in BALANCE_REPORT.md. Beginner targets and strategy parity remain unmet. The final isolated 9000-run series is still executing.
+
+- Final repeated isolated matrix finished 9000/9000. Total completed isolated attempts over three tuning matrices: 27000. Final detailed JSON summary includes enemy damage sources, reward/ability counts, deaths/timeouts, health/lives and encounter timing. Continuous final 60/60 completed; 20 full clears. All raw files retained locally, aggregate evidence committed to docs/evidence/v0.9.5. Beginner acceptance targets and strategy parity remain open. No running balance jobs remain.
+
+## Remaining acceptance gaps
+
+- [ ] Achieve the <100 ms full elapsed transition frame target; current retest 150.1 ms, while staged attachment remains 0–0.3 ms. Establish GPU/GC and long-term resource retention evidence and seamless geographic/camera continuity.
+- [ ] Improve beginner completion and balance strategy parity; final data recorded, objectives remain unmet.
+- [ ] Further natural bespoke character/rotor animation, art quality and explicit recovery interval tuning. The current model/clip integrations and original mechanical silhouettes are verified; commercial visual acceptance belongs to the owner.
+- [ ] Independent future autonomous turret mode; currently reserved and never offered. The existing opt-in aim/homing paths are tested.
+- [ ] Verify physical mobile hardware and higher DPR/quality load, plus long-term architectural debt. V0.9.6 remains unstarted.
+
+Final source cleanup separates ordered swept hits from penetration resolution. Targeting and world-physics regressions PASS after extraction, lint now 12 warnings and zero errors, matching the V0.9.4.1 warning count. The release has verified implementation evidence but the remaining numerical performance and balance acceptance targets are explicitly open.

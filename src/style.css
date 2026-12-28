@@ -257,7 +257,7 @@ button {
   padding: 7px 7px 6px;
   border: 1px solid #63c9ff;
   border-top: 3px solid #63c9ff;
-  background: #092334ee;
+  background: #092334b3;
   color: white;
   border-radius: 7px;
   text-align: center;
@@ -316,4 +316,10 @@ button {
 }
 .reward-card {
   width: min(44vw, 154px);
+}
+
+.reward-card small {
+  padding-bottom: 5px;
+  background: linear-gradient(90deg, #70d9ff var(--shield-health, 100%), #294353 0) bottom / 100%
+    3px no-repeat;
 }

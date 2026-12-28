@@ -249,6 +249,7 @@ export class EntityRenderer {
           id: t.id,
           reward: t.reward,
           hp: t.hp,
+          max: t.max,
           unlocked: t.unlocked,
           x: this.game.clientWidth * (t.lane < 0 ? 0.25 : 0.75),
           y: this.game.clientHeight * 0.36,

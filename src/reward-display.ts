@@ -70,6 +70,7 @@ export class RewardOverlay {
       id: number;
       reward: Reward;
       hp: number;
+      max: number;
       unlocked: boolean;
       x: number;
       y: number;
@@ -109,6 +110,7 @@ export class RewardOverlay {
         entry.hp.textContent = value;
         entry.previous = value;
       }
+      node.style.setProperty('--shield-health', `${Math.max(0, item.hp / item.max) * 100}%`);
       node.style.left = Math.max(80, Math.min(this.root.clientWidth - 80, item.x)) + 'px';
       node.style.top = item.y + 'px';
       node.hidden = false;

@@ -26,8 +26,6 @@ export interface FlightContext {
   speedScale: number;
   trackAfter: number;
   mayTrack: boolean;
-  engagementHeight?: number;
-  terrainSlope?: number;
 }
 
 /** World-space flight. The player tangent is only used to determine forward fairness. */
@@ -66,14 +64,6 @@ function advanceApproach(threat: FlightThreat, dt: number, context: FlightContex
       gap < flightConfig.repositionRange
         ? scale(rightOf(forward), threat.vx < 0 ? -2 : 2)
         : scale(direction, profile.approachSpeed);
-    // Descend into the pilot's engagement plane before the attack warning.
-    if (gap < 24) {
-      const slopeVelocity = (context.terrainSlope ?? 0) * dot(desired, forward);
-      desired.y = Math.max(
-        -3,
-        Math.min(3, slopeVelocity + ((context.engagementHeight ?? player.y) - threat.y) * 1.3),
-      );
-    }
     move(
       threat,
       dt,
@@ -93,8 +83,7 @@ function advanceAttack(threat: FlightThreat, dt: number, context: FlightContext,
   if (
     threat.state === 'TRACK' &&
     gap < flightConfig.telegraphRange &&
-    threat.readable >= combatConfig.contactWarningSeconds &&
-    Math.abs(threat.y - (context.engagementHeight ?? player.y)) < 0.45
+    threat.readable >= combatConfig.contactWarningSeconds
   ) {
     threat.state = 'ATTACK_TELEGRAPH';
     threat.telegraph = threat.age;
@@ -129,13 +118,6 @@ function advanceAttack(threat: FlightThreat, dt: number, context: FlightContext,
     normalize(subtract(predicted, threat)),
     Math.min(flightConfig.maxSpeed, speed),
   );
-  if (!committed) {
-    const slopeVelocity = (context.terrainSlope ?? 0) * dot(desired, context.forward);
-    desired.y = Math.max(
-      -3,
-      Math.min(3, slopeVelocity + ((context.engagementHeight ?? player.y) - threat.y) * 1.6),
-    );
-  }
   move(
     threat,
     dt,

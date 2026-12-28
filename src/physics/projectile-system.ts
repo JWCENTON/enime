@@ -32,6 +32,7 @@ export interface Collider {
   previous: Vec;
   radius: Vec;
   yaw?: number;
+  planar?: boolean;
   alive(): boolean;
   acceptsImpact?(position: Vec): boolean;
   hit(damage: number, position: Vec, projectile: Projectile): void;
@@ -90,7 +91,8 @@ function outsideHull(start: Vec, end: Vec, target: Collider) {
   return (
     outside(start.x - target.previous.x, end.x - target.position.x, r) ||
     outside(start.z - target.previous.z, end.z - target.position.z, r) ||
-    outside(start.y - target.previous.y, end.y - target.position.y, target.radius.y)
+    (!target.planar &&
+      outside(start.y - target.previous.y, end.y - target.position.y, target.radius.y))
   );
 }
 
@@ -114,7 +116,11 @@ function orderedHits(
         angle = target.yaw ?? 0;
       const c = Math.cos(angle),
         s = Math.sin(angle);
-      return { x: c * delta.x - s * delta.z, y: delta.y, z: s * delta.x + c * delta.z };
+      return {
+        x: c * delta.x - s * delta.z,
+        y: target.planar ? 0 : delta.y,
+        z: s * delta.x + c * delta.z,
+      };
     };
     const zero = { x: 0, y: 0, z: 0 };
     const time = impactTime(
@@ -148,8 +154,11 @@ function resolveProjectileHits(
   for (const { target, time } of hits) {
     if (!target.alive()) continue;
     const point = interpolate(start, end, time);
-    target.hit(projectile.power, point, projectile);
-    event?.(target.kind ?? 'DRONE_HIT', point);
+    const visualPoint = target.planar
+      ? { ...point, y: interpolate(target.previous, target.position, time).y }
+      : point;
+    target.hit(projectile.power, visualPoint, projectile);
+    event?.(target.kind ?? 'DRONE_HIT', visualPoint);
     if ((projectile.penetration ?? 0) <= 0) {
       Object.assign(projectile, point);
       return false;

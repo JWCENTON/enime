@@ -38,12 +38,13 @@ export class ProjectileCombatSystem {
       colliders.push({
         id: t.id,
         kind: 'DRONE_HIT',
+        planar: true,
         position: t,
         previous: frame.previous.get(t.id) ?? t,
         radius: projectileHull(t.kind, t.archetype),
         yaw: Math.atan2(t.vx || 0, t.vz || 0),
         alive: () => t.hp > 0 && !t.resolution,
-        acceptsImpact: (point) => frame.world.lineClear(point, t),
+        acceptsImpact: (point) => frame.world.sweepFootprints(point, t, 0.02, true) === Infinity,
         hit: (power, point, projectile) => this.hit(t, power, point, frame, projectile),
       });
     }
@@ -51,6 +52,7 @@ export class ProjectileCombatSystem {
       colliders.push({
         id: t.id,
         kind: 'CAPSULE_HIT',
+        planar: true,
         position: t,
         previous: t,
         radius: { x: combatConfig.capsuleRadius, y: 1.13, z: combatConfig.capsuleRadius },
@@ -61,19 +63,19 @@ export class ProjectileCombatSystem {
         },
       });
     const solid = (p: Vec, r: number) =>
-      frame.world.solid(p, r) || !!frame.obstacle?.(p.x, p.y, p.z, r);
+      frame.world.solidKind(p, r) === 'BUILDING_HIT' || !!frame.obstacle?.(p.x, p.y, p.z, r);
     return bolts.filter((b) =>
       advanceProjectile(
         b,
         dt,
         colliders,
         solid,
-        (a, b, r) => frame.world.sweepFootprints(a, b, r),
+        (a, b, r) => frame.world.sweepFootprints(a, b, r, true),
         (reason, point) => {
           this.resolutions[reason]++;
           if (reason === 'TERRAIN_HIT' || reason === 'BUILDING_HIT') frame.effect(point);
         },
-        (point, r) => frame.world.solidKind(point, r),
+        () => 'BUILDING_HIT',
       ),
     );
   }

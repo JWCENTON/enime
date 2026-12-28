@@ -46,8 +46,9 @@ export function sweptFootprint(
   radius: number,
   footprint: Footprint,
   ground: (x: number, z: number) => number,
+  planar = false,
 ): number {
-  if (blocked(a, radius, a.y - ground(a.x, a.z), [footprint])) return 0;
+  if (blocked(a, radius, planar ? 0 : a.y - ground(a.x, a.z), [footprint])) return 0;
   let first = Infinity;
   for (let i = 0; i < footprint.points.length; i++) {
     const p = footprint.points[i],
@@ -58,7 +59,7 @@ export function sweptFootprint(
         z = a.z + (b.z - a.z) * t,
         y = a.y + (b.y - a.y) * t,
         h = ground(x, z);
-      if (y - radius <= h + footprint.height && y + radius >= h) first = t;
+      if (planar || (y - radius <= h + footprint.height && y + radius >= h)) first = t;
     }
   }
   return first;

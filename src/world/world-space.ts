@@ -106,7 +106,7 @@ export class WorldSpace {
     if (this.roadSurface.contains(x, z)) return terrain + this.roadRise;
     return terrain;
   }
-  sweepFootprints(a: Vec, b: Vec, radius: number): number {
+  sweepFootprints(a: Vec, b: Vec, radius: number, planar = false): number {
     let first = Infinity;
     const visited = new Set<Footprint>();
     for (
@@ -122,7 +122,7 @@ export class WorldSpace {
         for (const footprint of this.cells.get(x + ',' + z) ?? []) {
           if (visited.has(footprint)) continue;
           visited.add(footprint);
-          first = Math.min(first, sweptFootprint(a, b, radius, footprint, this.ground));
+          first = Math.min(first, sweptFootprint(a, b, radius, footprint, this.ground, planar));
         }
       }
     }

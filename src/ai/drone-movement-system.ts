@@ -2,7 +2,6 @@ import type { Threat } from '../ascension.ts';
 import type { WorldSpace } from '../world/world-space.ts';
 import { DroneGrid } from '../drone-grid.ts';
 import { moveGuardian } from '../campaign/sector-guardian-controller.ts';
-import { terrainSlopeDirection } from '../physics/terrain-slope-sampler.ts';
 import { updateFlight } from './drone-ai.ts';
 import { AttackSlots } from './attack-slots.ts';
 import { distance, dot, scale, subtract } from '../physics/vector.ts';
@@ -33,11 +32,6 @@ export class DroneMovementSystem {
     const { player, previousPlayer, forward, world, visible } = frame;
     const velocity = scale(subtract(player, previousPlayer), 1 / dt);
     const previous = new Map<number, Vec>();
-    const slopeDirection =
-      frame.routeDistance === undefined
-        ? forward
-        : terrainSlopeDirection(world, frame.routeDistance, frame.lane ?? 0);
-    const slope = slopeDirection.y / Math.max(0.01, Math.hypot(slopeDirection.x, slopeDirection.z));
     const slots = new AttackSlots(frame.activeLimit, threats);
     for (const t of threats) {
       if (t.hp <= 0 || t.resolution) continue;
@@ -64,8 +58,6 @@ export class DroneMovementSystem {
         speedScale: frame.speedScale,
         trackAfter: frame.trackAfter,
         mayTrack: slots.available(t),
-        engagementHeight: player.y + slope * ahead,
-        terrainSlope: slope,
       });
       if (wasApproaching && t.state === 'TRACK') slots.reserve(t);
     }

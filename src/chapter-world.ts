@@ -35,9 +35,6 @@ export function createChapterSector(scene:THREE.Scene,level:number,model:(name:s
  const landmarkNames=['wawel-castle','smok','wawel-castle','townhouse','townhouse','townhouse','mariacki','sukiennice','florian-gate','barbican','townhouse','tram','tram','townhouse','tram'];
  const landmark=model(landmarkNames[level-1]??'townhouse');if(landmark){const f=route.world(Math.min(route.length*.18,25),-9.5,0);landmark.position.set(f.x,0,f.z);landmark.scale.setScalar(level===8?2.5:2);group.add(landmark)}
  if(level>=6){const wreck=new THREE.InstancedMesh(cube,new THREE.MeshStandardMaterial({color:level>=11?0x293f58:0x77412e,metalness:.5}),12);for(let i=0;i<12;i++){const p=route.world(Math.min(route.length,10+i*8),i%2?7:-7,0);dummy.position.set(p.x,.4,p.z);dummy.rotation.set(.15,i*.6,.1);dummy.scale.set(1.3,.8,2.4);dummy.updateMatrix();wreck.setMatrixAt(i,dummy.matrix)}group.add(wreck)}for(let i=0;i<5;i++){const p=route.world(Math.min(route.length-1,12+i*25),i%2?8:-8,0);const tram=model(level>=11?'tram':'townhouse');if(tram){tram.position.set(p.x,0,p.z);tram.scale.setScalar(.9);group.add(tram)}}
- function distance(t:number){return Math.min(route.length,Math.max(0,t/config.duration*route.length))}
+ function distance(t:number){return Math.min(route.length,Math.max(0,t))}
  return {kind:data.name,route,local(t:number,x:number,z:number){const f=route.frame(distance(t)),p=route.world(distance(t)-(z-2.5),x,0),dx=p.x-f.x,dz=p.z-f.z,c=Math.cos(f.angle),s=Math.sin(f.angle);return {x:c*dx+s*dz,z:-s*dx+c*dz+2.5}},blocked(t:number,x:number,y:number,z:number,r:number){return blocked(route.world(distance(t)-(z-2.5),x,0),r,y,obstacles)},update(t:number){const f=route.frame(distance(t));group.rotation.y=f.angle;const c=Math.cos(f.angle),s=Math.sin(f.angle);group.position.set(-c*f.x-s*f.z,0,s*f.x-c*f.z+2.5)},dispose(){scene.remove(group);group.traverse(o=>{if(o instanceof THREE.Mesh&&!o.userData.sharedAsset){o.geometry.dispose();if(!Array.isArray(o.material))o.material.dispose()}})}};
 }
-
-
-

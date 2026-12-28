@@ -1,13 +1,14 @@
+import {routeDurationSeconds} from './route-metrics.ts';
 // ENIME | Kraków 2087. Local campaign director. Time in simulation seconds.
 // Authored landmark sequence, not surveyed geometry. Bind routeId to validated OSM paths.
 // Use instead of generic spawn timers. Reset director on restart, never on pause.
-type Upgrade = 'rate'|'damage'|'armor'|'health'|'shield'|'double'|'triple'|'pierce'|'explosive'|'growth'|'tactical'
+type Upgrade = 'rate'|'damage'|'armor'|'health'|'shield'|'double'|'triple'|'pierce'|'explosive'|'tactical'
 type Formation = 'fan'|'left'|'right'|'split'|'chevron'
 type Boss = 'watcher'|'relay'|'gatekeeper'
 type ChapterRow = readonly [string,string,string,Formation,Upgrade,Upgrade]
 const rows: readonly ChapterRow[] = [
  ['Bulwar Czerwieński','Poranek nad Wisłą','Sygnał z Wawelu. Sprawdź lewy i prawy tor.','fan','rate','armor'],
- ['Smocza Jama','Cień pod skałą','Czerwone oko oznacza przygotowanie do szarży.','left','double','growth'],
+ ['Smocza Jama','Cień pod skałą','Czerwone oko oznacza przygotowanie do szarży.','left','double','armor'],
  ['Podzamcze','Brama zamku','Osłona pęka po kilku trafieniach. Wybierz jedną kapsułę.','right','damage','shield'],
  ['Planty przy Wawelu','Zielony korytarz','Dwie grupy nad koronami drzew. Obserwuj boki.','split','pierce','armor'],
  ['Grodzka','Oko NEXUS','Zniszcz oba sensory Strażnika, potem rdzeń.','chevron','rate','shield'],
@@ -26,7 +27,7 @@ export const krakow = rows.map(([location,title,radio,formation,left,right],i)=>
  const level=i+1
  const boss:Boss|null=level===5?'watcher':level===10?'relay':level===15?'gatekeeper':null
  return {level,routeId:'krk-'+String(level).padStart(2,'0'),location,title,radio,formation,left,right,boss,
-   duration:60+Math.min(i*2,28),trackAfter:.68-i*.01,warning:1.2-i*.025,
+   duration:routeDurationSeconds(level),trackAfter:.68-i*.01,warning:1.2-i*.025,
    speed:1+i*.035,activeLimit:2+Math.floor(i/2),maxHeight:2}
 })
 export type Sector=typeof krakow[number]
@@ -41,8 +42,8 @@ export function director(level:number){
  const s=krakow[level-1]
  if(!s) throw new RangeError('Kraków 1–15')
  const events:Event[]=[]
- const pairs: [Upgrade,Upgrade][]=[[s.left,s.right],level===1?['growth','double']:['rate','armor'],['damage','shield']]
- pairs.forEach((offers,i)=>events.push({at:[5,21,38][i],kind:'choice',id:s.routeId+'-'+i,offers}))
+ const pairs: [Upgrade,Upgrade][]=[[s.left,s.right],level===1?['armor','double']:['rate','armor'],['damage','shield']]
+ pairs.forEach((offers,i)=>events.push({at:[5,s.duration*.35,s.duration*.68][i],kind:'choice',id:s.routeId+'-'+i,offers}))
  // Release visible reserve drones, never spawn at attack distance.
  for(let n=0,at=0;at<s.duration-7;n++,at+=Math.max(3,6-.2*(level-1))){
   events.push({at,kind:'wave',formation:n%2===0?s.formation:formations[(level+n)%5],

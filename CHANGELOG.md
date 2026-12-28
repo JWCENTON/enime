@@ -11,3 +11,10 @@
 ## 0.9.0 - Krakow chapter director, fifteen OSM-derived sectors, human-only progression, multipart bosses, campaign map and radio messages.
 ## 0.9.1 - Swept projectile hits, lane-specific vertical aiming, planned reward pairs, drone reposition/exit, separate firearm assembly and new humanoid models.
 ## 0.9.2 - Actual GUGiK orthoimagery and terrain elevations, connected OSM Dżok–Smok–Podzamcze route, geographic landmark meshes and mapped street objects.
+
+## 0.9.3
+- Measure travel and sector completion in metres along the original route.
+- Replace close-range aerial imagery with tiled material detail and a continuous raised pedestrian mesh.
+- Remove growth rewards and preserve fixed human height; use screen-space reward cards and category-specific geometry.
+- Extend projectile targeting and lifetime to the visible battlefield, with swept hit and obstruction checks.
+- Improve route-aware camera tracking, terrain-relative entity positions and drone LOD projection.

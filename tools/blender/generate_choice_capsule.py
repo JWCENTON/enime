@@ -11,6 +11,5 @@ shape('Cap',(0,0,2.03),(1.6,1.6,.18),steel,'cylinder')
 for i in range(4):
     a=math.pi/4+i*math.pi/2
     shape('Reinforced strut',(math.cos(a)*.72,math.sin(a)*.72,1.15),(.10,.10,1.8),silver)
-shape('Floating technology core',(0,0,1.15),(.55,.55,.55),gold,'ellipsoid')
 export('choice-capsule')
 (ROOT/'assets/reward-capsule-inventory.json').write_text(json.dumps(inventory,indent=2))

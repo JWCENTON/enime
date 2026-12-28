@@ -15,8 +15,8 @@ for(let i=1;i<=15;i++){
  else assert(d.canFinish(true));
 }
 for(const level of [5,10,15]){
- const b=new Ascension('nova',1,'HARD',{version:2,pilot:'nova',level,lives:3,progression:initialProgression(),lost:false,seed:1});b.time=b.config.length-5;b.step(.01,0,0,()=>false);
- assert.equal(b.threats.filter(t=>t.bossPart).length,2);b.time=b.config.length;b.step(.01,0,0,()=>false);assert(!b.completed);
+ const b=new Ascension('nova',1,'HARD',{version:2,pilot:'nova',level,lives:3,progression:initialProgression(),lost:false,seed:1});b.time=b.config.length-4.9;b.step(.01,0,0,()=>false);
+ assert.equal(b.threats.filter(t=>t.bossPart).length,2);b.time=b.config.length;b.routeDistanceMeters=b.routeLengthMeters;b.step(.01,0,0,()=>false);assert(!b.completed);
  for(const t of b.threats)if(t.bossPart)t.hp=0;b.step(.01,0,0,()=>false);const core=b.threats.find(t=>t.bossPart==='core');assert(core);core.hp=0;b.step(.01,0,0,()=>false);assert(b.completed);
 }
 console.log('PASS: all 15 OSM routes, director, unique waves, Krakow height cap, three multipart boss completion gates');

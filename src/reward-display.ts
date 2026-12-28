@@ -1,0 +1,32 @@
+import * as THREE from 'three';
+import {category,rewardDetails,rewardLabels,type Reward} from './progression';
+export function rewardModel(r:Reward){
+ const group=new THREE.Group(),kind=category(r);
+ const color=r==='repair'||r==='health'?0x45d98b:r==='armor'?0x8eabc0:kind==='weapon'?0xff9a32:kind==='defense'?0x4abaff:0xb76cf4;
+ const mat=new THREE.MeshStandardMaterial({color,metalness:.55,roughness:.28}),dark=new THREE.MeshStandardMaterial({color:0x233141,metalness:.65,roughness:.45});
+ function box(x:number,y:number,z:number,w:number,h:number,d:number,m=mat){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);group.add(o)}
+ if(r==='health'||r==='repair'){box(0,0,0,.65,.22,.18);box(0,0,0,.22,.65,.18)}
+ else if(r==='armor'||r==='tactical'){box(0,0,0,.5,.5,.22);box(-.28,.19,0,.21,.23,.22,dark);box(.28,.19,0,.21,.23,.22,dark);for(let i=0;i<3;i++)box(0,-.17+i*.15,.15,.4,.09,.08,dark)}
+ else if(kind==='weapon'){box(0,.1,0,.65,.22,.23);box(.33,.1,0,.35,.12,.15,dark);box(-.18,-.12,0,.15,.35,.18,dark);box(.04,.25,0,.2,.08,.15,dark)}
+ else if(r==='shield'){const shape=new THREE.Shape();shape.moveTo(-.3,.32);shape.lineTo(.3,.32);shape.lineTo(.25,-.08);shape.lineTo(0,-.37);shape.lineTo(-.25,-.08);shape.closePath();group.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.13,bevelThickness:.025,bevelSize:.025,bevelSegments:2}),mat));box(0,0,.16,.09,.4,.06,dark)}
+ else{box(0,0,0,.45,.45,.24);for(let i=0;i<4;i++){box(-.29,-.16+i*.11,0,.13,.05,.1,dark);box(.29,-.16+i*.11,0,.13,.05,.1,dark)}}
+ return group
+}
+export class RewardOverlay{
+ private nodes=new Map<number,HTMLElement>();
+ constructor(private root:HTMLElement){}
+ update(items:{id:number;reward:Reward;hp:number;unlocked:boolean;x:number;y:number;depth:number}[],enabled:boolean){
+ const active=new Set<number>(),rects:DOMRect[]=[];
+ for(const item of items.sort((a,b)=>a.depth-b.depth)){
+ if(!enabled||item.x<0||item.x>this.root.clientWidth||item.y<145||item.y>this.root.clientHeight-85)continue;
+ let node=this.nodes.get(item.id);if(!node){node=document.createElement('div');node.className='reward-card';this.root.append(node);this.nodes.set(item.id,node)}
+ node.dataset.category=category(item.reward);node.replaceChildren();
+ const title=document.createElement('strong');title.textContent=rewardLabels[item.reward];
+ const details=document.createElement('span');details.textContent=rewardDetails[item.reward];
+ const hp=document.createElement('small');hp.textContent=item.unlocked?'ZBIERZ':'OSŁONA '+Math.ceil(item.hp)+' HP';
+ node.append(title,details,hp);node.style.left=Math.max(80,Math.min(this.root.clientWidth-80,item.x))+'px';node.style.top=item.y+'px';node.hidden=false;
+ const rect=node.getBoundingClientRect();if(rects.some(r=>r.left<rect.right&&r.right>rect.left&&r.top<rect.bottom&&r.bottom>rect.top)){node.hidden=true;continue}rects.push(rect);active.add(item.id);
+ }
+ for(const [id,node] of this.nodes)if(!active.has(id)){node.remove();this.nodes.delete(id)}
+ }
+}

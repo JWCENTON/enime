@@ -30,33 +30,33 @@ export function createWawel(scene:THREE.Scene){
   
   const boxGeo=new THREE.BoxGeometry(1,1,1),cylinder=new THREE.CylinderGeometry(.5,.5,1,12),cone=new THREE.ConeGeometry(.5,1,12);
   function object(geo:THREE.BufferGeometry,mat:THREE.Material,x:number,y:number,z:number,w:number,h:number,d:number){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(w,h,d);group.add(m);return m}
-  // Preserve mapped footprints. The play corridor is a compressed, authored boulevard with clearance for combat.
+  // Preserve mapped footprints. The play corridor follows the measured pedestrian route.
+  const facadeDetails:{x:number;y:number;z:number;angle:number}[]=[];
   for(const b of sector.buildings){
     const cx=b.points.reduce((a,p)=>a+p[0],0)/b.points.length-originX,cz=b.points.reduce((a,p)=>a+p[1],0)/b.points.length-originZ;
 
     const landmark=/Baszta|Katedr|Bazylika|Skarbiec/.test(b.name);
     const h=b.height;const hill=0;if(!landmarkNames.includes(b.name))polygon(b,landmark?stone:masonry,h,hill);buildings.push(footprint(b.points.map(p=>({x:p[0]-originX,z:p[1]-originZ})),h+hill));
+    if(!landmarkNames.includes(b.name)&&route.points.some(p=>Math.hypot(p.x-cx,p.z-cz)<55)){for(let i=1;i<b.points.length;i++){const a=b.points[i-1],e=b.points[i],dx=e[0]-a[0],dz=e[1]-a[1],length=Math.hypot(dx,dz);if(length<2)continue;for(let floor=1;floor<h/3;floor++)for(let n=1;n<Math.ceil(length/2);n++){const t=n/Math.ceil(length/2);facadeDetails.push({x:a[0]-originX+dx*t,y:groundHeight(a[0],a[1])+floor*3,z:a[1]-originZ+dz*t,angle:Math.atan2(dx,dz)})}}}
     if(landmark&&!landmarkNames.includes(b.name)){const width=Math.max(4,Math.min(14,Math.max(...b.points.map(p=>p[0]))-Math.min(...b.points.map(p=>p[0]))));object(cone,roof,cx,hill+h+groundHeight(cx+originX,cz+originZ)+width*.29,cz,width,width*.6,width)}
   }
-  const pathVertices:number[]=[],pathUv:number[]=[];for(let d=0;d<route.length;d+=1){const next=Math.min(route.length,d+1),a=route.world(d,-1.45,0),b=route.world(d,1.45,0),c=route.world(next,-1.45,0),e=route.world(next,1.45,0);for(const p of [a,b,c,c,b,e]){pathVertices.push(p.x,groundHeight(p.x+originX,p.z+originZ)+.18,p.z);pathUv.push(p.x*.28,p.z*.28)}}const pathGeometry=new THREE.BufferGeometry();pathGeometry.setAttribute("position",new THREE.Float32BufferAttribute(pathVertices,3));pathGeometry.setAttribute("uv",new THREE.Float32BufferAttribute(pathUv,2));pathGeometry.computeVertexNormals();pavingMat.side=THREE.DoubleSide;group.add(new THREE.Mesh(pathGeometry,pavingMat));
-  const treeGeo=new THREE.IcosahedronGeometry(.5,1),trunks=new THREE.InstancedMesh(cylinder,material(0x5e4937),pois.length),crowns=new THREE.InstancedMesh(treeGeo,green,pois.length),props=new THREE.InstancedMesh(boxGeo,stone,pois.length),dummy=new THREE.Object3D();
+  const facadeWindows=new THREE.InstancedMesh(boxGeo,material(0x324855),facadeDetails.length),facadeFrames=new THREE.InstancedMesh(boxGeo,material(0xa38d76),facadeDetails.length),windowDummy=new THREE.Object3D();facadeDetails.forEach((v,i)=>{windowDummy.position.set(v.x,v.y,v.z);windowDummy.rotation.y=v.angle;windowDummy.scale.set(.12,1.35,.85);windowDummy.updateMatrix();facadeWindows.setMatrixAt(i,windowDummy.matrix);windowDummy.scale.set(.16,.12,1.04);windowDummy.position.y-=.72;windowDummy.updateMatrix();facadeFrames.setMatrixAt(i,windowDummy.matrix)});group.add(facadeWindows,facadeFrames);
+  const pathVertices:number[]=[],pathUv:number[]=[],pathIndices:number[]=[];
+  const rows=Math.ceil(route.length/.4),columns=6;
+  for(let i=0;i<=rows;i++)for(let j=0;j<=columns;j++){
+    const p=route.world(route.length*i/rows,-1.45+2.9*j/columns,0);
+    pathVertices.push(p.x,groundHeight(p.x+originX,p.z+originZ)+.12,p.z);pathUv.push(p.x*.5,p.z*.5);
+    if(i<rows&&j<columns){const a=i*(columns+1)+j,b=a+columns+1;pathIndices.push(a,b,a+1,a+1,b,b+1)}
+  }
+  const pathGeometry=new THREE.BufferGeometry();pathGeometry.setAttribute('position',new THREE.Float32BufferAttribute(pathVertices,3));pathGeometry.setAttribute('uv',new THREE.Float32BufferAttribute(pathUv,2));pathGeometry.setIndex(pathIndices);pathGeometry.computeVertexNormals();pavingMat.side=THREE.DoubleSide;group.add(new THREE.Mesh(pathGeometry,pavingMat));
+  const treeGeo=new THREE.IcosahedronGeometry(.5,1),trunks=new THREE.InstancedMesh(cylinder,material(0x5e4937),pois.length),crowns=new THREE.InstancedMesh(treeGeo,green,pois.length*5),branches=new THREE.InstancedMesh(cylinder,material(0x65513c),pois.length*3),props=new THREE.InstancedMesh(boxGeo,stone,pois.length),dummy=new THREE.Object3D();
   let trees=0,objects=0;
   for(const p of pois){
     const x=p.x-originX,z=p.z-originZ,y=groundHeight(p.x,p.z);
-    if(p.kind==='tree'){let near=false;for(let d=0;d<route.length;d+=3){const q=route.at(d);if(Math.hypot(x-q.x,z-q.z)<2.5){near=true;break}}if(near)continue;const h=3.0+Math.abs(Math.sin(p.x*7+p.z))*3;dummy.position.set(x,y+h*.35,z);dummy.scale.set(.18,h*.7,.18);dummy.updateMatrix();trunks.setMatrixAt(trees,dummy.matrix);dummy.position.y=y+h*.78;dummy.scale.set(h*.54,h*.76,h*.54);dummy.updateMatrix();crowns.setMatrixAt(trees,dummy.matrix);trees++}
+    if(p.kind==='tree'){let near=false;for(let d=0;d<route.length;d+=3){const q=route.at(d);if(Math.hypot(x-q.x,z-q.z)<2.5){near=true;break}}if(near)continue;const h=3.0+Math.abs(Math.sin(p.x*7+p.z))*3;dummy.position.set(x,y+h*.35,z);dummy.scale.set(.18,h*.7,.18);dummy.updateMatrix();trunks.setMatrixAt(trees,dummy.matrix);for(let k=0;k<3;k++){const a=k*2.094+p.x*.13;dummy.position.set(x+Math.cos(a)*h*.12,y+h*.63,z+Math.sin(a)*h*.12);dummy.rotation.set(Math.sin(a)*.55,0,-Math.cos(a)*.55);dummy.scale.set(.09,h*.42,.09);dummy.updateMatrix();branches.setMatrixAt(trees*3+k,dummy.matrix)}dummy.rotation.set(0,0,0);for(let k=0;k<5;k++){const a=k*1.57+p.z;dummy.position.set(x+Math.cos(a)*h*(k===4?0:.19),y+h*(k===4?.94:.73),z+Math.sin(a)*h*(k===4?0:.19));dummy.scale.set(h*.38,h*.46,h*.36);dummy.updateMatrix();crowns.setMatrixAt(trees*5+k,dummy.matrix);crowns.setColorAt(trees*5+k,new THREE.Color().setHSL(.24+(k%3)*.035,.39,.39+(k%2)*.07))}trees++}
     else if(p.kind==='lamp'||p.kind==='bench'||p.kind==='waste_basket'){dummy.position.set(x,y+(p.kind==='lamp'?1.5:.38),z);dummy.scale.set(p.kind==='bench'?1.3:.18,p.kind==='lamp'?3:.65,p.kind==='bench'?.5:.2);dummy.updateMatrix();props.setMatrixAt(objects++,dummy.matrix)}
   }
-  trunks.count=crowns.count=trees;props.count=objects;group.add(trunks,crowns,props);
+  trunks.count=trees;crowns.count=trees*5;branches.count=trees*3;props.count=objects;group.add(trunks,branches,crowns,props);
   const carrier=object(boxGeo,material(0x293d54),0,23,-130,15,2.4,6);
-  return {kind:'Kraków — Wawel',route,overview(camera:THREE.OrthographicCamera){group.updateMatrixWorld(true);const center=group.localToWorld(new THREE.Vector3(-40-originX,0,-193-originZ));const north=new THREE.Vector3(-1,0,0).transformDirection(group.matrixWorld);camera.up.copy(north);camera.position.set(center.x,600,center.z);camera.lookAt(center);camera.updateMatrixWorld(true)},attachLandmarks(model:THREE.Object3D,dragon?:THREE.Object3D){group.add(model);if(dragon){const p=pois.find(p=>p.name==='Smok Wawelski');if(p){dragon.position.set(p.x-originX,groundHeight(p.x,p.z),p.z-originZ);group.add(dragon)}}},local(time:number,x:number,z:number){const f=route.frame(Math.min(route.length,time/60*route.length)),p=route.world(Math.min(route.length,time/60*route.length)-(z-2.5),x,0),dx=p.x-f.x,dz=p.z-f.z,c=Math.cos(f.angle),s=Math.sin(f.angle);return {x:c*dx+s*dz,z:-s*dx+c*dz+2.5}},blocked(time:number,x:number,y:number,z:number,radius:number){return blocked(route.world(Math.min(route.length,time/60*route.length)-(z-2.5),x,0),radius,y,buildings)},update(time:number){river.material.uniforms.time.value=time;const f=route.frame(Math.min(route.length,time/60*route.length));group.rotation.y=f.angle;const c=Math.cos(f.angle),s=Math.sin(f.angle);group.position.set(-c*f.x-s*f.z,-groundHeight(f.x+originX,f.z+originZ),s*f.x-c*f.z+2.5);carrier.position.x=Math.sin(time*.12)*3},dispose(){scene.remove(group);group.traverse(o=>{if(o instanceof THREE.Mesh&&!o.userData.sharedAsset){o.geometry.dispose();if(!Array.isArray(o.material))o.material.dispose()}})}};
+  return {kind:'Kraków — Wawel',route,groundOffset(distance:number,x:number,z:number){const f=route.at(distance),p=route.world(distance-(z-2.5),x,0);return groundHeight(p.x+originX,p.z+originZ)-groundHeight(f.x+originX,f.z+originZ)},overview(camera:THREE.OrthographicCamera){group.updateMatrixWorld(true);const center=group.localToWorld(new THREE.Vector3(-40-originX,0,-193-originZ));const north=new THREE.Vector3(-1,0,0).transformDirection(group.matrixWorld);camera.up.copy(north);camera.position.set(center.x,600,center.z);camera.lookAt(center);camera.updateMatrixWorld(true)},attachLandmarks(model:THREE.Object3D,dragon?:THREE.Object3D){group.add(model);if(dragon){const p=pois.find(p=>p.name==='Smok Wawelski');if(p){dragon.position.set(p.x-originX,groundHeight(p.x,p.z),p.z-originZ);group.add(dragon)}}},local(time:number,x:number,z:number){const f=route.frame(Math.min(route.length,time)),p=route.world(Math.min(route.length,time)-(z-2.5),x,0),dx=p.x-f.x,dz=p.z-f.z,c=Math.cos(f.angle),s=Math.sin(f.angle);return {x:c*dx+s*dz,z:-s*dx+c*dz+2.5}},blocked(time:number,x:number,y:number,z:number,radius:number){return blocked(route.world(Math.min(route.length,time)-(z-2.5),x,0),radius,y,buildings)},update(time:number){river.material.uniforms.time.value=time/2.2;const f=route.frame(Math.min(route.length,time));group.rotation.y=f.angle;const c=Math.cos(f.angle),s=Math.sin(f.angle);group.position.set(-c*f.x-s*f.z,-groundHeight(f.x+originX,f.z+originZ),s*f.x-c*f.z+2.5);carrier.position.x=Math.sin(time*.12)*3},dispose(){scene.remove(group);group.traverse(o=>{if(o instanceof THREE.Mesh&&!o.userData.sharedAsset){o.geometry.dispose();if(!Array.isArray(o.material))o.material.dispose()}})}};
 }
-
-
-
-
-
-
-
-
-
-

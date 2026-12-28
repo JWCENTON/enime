@@ -7,3 +7,11 @@ World direction: Krakow Wawel to northern Poland, Belarus, Smolensk and Moscow, 
 Chapter 1: the 15 Krakow sectors in src/krakow.ts are authoritative. Human pilot only, maximum height 2 m through Krakow. Bosses must be defeated physically before sector completion.
 
 World generation standard (V0.9.3): geographic route distance in metres drives travel and completion; preserve mapped footprints, open areas, landmarks and river. Use deterministic procedural detail and near-camera material textures; orthophotos are context, not close-range surface art. Human height is fixed at 1.7 m. No growth rewards. Weapon and armor upgrades remain independent. Rewards use physical 3D representations and readable Polish screen-space labels.
+
+## Permanent engineering standards (V0.9.4)
+
+Apply SOLID, Clean Code, DRY, KISS, YAGNI, object-oriented and component-based design, encapsulation, abstraction, separation of concerns, composition over inheritance and dependency inversion. Prefer explicit state ownership, deterministic fixed-step simulation, maintainability, testability and extensibility. Use pure functions for calculations and meaningful classes for state and lifecycle. Avoid unnecessary patterns, inheritance, frameworks and speculative abstractions.
+
+Use strict TypeScript and typed interfaces. Avoid explicit any, implicit any, unexplained constants, minified source, uncontrolled mutable global state, circular dependencies, duplicated gameplay rules, dead code and silently swallowed exceptions. Prefer immutable configuration, descriptive English identifiers, clear error handling, resource ownership and disposal. Document the reasons for complex behaviour. Review source lines near 100 characters, functions near 50 lines, classes near 300 lines and files near 500 lines. Justify exceptions by architecture or measured performance. Generated data is excluded. Split responsibilities by behaviour, not merely by moving oversized functions.
+
+Simulation is independent of Three.js, DOM, WebGL, camera and storage. Geographic route distance controls player progress; independent world-space entities never follow road curvature. Maintain fixed-step deterministic tests, regression protection, save compatibility and verified build evidence. Work on develop with focused commits, no force push or changes to main.

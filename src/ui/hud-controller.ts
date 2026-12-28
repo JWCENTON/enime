@@ -93,6 +93,10 @@ export class HUDController {
     this.hidden('complete', !battle.completed);
     if (battle.completed) {
       const result = battle.objectives;
+      this.text(
+        'sector-stats',
+        `DYSTANS ${Math.round(battle.routeLengthMeters)} m · ELIMINACJE KAMPANII ${battle.kills} · ŻYCIA ${battle.lives}`,
+      );
       const labels = { bronze: 'BRĄZ', silver: 'SREBRO', gold: 'ZŁOTO' };
       this.text('sector-medal', labels[result.medal]);
       this.text(

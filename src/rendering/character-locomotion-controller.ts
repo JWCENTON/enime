@@ -1,7 +1,9 @@
 import * as THREE from 'three';
+import { FootPlacementController } from './foot-placement-controller';
 import type { GameplayView } from './gameplay-view.ts';
 
-const lowerBody = (track: THREE.KeyframeTrack) => /(?:root|thigh[LR]|shin[LR])\./i.test(track.name);
+const lowerBody = (track: THREE.KeyframeTrack) =>
+  /(?:root|thigh[LR]|shin[LR]|ankle[LR])\./i.test(track.name);
 const subset = (clip: THREE.AnimationClip, name: string, lower: boolean) =>
   new THREE.AnimationClip(
     name,
@@ -25,6 +27,8 @@ export class CharacterLocomotionController {
   };
   private lean = 0;
   private root?: THREE.Object3D;
+  private readonly feet = new FootPlacementController();
+  private feetAttached = false;
   private readonly rootBase = new THREE.Quaternion();
   private hitTime = 0;
   attach(mixer: THREE.AnimationMixer, clips: readonly THREE.AnimationClip[]) {
@@ -39,14 +43,20 @@ export class CharacterLocomotionController {
     this.hit?.setLoop(THREE.LoopOnce, 1);
     this.previous = undefined;
     this.root = undefined;
+    this.feetAttached = false;
     this.lean = 0;
     this.hitTime = 0;
   }
   beforeAnimation() {
+    this.feet.restore();
     if (this.root) this.root.quaternion.copy(this.rootBase);
   }
   update(battle: GameplayView, player: THREE.Object3D, dt: number) {
     if (dt <= 0) return;
+    if (!this.feetAttached) {
+      this.feet.attach(player);
+      this.feetAttached = true;
+    }
     const current = {
       ...battle.playerFoot,
       lane: battle.x,
@@ -84,5 +94,7 @@ export class CharacterLocomotionController {
       this.rootBase.copy(this.root.quaternion);
       this.root.rotateZ(this.lean);
     }
+    const phase = this.run ? this.run.time / this.run.getClip().duration : 0;
+    this.feet.update(battle, player, phase, speed < 0.15);
   }
 }

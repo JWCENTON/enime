@@ -1,0 +1,270 @@
+[
+  {
+    "name": "kai",
+    "triangles": 9624,
+    "bytes": 526580,
+    "clips": [
+      "Idle",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit",
+      "Run"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/kai.glb",
+    "ankleBones": [
+      "ankleL",
+      "ankleR"
+    ]
+  },
+  {
+    "name": "nova",
+    "triangles": 9912,
+    "bytes": 535552,
+    "clips": [
+      "Idle",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit",
+      "Run"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/nova.glb",
+    "ankleBones": [
+      "ankleL",
+      "ankleR"
+    ]
+  },
+  {
+    "name": "heavy-drone-lod1",
+    "source": "heavy-drone",
+    "trianglesBefore": 6972,
+    "triangles": 3555,
+    "bytes": 187508,
+    "clips": [],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/heavy-drone-lod1.glb"
+  },
+  {
+    "name": "heavy-drone-lod2",
+    "source": "heavy-drone",
+    "trianglesBefore": 6972,
+    "triangles": 2141,
+    "bytes": 124372,
+    "clips": [],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/heavy-drone-lod2.glb"
+  },
+  {
+    "name": "missile-lod1",
+    "source": "missile",
+    "trianglesBefore": 2340,
+    "triangles": 1041,
+    "bytes": 46544,
+    "clips": [],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/missile-lod1.glb"
+  },
+  {
+    "name": "missile-lod2",
+    "source": "missile",
+    "trianglesBefore": 2340,
+    "triangles": 507,
+    "bytes": 28916,
+    "clips": [],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/missile-lod2.glb"
+  },
+  {
+    "name": "drone-flanker-lod1",
+    "source": "drone-flanker",
+    "trianglesBefore": 2976,
+    "triangles": 1830,
+    "bytes": 83192,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-flanker-lod1.glb"
+  },
+  {
+    "name": "drone-flanker-lod2",
+    "source": "drone-flanker",
+    "trianglesBefore": 2976,
+    "triangles": 1358,
+    "bytes": 68640,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-flanker-lod2.glb"
+  },
+  {
+    "name": "drone-kamikaze-lod1",
+    "source": "drone-kamikaze",
+    "trianglesBefore": 3336,
+    "triangles": 1872,
+    "bytes": 75808,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-kamikaze-lod1.glb"
+  },
+  {
+    "name": "drone-kamikaze-lod2",
+    "source": "drone-kamikaze",
+    "trianglesBefore": 3336,
+    "triangles": 1266,
+    "bytes": 57740,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-kamikaze-lod2.glb"
+  },
+  {
+    "name": "drone-hunter-lod1",
+    "source": "drone-hunter",
+    "trianglesBefore": 3696,
+    "triangles": 2350,
+    "bytes": 82480,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-hunter-lod1.glb"
+  },
+  {
+    "name": "drone-hunter-lod2",
+    "source": "drone-hunter",
+    "trianglesBefore": 3696,
+    "triangles": 1798,
+    "bytes": 68000,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-hunter-lod2.glb"
+  },
+  {
+    "name": "drone-shield-lod1",
+    "source": "drone-shield",
+    "trianglesBefore": 5796,
+    "triangles": 3031,
+    "bytes": 127468,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-shield-lod1.glb"
+  },
+  {
+    "name": "drone-shield-lod2",
+    "source": "drone-shield",
+    "trianglesBefore": 5796,
+    "triangles": 1893,
+    "bytes": 94912,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-shield-lod2.glb"
+  },
+  {
+    "name": "drone-sniper-lod1",
+    "source": "drone-sniper",
+    "trianglesBefore": 3192,
+    "triangles": 1806,
+    "bytes": 83336,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-sniper-lod1.glb"
+  },
+  {
+    "name": "drone-sniper-lod2",
+    "source": "drone-sniper",
+    "trianglesBefore": 3192,
+    "triangles": 1234,
+    "bytes": 61932,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-sniper-lod2.glb"
+  },
+  {
+    "name": "drone-carrier-lod1",
+    "source": "drone-carrier",
+    "trianglesBefore": 5436,
+    "triangles": 2871,
+    "bytes": 128084,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-carrier-lod1.glb"
+  },
+  {
+    "name": "drone-carrier-lod2",
+    "source": "drone-carrier",
+    "trianglesBefore": 5436,
+    "triangles": 1813,
+    "bytes": 92472,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-carrier-lod2.glb"
+  },
+  {
+    "name": "drone-elite-lod1",
+    "source": "drone-elite",
+    "trianglesBefore": 5220,
+    "triangles": 2775,
+    "bytes": 119452,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-elite-lod1.glb"
+  },
+  {
+    "name": "drone-elite-lod2",
+    "source": "drone-elite",
+    "trianglesBefore": 5220,
+    "triangles": 1767,
+    "bytes": 87756,
+    "clips": [
+      "Hover"
+    ],
+    "author": "ENIME project",
+    "license": "Original project assets",
+    "path": "assets/models/drone-elite-lod2.glb"
+  }
+]

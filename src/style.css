@@ -346,3 +346,24 @@ button {
 #game:has(#pause-menu:not([hidden])) > #map {
   visibility: hidden;
 }
+
+#complete:not([hidden]) #sector-medal {
+  animation: medal-reveal 0.65s ease-out both;
+  color: #ffe075;
+  font-size: 2rem;
+}
+@keyframes medal-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #complete:not([hidden]) #sector-medal {
+    animation: none;
+  }
+}

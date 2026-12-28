@@ -7,6 +7,7 @@ import { WorldManager } from './rendering/world-manager';
 import { campaignRegistry } from './campaign/campaign-registry';
 
 import { geographicWorld } from './world/geography';
+import { droneRenderNames } from './rendering/drone-render-config';
 import { BatchRenderer } from './rendering/batch-renderer';
 import { EntityRenderer } from './rendering/entity-renderer';
 import { EffectsRenderer } from './rendering/effects-renderer';
@@ -46,7 +47,7 @@ scene.add(sun);
 const assetManager = new AssetManager();
 const worldManager = new WorldManager(scene, assetManager);
 const urls = import.meta.glob(
-  '../assets/models/{kai,nova,kai-preview,nova-preview,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,kai-armor-kit,nova-armor-kit,scout-drone,scout-drone-lod1,scout-drone-lod2,heavy-drone,drone-flanker,drone-kamikaze,drone-hunter,drone-shield,drone-sniper,drone-carrier,drone-elite,missile,choice-capsule,wawel-castle,smok,sukiennice,mariacki,florian-gate,barbican,tram,townhouse,watcher,relay,gatekeeper,wawel-survey,weapon-pistol,weapon-reinforced-pistol,weapon-dual-pistol,weapon-triple-pistol,weapon-smg,weapon-assault,weapon-railgun,weapon-minigun,weapon-plasma}.glb',
+  '../assets/models/{kai,nova,kai-preview,nova-preview,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,kai-armor-kit,nova-armor-kit,scout-drone,scout-drone-lod1,scout-drone-lod2,heavy-drone,heavy-drone-lod*,missile-lod*,drone-*-lod*,drone-flanker,drone-kamikaze,drone-hunter,drone-shield,drone-sniper,drone-carrier,drone-elite,missile,choice-capsule,wawel-castle,smok,sukiennice,mariacki,florian-gate,barbican,tram,townhouse,watcher,relay,gatekeeper,wawel-survey,weapon-pistol,weapon-reinforced-pistol,weapon-dual-pistol,weapon-triple-pistol,weapon-smg,weapon-assault,weapon-railgun,weapon-minigun,weapon-plasma}.glb',
   { eager: true, query: '?url', import: 'default' },
 ) as Record<string, string>;
 const assets = assetManager.models;
@@ -219,12 +220,16 @@ qualitySelect.addEventListener('change', () => {
     ),
   );
 });
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden && session.playing) {
+function pauseOnFocusLoss() {
+  if (session.playing) {
     session.pause();
     el('pause-menu').hidden = !session.paused;
   }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseOnFocusLoss();
 });
+window.addEventListener('blur', pauseOnFocusLoss);
 function debugKey(e: KeyboardEvent) {
   if (import.meta.env.DEV) {
     if (e.key === 'F2') {
@@ -434,21 +439,7 @@ function render(time: number) {
 assetManager
   .load(urls)
   .then(() => {
-    for (const name of [
-      'scout-drone',
-      'scout-drone-lod1',
-      'scout-drone-lod2',
-      'heavy-drone',
-      'drone-flanker',
-      'drone-kamikaze',
-      'drone-hunter',
-      'drone-shield',
-      'drone-sniper',
-      'drone-carrier',
-      'drone-elite',
-      'missile',
-      'choice-capsule',
-    ]) {
+    for (const name of [...droneRenderNames, 'choice-capsule']) {
       const asset = assets.get(name);
       if (asset) batchRenderer.add(name, asset, 420);
     }

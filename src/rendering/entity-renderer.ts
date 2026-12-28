@@ -7,20 +7,10 @@ import type { Threat } from '../ascension.ts';
 import { rewardModel, RewardOverlay } from '../reward-display';
 import { BatchRenderer, type RenderInstance } from './batch-renderer';
 import { ShadowSystem } from './shadow-system';
-import { DroneModules } from './drone-modules';
+import { droneRenderNames, droneRenderName } from './drone-render-config';
 import { CapsuleDamageRenderer } from './capsule-damage-renderer';
 
 type Label = { sprite: THREE.Sprite; canvas: HTMLCanvasElement; hp: number };
-const scoutNames = ['scout-drone', 'scout-drone-lod1', 'scout-drone-lod2'];
-const specializedNames = [
-  'flanker',
-  'kamikaze',
-  'hunter',
-  'shield',
-  'sniper',
-  'carrier',
-  'elite',
-] as const;
 const threatNames = {
   scout: 'ZWIADOWCA',
   flanker: 'OSKRZYDLAJĄCY',
@@ -39,7 +29,6 @@ export class EntityRenderer {
   private readonly game: HTMLElement;
   private readonly batches: BatchRenderer;
   private readonly shadowSystem: ShadowSystem;
-  private readonly modules: DroneModules;
   private readonly capsuleDamage: CapsuleDamageRenderer;
   private readonly boss: BossRenderer;
   private readonly rewardOverlay: RewardOverlay;
@@ -66,7 +55,6 @@ export class EntityRenderer {
     this.game = game;
     this.batches = batches;
     this.shadowSystem = new ShadowSystem(scene);
-    this.modules = new DroneModules(scene);
     this.capsuleDamage = new CapsuleDamageRenderer(scene);
     this.boss = new BossRenderer(scene, assets);
     this.rewardOverlay = new RewardOverlay(game);
@@ -167,7 +155,7 @@ export class EntityRenderer {
     }
     this.hitboxes.instanceMatrix.needsUpdate = true;
   }
-  private scoutDetail(id: number, pixels: number, override: number) {
+  private droneDetail(id: number, pixels: number, override: number) {
     const prior = this.droneLod.get(id) ?? 1;
     const lod =
       override >= 0
@@ -207,34 +195,10 @@ export class EntityRenderer {
     overview: boolean,
   ) {
     this.screenCount = 0;
-    const groups: RenderInstance[][] = [[], [], []],
-      active = new Set<number>();
-    const detailed = new Set<number>();
+    const groups = new Map<string, RenderInstance[]>();
+    const active = new Set<number>();
     const scoutCounts = [0, 0, 0];
-    const variants = new Map<string, RenderInstance[]>();
-    const specialized = (t: Threat, scale: number) => {
-      if (
-        !t.archetype ||
-        t.archetype === 'scout' ||
-        t.archetype === 'heavy' ||
-        (t.bossPart && t.bossPart !== 'guardian')
-      )
-        return false;
-      const name = 'drone-' + t.archetype;
-      const items = variants.get(name) ?? [];
-      items.push(this.instance(t, time, scale));
-      variants.set(name, items);
-      detailed.add(t.id);
-      return true;
-    };
-    const draw = (name: string, items: RenderInstance[]) =>
-      this.batches.draw(name, items, battle.world, battle.routeDistanceMeters);
     for (const t of battle.threats) {
-      if (t.kind !== 'scout') {
-        if (this.visible(battle, t, camera)) this.screenCount++;
-        if (t.kind === 'heavy') specialized(t, 1.55);
-        continue;
-      }
       active.add(t.id);
       const p = battle.world.toView(battle.routeDistanceMeters, t);
       this.projection.set(p.x, p.y, p.z).project(camera);
@@ -246,7 +210,8 @@ export class EntityRenderer {
           Math.abs(this.projection.y) > 1.4)
       )
         continue;
-      this.bounds.set(p.x + 0.8, p.y, p.z).project(camera);
+      const extent = t.kind === 'heavy' ? 1.5 : t.kind === 'missile' ? 1 : 0.8;
+      this.bounds.set(p.x + extent, p.y, p.z).project(camera);
       const pixels = (Math.abs(this.bounds.x - this.projection.x) * this.game.clientWidth) / 2;
       if (
         this.projection.z >= -1 &&
@@ -256,24 +221,19 @@ export class EntityRenderer {
         pixels > 1
       )
         this.screenCount++;
-      const detail = this.scoutDetail(t.id, pixels, override);
-      scoutCounts[detail]++;
-      if (detail === 2 || !specialized(t, 0.72)) groups[detail].push(this.instance(t, time, 0.72));
+      if (t.bossPart && t.bossPart !== 'guardian') continue;
+      const detail = this.droneDetail(t.id, pixels, override);
+      if (t.kind === 'scout') scoutCounts[detail]++;
+      const name = droneRenderName(t, detail);
+      const instances = groups.get(name) ?? [];
+      instances.push(
+        this.instance(t, time, t.kind === 'scout' ? 0.72 : t.kind === 'missile' ? 1.5 : 1.55),
+      );
+      groups.set(name, instances);
     }
     for (const id of this.droneLod.keys()) if (!active.has(id)) this.droneLod.delete(id);
-    scoutNames.forEach((name, i) => draw(name, groups[i]));
-    for (const kind of ['heavy', 'missile'] as const)
-      draw(
-        kind === 'heavy' ? 'heavy-drone' : 'missile',
-        battle.threats
-          .filter(
-            (t) =>
-              t.kind === kind && (!t.bossPart || t.bossPart === 'guardian') && !detailed.has(t.id),
-          )
-          .map((t) => this.instance(t, time, kind === 'missile' ? 1.5 : 1.55)),
-      );
-    for (const name of specializedNames) draw('drone-' + name, variants.get('drone-' + name) ?? []);
-    this.modules.update(battle, time, detailed);
+    for (const name of droneRenderNames)
+      this.batches.draw(name, groups.get(name) ?? [], battle.world, battle.routeDistanceMeters);
     this.boss.update(battle, time);
     return scoutCounts;
   }

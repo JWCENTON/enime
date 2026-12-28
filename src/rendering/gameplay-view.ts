@@ -25,6 +25,7 @@ export type GameplayView = Readonly<
     | 'hp'
     | 'lives'
     | 'maxHp'
+    | 'kills'
     | 'rewardNotice'
     | 'shield'
     | 'time'

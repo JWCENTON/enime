@@ -7,7 +7,8 @@ const populations = (process.env.ENIME_BENCHMARK_COUNTS ?? '0,10,25,50,100,150,2
 const variant = process.env.ENIME_BENCHMARK_VARIANT ?? 'scout';
 const dpr = Number(process.env.ENIME_BENCHMARK_DPR ?? 1);
 const profiles = (process.env.ENIME_BENCHMARK_PROFILES ?? 'MEDIUM').split(',');
-const output = process.env.ENIME_BENCHMARK_OUTPUT ?? 'artifacts/v0.9.4.1/benchmark';
+const runId = new Date().toISOString().replaceAll(':', '-');
+const output = process.env.ENIME_BENCHMARK_OUTPUT ?? 'artifacts/v0.9.4.1/benchmark-runs/' + runId;
 fs.mkdirSync(output, { recursive: true });
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',

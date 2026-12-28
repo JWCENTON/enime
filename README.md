@@ -15,6 +15,6 @@ Development-only controls include F3 diagnostics, F4 evolution preview, F6 heavy
 
 ## Project notes
 
-The V0.7 baseline is preserved in artifacts/baseline-v0.7. Original models are generated with Blender 5.3.1. The geographic pipeline and data provenance are documented under docs/ and tools/geography/. The Wawel route measures 604.212 m along the imported OSM path.
+The V0.7 baseline is preserved in artifacts/baseline-v0.7. Original models are generated with Blender 5.3.1. The geographic pipeline and data provenance are documented under docs/ and tools/geography/. The Wawel route measures 576.048 m along the imported OSM path.
 
 See docs/ARCHITECTURE.md, docs/CURRENT_STATUS.md and docs/PERFORMANCE.md for architecture, verification and remaining limitations. See ROADMAP.md and docs/ACTIVE_TASK.md for outstanding production work; measured balance is in docs/BALANCE_REPORT.md.

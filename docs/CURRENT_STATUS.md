@@ -28,3 +28,7 @@ See OPEN_BLOCKERS.md and TECHNICAL_DEBT.md for route/building intersections, dis
 ## V0.9.5 active implementation
 
 Package and lockfile 0.9.5. The authoritative checklist is ACTIVE_TASK.md. Forward-only automatic firing is verified and default horizontal targeting is removed. Special targeting requires an explicit ability. Initial 9000-run balance and sustained mixed benchmark complete; final tuned verification and boss/visual acceptance remain open. No V0.9.6 work has begun.
+
+## V0.9.6 development checkpoint
+
+See ACTIVE_TASK.md for current verification. The first sector has a corrected physical route length of 576.047862 m. Standard weapon aim remains FORWARD_ONLY. Model-size hit volumes and terrain slope-aware launch are implemented. First-sector reward shields use 30/50/60/70 HP. All 12 non-chapter-boss sectors have guardian completion gates. The remaining geographic connector and balance gaps are explicitly documented. Owner acceptance remains open.

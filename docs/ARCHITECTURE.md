@@ -55,3 +55,7 @@ Remaining violations: Ascension still owns mutable session data, orchestrates ma
 ## V0.9.5 streaming
 
 The next sector is prepared around 70% route progress in a separate staging scene. Building construction yields after groups of eight, shader compilation is asynchronous, and an offscreen render warms visible resources. At completion the prepared group is attached synchronously and outgoing geometry disposal is deferred. This reduces synchronous scene replacement cost; frame-time and GPU-resource measurements are tracked separately. Sector coordinates remain local to each geographic route and the simulation still resets local route distance at the boundary.
+
+## V0.9.6 engineering work
+
+A route validator, independent view heading, terrain-slope launch, measured model-sized projectile hulls, impact diagnostics, configurable sector-one capsule health, session controller, campaign registry, map controller, and guardian controller are implemented. The original GLB character rigs are retained and locomotion/upper-body layers now have independent animation clocks and hit reactions. Full foot IK, distinct guardian art and complete geographic connectivity remain acceptance work. The route audit detects 14 historic sector gaps and 12 candidate paths; two pairs lack an accessible connection in available extracts. See ROUTE_VALIDATION_V096.md and ACTIVE_TASK.md.

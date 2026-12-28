@@ -15,3 +15,11 @@ Independent world physics and aiming, geographic collision and terrain-aware sha
 ## V0.9.5 in development
 
 Default forward-only automatic shooting, optional targeting technology modes, bounded aerial collision tolerance, configurable capsule durability, visible payload origins, differentiated archetypes and original specialized hulls, optional objectives, chapter-specific difficulty, repair choices and asynchronous world preparation. See ACTIVE_TASK.md and BALANCE_REPORT.md for acceptance status.
+
+## V0.9.6
+
+- RouteValidator audits all 15 routes and prevents accepting invalid generated candidates. Exact Wawel out-and-back removed; measured first route 576.048 m.
+- Standard projectiles retain immutable world-space velocity. Slope-aware launch and GLB-derived oriented hit volumes replace the previous large vertical allowance. Impact reason counters distinguish expiry, solid collisions, targets and penetration.
+- Authored capsule HP 30/50/60/70, independent session states and pause/checkpoint UI, explicit endless label, route map and sector guardian completion gates.
+- Separate animation layers and damage reactions using existing pilot models.
+- Release verification remains tracked in ACTIVE_TASK.md; this entry records implementation, not owner acceptance.

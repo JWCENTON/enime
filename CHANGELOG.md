@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.6 — development milestone
+- Route validation, corrected Wawel reversal and independent smooth view orientation.
+- Slope-aware world-space firing, measured projectile hulls, impact diagnostics and authored capsule durability.
+- Session and campaign map controllers, independent pilot locomotion, guardian defeat gates and explicit endless arena.
+- See docs/ACTIVE_TASK.md and docs/OPEN_BLOCKERS.md for verification and open acceptance work.
+
 ## 0.9.5 — development milestone
 - Forward-only standard firing, explicit targeting modes and bounded aerial collision tolerance.
 - Nine configurable drone archetypes, seven new original animated GLB hulls, physical sniper/carrier payloads, bounded heavy escort waves, and independent boss component presentation.

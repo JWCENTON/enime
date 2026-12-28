@@ -21,3 +21,7 @@ Forward-only default aiming is verified. Full chapter balance is not accepted: i
 The latest adaptive diagnostic completes the chapter twice without consuming a life after heavy escort and early recovery adjustments. This removes the previously observed hard block at sector 5 for those seeds; the required final six-strategy statistical series remains the acceptance gate.
 
 Final statistical series has completed (27000 isolated runs over three tuning iterations and final 60 continuous attempts), including source attribution. Advanced/aggressive cleared 10/10 each; beginner completion and strategy parity remain below desired levels. Final transition max 150.1 ms remains above 100 ms. These are measured acceptance gaps, not filesystem/network blockers. See BALANCE_REPORT.md and PERFORMANCE.md.
+
+## V0.9.6 remaining geographic and visual gaps
+
+All fifteen route interiors pass the current validator after correcting the exact Wawel reversal. Fourteen separate geographic endpoints remain; 12 network connectors were found but require terrain, building and rendering verification. No connected pedestrian path was found in the local source extracts between sectors 12–13 and 14–15. The strict route audit intentionally reports a failure. The first recorded unassisted run ended at 387.163 m; it is failure evidence, not proof of full completion. The original rigs lack ankle bones; full foot IK requires a rig extension. Distinct guardian hull variants and weapon telegraphs require visual acceptance. See ACTIVE_TASK.md for ongoing validation.

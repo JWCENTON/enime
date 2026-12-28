@@ -1,10 +1,10 @@
 {
   "name": "enime",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node scripts/test.mjs && node scripts/test-mech.mjs && node scripts/test-steering.mjs && node scripts/test-v084.mjs && node scripts/test-v085.mjs && node scripts/test-chapter.mjs && node scripts/test-v091.mjs && node scripts/test-world-standard.mjs && node tests/regression/world-physics.mjs && node tests/regression/player-movement.mjs && node tests/regression/campaign-hardening.mjs && node tests/regression/v095.mjs && node tests/regression/forward-targeting.mjs",
+    "test": "node scripts/test.mjs && node scripts/test-mech.mjs && node scripts/test-steering.mjs && node scripts/test-v084.mjs && node scripts/test-v085.mjs && node scripts/test-chapter.mjs && node scripts/test-v091.mjs && node scripts/test-world-standard.mjs && node tests/regression/world-physics.mjs && node tests/regression/player-movement.mjs && node tests/regression/campaign-hardening.mjs && node tests/regression/v095.mjs && node tests/regression/forward-targeting.mjs && node tests/regression/v096.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "dev:lan": "vite --host 0.0.0.0",
@@ -17,14 +17,16 @@
     "format:check": "prettier --check src scripts tests playwright.config.mjs eslint.config.mjs",
     "typecheck": "tsc --noEmit",
     "test:unit": "node scripts/test.mjs && node scripts/test-steering.mjs && node scripts/test-v084.mjs",
-    "test:integration": "node scripts/test-mech.mjs && node scripts/test-v085.mjs && node scripts/test-chapter.mjs && node scripts/test-v091.mjs && node scripts/test-world-standard.mjs && node tests/regression/world-physics.mjs && node tests/regression/player-movement.mjs && node tests/regression/campaign-hardening.mjs && node tests/regression/v095.mjs && node tests/regression/forward-targeting.mjs",
+    "test:integration": "node scripts/test-mech.mjs && node scripts/test-v085.mjs && node scripts/test-chapter.mjs && node scripts/test-v091.mjs && node scripts/test-world-standard.mjs && node tests/regression/world-physics.mjs && node tests/regression/player-movement.mjs && node tests/regression/campaign-hardening.mjs && node tests/regression/v095.mjs && node tests/regression/forward-targeting.mjs && node tests/regression/v096.mjs",
     "test:coverage": "c8 --all --include=src/**/*.ts --reporter=text --reporter=html --reporter=json-summary npm test",
     "test:performance": "node scripts/profile-v094.mjs",
     "test:cycles": "depcruise --validate .dependency-cruiser.cjs src",
     "test:complexity": "eslint src --rule complexity:warn",
     "quality": "npm run typecheck && npm run lint && npm run format:check && npm run test:cycles && npm run test:unit && npm run test:integration && npm run build",
     "test:balance:legacy": "node scripts/balance.mjs",
-    "benchmark": "node scripts/benchmark.mjs"
+    "benchmark": "node scripts/benchmark.mjs",
+    "validate:routes": "node tools/geography/validate-routes.mjs --strict",
+    "test:balance:v096": "node scripts/run-balance-v096.mjs 100 continuous"
   },
   "keywords": [],
   "author": "",

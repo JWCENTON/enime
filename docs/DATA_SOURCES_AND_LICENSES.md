@@ -13,3 +13,5 @@ V0.9.3 uses the complete measured route length rather than fitting travel to an 
 V0.9.4 uses the same source OSM footprints, route polylines and GUGiK elevation grid. World physics and the rendering root use the same local origin and rigid view transform. No new regions or external geographical sources were integrated for this release.
 
 V0.9.4.1 derives the corrected outdoor route from the existing licensed OSM extract, retains all original building footprints and GUGiK terrain, and records the old route fixture. The changed endpoint is the actual mapped Podzamcze street entrance. No additional dataset was obtained; see GEOGRAPHIC_COLLISION_REVIEW.md.
+
+V0.9.6 retains all original licensed source data and building footprints. RouteValidator identified and removed an exact out-and-back segment from the first route; no Google or new proprietary geography was used. The existing local OSM extracts were also used to audit 14 disconnected sector boundaries. Twelve candidate paths and two missing network connections are documented in ROUTE_VALIDATION_V096.md; the candidate paths are not incorporated into the game.

@@ -3,16 +3,20 @@
 ## V0.9.4
 Independent world physics, architecture extraction, deterministic encounter distribution, save validation, terrain-aware shadows, regression protection and quality tooling. No campaign expansion.
 
-Implemented and verified locally and in CI. See docs/CURRENT_STATUS.md and docs/OPEN_BLOCKERS.md for evidence and outstanding acceptance limitations. V0.9.5 is the active development milestone.
+Implemented and verified locally and in CI. See docs/CURRENT_STATUS.md and docs/OPEN_BLOCKERS.md for evidence and outstanding acceptance limitations. V0.9.6 is the active development milestone.
 
 ## V0.9.4.1 — Architecture hardening
 
 Continuous player collision, corrected surface route, responsibility extraction, benchmark matrix and browser regressions. Remaining constraints are tracked in the technical documentation.
 
-## V0.9.5 — Advanced gameplay and balance (active)
+## V0.9.5 — Advanced gameplay and balance
 - More intelligent enemy formations and additional drone behaviours.
 - Advanced boss encounters and meaningful weapon combinations.
 - Improved difficulty progression and continuous campaign balancing simulations.
 
-## V0.9.6 — Commercial visual quality
+## V0.9.6 — Gameplay polish and combat accuracy (active)
+
+See docs/ACTIVE_TASK.md. Correct geography and projectile accuracy, independent locomotion, capsule choices, session lifecycle, sector guardians, campaign balance and verification.
+
+## V0.9.7 — Commercial visual quality (planned)
 Primary benchmark: Sky Force Reloaded. Improve tree models, shoreline geometry, river rendering, building facades, recognizable Wawel architecture and an original professional Wawel Dragon model. Improve weapon visibility, explosions, mechanical debris, projectile trails, lighting, atmosphere, environmental destruction, character presentation and professional UI. Preserve original ENIME visual identity and asset rights.

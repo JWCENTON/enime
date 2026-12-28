@@ -34,7 +34,7 @@ export class EntityRenderer {
   private readonly boss: BossRenderer;
   private readonly rewardOverlay: RewardOverlay;
   private readonly rewards = new Map<number, THREE.Group>();
-  private readonly rewardCache = new RewardModelCache();
+  private readonly rewardCache: RewardModelCache;
   private readonly spareLabels: Label[] = [];
   private readonly labels = new Map<number, Label>();
   private readonly droneLod = new Map<number, number>();
@@ -56,6 +56,7 @@ export class EntityRenderer {
   ) {
     this.scene = scene;
     this.game = game;
+    this.rewardCache = new RewardModelCache(assets);
     this.batches = batches;
     this.shadowSystem = new ShadowSystem(scene);
     this.capsuleDamage = new CapsuleDamageRenderer(scene);

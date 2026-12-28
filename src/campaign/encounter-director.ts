@@ -21,11 +21,12 @@ export function encounterSchedule(sector: Sector): Event[] {
   const { level, duration } = sector;
   const pairs: [Upgrade, Upgrade][] = [
     [sector.left, sector.right],
-    level === 1 ? ['armor', 'double'] : ['rate', 'armor'],
+    level === 1 ? ['armor', 'double'] : ['rate', 'repair'],
     level >= 8 ? ['electricity', 'regeneration'] : ['damage', 'shield'],
   ];
+  if (duration >= 75) pairs.push(['repair', 'armor']);
   const events: Event[] = pairs.map((offers, i) => ({
-    at: [5, duration * 0.35, duration * 0.68][i],
+    at: [5, duration * 0.35, duration * 0.68, duration * 0.84][i],
     kind: 'choice',
     id: sector.routeId + '-' + i,
     offers,

@@ -59,7 +59,20 @@ export function firstSolidImpact(
   return Infinity;
 }
 
-/** Integrates only previously captured world velocity; no route or camera dependency. */
+function updateHoming(projectile: Projectile, dt: number, colliders: readonly Collider[]) {
+  if (projectile.homingTarget === undefined) return;
+  const target = colliders.find((c) => c.id === projectile.homingTarget && c.alive());
+  if (!target) return;
+  const heading = normalize(projectileVelocity(projectile));
+  const desired = normalize(subtract(target.position, projectile));
+  const velocity = scale(
+    normalize(approach(heading, desired, dt * targetingConfig.homingTurnRate)),
+    combatConfig.projectileSpeed,
+  );
+  Object.assign(projectile, { vx: velocity.x, vy: velocity.y, vz: velocity.z });
+}
+
+/** Integrates world velocity; only explicitly homing shots may steer. */
 export function advanceProjectile(
   projectile: Projectile,
   dt: number,
@@ -68,20 +81,7 @@ export function advanceProjectile(
   exactImpact?: (a: Vec, b: Vec, radius: number) => number,
 ): boolean {
   const start = { x: projectile.x, y: projectile.y, z: projectile.z };
-  if (projectile.homingTarget !== undefined) {
-    const target = colliders.find((c) => c.id === projectile.homingTarget && c.alive());
-    if (target) {
-      const heading = normalize(projectileVelocity(projectile));
-      const desired = normalize(subtract(target.position, start));
-      const velocity = scale(
-        normalize(approach(heading, desired, dt * targetingConfig.homingTurnRate)),
-        combatConfig.projectileSpeed,
-      );
-      projectile.vx = velocity.x;
-      projectile.vy = velocity.y;
-      projectile.vz = velocity.z;
-    }
-  }
+  updateHoming(projectile, dt, colliders);
   const displacement = scale(projectileVelocity(projectile), dt);
   const remaining = projectile.remainingRange ?? combatConfig.projectileRange;
   if (remaining <= 1e-7) return false;

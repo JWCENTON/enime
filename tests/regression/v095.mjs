@@ -63,3 +63,44 @@ assert.equal(progression.physicalHeight, 1.7);
 console.log(
   'PASS: V0.9.5 durability, archetype introduction, predictive aim, projectile removal and progression synergy',
 );
+
+import { releasePayload } from '../../src/ai/drone-payload.ts';
+import { sectorObjectives } from '../../src/campaign/sector-objectives.ts';
+import { straightWorld } from '../../src/world/world-space.ts';
+for (const [archetype, count] of [
+  ['sniper', 1],
+  ['carrier', 2],
+]) {
+  const parent = {
+    archetype,
+    kind: 'heavy',
+    x: 0,
+    y: 2,
+    z: -10,
+    hp: 100,
+    age: 4,
+    readable: 3,
+    telegraph: 3,
+    state: 'ATTACK_TELEGRAPH',
+    vx: 0,
+    vy: 0,
+    vz: 1,
+  };
+  const context = {
+    player: { x: 0, y: 1, z: 0 },
+    forward: { x: 0, y: 0, z: -1 },
+    world: straightWorld(100),
+  };
+  const payloads = [];
+  releasePayload(parent, context, (kind, origin) => payloads.push({ kind, origin }));
+  releasePayload(parent, context, (kind, origin) => payloads.push({ kind, origin }));
+  assert.equal(payloads.length, count);
+  assert(payloads.every((p) => p.origin.z < -7));
+  assert.equal(parent.state, 'EXIT');
+  const hidden = { ...parent, payloadReleased: false, state: 'ATTACK_TELEGRAPH', readable: 0 };
+  releasePayload(hidden, context, () => assert.fail('Unreadable launch'));
+}
+assert.equal(sectorObjectives(2, 80, 100).medal, 'gold');
+assert.equal(sectorObjectives(1, 80, 100).medal, 'silver');
+assert.equal(sectorObjectives(0, 20, 100).medal, 'bronze');
+console.log('PASS: visible sniper/carrier payload origin, one launch, optional medal criteria');

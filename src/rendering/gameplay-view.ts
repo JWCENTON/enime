@@ -18,6 +18,7 @@ export type GameplayView = Readonly<
     | 'shotsFired'
     | 'stage'
     | 'bossName'
+    | 'objectives'
     | 'completed'
     | 'ended'
     | 'damage'

@@ -12,16 +12,20 @@ import { combatConfig, playerConfig } from './config/combat.ts';
 import { WeaponSystem } from './systems/weapon-system.ts';
 import { CombatResolutionSystem } from './systems/combat-resolution-system.ts';
 import { DroneMovementSystem } from './ai/drone-movement-system.ts';
+import { sectorObjectives } from './campaign/sector-objectives.ts';
+import { targetingMode } from './config/targeting.ts';
+import { chapterCombatScale, krakowDifficulty } from './config/krakow-difficulty.ts';
 import { CampaignEncounterSystem } from './campaign/campaign-encounter-system.ts';
 import { CheckpointService } from './persistence/checkpoint-service.ts';
 import { planRewardPairs } from './systems/reward-planner.ts';
 import { WorldSpace, straightWorld, type WorldFactory } from './world/world-space.ts';
 
 import { ProjectileCombatSystem } from './systems/projectile-combat-system.ts';
+import { releasePayload } from './ai/drone-payload.ts';
 import { createThreat } from './ai/threat-factory.ts';
 export { scoutHealth } from './ai/threat-factory.ts';
 
-import { add, distance } from './physics/vector.ts';
+import { add, distance, normalize, subtract } from './physics/vector.ts';
 
 import { krakow, type Sector } from './krakow.ts';
 import { initialProgression, heightLimit, type Reward } from './progression.ts';
@@ -101,6 +105,9 @@ export class Ascension {
   private readonly checkpoints = new CheckpointService();
   private readonly weapons = new WeaponSystem();
   private readonly projectileCombat = new ProjectileCombatSystem();
+  get objectives() {
+    return sectorObjectives(this.claimedPairs.size, this.hp, this.maxHp);
+  }
   get bossName() {
     return this.encounters.bossName;
   }
@@ -198,7 +205,13 @@ export class Ascension {
   get config() {
     const cfg = levelConfig(this.level);
     return this.sector
-      ? { ...cfg, length: this.sector.duration, speed: this.sector.speed, boss: !!this.sector.boss }
+      ? {
+          ...cfg,
+          ...chapterCombatScale(this.level),
+          length: this.sector.duration,
+          speed: this.sector.speed,
+          boss: !!this.sector.boss,
+        }
       : cfg;
   }
   random() {
@@ -462,33 +475,70 @@ export class Ascension {
         world: this.world,
         speedScale: this.config.speed * difficulty,
         trackAfter: this.sector?.trackAfter ?? 0.68,
-        activeLimit: Math.max(
-          4 + Math.floor((4 * this.routeDistanceMeters) / this.routeLengthMeters),
-          this.sector?.activeLimit ?? 4,
-        ),
+        activeLimit: this.sector
+          ? Math.max(krakowDifficulty.initialAttackSlots, this.sector.activeLimit - 1) +
+            Math.floor(
+              (krakowDifficulty.progressionAttackSlots * this.routeDistanceMeters) /
+                this.routeLengthMeters,
+            )
+          : 4 + Math.floor((4 * this.routeDistanceMeters) / this.routeLengthMeters),
         visible,
       },
       (point, size) => this.effect(point, size),
     );
   }
+  private releaseDronePayloads() {
+    const context = { player: this.playerCenter, forward: this.forward, world: this.world };
+    for (const threat of this.threats.slice())
+      releasePayload(threat, context, (kind, origin) => {
+        const radius = droneProfile(kind).radius;
+        if (this.threats.length >= combatConfig.maxThreats || this.world.solid(origin, radius))
+          return;
+        const direction = normalize(subtract(context.player, origin));
+        const hp = droneProfile(kind).health;
+        this.threats.push({
+          ...origin,
+          id: ++this.nextId,
+          kind,
+          hp,
+          max: hp,
+          radius,
+          state: 'APPROACH',
+          age: 0,
+          readable: 0,
+          telegraph: 0,
+          vx: direction.x,
+          vy: direction.y,
+          vz: direction.z,
+          target: context.player,
+          startGap: distance(origin, context.player),
+          approachDirection: direction,
+        });
+        this.effect(origin, 0.3);
+      });
+  }
   private aimAndFire(dt: number) {
-    const targets = [
-      ...this.barriers.map((t) => ({
-        id: t.id,
-        position: t,
-        radius: 0.92,
-        priority: Math.abs(t.lane - this.x) < 0.85,
-        alive: t.hp > 0,
-      })),
-      ...this.threats.map((t) => ({
-        id: t.id,
-        position: t,
-        radius: t.radius,
-        velocity: { x: t.vx, y: t.vy, z: t.vz },
-        priority: false,
-        alive: t.hp > 0 && !t.resolution,
-      })),
-    ];
+    const mode = targetingMode(this.progression);
+    const targets =
+      mode === 'FORWARD_ONLY' || mode === 'FIXED_SPREAD'
+        ? []
+        : [
+            ...this.barriers.map((t) => ({
+              id: t.id,
+              position: t,
+              radius: 0.92,
+              priority: Math.abs(t.lane - this.x) < 0.85,
+              alive: t.hp > 0,
+            })),
+            ...this.threats.map((t) => ({
+              id: t.id,
+              position: t,
+              radius: t.radius,
+              velocity: { x: t.vx, y: t.vy, z: t.vz },
+              priority: false,
+              alive: t.hp > 0 && !t.resolution,
+            })),
+          ];
     this.bolts.push(
       ...this.weapons.fire(
         dt,
@@ -581,6 +631,7 @@ export class Ascension {
       this.difficulty === 'NORMAL' ? 0.78 : this.difficulty === 'NIGHTMARE' ? 1.25 : 1;
     this.advanceEncounter(dt, difficulty);
     const previous = this.advanceDrones(dt, previousPlayer, difficulty, visible);
+    this.releaseDronePayloads();
     this.aimAndFire(dt);
     this.advanceShots(dt, previous, obstacle);
     this.resolveContacts(previous, previousPlayer, difficulty);

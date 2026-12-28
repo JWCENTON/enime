@@ -77,5 +77,14 @@ export class HUDController {
     this.hidden('defeat', !battle.ended);
     this.text('retry', battle.lives ? 'Ponów sektor' : 'Nowa kampania');
     this.hidden('complete', !battle.completed);
+    if (battle.completed) {
+      const result = battle.objectives;
+      const labels = { bronze: 'BRĄZ', silver: 'SREBRO', gold: 'ZŁOTO' };
+      this.text('sector-medal', labels[result.medal]);
+      this.text(
+        'sector-objectives',
+        `${result.reward ? '✓' : '○'} Zdobądź 2 ulepszenia · ${result.vitality ? '✓' : '○'} Zachowaj 60% zdrowia`,
+      );
+    }
   }
 }

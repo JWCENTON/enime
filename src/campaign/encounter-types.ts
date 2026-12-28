@@ -3,6 +3,7 @@ export type Upgrade =
   | 'damage'
   | 'armor'
   | 'health'
+  | 'repair'
   | 'shield'
   | 'double'
   | 'triple'

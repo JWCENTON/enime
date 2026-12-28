@@ -155,3 +155,17 @@ Same device, resolution, quality, seed, 5-second warmup and 60-second measured d
 Raw evidence: `artifacts/v0.9.5/performance/final-mixed/`. At 200 drones, mean simulation CPU time 7.69 ms, render/update submission 9.16 ms, mean 164.56 draw calls, 551879 triangles, 107.71 MB JS heap, 294.51 geometry and 143.80 texture resources. The 1% low falls below 30 FPS; 150 drones is the largest tested load with 1% low above 30 FPS. No phone benchmark is claimed.
 
 Final transition: 15.0166 s, 891 frames, 166.7 ms max, p95/p99 16.8/16.8 ms. A subsequent smaller resource-disposal budget (4 resources or 1.5 ms per task) produced 150.1 ms max and another 133.4 ms frame later. Raw geometry counts drop across the first large frame, implicating resource destruction/driver work, but the precise GPU/GC split is not measured. The 750 ms historical maximum improved, yet the <100 ms requirement remains unmet. Data directories: `final-transition/` and `transition-disposal-budget/`.
+
+## V0.9.6 measured performance before final LOD/rig integration
+
+Hardware Intel UHD 620 via ANGLE D3D11, 390×844, DPR 1, MEDIUM, 60 s samples (after warmup). Background obsolete balance workers were stopped before these samples. Raw elapsed requestAnimationFrame intervals are in `artifacts/v0.9.6/performance/final-mixed/`.
+
+| Target drones | Actual mean | FPS | p50 ms | p95 ms | p99 ms | Max ms |
+|---:|---:|---:|---:|---:|---:|---:|
+|25|25.19|45.77|16.7|33.4|33.6|116.6|
+|50|50.00|56.48|16.7|33.3|33.4|66.6|
+|100|99.96|32.57|33.3|49.9|50.1|150.1|
+|150|149.83|40.47|16.7|49.9|83.4|166.7|
+|200|199.83|37.81|16.7|50.0|83.2|166.7|
+
+These are desktop hardware results, not mobile performance. The large population target regressed relative to V0.9.5. The 200-drone mean simulation time was 14.16 ms, mean rendering submission time 11.01 ms, mean draw calls 161.34 and mean triangles 543,301. A later exact neighbor-cell cache, silhouette-preserving LODs and frustum culling of ordinary heavy/missile instances are implemented; their final performance must be measured independently. The earlier concurrent-simulation benchmark was interrupted by HMR and is explicitly not comparable.

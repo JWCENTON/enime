@@ -36,3 +36,20 @@ Baseline clean and verified against owner SHA. Initial audit: 4 m vertical colli
 - Expanded capsule audit: 224 trials across all nine weapon models, 0.2–8.217 s. All reachable first-sector reward sequences and representative minimum/maximum rate/damage combinations exercised. The 2–3 s target is not universal. Four targeted browser regressions pass; three equipped boss scenarios and first guardian scenario were won. Final full suite and normal-speed defensive run are ongoing.
 
 - Normal-speed defensive browser run completed sector 1 without invulnerability: NOVA 576.047862 m, simulation time 270.25 s, 67.982 HP, all four reward pairs collected, all three lives preserved. Sector 2 loaded. Exact evidence: artifacts/v0.9.6/gameplay-results-defensive-final.json, videos/complete-sector-defensive-final/page@9b5ced3044272306db213c067557e87b.webm, screenshots/final-video-*.png and sector-2-transition.png. Three boss-equipped test encounters won with no script errors. Sampled video frames verified upright pilot after the bank correction.
+
+## After the reachability correction
+
+- 90 controlled drone approaches on three slopes and three initial flight heights: 52/90 hits before, 90/90 after the slope-aware AI change. Standard weapon horizontal aim assistance remains zero. Raw files under artifacts/v0.9.6/drone-reachability*.json.
+- 502 unique continuous campaign runs in the pre-correction batch were collected. Old workers stopped to prevent mixing revisions. Final batch must be run separately.
+- All 29 browser scenarios passed across the complete run (28/29) and isolated re-run of the one interrupted 12→13 case (1/1). This predates the final vertical AI correction; repeat final checks.
+- Quality gate passed TypeScript, lint 0 errors/12 warnings, Prettier, 100-module dependency check, tests and build. Coverage 49.84% lines overall; physics 96.35%, AI 91.24%, campaign 83.50%, persistence 98.17%, systems 95.82%, rendering 1.92% (headless tests). Final coverage must be re-measured after the final AI change.
+- Published verified intermediate commits to develop at 88ead9a56702bb9bade1214adeb1ebd999c69669, remote matched and GitHub Actions Quality passed run 52359494677. Final AI and grid optimization uncommitted at the time of this log.
+
+- Blender 5.3.1 successfully generated both original pilot rigs with ankle bones and seven animation clips, and 18 original drone LOD assets. The two-bone stance foot correction samples the same physical terrain. Integrated in actual gameplay; preview and gameplay screenshots inspected. Inventory assets/v096-model-inventory.json.
+- Three new licensed OSM extracts acquired; all 14 boundary pairs now have network-path candidates. Geographically continuous rendering and collision of these candidate connectors remain unimplemented; their lengths materially change the existing authored campaign. See docs/ROUTE_VALIDATION_V096.md.
+
+- Final AI/rig/LOD normal-speed defense run: 576.047862 m, 270.25 s simulation elapsed, 138.89 HP, 3 lives, four collected rewards, no errors. Recording and real/half-speed dragon turn clips inspected, paths in VISUAL_REVIEW_V096.md. The final 600-run batch is separate from the 502 earlier runs and is active.
+- The current save schema retains explicit Krakow completion at sector 15 after reload until the player chooses the endless arena; inverse view transform roundtrip and chapter completion checkpoint regressions passed.
+
+- Final Playwright suite: 29/29 PASS (3.9 minutes), including all 14 staged sector boundaries, checkpoint restart, map/pause restoration, both pilot identities and the guardian gate. Final equipped browser scenarios won all three bosses; actual captures under artifacts/v0.9.6/final-scenes/. Desktop LOD 0/1/2 visual samples retain recognizable drone silhouettes.
+- Candidate connectors: 12 of 14 clear the conservative mapped footprint model; Brama Floriańska and an elevated roof require route passage verification. Details in ROUTE_VALIDATION_V096.md. The active 15 sector interiors are clear.

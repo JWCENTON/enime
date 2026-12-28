@@ -17,3 +17,7 @@ Use strict TypeScript and typed interfaces. Avoid explicit any, implicit any, un
 Simulation is independent of Three.js, DOM, WebGL, camera and storage. Geographic route distance controls player progress; independent world-space entities never follow road curvature. Maintain fixed-step deterministic tests, regression protection, save compatibility and verified build evidence. Work on develop with focused commits, no force push or changes to main.
 
 When the owner explicitly requests implementation, begin execution immediately. Do not terminate the turn with an acknowledgement, implementation plan or unchanged status report. Continue until the approved work is completed or a concrete blocker prevents further authorized progress.
+
+## Active release continuity
+
+Read `docs/ACTIVE_TASK.md` after context compaction and before resuming an active release. Preserve all earlier approved requirements and update the checklist after each completed and verified phase. Continue subsequent phases without waiting for another owner instruction. Report the exact technical blocker, failed command, error and attempted recovery if no further authorized progress is possible; continue independent work whenever possible.

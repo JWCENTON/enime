@@ -1,4 +1,5 @@
 import { combatConfig } from '../config/combat.ts';
+import { droneProfile } from '../config/enemy-archetypes.ts';
 import type { Threat } from '../ascension-types.ts';
 import type { Vec } from '../steering.ts';
 import type { WorldSpace } from '../world/world-space.ts';
@@ -33,4 +34,40 @@ export function releasePayload(
   if (parent.archetype === 'sniper') spawn('missile', add(parent, { x: 0, y: -0.3, z: 0 }));
   else for (const sign of [-1, 1]) spawn('scout', add(parent, scale(side, sign * 1.1)));
   exitFlight(parent, forward);
+}
+
+/** Dispatch only the parents present at frame entry; new payloads cannot recursively launch. */
+export function dispatchDronePayloads(
+  threats: Threat[],
+  context: PayloadContext,
+  id: () => number,
+  effect: (origin: Vec, size: number) => void,
+) {
+  const count = threats.length;
+  for (let i = 0; i < count; i++)
+    releasePayload(threats[i], context, (kind, origin) => {
+      const profile = droneProfile(kind);
+      if (threats.length >= combatConfig.maxThreats || context.world.solid(origin, profile.radius))
+        return;
+      const direction = normalize(subtract(context.player, origin));
+      threats.push({
+        ...origin,
+        id: id(),
+        kind,
+        hp: profile.health,
+        max: profile.health,
+        radius: profile.radius,
+        state: 'APPROACH',
+        age: 0,
+        readable: 0,
+        telegraph: 0,
+        vx: direction.x,
+        vy: direction.y,
+        vz: direction.z,
+        target: context.player,
+        startGap: distance(origin, context.player),
+        approachDirection: direction,
+      });
+      effect(origin, 0.3);
+    });
 }

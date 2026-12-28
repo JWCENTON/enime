@@ -1,17 +1,11 @@
-import { archetypes, waveArchetype, type Archetype } from '../config/enemy-archetypes.ts';
-import type { Threat, ThreatKind } from '../ascension.ts';
+import { archetypes, waveArchetype } from '../config/enemy-archetypes.ts';
+import { BossController, type SpawnThreat } from './boss-controller.ts';
+export type { SpawnThreat } from './boss-controller.ts';
 import type { Event, Formation, Sector } from './encounter-types.ts';
 import { EncounterDirector } from './encounter-director.ts';
 import { combatConfig } from '../config/combat.ts';
 import { krakow } from '../krakow.ts';
 import { levelConfig } from '../config/difficulty.ts';
-export type SpawnThreat = (
-  kind: ThreatKind,
-  z?: number,
-  x?: number,
-  y?: number,
-  archetype?: Archetype,
-) => Threat | undefined;
 function lane(formation: Formation, index: number) {
   switch (formation) {
     case 'left':
@@ -39,20 +33,15 @@ export class CampaignEncounterSystem {
   private missile = false;
   private heavy = false;
   private boss = false;
-  private attack = 0;
-  private parts: string[] = [];
-  private core = false;
-  private name = '';
-  private pendingParts: string[] = [];
-  private corePending = false;
+  private readonly bossController = new BossController();
   get bossName() {
-    return this.name;
+    return this.bossController.name;
   }
-  get bossParts(): readonly string[] {
-    return this.parts;
+  get bossParts() {
+    return this.bossController.parts;
   }
   get bossCore() {
-    return this.core;
+    return this.bossController.coreDestroyed;
   }
   reset(level: number) {
     this.level = level;
@@ -60,12 +49,7 @@ export class CampaignEncounterSystem {
     this.director = this.sector ? new EncounterDirector(this.sector) : undefined;
     this.nextSpawn = 0;
     this.missile = this.heavy = this.boss = false;
-    this.attack = 0;
-    this.parts = [];
-    this.core = false;
-    this.name = '';
-    this.pendingParts = [];
-    this.corePending = false;
+    this.bossController.reset(level);
   }
   // Scenario setup consumes historical schedule entries before timed measurement begins.
   primeScenario(time: number) {
@@ -74,16 +58,7 @@ export class CampaignEncounterSystem {
   advance(time: number, dt: number, difficulty: number, spawn: SpawnThreat, random: () => number) {
     if (this.director) {
       for (const event of this.director.advance(time)) this.event(event, spawn, random);
-      this.spawnPendingParts(spawn);
-      if (this.name && !this.core && (this.attack -= dt) <= 0) {
-        this.attack = this.name === 'watcher' ? 8 : this.name === 'relay' ? 6 : 5;
-        if (this.name === 'relay' && this.parts.length) {
-          for (const side of [-3, 3]) spawn('scout', -30, side, 2, 'hunter');
-        } else {
-          spawn('missile', -30, (random() - 0.5) * 5, 1.5);
-          if (this.name === 'gatekeeper') spawn('missile', -34, (random() - 0.5) * 5, 3);
-        }
-      }
+      this.bossController.advance(dt, spawn, random);
       return;
     }
     this.advanceFallback(time, dt, difficulty, spawn);
@@ -111,9 +86,7 @@ export class CampaignEncounterSystem {
         }
         break;
       case 'boss':
-        this.name = event.boss;
-        this.parts = [...event.parts];
-        this.pendingParts = [...event.parts];
+        this.bossController.begin(event.boss, event.parts);
         break;
       case 'heavy':
       case 'missile':
@@ -143,33 +116,7 @@ export class CampaignEncounterSystem {
   }
   destroyPart(id: string, spawn: SpawnThreat) {
     if (!this.director?.destroyPart(id)) return false;
-    this.parts = this.parts.filter((p) => p !== id);
-    if (id === 'core') {
-      this.core = true;
-      return true;
-    }
-    if (!this.parts.length) {
-      this.corePending = true;
-      this.spawnPendingParts(spawn);
-    }
-    return false;
-  }
-  private spawnPendingParts(spawn: SpawnThreat) {
-    this.pendingParts = this.pendingParts.filter((id) => {
-      const part = spawn('heavy', -25, this.parts.indexOf(id) % 2 ? -2 : 2, 2);
-      if (!part) return true;
-      part.bossPart = id;
-      part.hp = part.max = 100 + this.level * 15;
-      return false;
-    });
-    if (this.corePending) {
-      const core = spawn('heavy', -15, 0, 1.2);
-      if (core) {
-        core.bossPart = 'core';
-        core.hp = core.max = 200 + this.level * 25;
-        this.corePending = false;
-      }
-    }
+    return this.bossController.resolvePart(id, spawn);
   }
   canFinish(routeEnd: boolean) {
     return this.director ? this.director.canFinish(routeEnd) : routeEnd;

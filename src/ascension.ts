@@ -13,7 +13,7 @@ import { WeaponSystem } from './systems/weapon-system.ts';
 import { CombatResolutionSystem } from './systems/combat-resolution-system.ts';
 import { DroneMovementSystem } from './ai/drone-movement-system.ts';
 import { sectorObjectives } from './campaign/sector-objectives.ts';
-import { targetingMode } from './config/targeting.ts';
+import { prepareAimTargets } from './physics/aim-targets.ts';
 import { chapterCombatScale, krakowDifficulty } from './config/krakow-difficulty.ts';
 import { CampaignEncounterSystem } from './campaign/campaign-encounter-system.ts';
 import { CheckpointService } from './persistence/checkpoint-service.ts';
@@ -21,11 +21,11 @@ import { planRewardPairs } from './systems/reward-planner.ts';
 import { WorldSpace, straightWorld, type WorldFactory } from './world/world-space.ts';
 
 import { ProjectileCombatSystem } from './systems/projectile-combat-system.ts';
-import { releasePayload } from './ai/drone-payload.ts';
+import { dispatchDronePayloads } from './ai/drone-payload.ts';
 import { createThreat } from './ai/threat-factory.ts';
 export { scoutHealth } from './ai/threat-factory.ts';
 
-import { add, distance, normalize, subtract } from './physics/vector.ts';
+import { add, distance } from './physics/vector.ts';
 
 import { krakow, type Sector } from './krakow.ts';
 import { initialProgression, heightLimit, type Reward } from './progression.ts';
@@ -488,57 +488,15 @@ export class Ascension {
     );
   }
   private releaseDronePayloads() {
-    const context = { player: this.playerCenter, forward: this.forward, world: this.world };
-    for (const threat of this.threats.slice())
-      releasePayload(threat, context, (kind, origin) => {
-        const radius = droneProfile(kind).radius;
-        if (this.threats.length >= combatConfig.maxThreats || this.world.solid(origin, radius))
-          return;
-        const direction = normalize(subtract(context.player, origin));
-        const hp = droneProfile(kind).health;
-        this.threats.push({
-          ...origin,
-          id: ++this.nextId,
-          kind,
-          hp,
-          max: hp,
-          radius,
-          state: 'APPROACH',
-          age: 0,
-          readable: 0,
-          telegraph: 0,
-          vx: direction.x,
-          vy: direction.y,
-          vz: direction.z,
-          target: context.player,
-          startGap: distance(origin, context.player),
-          approachDirection: direction,
-        });
-        this.effect(origin, 0.3);
-      });
+    dispatchDronePayloads(
+      this.threats,
+      { player: this.playerCenter, forward: this.forward, world: this.world },
+      () => ++this.nextId,
+      (point, size) => this.effect(point, size),
+    );
   }
   private aimAndFire(dt: number) {
-    const mode = targetingMode(this.progression);
-    const targets =
-      mode === 'FORWARD_ONLY' || mode === 'FIXED_SPREAD'
-        ? []
-        : [
-            ...this.barriers.map((t) => ({
-              id: t.id,
-              position: t,
-              radius: 0.92,
-              priority: Math.abs(t.lane - this.x) < 0.85,
-              alive: t.hp > 0,
-            })),
-            ...this.threats.map((t) => ({
-              id: t.id,
-              position: t,
-              radius: t.radius,
-              velocity: { x: t.vx, y: t.vy, z: t.vz },
-              priority: false,
-              alive: t.hp > 0 && !t.resolution,
-            })),
-          ];
+    const targets = prepareAimTargets(this.progression, this.x, this.barriers, this.threats);
     this.bolts.push(
       ...this.weapons.fire(
         dt,

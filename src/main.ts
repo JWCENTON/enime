@@ -445,7 +445,9 @@ function render(time: number) {
     };
     Object.assign(window, { enime: metrics });
     el('diagnostics').hidden = !showDiagnostics;
-    if (showDiagnostics) el('diagnostics').textContent = JSON.stringify(metrics, null, 2);
+    if (showDiagnostics)
+      el('diagnostics').textContent =
+        `${metrics.webgl}\n${metrics.distance.toFixed(1)} m | ${metrics.enemies} drones | ${metrics.projectiles} bolts\n${timing.p50.toFixed(1)}/${timing.p95.toFixed(1)}/${timing.p99.toFixed(1)} ms | ${metrics.drawCalls} calls`;
   }
 }
 assetManager

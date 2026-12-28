@@ -5,6 +5,8 @@ export class CameraController {
   readonly camera = new THREE.PerspectiveCamera(54, 1, 0.1, 180);
   private readonly target = new THREE.Vector3();
   private readonly bounds = new THREE.Box3();
+  private readonly sightPoint = new THREE.Vector3();
+  private readonly playerCenter = new THREE.Vector3();
   private readonly corner = new THREE.Vector3();
   private frameCounter = 0;
   private readonly localBounds = new THREE.Box3();
@@ -85,17 +87,23 @@ export class CameraController {
       this.camera.position.z *= factor;
       this.look();
     }
-    for (
-      let n = 0;
-      n < 12 &&
-      blocked(this.camera.position.x, this.camera.position.y, this.camera.position.z, 0.35);
-      n++
-    ) {
+    this.bounds.getCenter(this.playerCenter);
+    // A clear camera location is insufficient if a wall crosses the view of the pilot.
+    for (let n = 0; n < 12 && this.viewBlocked(blocked); n++) {
       this.camera.position.y += 1.5;
       this.camera.position.z *= 0.94;
       this.look();
     }
     return this.measure();
+  }
+  private viewBlocked(blocked: (x: number, y: number, z: number, r: number) => boolean) {
+    const camera = this.camera.position;
+    if (blocked(camera.x, camera.y, camera.z, 0.35)) return true;
+    for (let i = 1; i < 12; i++) {
+      this.sightPoint.lerpVectors(camera, this.playerCenter, i / 12);
+      if (blocked(this.sightPoint.x, this.sightPoint.y, this.sightPoint.z, 0.12)) return true;
+    }
+    return false;
   }
   private measure() {
     let low = 1,

@@ -21,3 +21,7 @@ When the owner explicitly requests implementation, begin execution immediately. 
 ## Active release continuity
 
 Read `docs/ACTIVE_TASK.md` after context compaction and before resuming an active release. Preserve all earlier approved requirements and update the checklist after each completed and verified phase. Continue subsequent phases without waiting for another owner instruction. Report the exact technical blocker, failed command, error and attempted recovery if no further authorized progress is possible; continue independent work whenever possible.
+
+## Geographic route validation
+
+Validate every newly generated or edited geographic route with RouteValidator before replacing the active dataset. Record exact backtracks, duplicate nodes, suspicious turns, abrupt heading discontinuities, swept building intersections and geographic boundary gaps. Preserve genuine OSM turns and measured distances. A candidate route must not be presented as playable until collision and continuity checks pass.

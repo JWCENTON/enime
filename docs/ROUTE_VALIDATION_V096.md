@@ -7,3 +7,7 @@ RouteValidator reports coincident consecutive nodes, exact reversals, suspicious
 Run `npm run validate:routes` for the strict audit. It fails on existing gaps. The generation scripts validate staged candidates; existing route files are retained if validation rejects a candidate. The Wawel clearance generator also rejects local geometry defects before writing. Reports: `artifacts/v0.9.6/route-audit.json`, `route-audit-before.json`, `route-connectors.json`. OSM attribution and existing source licensing are unchanged.
 
 The view uses a wider look-ahead tangent independently of the physical route. All rendering instances and static geometry share that rigid transform. A projectile's velocity remains unchanged after launch. This preserves bend geometry and removes the abrupt reversal rather than smoothing over a duplicated route segment.
+
+## Supplemental connector audit
+
+The three additional official OpenStreetMap extracts resolved both missing network connections. The 12–13 candidate is approximately 1,923 m and the 14–15 candidate is approximately 3,171 m. All 14 boundary pairs now have candidate network paths in `artifacts/v0.9.6/route-connectors.json`. These are network paths only, not verified building-clear player corridors. The established sector interiors still have independent origins and endpoints; incorporating connectors into the game would change sector durations and require reauthoring their encounter schedules. Source URLs and license are in DATA_SOURCES_AND_LICENSES.md.

@@ -146,3 +146,35 @@ assert.equal(playerConfig.humanHeight, 1.7);
 console.log(
   'PASS: 15 route audits, slope and height at 4 frame rates, 32 capsule trials, modal state and 12 guardian gates',
 );
+import { Ascension } from '../../src/ascension.ts';
+import { decodeSave } from '../../src/persistence/save-game-service.ts';
+const last = new Ascension('nova', 123, 'HARD', {
+  version: 2,
+  pilot: 'nova',
+  level: 15,
+  lives: 2,
+  seed: 123,
+  lost: false,
+  progression: initialProgression(),
+});
+last.completed = true;
+const checkpoint = last.persistent();
+assert.equal(checkpoint.level, 15);
+assert.equal(checkpoint.chapterCompleted, true);
+assert.equal(decodeSave(JSON.stringify(checkpoint)).status, 'valid');
+const restored = new Ascension('kai', 1, 'HARD', checkpoint);
+assert(restored.completed);
+assert.equal(restored.pilot, 'nova');
+assert.equal(restored.lives, 2);
+assert.equal(restored.threats.length, 0);
+assert(restored.next());
+assert.equal(restored.level, 16);
+assert.equal(restored.sector, undefined);
+for (let level = 1; level <= 15; level++) {
+  const world = geographicWorld(level);
+  const d = world.route.length * 0.42;
+  const p = world.at(d, 1, 1.2);
+  const q = world.fromView(d, world.toView(d, p));
+  assert(Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z) < 1e-8);
+}
+console.log('PASS: explicit endless-mode confirmation survives reload; inverse view transform');

@@ -184,6 +184,13 @@ export class Ascension {
     this.checkpoints.capture(this.save());
     this.ended = saved?.lost ?? false;
     if (this.ended) this.hp = 0;
+    if (saved?.version === 2 && saved.chapterCompleted) {
+      this.completed = true;
+      this.routeDistanceMeters = this.routeLengthMeters;
+      this.threats = [];
+      this.barriers = [];
+      this.bolts = [];
+    }
   }
   get stage() {
     return this.progression.evolutionStage;
@@ -489,6 +496,8 @@ export class Ascension {
         forward: this.forward,
         world: this.world,
         speedScale: this.config.speed * difficulty,
+        routeDistance: this.routeDistanceMeters,
+        lane: this.x,
         trackAfter: this.sector?.trackAfter ?? 0.68,
         activeLimit: this.sector
           ? Math.max(krakowDifficulty.initialAttackSlots, this.sector.activeLimit - 1) +

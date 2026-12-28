@@ -1,4 +1,5 @@
 import type { Save, LegacySave } from '../ascension.ts';
+import { campaignRegistry } from '../campaign/campaign-registry.ts';
 import { initialProgression, type Progression } from '../progression.ts';
 
 export interface SaveStorage {
@@ -61,7 +62,11 @@ export function decodeSave(raw: string | null): LoadResult {
       data.version === 2 &&
       validProgression(data.progression) &&
       optionalVitality(data.hp) &&
-      optionalVitality(data.shield)
+      optionalVitality(data.shield) &&
+      (data.chapterCompleted === undefined ||
+        (data.chapterCompleted === true &&
+          campaignRegistry.isChapterEnd(data.level as number) &&
+          !data.lost))
     )
       return { status: 'valid', save: data as unknown as Save };
     if (data.version === 1 && integer(data.stage, 1) && finite(data.energy) && finite(data.damage))

@@ -34,6 +34,7 @@ export interface Energy {
 }
 export interface Save {
   version: 2;
+  chapterCompleted?: boolean;
   hp?: number;
   shield?: number;
   pilot: Pilot;

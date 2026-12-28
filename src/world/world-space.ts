@@ -87,6 +87,15 @@ export class WorldSpace {
       z: -f.s * dx + f.c * dz + VIEW_PLAYER_Z,
     };
   }
+  fromView(distance: number, point: Vec): Vec {
+    const f = this.frame(distance),
+      z = point.z - VIEW_PLAYER_Z;
+    return {
+      x: f.x + f.c * point.x - f.s * z,
+      y: f.height + point.y,
+      z: f.z + f.s * point.x + f.c * z,
+    };
+  }
   vectorToView(distance: number, vector: Vec): Vec {
     const f = this.frame(distance);
     return { x: f.c * vector.x + f.s * vector.z, y: vector.y, z: -f.s * vector.x + f.c * vector.z };

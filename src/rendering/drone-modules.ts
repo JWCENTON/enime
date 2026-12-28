@@ -47,11 +47,11 @@ export class DroneModules {
       this.meshes.set(key, mesh);
     }
   }
-  update(battle: GameplayView, time: number) {
+  update(battle: GameplayView, time: number, detailed: ReadonlySet<number>) {
     for (const mesh of this.meshes.values()) mesh.count = 0;
     for (const t of battle.threats) {
       const key = t.archetype as Variant | undefined;
-      if (!key || !this.meshes.has(key) || t.bossPart) continue;
+      if (!key || !this.meshes.has(key) || t.bossPart || detailed.has(t.id)) continue;
       const mesh = this.meshes.get(key)!;
       const spec = variants[key];
       const p = battle.world.toView(battle.routeDistanceMeters, t);

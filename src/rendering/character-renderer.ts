@@ -6,6 +6,7 @@ import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { ArmorAssembly } from '../armor-assembly';
 import { WeaponAssemblySystem } from '../weapon-assembly';
 import { pilotModel } from '../pilot-model';
+import { runningFireClip } from './running-fire-clip';
 
 export class CharacterRenderer {
   private readonly scene: THREE.Scene;
@@ -33,7 +34,10 @@ export class CharacterRenderer {
     this.player = clone(asset.scene);
     this.scene.add(this.player);
     this.mixer = new THREE.AnimationMixer(this.player);
-    const animation = asset.animations.find((a) => a.name === clip) ?? asset.animations[0];
+    const animation =
+      clip === 'RunningFire'
+        ? runningFireClip(asset.animations)
+        : (asset.animations.find((a) => a.name === clip) ?? asset.animations[0]);
     if (animation) {
       this.action = this.mixer.clipAction(animation);
       this.action.play();
@@ -56,7 +60,10 @@ export class CharacterRenderer {
     this.weapon.update(battle.progression, 1, this.assets, dt, false);
   }
   update(battle: GameplayView, previewArmor: number, dt: number, paused: boolean) {
-    this.select(battle.sector ? battle.pilot : pilotModel(battle.pilot, battle.stage), 'Shoot');
+    this.select(
+      battle.sector ? battle.pilot : pilotModel(battle.pilot, battle.stage),
+      'RunningFire',
+    );
     if (!this.player) return;
     const foot = battle.world.toView(battle.routeDistanceMeters, battle.playerFoot);
     this.player.position.set(foot.x, foot.y, foot.z);

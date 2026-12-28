@@ -1,13 +1,36 @@
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { BossRenderer } from './boss-renderer';
 import type { Threat } from '../ascension.ts';
 import { rewardModel, RewardOverlay } from '../reward-display';
 import { BatchRenderer, type RenderInstance } from './batch-renderer';
 import { ShadowSystem } from './shadow-system';
 import { DroneModules } from './drone-modules';
+import { CapsuleDamageRenderer } from './capsule-damage-renderer';
 
 type Label = { sprite: THREE.Sprite; canvas: HTMLCanvasElement; hp: number };
 const scoutNames = ['scout-drone', 'scout-drone-lod1', 'scout-drone-lod2'];
+const specializedNames = [
+  'flanker',
+  'kamikaze',
+  'hunter',
+  'shield',
+  'sniper',
+  'carrier',
+  'elite',
+] as const;
+const threatNames = {
+  scout: 'ZWIADOWCA',
+  flanker: 'OSKRZYDLAJĄCY',
+  kamikaze: 'KAMIKAZE',
+  heavy: 'CIĘŻKI',
+  hunter: 'ŁOWCA',
+  shield: 'OSŁONA',
+  sniper: 'SNAJPER',
+  carrier: 'NOSICIEL',
+  elite: 'ELITARNY',
+};
 
 /** Character-independent entity presentation and resource lifetime. */
 export class EntityRenderer {
@@ -16,6 +39,8 @@ export class EntityRenderer {
   private readonly batches: BatchRenderer;
   private readonly shadowSystem: ShadowSystem;
   private readonly modules: DroneModules;
+  private readonly capsuleDamage: CapsuleDamageRenderer;
+  private readonly boss: BossRenderer;
   private readonly rewardOverlay: RewardOverlay;
   private readonly rewards = new Map<number, THREE.Group>();
   private readonly labels = new Map<number, Label>();
@@ -30,12 +55,19 @@ export class EntityRenderer {
     return this.screenCount;
   }
 
-  constructor(scene: THREE.Scene, game: HTMLElement, batches: BatchRenderer) {
+  constructor(
+    scene: THREE.Scene,
+    game: HTMLElement,
+    batches: BatchRenderer,
+    assets: Map<string, GLTF>,
+  ) {
     this.scene = scene;
     this.game = game;
     this.batches = batches;
     this.shadowSystem = new ShadowSystem(scene);
     this.modules = new DroneModules(scene);
+    this.capsuleDamage = new CapsuleDamageRenderer(scene);
+    this.boss = new BossRenderer(scene, assets);
     this.rewardOverlay = new RewardOverlay(game);
     this.hitboxes = new THREE.InstancedMesh(
       new THREE.SphereGeometry(1, 8, 6),
@@ -80,7 +112,6 @@ export class EntityRenderer {
     diagnostics: boolean,
     overview: boolean,
   ) {
-    this.modules.update(battle, time);
     this.updateDebug(battle, diagnostics);
     this.shadowSystem.update(battle.world, battle.routeDistanceMeters, [
       { ...battle.playerFoot, radius: (battle.physicalHeight / 1.7) * 0.95 },
@@ -88,6 +119,7 @@ export class EntityRenderer {
     ]);
     const lod = this.updateThreats(battle, camera, time, lodOverride, overview);
     this.updateRewards(battle, time, overview);
+    this.capsuleDamage.update(battle);
     this.updateLabels(battle);
     this.updateWarnings(battle, camera);
     return lod;
@@ -155,6 +187,7 @@ export class EntityRenderer {
       scale,
       angle: Math.atan2(t.vx, t.vz),
       bank: -t.vx * 0.12,
+      animationPhase: (time * 0.001 + t.id * 0.137) % 1,
     };
   }
   private updateThreats(
@@ -167,11 +200,25 @@ export class EntityRenderer {
     this.screenCount = 0;
     const groups: RenderInstance[][] = [[], [], []],
       active = new Set<number>();
+    const detailed = new Set<number>();
+    const scoutCounts = [0, 0, 0];
+    const variants = new Map<string, RenderInstance[]>();
+    const specialized = (t: Threat, scale: number) => {
+      if (!t.archetype || t.archetype === 'scout' || t.archetype === 'heavy' || t.bossPart)
+        return false;
+      const name = 'drone-' + t.archetype;
+      const items = variants.get(name) ?? [];
+      items.push(this.instance(t, time, scale));
+      variants.set(name, items);
+      detailed.add(t.id);
+      return true;
+    };
     const draw = (name: string, items: RenderInstance[]) =>
       this.batches.draw(name, items, battle.world, battle.routeDistanceMeters);
     for (const t of battle.threats) {
       if (t.kind !== 'scout') {
         if (this.visible(battle, t, camera)) this.screenCount++;
+        if (t.kind === 'heavy') specialized(t, 1.55);
         continue;
       }
       active.add(t.id);
@@ -195,7 +242,9 @@ export class EntityRenderer {
         pixels > 1
       )
         this.screenCount++;
-      groups[this.scoutDetail(t.id, pixels, override)].push(this.instance(t, time, 0.72));
+      const detail = this.scoutDetail(t.id, pixels, override);
+      scoutCounts[detail]++;
+      if (detail === 2 || !specialized(t, 0.72)) groups[detail].push(this.instance(t, time, 0.72));
     }
     for (const id of this.droneLod.keys()) if (!active.has(id)) this.droneLod.delete(id);
     scoutNames.forEach((name, i) => draw(name, groups[i]));
@@ -203,26 +252,13 @@ export class EntityRenderer {
       draw(
         kind === 'heavy' ? 'heavy-drone' : 'missile',
         battle.threats
-          .filter((t) => t.kind === kind && !t.bossPart)
+          .filter((t) => t.kind === kind && !t.bossPart && !detailed.has(t.id))
           .map((t) => this.instance(t, time, kind === 'missile' ? 1.5 : 1.55)),
       );
-    const parts = battle.threats.filter((t) => t.bossPart);
-    for (const name of ['watcher', 'relay', 'gatekeeper'])
-      draw(
-        name,
-        battle.bossName === name && parts.length
-          ? [
-              {
-                x: parts.reduce((sum, t) => sum + t.x, 0) / parts.length,
-                y: parts[0].y,
-                z: parts.reduce((sum, t) => sum + t.z, 0) / parts.length,
-                scale: 1.55,
-                bank: Math.sin(time * 0.002) * 0.07,
-              },
-            ]
-          : [],
-      );
-    return groups.map((g) => g.length);
+    for (const name of specializedNames) draw('drone-' + name, variants.get('drone-' + name) ?? []);
+    this.modules.update(battle, time, detailed);
+    this.boss.update(battle, time);
+    return scoutCounts;
   }
   private updateRewards(battle: GameplayView, time: number, overview: boolean) {
     this.batches.draw(
@@ -306,7 +342,11 @@ export class EntityRenderer {
       c.fillStyle = '#fff';
       c.font = 'bold 24px sans-serif';
       c.fillText(
-        t.bossPart ? t.bossPart.toUpperCase() : t.kind === 'missile' ? 'RAKIETA' : 'TYTAN',
+        t.bossPart
+          ? t.bossPart.toUpperCase()
+          : t.kind === 'missile'
+            ? 'RAKIETA'
+            : threatNames[t.archetype ?? 'heavy'],
         128,
         30,
       );

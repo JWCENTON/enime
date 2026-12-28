@@ -8,6 +8,7 @@ export class EffectsRenderer {
   private readonly dummy = new THREE.Object3D();
   private readonly forward = new THREE.Vector3(0, 0, 1);
   private readonly direction = new THREE.Vector3();
+  private readonly boltColor = new THREE.Color();
   private readonly bolt: THREE.InstancedMesh;
   private readonly trail: THREE.InstancedMesh;
   private readonly fire: THREE.InstancedMesh;
@@ -41,8 +42,8 @@ export class EffectsRenderer {
       scene.add(mesh);
       return mesh;
     };
-    this.bolt = create(cube, 0xb8ffff, 512);
-    this.trail = create(cube, 0x28b7e9, 512, 0.36);
+    this.bolt = create(cube, 0xffffff, 512);
+    this.trail = create(cube, 0xffffff, 512, 0.36);
     this.fire = create(sphere, 0xff9a34, 256);
     this.flash = create(sphere, 0xfff3b0, 256);
     this.smoke = create(sphere, 0x606b74, 512, 0.32);
@@ -77,6 +78,17 @@ export class EffectsRenderer {
       this.dummy.scale.set(0.075, 0.075, 0.65);
       this.dummy.updateMatrix();
       this.bolt.setMatrixAt(i, this.dummy.matrix);
+      this.boltColor.setHex(
+        b.electric
+          ? 0xcd9cff
+          : b.explosive
+            ? 0xffc46a
+            : (b.penetration ?? 0) > 0
+              ? 0x93d8ff
+              : 0xb8ffff,
+      );
+      this.bolt.setColorAt(i, this.boltColor);
+      this.trail.setColorAt(i, this.boltColor);
       const tail = project(add(b, scale(velocity, -0.025)));
       this.dummy.position.set(tail.x, tail.y, tail.z);
       this.dummy.scale.set(0.12, 0.12, 1.15);
@@ -89,6 +101,8 @@ export class EffectsRenderer {
         );
     }
     this.bolt.instanceMatrix.needsUpdate = true;
+    if (this.bolt.instanceColor) this.bolt.instanceColor.needsUpdate = true;
+    if (this.trail.instanceColor) this.trail.instanceColor.needsUpdate = true;
     this.trail.instanceMatrix.needsUpdate = true;
     let lineCount = this.bolt.count;
     if (diagnostics) {

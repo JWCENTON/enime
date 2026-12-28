@@ -17,9 +17,28 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       return;
     }
     const battle = create();
-    if (kind === 'boss') {
-      battle.level = 5;
+    if (kind === 'boundary') {
+      battle.level = Number(value);
+      if (!Number.isInteger(battle.level) || battle.level < 1 || battle.level > 14)
+        throw new RangeError('Boundary');
       battle.startLevel();
+      battle.routeDistanceMeters = battle.routeLengthMeters;
+      battle.completed = true;
+      battle.threats = [];
+      battle.barriers = [];
+      host.activate(battle, false, false);
+      return;
+    }
+    if (kind === 'boss') {
+      battle.level = [5, 10, 15].includes(Number(value)) ? Number(value) : 5;
+      battle.startLevel();
+    }
+    if (kind === 'mixed') {
+      battle.level = 14;
+      battle.startLevel();
+      battle.configureBenchmark(50, 'mixed');
+      host.activate(battle, false, false);
+      return;
     }
     battle.threats = [];
     battle.bolts = [];

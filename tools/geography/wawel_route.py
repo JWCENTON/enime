@@ -46,3 +46,7 @@ print('Route metres',round(length,1),'ways',out['ways'],'anchors',out['anchors']
 
 subprocess.run(['node','tools/geography/validate-routes.mjs','--strict','--wawel',str(candidate)],cwd=ROOT,check=True)
 candidate.replace(DATA/'wawel-route.json')
+
+lengths=json.loads((DATA/'route-lengths.json').read_text())
+lengths[0]=length
+(DATA/'route-lengths.json').write_text(json.dumps(lengths,separators=(',',':')),encoding='utf8')

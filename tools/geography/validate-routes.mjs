@@ -41,7 +41,9 @@ for (let level = 1; level <= chapters.length; level++) {
     first ? global({ x: -(p.z + offset.z), z: p.x + offset.x }, origin) : global(p, origin);
   const issues = validator.inspect(
     points,
-    (d) => world.solidKind(world.at(d, 0, 0.9), 0.45) === 'BUILDING_HIT',
+    (d, prior) =>
+      world.solidKind(world.at(d, 0, 0.9), 0.45) === 'BUILDING_HIT' ||
+      world.sweepFootprints(world.at(prior, 0, 0.9), world.at(d, 0, 0.9), 0.45) !== Infinity,
   );
   const connection = end && validator.connection(end, translate(points[0]));
   if (connection) issues.push(connection);

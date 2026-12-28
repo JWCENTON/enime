@@ -82,6 +82,18 @@ function updateHoming(projectile: Projectile, dt: number, colliders: readonly Co
   Object.assign(projectile, { vx: velocity.x, vy: velocity.y, vz: velocity.z });
 }
 
+/** Relative swept AABB is conservative for an arbitrarily yawed ellipsoid. */
+function outsideHull(start: Vec, end: Vec, target: Collider) {
+  const r = Math.max(target.radius.x, target.radius.z);
+  const outside = (a: number, b: number, extent: number) =>
+    (a > extent && b > extent) || (a < -extent && b < -extent);
+  return (
+    outside(start.x - target.previous.x, end.x - target.position.x, r) ||
+    outside(start.z - target.previous.z, end.z - target.position.z, r) ||
+    outside(start.y - target.previous.y, end.y - target.position.y, target.radius.y)
+  );
+}
+
 function orderedHits(
   projectile: Projectile,
   start: Vec,
@@ -91,7 +103,12 @@ function orderedHits(
 ) {
   const hits: { target: Collider; time: number }[] = [];
   for (const target of colliders) {
-    if (!target.alive() || projectile.hitIds?.includes(target.id)) continue;
+    if (
+      !target.alive() ||
+      projectile.hitIds?.includes(target.id) ||
+      outsideHull(start, end, target)
+    )
+      continue;
     const relative = (p: Vec, center: Vec) => {
       const delta = subtract(p, center),
         angle = target.yaw ?? 0;

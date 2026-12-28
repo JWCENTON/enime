@@ -67,3 +67,7 @@ candidate=DATA/'chapter-sectors.candidate.json'
 candidate.write_text(json.dumps(out,separators=(',',':'),ensure_ascii=False),encoding='utf8')
 subprocess.run(['node', 'tools/geography/validate-routes.mjs', '--strict', '--chapter', str(candidate)], cwd=ROOT, check=True)
 candidate.replace(DATA/'chapter-sectors.json')
+
+lengths=json.loads((DATA/'route-lengths.json').read_text())
+lengths[1:]=[row['length'] for row in out[1:]]
+(DATA/'route-lengths.json').write_text(json.dumps(lengths,separators=(',',':')),encoding='utf8')

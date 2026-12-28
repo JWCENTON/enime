@@ -11,3 +11,7 @@ The turn regression begins at 2 m and crosses the turn at 3 m, checks that the f
 The original route fixture confirms rejection at both reviewed solid buildings, including a large-dt swept thin-wall case. Full traversal of all 15 geographic centerlines validates that the collision fix does not permanently block progress. Road-index membership is checked against an exhaustive segment search. The twelve additional Playwright tests exercise pilot previews, campaign start, actual reward/weapon/armor acquisition in isolated setup, death and reload/retry, launched projectile and drone movement near the real turn, corrected surface route, completion UI and Watcher. The development scenario hooks only establish repeatable starting state; normal simulation and rendering execute the tested actions. The final normal-speed capture and benchmark runs are separate from E2E.
 
 The final additional campaign-hardening regression validates retry of failed boss-part and core spawns, duplicate part-destruction rejection and defensive checkpoint snapshot cloning.
+
+## V0.9.5 verification status
+
+Forward-only unit regression, payload source and medal tests pass. Staged transitions 1–15 passed across the complete initial test run plus one targeted retry following a Vite reload. Full balance, sustained mixed load, real-time capture and visual acceptance remain release gates. See ACTIVE_TASK.md for current scope and evidence.

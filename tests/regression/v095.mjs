@@ -120,3 +120,32 @@ for (let wave = 0; wave < 32; wave++) {
   assert(types.filter((t) => archetypes[t].body === 'heavy').length <= 1);
 }
 console.log('PASS: independent scout/heavy attack budgets and bounded escort waves');
+
+import { WeaponSystem } from '../../src/systems/weapon-system.ts';
+import { applyImpact } from '../../src/systems/damage-system.ts';
+import { Ascension } from '../../src/ascension.ts';
+const combo = initialProgression();
+const muzzle = { x: 0, y: 0, z: 0 },
+  heading = { x: 0, y: 0, z: -1 };
+for (const reward of ['double', 'pierce', 'explosive', 'electricity', 'rate'])
+  assert(applyReward(combo, reward, 10));
+const paired = new WeaponSystem().fire(1, muzzle, heading, combo, 10, []);
+assert.equal(paired.length, 2);
+assert(paired.every((p) => p.penetration === 1 && p.explosive && p.electric && p.vx === 0));
+assert(combo.fireRate > 1.5);
+assert(applyReward(combo, 'triple', 10));
+const spread = new WeaponSystem().fire(1, muzzle, heading, combo, 10, []);
+assert.equal(spread.length, 3);
+assert(spread[0].vx < 0 && spread[2].vx > 0 && spread[1].vx === 0);
+const absorbed = applyImpact({ hp: 100, shield: 30 }, 2, 50);
+assert.equal(absorbed.shield, 0);
+assert.equal(absorbed.hp, 82);
+const regen = new Ascension();
+regen.progression.shieldLevel = 30;
+regen.progression.unlockedAbilities.push('regeneration');
+regen.shield = 10;
+regen.step(0.1, 0);
+assert(Math.abs(regen.shield - 10.2) < 1e-8);
+console.log(
+  'PASS: double/piercing, explosive/rate, electrical/piercing, triple spread, armor/shield and regeneration',
+);

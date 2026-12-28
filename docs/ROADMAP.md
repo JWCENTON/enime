@@ -16,3 +16,7 @@ Continuous player collision, corrected surface route, responsibility extraction,
 
 ## V0.9.6 — Commercial visual quality
 Primary benchmark: Sky Force Reloaded. Improve tree models, shoreline geometry, river rendering, building facades, recognizable Wawel architecture and an original professional Wawel Dragon model. Improve weapon visibility, explosions, mechanical debris, projectile trails, lighting, atmosphere, environmental destruction, character presentation and professional UI. Preserve original ENIME visual identity and asset rights.
+
+## V0.9.5 active release
+
+See ACTIVE_TASK.md for the authoritative open work and BALANCE_REPORT.md for measured experiments. Forward-only automatic firing, configurable reward HP, initial enemy archetypes, incremental sector preparation and equipment combinations are under verification. V0.9.6 has not started.

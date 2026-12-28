@@ -1,0 +1,80 @@
+# V0.9.5 balance report
+
+## Method
+
+Actual Ascension simulation, HARD difficulty, geographic routes, fixed 1/30 s steps, deterministic seeds 1–100. Isolated runs start with a basic human pilot and fresh equipment; continuous campaigns preserve equipment, health, shields and three lives. Semantic headless visibility is distinct from browser visibility. All ordinary weapons use forward-only aiming.
+
+## Initial forward-only experiment
+
+9000 isolated attempts completed: 100 seeds × 6 strategies × 15 sectors. All 100 aggressive, defensive and advanced runs completed sector 1. Balanced completed 6/100; idle and beginner completed 0/100. No strategy completed sectors 2–15 with fresh starting equipment. This establishes that disabling aim assistance without corresponding encounter tuning created a major difficulty regression.
+
+60 continuous attempts (10 seeds per strategy) confirmed that even retained upgrades did not solve it. Advanced, aggressive and defensive reached sector 2 on all ten seeds but none completed the chapter. The isolated fresh-pistol experiment must not be interpreted as the completion rate of a normally equipped late-sector pilot.
+
+Raw data: `artifacts/v0.9.5/balance/isolated-1798470017988/` and `artifacts/v0.9.5/balance/continuous-1798470551032/`, with `summary.json` in each directory.
+
+## Tuning experiments
+
+The chapter now uses authored impact and heavy-health scaling independent of unlimited level scaling. Early simultaneous scout attack slots are reduced while the visible population and physical approach remain intact. Optional repair versus armor capsules are offered late in longer sectors, and repair versus fire rate is offered in subsequent sectors. Health and shields remain persistent; no automatic recovery or hidden targeting was introduced.
+
+The latest 12 continuous pilot runs (two seeds per strategy, unchanged strategy policies) produced the following highest sector reached:
+
+| Strategy | Seed 1 | Seed 2 |
+| --- | ---: | ---: |
+| Idle | 1 | 1 |
+| Beginner | 2 | 2 |
+| Aggressive | 5 | 5 |
+| Defensive | 4 | 5 |
+| Balanced | 3 | 3 |
+| Advanced | 5 | 5 |
+
+No pilot completed the chapter. First-sector accessibility improved and advanced play materially exceeds idle. Sector 5 remains a difficulty spike: runs often die before the boss with depleted health, even with strong weapons. Further tuning must retain forward-only shooting. The final parameter set needs the full repeated 9000-run matrix before release acceptance. Raw tuned sample: `artifacts/v0.9.5/balance/continuous-1798470966766/`.
+
+## Reproduction
+
+`node scripts/run-balance-v095.mjs 100 isolated`
+
+`node scripts/run-balance-v095.mjs 10 continuous`
+
+`node scripts/summarize-balance-v095.mjs <result-directory>`
+
+The runner stores each seed incrementally as JSONL. It records equipment, selections, health, lives, impacts, time to first damage/upgrade, inactivity and completion. Per-archetype attribution and exact visible occupancy require additional instrumentation. No acceptance target is marked achieved from these experiments alone.
+
+## Final authored configuration — continuous campaign
+
+60 attempts (10 seeds per strategy) finished on the final authored damage/attack-slot tuning, preserving equipment, HP, shields and three lives. Conditional completion rates include all retries within a run.
+
+| Strategy | S1 | S2 | S3 | S4 | S5 | Highest reached |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Idle | 0/10 | — | — | — | — | 1 |
+| Beginner | 4/10 | 0/4 | — | — | — | 2 |
+| Aggressive | 10/10 | 10/10 | 10/10 | 10/10 | 0/10 | 5 |
+| Defensive | 10/10 | 10/10 | 10/10 | 8/10 | 0/8 | 5 |
+| Balanced | 10/10 | 10/10 | 1/10 | 0/1 | — | 4 |
+| Advanced | 10/10 | 10/10 | 10/10 | 10/10 | 0/10 | 5 |
+
+Raw evidence: `artifacts/v0.9.5/balance/continuous-1798472512596/`. No S10 or S15 reached and no chapter completed. The beginner target is missed, including when retries are allowed. Advanced and aggressive tactics now materially outperform idle, but attrition remains excessive around sector 5. Boss fixtures with plausible explicit checkpoint loadouts independently completed all three physical encounters; the residual defect is reaching the encounters through ordinary campaign play with sufficient HP. Do not equate scripted fixture starting equipment with normal campaign progression.
+
+## Final correction following source attribution
+
+The second full isolated matrix completed another 9000 runs (`isolated-1798471469101/summary.json`). Sector 1/2 completion counts out of 100: idle 0/0, beginner 27/18, aggressive 100/100, defensive 100/99, balanced 100/100, advanced 100/100. Defensive also completed S3 100/100 and S4 86/100; all isolated strategies failed S5–15. These runs precede the subsequent authored heavy escort and early recovery corrections.
+
+Per-attempt CombatStats instrumentation identified a concrete sector 5 defect: two diagnostic adaptive seeds lost 41–59 HP plus 16–30 shield points to heavy craft alone, with five heavy contacts and zero heavy kills in representative failed attempts. Scout impacts and missiles added further legitimate damage. Heavy attackers previously bypassed the scout attack-slot budget and regular wave selection could repeatedly introduce heavy hulls. Separate attack-slot accounting and one heavy escort lead per fourth wave now constrain commitment and preserve light crowd density. A first recovery-versus-equipment pair is visible at sector entry from sector 2, without automatic recovery or a forced choice.
+
+Two separate adaptive diagnostic campaigns following the recovery correction completed all 15 sectors with all three lives. The adaptive policy selects actual optional healing/armor when damaged and otherwise prefers weapons, rather than automatically changing difficulty or restoring aim assist. It is an additional diagnostic; the six approved strategies remain unchanged. Raw source telemetry and successful progression: `artifacts/v0.9.5/balance/diagnostic-sources.jsonl`, `diagnostic-escort.jsonl`, `diagnostic-recovery.jsonl`.
+
+The full repeated final configuration matrix is still required to establish statistically meaningful completion rates for this latest correction.
+
+## Final escort/recovery correction — continuous campaign
+
+60 additional continuous campaign runs, 10 seeds for each original strategy. Same policies and fixed time step as prior matrices. Conditional completion among runs that reached the sector (including retries):
+
+| Strategy | S1 | S2 | S3 | S4 | S5 | S10 | S15 | Full chapter |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Idle | 0/10 | — | — | — | — | — | — | 0/10 |
+| Beginner | 4/10 | 0/4 | — | — | — | — | — | 0/10 |
+| Aggressive | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
+| Defensive | 10/10 | 10/10 | 10/10 | 9/10 | 0/9 | — | — | 0/10 |
+| Balanced | 10/10 | 10/10 | 9/10 | 8/9 | 0/8 | — | — | 0/10 |
+| Advanced | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
+
+All 20 successful runs retained all three lives. Raw evidence: `artifacts/v0.9.5/balance/continuous-1798473741578/`. Advanced/aggressive can now genuinely finish the chapter, but the beginner and balanced objectives remain unmet. The six baseline policies were held stable, including a sinusoidal balanced movement baseline that prefers weapon choices. The separate adaptive diagnostic exercises health-aware choices. The data indicates that sustained direct offensive lane targeting is too dominant relative to less precise or defense-oriented policies; Further balance experiments should preserve deliberate forward-only aiming and use the same strategy policies. No campaign expansion or forced losses were introduced.

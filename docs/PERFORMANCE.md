@@ -123,3 +123,35 @@ Raw profile and additional-scenario measurements remain in their corresponding a
 At DPR 1 all four profiles have the same actual drawing buffer, 390x844. In the 60-second series, 25 drones was the largest tested load with 1% low at least 30 FPS and p95/p99 approximately 16.8 ms. At 50 the average was 58.55 FPS but 1% low 29.16 FPS. The 150 and 200 samples exceeded 30 average FPS while their 1% lows remained below 20; 300 failed even the average 30 FPS target. This identifies the tested stability budget without claiming a continuous population limit or phone performance. At DPR 2, the largest tested count reaching 30 average FPS in the short samples was 150 for LOW, MEDIUM and HIGH, and 50 for ULTRA. None of those highest short samples sustained a 30 FPS 1% low. Hardware GPU, resolution, absolute population and frame intervals are documented in the tables. The direct transition still causes a frame spike of 750 ms; The spike is measured in elapsed frame time and scene-update/render submission, while isolated shader compilation and GPU allocation costs remain unmeasured.
 
 Every final load ran for at least 60 seconds after warmup. The committed summary contains the individual elapsed frame-time samples for both full 60-second series, allowing independent percentile recomputation. Subsequent benchmark runs default to a timestamped output folder to protect evidence. The reported screen-visible count uses projection bounds and minimum projected silhouette size, not occlusion-culling of every environmental mesh. Actual geometry/texture counts are renderer resource counts; VRAM and GPU execution times are not directly measured. No mobile performance is claimed.
+
+## V0.9.5 sustained mixed population (pre-dedicated hull integration)
+
+Intel UHD 620, ANGLE D3D11, 390×844, DPR 1, MEDIUM, 5-second warmup and 60 seconds of elapsed requestAnimationFrame intervals per population. Normal fixed-step path; development benchmark maintains population and prevents player death. The specialized population includes different archetypes and occasional physical payload releases. The final dedicated Blender hulls were added after this series.
+
+| Target | Mean active | Mean visible | Frames | p50 | p95 | p99 | Max ms | FPS | 1% low |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|25|25.31|20.70|3601|16.7|16.8|16.8|17.3|60.00|58.64|
+|50|50.07|42.67|3601|16.7|16.8|16.8|19.1|60.00|58.46|
+|100|100.27|76.60|3601|16.7|16.8|16.8|22.3|60.00|58.43|
+|150|149.91|124.02|3596|16.7|16.8|16.8|33.4|59.92|51.76|
+|200|199.91|160.77|3379|16.7|33.3|33.4|50.0|56.30|29.50|
+
+Raw per-frame evidence under `artifacts/v0.9.5/performance/mixed`. The 50-drone mixed V0.9.4.1 short sample averaged 52.61 FPS, versus 60 FPS in the 60-second V0.9.5 sample; model composition, visible counts and targeting workload differ. Do not interpret that difference as an isolated optimization benchmark. Ordinary forward-only targeting avoids target-list construction. No phone performance or GPU execution time is inferred.
+
+Transition benchmark: 15.0166 s, 890 frames, max 133.2 ms, p50 16.7 ms, p95 16.8 ms, p99 17 ms, 59.27 average FPS. Previous max 750 ms. The <100 ms target is still unmet for this path. Staged CPU attachment was 0–0.3 ms across all boundaries. Destruction is now batched; final retest pending. Raw data under `artifacts/v0.9.5/performance/transition`.
+
+## Final dedicated GLB renderer mixed benchmark
+
+Same device, resolution, quality, seed, 5-second warmup and 60-second measured duration as the preceding mixed series. Seven new Blender hulls and sampled Hover clips active, with distant geometry fallback. Actual elapsed requestAnimationFrame intervals; no fixed-timestep substitution.
+
+| Target | Mean active | Mean visible | Frames | p50 ms | p95 ms | p99 ms | Max ms | FPS | 1% low |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|25|25.19|20.65|3601|16.7|16.8|16.8|19.5|60.00|58.76|
+|50|50.03|43.20|3601|16.7|16.8|16.9|19.7|60.00|57.87|
+|100|99.97|77.05|3590|16.7|16.8|17.0|33.4|59.82|45.10|
+|150|149.85|124.55|3590|16.7|16.8|16.8|33.4|59.82|45.48|
+|200|199.81|161.45|3287|16.7|33.3|33.4|50.0|54.77|28.63|
+
+Raw evidence: `artifacts/v0.9.5/performance/final-mixed/`. At 200 drones, mean simulation CPU time 7.69 ms, render/update submission 9.16 ms, mean 164.56 draw calls, 551879 triangles, 107.71 MB JS heap, 294.51 geometry and 143.80 texture resources. The 1% low falls below 30 FPS; 150 drones is the largest tested load with 1% low above 30 FPS. No phone benchmark is claimed.
+
+Final transition: 15.0166 s, 891 frames, 166.7 ms max, p95/p99 16.8/16.8 ms. A subsequent smaller resource-disposal budget (4 resources or 1.5 ms per task) produced 150.1 ms max and another 133.4 ms frame later. Raw geometry counts drop across the first large frame, implicating resource destruction/driver work, but the precise GPU/GC split is not measured. The 750 ms historical maximum improved, yet the <100 ms requirement remains unmet. Data directories: `final-transition/` and `transition-disposal-budget/`.

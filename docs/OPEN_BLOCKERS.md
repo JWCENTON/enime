@@ -13,3 +13,9 @@ The old first-sector route/building intersections are closed for surface gamepla
 Remaining: full state encapsulation, complexity warnings, mobile hardware validation, larger crowd performance, continuous geographic streaming between sectors and commercial graphics approval. No known technical blocker prevents local development or GitHub synchronization.
 
 The final load tests expose significant 1% lows above 25 drones at DPR 1 and a 750 ms frame during sector transition. Profile caps at native/high-DPR displays require physical-device validation. These are measured performance acceptance gaps; the benchmark tooling and raw evidence are complete.
+
+## V0.9.5 current acceptance gaps
+
+Forward-only default aiming is verified. Full chapter balance is not accepted: initial 9000-run matrix exposes a severe early difficulty spike, and the most recent tuning sample reaches sector 5 but never completes the chapter. Distinct full Blender models and natural character animation improvements remain pending; instanced mechanical variants are currently used. Boss arena surroundings at surveyed route endpoints require further visual treatment. Staged scene attachment is fast, but full transition frame time, resource retention and absolute geography continuity still need verification.
+
+The latest adaptive diagnostic completes the chapter twice without consuming a life after heavy escort and early recovery adjustments. This removes the previously observed hard block at sector 5 for those seeds; the required final six-strategy statistical series remains the acceptance gate.

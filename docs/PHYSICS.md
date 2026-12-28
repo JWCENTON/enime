@@ -10,3 +10,7 @@ Regressions cover straight, 45-degree, 90-degree and S routes at 15/30/60/120 FP
 
 ## Additional physics verification
 The world static-footprint sweep analytically tests polygon edges and rounded endpoint contact, supplementing terrain sampling. A regression uses a wall thinner than the sampling interval and verifies that the target behind it cannot receive damage. Shared weapon configuration matches the authored GLB muzzle lengths and barrel spacing. A shot counter synchronizes recoil/muzzle effects with actual firing.
+
+## V0.9.5 targeting decision
+
+Standard weapons launch in the current world-space forward direction, with no target selection. Triple shot uses authored fixed spread. Target selection and predictive aiming are opt-in technology modes; homing projectiles store a target ID and have bounded steering. Ordinary shots remain independent of player motion, camera and route. A configurable vertical tolerance supports aerial targets in the firing lane; the physical projectile path and the short projected impact-to-model segment must be unobstructed. The autonomous turret mode is reserved for a future explicit implementation.

@@ -53,3 +53,17 @@ Baseline clean and verified against owner SHA. Initial audit: 4 m vertical colli
 
 - Final Playwright suite: 29/29 PASS (3.9 minutes), including all 14 staged sector boundaries, checkpoint restart, map/pause restoration, both pilot identities and the guardian gate. Final equipped browser scenarios won all three bosses; actual captures under artifacts/v0.9.6/final-scenes/. Desktop LOD 0/1/2 visual samples retain recognizable drone silhouettes.
 - Candidate connectors: 12 of 14 clear the conservative mapped footprint model; Brama Floriańska and an elevated roof require route passage verification. Details in ROUTE_VALIDATION_V096.md. The active 15 sector interiors are clear.
+
+- Final rendering performance under concurrent load recorded at 25/50/100/150/200 drones. Actual FPS 57.20/59.17/42.86/41.06/26.99, desktop UHD 620 at 390×844/DPR 1. See docs/PERFORMANCE.md. Transition variants measured 233.4/216.7/233.3/200.0 ms max; worst-frame target remains unmet. Final isolated rerun after simulations is still required.
+
+## Owner final correction
+
+- [x] Swept XZ target hulls with building footprint occlusion, no terrain absorption, immutable launch and altitude-correct impact presentation. 90/90 approach cases and new ridge/wall regression pass.
+- [x] Lightweight lateral leg animation and independent upper-body firing. Runtime IK removed.
+- [x] Landmark camera cue at the original OSM Dragon coordinates. Closest point 13.647 m at route metre 262.5. Corrected camera capture shows both monument and pilot; scenic cue temporarily reduces pilot screen occupancy.
+- [x] Distinct single/dual/triple pistol, ammunition, vest and shield reward displays, periodic float, cached meshes. Actual weapon GLBs change when rewards are acquired.
+- [x] Previous 600 campaign results collected; separate XZ pilot batch 60/60 completed: idle/beginner/defensive 0, balanced/aggressive/advanced 10 each. Chapter-only rate and damage upgrade ceilings reduce cumulative DPS; previously earned equipment is retained.
+- [ ] Final 600 campaign results, isolated benchmark, source commit, final CI and evidence.
+- Previous 600 campaign results: 0/0/0/12/100/100 completions, 100 per strategy. Previous quality and 29 browser tests passed.
+- Normal-speed XZ defensive browser run completed 576.047862 m at 269.58 simulation seconds, 140 HP, 3 lives, all 4 choices, 251 drone hits, 22 capsule hits, 23 building hits, zero terrain hits. Report `artifacts/v0.9.6/gameplay-results-defensive-owner-xz.json`, video `artifacts/v0.9.6/videos/complete-sector-defensive-owner-xz/page@525b45c3fd9b18af62a0c76cc639cdc2.webm`.
+- Browser suite 28 passed, one interrupted by reload during edit; isolated rerun of both V0.9.6 scenarios passed 2/2.

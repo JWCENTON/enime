@@ -35,3 +35,7 @@ Final cleanup reduced lint warnings to 12 with zero errors, matching V0.9.4.1. O
 ## V0.9.6
 
 The session and map controllers reduce UI orchestration in main.ts. Guardian lifecycle and movement, measured projectile hull data, slope sampling and route auditing are separated by responsibility. Existing Ascension public state and size remain architectural debt. The rendering pipeline still uses approximate ellipsoidal collision hulls, and heavy model component-level collision and exact animation deformation are not fully represented. Three.js remains excluded from the simulation modules. No new framework was introduced.
+
+## V0.9.6 final resource ownership
+
+Resource retirement uses individual idle tasks, one detached sector is retained for immediate revisit/restart and older sectors are retired explicitly. Reward meshes share a bounded template cache and HP labels reuse a bounded pool. Upcoming scene warmup uses the mobile render size. The benchmark still observed a 200 ms worst transition frame during concurrent balance work. Retaining one previous sector is a bounded memory tradeoff, not proof of achieving the latency target. No phone GPU benchmark is claimed.

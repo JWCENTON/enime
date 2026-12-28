@@ -169,3 +169,19 @@ Hardware Intel UHD 620 via ANGLE D3D11, 390×844, DPR 1, MEDIUM, 60 s samples (a
 |200|199.83|37.81|16.7|50.0|83.2|166.7|
 
 These are desktop hardware results, not mobile performance. The large population target regressed relative to V0.9.5. The 200-drone mean simulation time was 14.16 ms, mean rendering submission time 11.01 ms, mean draw calls 161.34 and mean triangles 543,301. A later exact neighbor-cell cache, silhouette-preserving LODs and frustum culling of ordinary heavy/missile instances are implemented; their final performance must be measured independently. The earlier concurrent-simulation benchmark was interrupted by HMR and is explicitly not comparable.
+
+## Final rendering assets and concurrent-load measurements
+
+The later LOD/foot-placement version was measured with the final campaign balance workers running concurrently on the same host. These are real raw elapsed rendering-frame samples, but CPU contention prevents a controlled before/after comparison. MEDIUM, Intel UHD 620/ANGLE D3D11, 390×844, DPR 1, 5 s warmup, approximately 60 s per case.
+
+| Target drones | Actual mean | FPS | p50 ms | p95 ms | p99 ms | Max ms |
+|---:|---:|---:|---:|---:|---:|---:|
+|25|25.19|57.20|16.7|16.9|33.4|50.0|
+|50|50.00|59.17|16.7|16.8|33.3|50.0|
+|100|99.94|42.86|16.7|33.4|33.5|66.7|
+|150|149.85|41.06|16.7|33.4|33.5|66.7|
+|200|199.84|26.99|33.4|50.1|66.7|116.7|
+
+Raw files: `artifacts/v0.9.6/performance/release-mixed-concurrent/`. At 200 drones: 1,620 frames, 60.0161 s, 161.66 mean visible enemies, mean draw calls 202.40, triangles 499,702, JS heap 134.89 MB. The 200-drone fallback target is not met under concurrent load. LOD preserves recognizable silhouettes with reduced triangles, while the number of GPU resources increases because more original model variants are loaded. The final per-cell neighbor cache avoids duplicate grid queries.
+
+Transition tests under concurrent load: first 233.4 ms max, one-resource idle disposal 216.7 ms, bounded previous-sector retention 233.3 ms, then shared reward geometry and realistic offscreen prewarming 200.0 ms max. Latest p50/p95/p99 16.7/16.8/16.9 ms, 886 frames over 15.0165 s. All 14 staged boundary switches have passed Playwright. The <100 ms worst-frame target remains open; actual renderer/GPU/OS scheduling must be distinguished from the <1 ms scene swap CPU operation. Raw evidence in `release-transition-concurrent/`, `transition-idle-disposal/`, `transition-retained-sector/`, `transition-shared-rewards/`.

@@ -14,3 +14,7 @@ The world static-footprint sweep analytically tests polygon edges and rounded en
 ## V0.9.5 targeting decision
 
 Standard weapons launch in the current world-space forward direction, with no target selection. Triple shot uses authored fixed spread. Target selection and predictive aiming are opt-in technology modes; homing projectiles store a target ID and have bounded steering. Ordinary shots remain independent of player motion, camera and route. A configurable vertical tolerance supports aerial targets in the firing lane; the physical projectile path and the short projected impact-to-model segment must be unobstructed. The autonomous turret mode is reserved for a future explicit implementation.
+
+## V0.9.6 owner XZ combat correction
+
+The arcade damage predicate is the swept relative XZ ellipse of the visible model, with the original horizontal radii. Target altitude is excluded from that predicate, not from 3D flight or physical player contact. A standard projectile retains the world velocity captured at launch. Mapped solid footprints block the combat ray regardless of terrain elevation; decorative terrain and road rise cannot absorb a shot. The hit event is positioned at the target's interpolated visual altitude, while the projectile itself remains on its original trajectory until removal. Real flight and terrain constraints remain independent. Explicit homing technology is the only steering exception. The 0.18 m visual hull allowance is no longer relevant to the ordinary target-overlap decision.

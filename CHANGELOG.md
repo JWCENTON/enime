@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.9.6 — development milestone
+- Owner final correction: XZ combat with footprint occlusion, directional leg animation without runtime IK, geographically positioned landmark camera cue, distinct floating rewards, and chapter weapon budget.
 - Route validation, corrected Wawel reversal and independent smooth view orientation.
 - Slope-aware world-space firing, measured projectile hulls, impact diagnostics and authored capsule durability.
 - Session and campaign map controllers, independent pilot locomotion, guardian defeat gates and explicit endless arena.

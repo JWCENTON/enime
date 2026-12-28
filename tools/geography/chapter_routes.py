@@ -1,4 +1,4 @@
-import xml.etree.ElementTree as ET, math, json
+import xml.etree.ElementTree as ET, math, json, subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 DATA=ROOT/'assets/world/krakow'
@@ -63,4 +63,7 @@ for idx,(name,lat,lon,names) in enumerate(anchors):
         nearby.append({'id':bid,'name':t.get('name',''),'points':p,'height':max(3,min(60,h))})
     out.append({'level':idx+1,'name':name,'road':chosen[1].get('name','unnamed OSM way'),'namedMatch':bool(named),'origin':[lat,lon],'route':points,'buildings':nearby,'length':length(refs)})
     print(idx+1,name,chosen[1].get('name'),round(length(refs)),len(nearby),bool(named))
-(DATA/'chapter-sectors.json').write_text(json.dumps(out,separators=(',',':'),ensure_ascii=False),encoding='utf8')
+candidate=DATA/'chapter-sectors.candidate.json'
+candidate.write_text(json.dumps(out,separators=(',',':'),ensure_ascii=False),encoding='utf8')
+subprocess.run(['node', 'tools/geography/validate-routes.mjs', '--strict', '--chapter', str(candidate)], cwd=ROOT, check=True)
+candidate.replace(DATA/'chapter-sectors.json')

@@ -1,3 +1,4 @@
+import subprocess
 import xml.etree.ElementTree as ET,math,heapq,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];DATA=ROOT/'assets/world/krakow';r=ET.parse(DATA/'osm-source.osm').getroot()
@@ -31,7 +32,17 @@ def path(a,b):
     return out[::-1]
 anchors=[('Dżok',50.0512801,19.9348964),('Smok Wawelski',50.0530165,19.9335881),('Podzamcze',50.0545,19.9351)]
 refs=[nearest(lat,lon) for _,lat,lon in anchors];route=path(refs[0],refs[1])+path(refs[1],refs[2])[1:]
+clean=[]
+for node in route:
+    if clean and clean[-1]==node:continue
+    if len(clean)>1 and clean[-2]==node:clean.pop()
+    else:clean.append(node)
+route=clean
 points=[xy(nodes[n]) for n in route];length=sum(math.dist(a,b) for a,b in zip(points,points[1:]))
 out={'source':'OSM connected pedestrian graph','anchors':[{'name':name,'requested':[lat,lon],'node':n,'actual':nodes[n]} for (name,lat,lon),n in zip(anchors,refs)],'points':points,'length':length,'ways':list(dict.fromkeys(ways[(a,b)] for a,b in zip(route,route[1:])))}
-(DATA/'wawel-route.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')),encoding='utf8')
+candidate=DATA/'wawel-route.candidate.json'
+candidate.write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 print('Route metres',round(length,1),'ways',out['ways'],'anchors',out['anchors'])
+
+subprocess.run(['node','tools/geography/validate-routes.mjs','--strict','--wawel',str(candidate)],cwd=ROOT,check=True)
+candidate.replace(DATA/'wawel-route.json')

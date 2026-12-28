@@ -35,6 +35,11 @@ export class Route {
       t = (d - this.lengths[i - 1]) / (this.lengths[i] - this.lengths[i - 1]);
     return { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t };
   }
+  viewAngle(distance: number) {
+    const a = this.at(distance - 6),
+      b = this.at(distance + 8);
+    return Math.atan2(b.x - a.x, -(b.z - a.z));
+  }
   frame(distance: number) {
     const p = this.at(distance),
       a = this.at(distance - 3),

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { RouteValidator } from '../../src/world/route-validator.ts';
 import { blocked, footprint, Route } from '../../src/navigation.ts';
 const dir = 'assets/world/krakow/';
 const source = fs.readFileSync(dir + 'osm-source.osm', 'utf8');
@@ -153,8 +154,16 @@ for (const anchor of previous.anchors) {
     ],
   });
 }
-const path = route.map((id) => points.get(id));
+const routeNodes = [];
+for (const node of route) {
+  if (routeNodes.at(-1) === node) continue;
+  if (routeNodes.at(-2) === node) routeNodes.pop();
+  else routeNodes.push(node);
+}
+const path = routeNodes.map((id) => points.get(id));
 if (path.length < 2) throw Error('Empty route');
+const routeIssues = new RouteValidator().inspect(path);
+if (routeIssues.some((i) => i.kind !== 'TURN_REVIEW')) throw Error(JSON.stringify(routeIssues));
 const length = new Route(path).length;
 console.log({ length, previous: previous.length, anchors, ways: [...new Set(ways)] });
 fs.writeFileSync(

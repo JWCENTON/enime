@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { FootPlacementController } from './foot-placement-controller';
 import type { GameplayView } from './gameplay-view.ts';
 
 const lowerBody = (track: THREE.KeyframeTrack) =>
@@ -27,8 +26,8 @@ export class CharacterLocomotionController {
   };
   private lean = 0;
   private root?: THREE.Object3D;
-  private readonly feet = new FootPlacementController();
-  private feetAttached = false;
+  private readonly legs = new Map<THREE.Object3D, THREE.Quaternion>();
+  private strafe = 0;
   private readonly rootBase = new THREE.Quaternion();
   private hitTime = 0;
   attach(mixer: THREE.AnimationMixer, clips: readonly THREE.AnimationClip[]) {
@@ -43,20 +42,18 @@ export class CharacterLocomotionController {
     this.hit?.setLoop(THREE.LoopOnce, 1);
     this.previous = undefined;
     this.root = undefined;
-    this.feetAttached = false;
+    this.legs.clear();
+    this.strafe = 0;
     this.lean = 0;
     this.hitTime = 0;
   }
   beforeAnimation() {
-    this.feet.restore();
+    for (const [bone, rotation] of this.legs) bone.quaternion.copy(rotation);
     if (this.root) this.root.quaternion.copy(this.rootBase);
   }
   update(battle: GameplayView, player: THREE.Object3D, dt: number) {
     if (dt <= 0) return;
-    if (!this.feetAttached) {
-      this.feet.attach(player);
-      this.feetAttached = true;
-    }
+
     const current = {
       ...battle.playerFoot,
       lane: battle.x,
@@ -94,7 +91,23 @@ export class CharacterLocomotionController {
       this.rootBase.copy(this.root.quaternion);
       this.root.rotateZ(this.lean);
     }
-    const phase = this.run ? this.run.time / this.run.getClip().duration : 0;
-    this.feet.update(battle, player, phase, speed < 0.15);
+    const phase = this.run ? (this.run.time / this.run.getClip().duration) * Math.PI * 2 : 0;
+    const lateralWeight = THREE.MathUtils.clamp(-lateral / 3, -1, 1);
+    this.strafe += (lateralWeight - this.strafe) * (1 - Math.exp(-dt * 10));
+    // Rotate the animated thigh into alternating side steps; restore before the mixer advances.
+    for (const [name, offset] of [
+      ['thighL', 0],
+      ['thighR', Math.PI],
+    ] as const) {
+      const bone = player.getObjectByName(name);
+      if (!bone) continue;
+      let base = this.legs.get(bone);
+      if (!base) {
+        base = new THREE.Quaternion();
+        this.legs.set(bone, base);
+      }
+      base.copy(bone.quaternion);
+      bone.rotateZ(this.strafe * (0.18 + 0.32 * Math.sin(phase + offset)));
+    }
   }
 }

@@ -4,7 +4,8 @@ import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { BossRenderer } from './boss-renderer';
 import { projectileHull } from '../config/projectile-hulls';
 import type { Threat } from '../ascension.ts';
-import { rewardModel, RewardOverlay } from '../reward-display';
+import { RewardOverlay } from '../reward-display';
+import { RewardModelCache } from './reward-model-cache';
 import { BatchRenderer, type RenderInstance } from './batch-renderer';
 import { ShadowSystem } from './shadow-system';
 import { droneRenderNames, droneRenderName } from './drone-render-config';
@@ -33,6 +34,8 @@ export class EntityRenderer {
   private readonly boss: BossRenderer;
   private readonly rewardOverlay: RewardOverlay;
   private readonly rewards = new Map<number, THREE.Group>();
+  private readonly rewardCache = new RewardModelCache();
+  private readonly spareLabels: Label[] = [];
   private readonly labels = new Map<number, Label>();
   private readonly droneLod = new Map<number, number>();
   private readonly projection = new THREE.Vector3();
@@ -109,7 +112,7 @@ export class EntityRenderer {
     const lod = this.updateThreats(battle, camera, time, lodOverride, overview);
     this.updateRewards(battle, time, overview);
     this.capsuleDamage.update(battle);
-    this.updateLabels(battle);
+    this.updateLabels(battle, camera);
     this.updateWarnings(battle, camera);
     return lod;
   }
@@ -252,12 +255,12 @@ export class EntityRenderer {
       active.add(t.id);
       let model = this.rewards.get(t.id);
       if (!model) {
-        model = rewardModel(t.reward);
+        model = this.rewardCache.acquire(t.reward);
         this.rewards.set(t.id, model);
         this.scene.add(model);
       }
       const p = battle.world.toView(battle.routeDistanceMeters, t);
-      model.position.set(p.x, p.y + 0.12, p.z);
+      model.position.set(p.x, p.y + 0.12 + Math.sin(time * 0.003 + t.id) * 0.09, p.z);
       model.rotation.y = time * 0.0015;
       model.scale.setScalar(t.unlocked ? 1.6 : 1.35);
       const gap = t.distanceMeters - battle.routeDistanceMeters;
@@ -276,12 +279,6 @@ export class EntityRenderer {
     for (const [id, model] of this.rewards)
       if (!active.has(id)) {
         this.scene.remove(model);
-        model.traverse((o) => {
-          if (o instanceof THREE.Mesh) {
-            o.geometry.dispose();
-            (o.material as THREE.Material).dispose();
-          }
-        });
         this.rewards.delete(id);
       }
     this.rewardOverlay.update(cards, !overview && !battle.ended && !battle.completed);
@@ -297,14 +294,16 @@ export class EntityRenderer {
     this.scene.add(sprite);
     return { sprite, canvas, hp: -1 };
   }
-  private updateLabels(battle: GameplayView) {
+  private updateLabels(battle: GameplayView, camera: THREE.Camera) {
     const active = new Set<number>();
     for (const t of battle.threats) {
-      if (t.kind === 'scout') continue;
+      if (t.kind === 'scout' || !this.visible(battle, t, camera)) continue;
       active.add(t.id);
       let label = this.labels.get(t.id);
       if (!label) {
-        label = this.makeLabel();
+        label = this.spareLabels.pop() ?? this.makeLabel();
+        label.hp = -1;
+        this.scene.add(label.sprite);
         this.labels.set(t.id, label);
       }
       const p = battle.world.toView(battle.routeDistanceMeters, { x: t.x, y: t.y + 1, z: t.z });
@@ -336,8 +335,11 @@ export class EntityRenderer {
     for (const [id, label] of this.labels)
       if (!active.has(id)) {
         this.scene.remove(label.sprite);
-        label.sprite.material.map?.dispose();
-        label.sprite.material.dispose();
+        if (this.spareLabels.length < 48) this.spareLabels.push(label);
+        else {
+          label.sprite.material.map?.dispose();
+          label.sprite.material.dispose();
+        }
         this.labels.delete(id);
       }
   }

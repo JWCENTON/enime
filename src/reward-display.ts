@@ -28,11 +28,21 @@ export function rewardModel(r: Reward) {
     box(-0.28, 0.19, 0, 0.21, 0.23, 0.22, dark);
     box(0.28, 0.19, 0, 0.21, 0.23, 0.22, dark);
     for (let i = 0; i < 3; i++) box(0, -0.17 + i * 0.15, 0.15, 0.4, 0.09, 0.08, dark);
+  } else if (r === 'explosive' || r === 'pierce') {
+    const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.46, 12), dark);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.24, 12), mat);
+    tip.position.y = 0.35;
+    group.add(shell, tip);
+    box(0, -0.15, 0, 0.28, 0.07, 0.28);
   } else if (kind === 'weapon') {
-    box(0, 0.1, 0, 0.65, 0.22, 0.23);
-    box(0.33, 0.1, 0, 0.35, 0.12, 0.15, dark);
-    box(-0.18, -0.12, 0, 0.15, 0.35, 0.18, dark);
-    box(0.04, 0.25, 0, 0.2, 0.08, 0.15, dark);
+    const barrels = r === 'double' ? 2 : r === 'triple' ? 3 : 1;
+    for (let i = 0; i < barrels; i++) {
+      const z = (i - (barrels - 1) / 2) * 0.37;
+      box(0, 0.1, z, 0.55, 0.21, 0.21);
+      box(0.31, 0.1, z, 0.26, 0.12, 0.14, dark);
+      box(-0.15, -0.12, z, 0.16, 0.34, 0.19, dark);
+      box(0.04, 0.24, z, 0.2, 0.07, 0.12, dark);
+    }
   } else if (r === 'shield') {
     const shape = new THREE.Shape();
     shape.moveTo(-0.3, 0.32);

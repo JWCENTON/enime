@@ -1,5 +1,6 @@
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
+import { landmarkFraming } from './landmark-framing';
 
 export class CameraController {
   readonly camera = new THREE.PerspectiveCamera(54, 1, 0.1, 180);
@@ -37,8 +38,9 @@ export class CameraController {
     const camera = this.camera,
       size = battle.physicalHeight / 1.7,
       factor = Math.max(1, 0.48 / camera.aspect);
+    const cue = landmarkFraming(battle);
     const far = Math.max(300, size * 90),
-      fov = Math.min(68, 58 + Math.log2(size) * 2);
+      fov = Math.min(80, 58 + Math.log2(size) * 2 + (cue?.weight ?? 0) * 18);
     if (camera.far !== far || camera.fov !== fov) {
       camera.far = far;
       camera.fov = fov;
@@ -59,6 +61,13 @@ export class CameraController {
       foot.y,
       Math.min(-8, ahead.z * 0.85 - 6),
     );
+    if (cue) {
+      this.camera.position.x += cue.point.x * 0.42 * cue.weight;
+      this.camera.position.y += 9 * cue.weight;
+      this.camera.position.z += 16 * cue.weight;
+      this.target.x += cue.point.x * 0.4 * cue.weight;
+      this.target.z += (Math.min(0, cue.point.z) - this.target.z) * 0.4 * cue.weight;
+    }
     this.look();
   }
   private look() {
@@ -79,9 +88,10 @@ export class CameraController {
     this.bounds.copy(this.localBounds).translate(player.position);
     let occupancy = 0;
     const maximum = battle.progression.armorLevel ? 0.14 : 0.12;
+    const minimum = landmarkFraming(battle) ? 0 : 0.09;
     for (let n = 0; n < 5; n++) {
       occupancy = this.measure();
-      if (occupancy <= maximum && occupancy >= 0.09) break;
+      if (occupancy <= maximum && occupancy >= minimum) break;
       const factor = occupancy > maximum ? 1.18 : 0.88;
       this.camera.position.y = this.target.y + (this.camera.position.y - this.target.y) * factor;
       this.camera.position.z *= factor;

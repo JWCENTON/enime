@@ -6,14 +6,22 @@ import type { AssetManager } from './asset-manager';
 import { disposeOwnedWorld } from './world-view';
 
 type Chapter = ReturnType<typeof createChapterSector>;
+type SectorWorld = ReturnType<typeof createWawel> | Chapter;
+interface CachedSector {
+  level: number;
+  world: SectorWorld;
+  background: THREE.Scene['background'];
+  fog: THREE.Scene['fog'];
+}
 const yieldTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 export class WorldManager {
   private level = 1;
   private pending?: { level: number; scene: THREE.Scene; world?: Chapter; cancelled: boolean };
   private readonly retired: (() => void)[] = [];
+  private cached?: CachedSector;
   public transitionMs = 0;
   public preparationMs = 0;
-  current: ReturnType<typeof createWawel> | Chapter;
+  current: SectorWorld;
   constructor(
     private readonly scene: THREE.Scene,
     private readonly assets: AssetManager,
@@ -26,7 +34,13 @@ export class WorldManager {
     if (castle) this.current.attachLandmarks(castle, this.assets.clone('smok'));
   }
   prepare(level: number, renderer: THREE.WebGLRenderer, camera: THREE.Camera) {
-    if (level < 2 || level > campaignRegistry.lastLevel || this.pending?.level === level) return;
+    if (
+      level < 2 ||
+      level > campaignRegistry.lastLevel ||
+      this.pending?.level === level ||
+      this.cached?.level === level
+    )
+      return;
     this.cancelPreparation();
     const staging = new THREE.Scene();
     for (const light of this.scene.children.filter((c) => c instanceof THREE.Light))
@@ -68,14 +82,15 @@ export class WorldManager {
       return;
     }
     world.update(0);
-    // Compile while the outgoing sector remains active; warm uploads on a tiny offscreen target.
+    // Compile while the outgoing sector remains active; warm uploads at the mobile render size.
     const preview = camera.clone();
     await renderer.compileAsync(job.scene, preview);
     if (job.cancelled) {
       world.dispose();
       return;
     }
-    const target = new THREE.WebGLRenderTarget(16, 16);
+    const buffer = renderer.getDrawingBufferSize(new THREE.Vector2());
+    const target = new THREE.WebGLRenderTarget(Math.min(buffer.x, 390), Math.min(buffer.y, 844));
     const previous = renderer.getRenderTarget();
     try {
       renderer.setRenderTarget(target);
@@ -92,7 +107,7 @@ export class WorldManager {
     this.preparationMs = performance.now() - started;
   }
   ready(level: number) {
-    return this.pending?.level === level && !!this.pending.world;
+    return this.cached?.level === level || (this.pending?.level === level && !!this.pending.world);
   }
   private cancelPreparation() {
     if (!this.pending) return;
@@ -103,8 +118,20 @@ export class WorldManager {
   switch(level: number) {
     if (level === this.level) return;
     const start = performance.now();
-    const previous = this.current;
-    if (this.ready(level) && this.pending?.world) {
+    const previous: CachedSector = {
+      level: this.level,
+      world: this.current,
+      background: this.scene.background,
+      fog: this.scene.fog,
+    };
+    const cached = this.cached;
+    if (cached?.level === level) {
+      this.cancelPreparation();
+      this.scene.background = cached.background;
+      this.scene.fog = cached.fog;
+      this.scene.add(cached.world.group);
+      this.current = cached.world;
+    } else if (this.ready(level) && this.pending?.world) {
       const job = this.pending;
       const world = job.world!;
       this.scene.background = job.scene.background;
@@ -120,16 +147,22 @@ export class WorldManager {
           : createChapterSector(this.scene, level, (name) => this.assets.clone(name));
     }
     this.level = level;
-    if (level === 1) this.attachLandmarks();
-    // Detach immediately, defer resource deletion outside the transition frame.
-    previous.group.removeFromParent();
-    this.retired.push(() => previous.dispose(true));
+    if (level === 1 && cached?.level !== level) this.attachLandmarks();
+    // Keep exactly one detached sector for restart/revisit and retire only the older,
+    // GPU-idle scene. The just-rendered resources are never deleted during a swap.
+    previous.world.group.removeFromParent();
+    this.cached = previous;
+    if (cached && cached.level !== level) {
+      this.retired.push(() => cached.world.dispose(true));
+      setTimeout(() => this.retired.shift()?.(), 350);
+    }
     this.transitionMs = performance.now() - start;
-    setTimeout(() => this.retired.shift()?.(), 100);
   }
   dispose() {
     this.cancelPreparation();
     this.current.dispose();
+    this.cached?.world.dispose();
+    this.cached = undefined;
     for (const dispose of this.retired.splice(0)) dispose();
   }
 }

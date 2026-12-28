@@ -33,13 +33,17 @@ export function disposeOwnedWorld(_scene: THREE.Scene, group: THREE.Group, defer
     return;
   }
   let cursor = 0;
-  const disposeBatch = () => {
-    const stop = Math.min(cursor + 4, resources.length);
-    const started = performance.now();
-    do {
-      resources[cursor++].dispose();
-    } while (cursor < stop && performance.now() - started < 1.5);
-    if (cursor < resources.length) setTimeout(disposeBatch, 16);
+  const disposeNext = () => {
+    resources[cursor++].dispose();
+    if (cursor < resources.length) schedule();
   };
-  if (resources.length) setTimeout(disposeBatch, 16);
+  // Drivers may synchronously release GPU buffers. Spread retirement over idle tasks,
+  // with at most one individual resource per 32 ms, rather than a deletion burst.
+  const schedule = () =>
+    setTimeout(() => {
+      if (typeof requestIdleCallback === 'function')
+        requestIdleCallback(disposeNext, { timeout: 100 });
+      else disposeNext();
+    }, 32);
+  if (resources.length) schedule();
 }

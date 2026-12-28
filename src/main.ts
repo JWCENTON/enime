@@ -254,7 +254,7 @@ function debugKey(e: KeyboardEvent) {
     }
     if (e.key === 'F8') {
       e.preventDefault();
-      battle.level = (battle.level % 15) + 1;
+      battle.level = (battle.level % campaignRegistry.lastLevel) + 1;
       battle.startLevel();
       worldManager.switch(battle.level);
       input.x = 0;

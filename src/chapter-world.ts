@@ -2,10 +2,9 @@ import * as THREE from 'three';
 import chapterData from '../assets/world/krakow/chapter-sectors.json';
 import {Route,blocked,footprint,type Footprint} from './navigation';
 import {surfaceTexture} from './surfaces';
-import {krakow} from './krakow';
 export const chapterSectors=chapterData;
 export function createChapterSector(scene:THREE.Scene,level:number,model:(name:string)=>THREE.Object3D|undefined){
- const data=chapterData[Math.max(0,Math.min(14,level-1))],config=krakow[data.level-1];
+ const data=chapterData[Math.max(0,Math.min(14,level-1))];
  const group=new THREE.Group();scene.add(group);
  const route=new Route(data.route.map(p=>({x:p[0],z:p[1]})));
  const obstacles:Footprint[]=[];

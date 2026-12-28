@@ -13,19 +13,13 @@ const transform=(p:number[])=>new THREE.Vector2(p[0]-originX,-(p[1]-originZ));
 export function createWawel(scene:THREE.Scene){
   scene.background=new THREE.Color(0x8db5cb);scene.fog=new THREE.Fog(0x8db5cb,75,280);
   const material=(color:number)=>new THREE.MeshStandardMaterial({color,roughness:.82});
-  const masonry=material(0xd0b798),roof=material(0x803e35),stone=material(0x9d8c75),green=material(0x527a52),roadMat=material(0x626568),waterMat=material(0x267d91),gold=material(0xa58a4d);
-  const asphalt=new THREE.MeshStandardMaterial({...surfaceTexture("asphalt"),roughness:.88});const pavingMat=new THREE.MeshStandardMaterial({...surfaceTexture("stone"),roughness:.9});const grassMat=new THREE.MeshStandardMaterial({...surfaceTexture("grass"),roughness:.94});grassMat.map!.repeat.set(110,110);const group=new THREE.Group();scene.add(group);const buildings:Footprint[]=[];const routePoints=routeData.points;const route=new Route(routePoints.map(p=>({x:p[0]-originX,z:p[1]-originZ})));
+  const masonry=material(0xd0b798),roof=material(0x803e35),stone=material(0x9d8c75),green=material(0x527a52),waterMat=material(0x267d91);
+  const pavingMat=new THREE.MeshStandardMaterial({...surfaceTexture("stone"),roughness:.9});const grassMat=new THREE.MeshStandardMaterial({...surfaceTexture("grass"),roughness:.94});grassMat.map!.repeat.set(110,110);const group=new THREE.Group();scene.add(group);const buildings:Footprint[]=[];const routePoints=routeData.points;const route=new Route(routePoints.map(p=>({x:p[0]-originX,z:p[1]-originZ})));
   group.add(terrainMesh(originX,originZ));const river=riverMesh(originX,originZ);group.add(river.mesh);
   function polygon(feature:Feature,mat:THREE.Material,height=0,y=0){
     const pts=feature.points.map(transform);if(pts.length<3)return;
     const shape=new THREE.Shape(pts);const geo=height?new THREE.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false}):new THREE.ShapeGeometry(shape);
     const m=new THREE.Mesh(geo,mat);m.rotation.x=-Math.PI/2;const p=feature.points[0];m.position.y=y+groundHeight(p[0],p[1]);group.add(m);return m;
-  }
-  function line(feature:Feature,mat:THREE.Material,width:number,y=.015){
-    const vertices:number[]=[],uvs:number[]=[];
-    for(let i=1;i<feature.points.length;i++){const a=transform(feature.points[i-1]),b=transform(feature.points[i]),d=b.clone().sub(a).normalize(),n=new THREE.Vector2(-d.y,d.x).multiplyScalar(width/2);
-      for(const p of [a.clone().add(n),a.clone().sub(n),b.clone().add(n),b.clone().add(n),a.clone().sub(n),b.clone().sub(n)]){vertices.push(p.x,y+groundHeight(p.x+originX,-p.y+originZ),-p.y);uvs.push(p.x*.22,p.y*.22)}}
-    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geometry.computeVertexNormals();const mesh=new THREE.Mesh(geometry,mat);mesh.material.side=THREE.DoubleSide;group.add(mesh);
   }
   for(const w of sector.waterways){if(w.points.length>3&&w.points[0][0]===w.points.at(-1)![0]&&w.points[0][1]===w.points.at(-1)![1])polygon(w,waterMat,0,-.015);}
   

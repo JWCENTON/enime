@@ -4,7 +4,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {rewardLabels,rewardDetails} from './progression';
 import {rewardModel,RewardOverlay} from './reward-display';
-import {stageHeight,regions,regionForLevel} from './campaign';
+import {regionForLevel} from './campaign';
 import {pilotModel} from './pilot-model';
 import {createWawel} from './wawel';
 import {createChapterSector,chapterSectors} from './chapter-world';
@@ -87,7 +87,7 @@ function drawCampaignMap(){
  const point=(lat:number,lon:number)=>[18+(lon-minLon)/(maxLon-minLon)*284,242-(lat-minLat)/(maxLat-minLat)*224];
  c.strokeStyle='#235b76';c.lineWidth=1;for(let i=0;i<8;i++){c.beginPath();c.moveTo(0,i*35);c.lineTo(320,i*35);c.stroke()}
  for(const water of mapSource.waterways.filter(w=>w.name==='Wisła')){c.strokeStyle='#287a9a';c.lineWidth=5;c.beginPath();water.points.forEach((v,i)=>{const [x,y]=point(mapSource.origin[0]-v[0]/111195,mapSource.origin[1]-v[1]/(111195*Math.cos(mapSource.origin[0]*Math.PI/180)));if(i)c.lineTo(x,y);else c.moveTo(x,y)});c.stroke()}c.strokeStyle='#54d8ee';c.lineWidth=2;c.beginPath();chapterSectors.forEach((s,i)=>{const [x,y]=point(s.origin[0],s.origin[1]);if(i)c.lineTo(x,y);else c.moveTo(x,y)});c.stroke();
- chapterSectors.forEach((s,i)=>{const [x,y]=point(s.origin[0],s.origin[1]);c.fillStyle=s.level<battle.level?'#69e7a5':s.level===battle.level?'#ffe075':'#7893a8';c.beginPath();c.arc(x,y,s.level%5===0?6:4,0,Math.PI*2);c.fill();c.fillStyle='#eefcff';c.font='10px sans-serif';c.fillText(String(s.level),x+6,y-4)});
+ chapterSectors.forEach((s)=>{const [x,y]=point(s.origin[0],s.origin[1]);c.fillStyle=s.level<battle.level?'#69e7a5':s.level===battle.level?'#ffe075':'#7893a8';c.beginPath();c.arc(x,y,s.level%5===0?6:4,0,Math.PI*2);c.fill();c.fillStyle='#eefcff';c.font='10px sans-serif';c.fillText(String(s.level),x+6,y-4)});
  c.fillStyle='#b8e3f4';c.font='12px sans-serif';c.fillText('↑ MIECHÓW / WARSZAWA',110,14);
 }
 function persist(){localStorage.setItem('enime-mech-v1',JSON.stringify(battle.persistent()))}

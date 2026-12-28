@@ -1,3 +1,4 @@
+import { archetypes, waveArchetype, type Archetype } from '../config/enemy-archetypes.ts';
 import type { Threat, ThreatKind } from '../ascension.ts';
 import type { Event, Formation, Sector } from './encounter-types.ts';
 import { EncounterDirector } from './encounter-director.ts';
@@ -9,6 +10,7 @@ export type SpawnThreat = (
   z?: number,
   x?: number,
   y?: number,
+  archetype?: Archetype,
 ) => Threat | undefined;
 function lane(formation: Formation, index: number) {
   switch (formation) {
@@ -18,6 +20,12 @@ function lane(formation: Formation, index: number) {
       return 4;
     case 'split':
       return index % 2 ? -4 : 4;
+    case 'diagonal':
+      return index % 2 ? -2 : 2;
+    case 'escort':
+      return index % 3 === 0 ? 0 : index % 2 ? -3 : 3;
+    case 'protective':
+      return index % 3 === 0 ? 0 : index % 2 ? -2 : 2;
     default:
       return 0;
   }
@@ -68,8 +76,13 @@ export class CampaignEncounterSystem {
       for (const event of this.director.advance(time)) this.event(event, spawn, random);
       this.spawnPendingParts(spawn);
       if (this.name && !this.core && (this.attack -= dt) <= 0) {
-        this.attack = 7;
-        spawn(this.name === 'relay' ? 'scout' : 'missile', -30, (random() - 0.5) * 5, 1.5);
+        this.attack = this.name === 'watcher' ? 8 : this.name === 'relay' ? 6 : 5;
+        if (this.name === 'relay' && this.parts.length) {
+          for (const side of [-3, 3]) spawn('scout', -30, side, 2, 'hunter');
+        } else {
+          spawn('missile', -30, (random() - 0.5) * 5, 1.5);
+          if (this.name === 'gatekeeper') spawn('missile', -34, (random() - 0.5) * 5, 3);
+        }
       }
       return;
     }
@@ -78,15 +91,24 @@ export class CampaignEncounterSystem {
   private event(event: Event, spawn: SpawnThreat, random: () => number) {
     switch (event.kind) {
       case 'wave':
-        for (let i = 0; i < event.count; i++)
+        for (let i = 0; i < event.count; i++) {
+          const archetype = waveArchetype(this.level, i, Math.floor(event.at / 4));
           spawn(
-            'scout',
-            -combatConfig.spawnGap - Math.floor(i / 5) * 2,
+            archetypes[archetype].body,
+            -combatConfig.spawnGap -
+              Math.floor(i / 5) * 2 -
+              (event.formation === 'chevron'
+                ? Math.abs((i % 5) - 2) * 1.8
+                : event.formation === 'diagonal'
+                  ? (i % 5) * 1.5
+                  : 0),
             lane(event.formation, i) +
               ((i % 5) - 2) * event.spacing +
               (i >= 5 ? (i % 2 ? 3 : -3) : 0),
             1 + random() * 3,
+            archetype,
           );
+        }
         break;
       case 'boss':
         this.name = event.boss;

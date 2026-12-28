@@ -1,3 +1,4 @@
+import { targetingMode } from '../config/targeting.ts';
 import { combatConfig } from '../config/combat.ts';
 import { muzzleLength, weaponMount } from '../config/weapons.ts';
 import { AimController } from '../physics/aim-controller.ts';
@@ -32,13 +33,14 @@ export class WeaponSystem {
       add(foot, { x: 0, y: weaponMount.height * size, z: 0 }),
       scale(forward, weaponMount.forward * size),
     );
-    const direction = this.aim.update(base, forward, targets, dt);
+    const mode = targetingMode(progression);
+    const direction = this.aim.update(base, forward, targets, dt, mode);
     this.cooldown -= dt;
     if (this.cooldown > 0) return [];
     this.cooldown = 1 / progression.fireRate;
     this.count++;
     const right = normalize(rightOf(direction));
-    const velocity = scale(direction, combatConfig.projectileSpeed);
+
     const penetration = progression.unlockedAbilities.includes('pierce') ? 1 : 0;
     return Array.from({ length: progression.projectileCount }, (_, i) => {
       const offset = (i - (progression.projectileCount - 1) / 2) * weaponMount.spacing * size;
@@ -46,8 +48,16 @@ export class WeaponSystem {
         add(base, scale(right, offset)),
         scale(direction, muzzleLength(progression, level) * size),
       );
+      const spread = progression.projectileCount >= 3 ? (i - 1) * 0.045 : 0;
+      const velocity = scale(
+        normalize(add(direction, scale(right, spread))),
+        combatConfig.projectileSpeed,
+      );
       return {
         ...origin,
+        homingTarget: mode === 'HOMING' ? this.aim.selectedTarget : undefined,
+        explosive: progression.unlockedAbilities.includes('explosive'),
+        electric: progression.unlockedAbilities.includes('electricity'),
         power: progression.projectileDamage,
         vx: velocity.x,
         vy: velocity.y,

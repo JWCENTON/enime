@@ -1,3 +1,4 @@
+import { targetingConfig, type TargetingMode } from '../config/targeting.ts';
 import { combatConfig } from '../config/combat.ts';
 import type { Vec } from '../steering.ts';
 import {
@@ -16,6 +17,7 @@ export interface AimTarget {
   id: number;
   position: Vec;
   radius: number;
+  velocity?: Vec;
   priority: boolean;
   alive: boolean;
 }
@@ -23,7 +25,17 @@ export class AimController {
   private targetId?: number;
   direction: Vec = { x: 0, y: 0, z: -1 };
 
-  update(origin: Vec, forward: Vec, targets: readonly AimTarget[], dt: number) {
+  update(
+    origin: Vec,
+    forward: Vec,
+    targets: readonly AimTarget[],
+    dt: number,
+    mode: TargetingMode = targetingConfig.defaultMode,
+  ) {
+    if (mode === 'FORWARD_ONLY' || mode === 'FIXED_SPREAD') {
+      this.reset(forward);
+      return this.direction;
+    }
     const right = rightOf(forward);
     let best: AimTarget | undefined,
       bestScore = Infinity;
@@ -52,7 +64,11 @@ export class AimController {
     this.targetId = best?.id;
     let desired = forward;
     if (best) {
-      const delta = subtract(best.position, origin),
+      const flightTime = magnitude(subtract(best.position, origin)) / combatConfig.projectileSpeed;
+      const predicted = best.velocity
+        ? add(best.position, scale(best.velocity, Math.min(1.5, flightTime)))
+        : best.position;
+      const delta = subtract(predicted, origin),
         ahead = dot(delta, forward),
         lateral = dot(delta, right);
       const yaw = clamp(

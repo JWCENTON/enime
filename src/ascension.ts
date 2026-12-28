@@ -2,7 +2,13 @@ import { applyImpact } from './systems/damage-system.ts';
 import { RewardSystem } from './systems/reward-system.ts';
 import { PlayerMovementSystem } from './systems/player-movement-system.ts';
 import { routeLengthMeters, TRAVEL_SPEED_METERS_PER_SECOND } from './route-metrics.ts';
-import { combatConfig, playerConfig, droneProfiles } from './config/combat.ts';
+import {
+  archetypes,
+  droneProfile,
+  waveArchetype,
+  type Archetype,
+} from './config/enemy-archetypes.ts';
+import { combatConfig, playerConfig } from './config/combat.ts';
 import { WeaponSystem } from './systems/weapon-system.ts';
 import { CombatResolutionSystem } from './systems/combat-resolution-system.ts';
 import { DroneMovementSystem } from './ai/drone-movement-system.ts';
@@ -154,6 +160,13 @@ export class Ascension {
     if (this.progression.evolutionStage <= 2)
       this.progression.physicalHeight = playerConfig.humanHeight;
     this.startLevel();
+    if (saved?.version === 2) {
+      this.hp = Math.min(this.maxHp, saved.hp ?? this.maxHp);
+      this.shield = Math.min(
+        this.progression.shieldLevel,
+        saved.shield ?? this.progression.shieldLevel,
+      );
+    }
     this.checkpoints.capture(this.save());
     this.ended = saved?.lost ?? false;
     if (this.ended) this.hp = 0;
@@ -243,14 +256,18 @@ export class Ascension {
 
   private prepareRewards() {
     for (const plan of planRewardPairs(this.level, this.progression))
-      this.addRewardPair(plan.offers, plan.distanceMeters, plan.hits);
+      this.addRewardPair(plan.offers, plan.distanceMeters, plan.health);
   }
-  private addRewardPair(offers: readonly Reward[], distanceMeters: number, hits: number) {
+  private addRewardPair(
+    offers: readonly Reward[],
+    distanceMeters: number,
+    health: readonly number[],
+  ) {
     const pair = ++this.nextId;
     for (let i = 0; i < offers.length; i++) {
       const lane = i ? combatConfig.capsuleLane : -combatConfig.capsuleLane;
       const position = this.world.at(distanceMeters, lane, combatConfig.capsuleHeight);
-      const hp = Math.max(10, Math.round(this.damage * this.progression.projectileCount * hits));
+      const hp = health[i];
       this.barriers.push({
         ...position,
         id: ++this.nextId,
@@ -265,17 +282,30 @@ export class Ascension {
     }
   }
 
-  spawnThreat(kind: ThreatKind, z = -40, x = (this.random() - 0.5) * 8, y = 1 + this.random() * 2) {
-    const threat = createThreat(kind, z, x, y, {
-      world: this.world,
-      routeDistance: this.routeDistanceMeters,
-      player: this.playerCenter,
-      forward: this.forward,
-      level: this.level,
-      healthScale: this.config.health,
-      population: this.threats.length,
-      id: () => ++this.nextId,
-    });
+  spawnThreat(
+    kind: ThreatKind,
+    z = -40,
+    x = (this.random() - 0.5) * 8,
+    y = 1 + this.random() * 2,
+    archetype?: Archetype,
+  ) {
+    const threat = createThreat(
+      kind,
+      z,
+      x,
+      y,
+      {
+        world: this.world,
+        routeDistance: this.routeDistanceMeters,
+        player: this.playerCenter,
+        forward: this.forward,
+        level: this.level,
+        healthScale: this.config.health,
+        population: this.threats.length,
+        id: () => ++this.nextId,
+      },
+      archetype,
+    );
     if (threat) this.threats.push(threat);
     return threat;
   }
@@ -300,6 +330,8 @@ export class Ascension {
   save(): Save {
     return {
       version: 2,
+      hp: this.hp,
+      shield: this.shield,
       pilot: this.pilot,
       level: this.level,
       lives: this.lives,
@@ -317,18 +349,24 @@ export class Ascension {
     this.progression = structuredClone(e.progression);
     this.seed = e.seed;
     this.startLevel();
+    this.hp = e.hp ?? this.maxHp;
+    this.shield = e.shield ?? this.progression.shieldLevel;
     return true;
   }
   next() {
     if (!this.completed) return false;
     const x = this.x,
-      y = this.y;
+      y = this.y,
+      hp = this.hp,
+      shield = this.shield;
     this.level++;
     // Geographic sectors currently have separate surveyed origins; do not carry
     // old world coordinates into an unrelated local coordinate system.
     this.startLevel();
     this.x = x;
     this.y = y;
+    this.hp = hp;
+    this.shield = shield;
     this.checkpoints.capture(this.save());
     return true;
   }
@@ -380,18 +418,20 @@ export class Ascension {
       tries++
     ) {
       const slot = Math.floor(this.random() * 300);
+      const archetype = this.benchmarkVariant === 'mixed' ? waveArchetype(15, i, slot) : undefined;
       if (
         this.spawnThreat(
           this.benchmarkVariant === 'heavy'
             ? 'heavy'
-            : this.benchmarkVariant === 'mixed' && i % 8 === 0
-              ? 'heavy'
+            : archetype
+              ? archetypes[archetype].body
               : this.benchmarkVariant === 'explosions'
                 ? 'missile'
                 : 'scout',
           -18 - Math.floor(slot / 12) * 1.6,
           ((slot % 12) - 5.5) * 1.3,
           1 + this.random() * 4,
+          archetype,
         )
       )
         i++;
@@ -444,6 +484,7 @@ export class Ascension {
         id: t.id,
         position: t,
         radius: t.radius,
+        velocity: { x: t.vx, y: t.vy, z: t.vz },
         priority: false,
         alive: t.hp > 0 && !t.resolution,
       })),
@@ -507,7 +548,7 @@ export class Ascension {
       },
       (t) => this.resolveDeath(t),
       (t) => {
-        const impact = droneProfiles[t.kind].impact * this.config.damage * difficulty;
+        const impact = droneProfile(t.kind, t.archetype).impact * this.config.damage * difficulty;
         const result = applyImpact(
           { hp: this.hp, shield: this.shield },
           this.progression.armorLevel,
@@ -533,6 +574,8 @@ export class Ascension {
     obstacle?: (x: number, y: number, z: number, radius: number) => boolean,
   ) {
     if (this.ended || this.completed || dt <= 0) return;
+    if (this.progression.unlockedAbilities.includes('regeneration'))
+      this.shield = Math.min(this.progression.shieldLevel, this.shield + 2 * dt);
     const previousPlayer = this.advancePlayer(dt, targetX, targetY);
     const difficulty =
       this.difficulty === 'NORMAL' ? 0.78 : this.difficulty === 'NIGHTMARE' ? 1.25 : 1;

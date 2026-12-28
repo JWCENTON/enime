@@ -54,7 +54,12 @@ export function decodeSave(raw: string | null): LoadResult {
   try {
     const data: unknown = JSON.parse(raw);
     if (!validMetadata(data)) return { status: 'invalid', reason: 'Invalid campaign metadata' };
-    if (data.version === 2 && validProgression(data.progression))
+    if (
+      data.version === 2 &&
+      validProgression(data.progression) &&
+      (data.hp === undefined || (finite(data.hp) && data.hp >= 0)) &&
+      (data.shield === undefined || (finite(data.shield) && data.shield >= 0))
+    )
       return { status: 'valid', save: data as unknown as Save };
     if (data.version === 1 && integer(data.stage, 1) && finite(data.energy) && finite(data.damage))
       return { status: 'valid', save: data as unknown as LegacySave };

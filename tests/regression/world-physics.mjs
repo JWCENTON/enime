@@ -338,6 +338,7 @@ const direction = aim.update(
   forward,
   [{ id: 1, position: { x: 1, y: 3, z: -10 }, radius: 0.5, priority: false, alive: true }],
   1,
+  'AIM_ASSIST',
 );
 assert(direction.x > 0 && direction.y > 0 && direction.z < 0);
 assert.deepEqual(forward, { x: 0, y: 0, z: -1 });

@@ -1,10 +1,11 @@
+import { capsuleHealth } from '../config/reward-durability.ts';
 import { canReward, firstPairs, type Progression, type Reward } from '../progression.ts';
 import { director, validPair, krakow } from '../krakow.ts';
 import { TRAVEL_SPEED_METERS_PER_SECOND } from '../route-metrics.ts';
 export interface RewardPairPlan {
   offers: readonly Reward[];
   distanceMeters: number;
-  hits: number;
+  health: readonly number[];
 }
 export function planRewardPairs(level: number, progression: Progression): RewardPairPlan[] {
   const sector = krakow[level - 1];
@@ -17,7 +18,7 @@ export function planRewardPairs(level: number, progression: Progression): Reward
         plan.push({
           offers: pair,
           distanceMeters: 12.5 + event.at * TRAVEL_SPEED_METERS_PER_SECOND,
-          hits: 2,
+          health: pair.map((reward) => capsuleHealth(level, plan.length, reward)),
         });
     }
     return plan;
@@ -28,6 +29,10 @@ export function planRewardPairs(level: number, progression: Progression): Reward
     ) as Reward[];
     if (i === 3 && canReward(progression, 'exo', level)) pair[0] = 'exo';
     if (i === 4 && canReward(progression, 'mech', level)) pair[0] = 'mech';
-    return { offers: pair, distanceMeters: 12.5 + i * 18, hits: 2 + i * 0.35 };
+    return {
+      offers: pair,
+      distanceMeters: 12.5 + i * 18,
+      health: pair.map((reward) => capsuleHealth(level, i, reward)),
+    };
   });
 }

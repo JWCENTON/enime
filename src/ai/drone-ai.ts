@@ -1,4 +1,5 @@
-import { combatConfig, droneProfiles, flightConfig } from '../config/combat.ts';
+import { archetypes, droneProfile, type Archetype } from '../config/enemy-archetypes.ts';
+import { combatConfig, flightConfig } from '../config/combat.ts';
 import type { SteeringThreat, Vec } from '../steering.ts';
 import {
   add,
@@ -12,6 +13,7 @@ import {
 } from '../physics/vector.ts';
 
 export interface FlightThreat extends SteeringThreat {
+  archetype?: Archetype;
   startGap: number;
   approachDirection?: Vec;
   exitAge?: number;
@@ -50,7 +52,7 @@ export function updateFlight(threat: FlightThreat, dt: number, context: FlightCo
 }
 function advanceApproach(threat: FlightThreat, dt: number, context: FlightContext, gap: number) {
   const { player, forward, trackAfter, mayTrack } = context;
-  const profile = droneProfiles[threat.kind];
+  const profile = droneProfile(threat.kind, threat.archetype);
   const preparing = threat.state === 'APPROACH' || threat.state === 'REPOSITION';
   const trigger =
     threat.kind === 'scout' ? threat.startGap * (1 - trackAfter) : flightConfig.heavyTrackRange;
@@ -77,7 +79,7 @@ function advanceApproach(threat: FlightThreat, dt: number, context: FlightContex
 }
 function advanceAttack(threat: FlightThreat, dt: number, context: FlightContext, gap: number) {
   const { player, velocity, readable, speedScale } = context;
-  const profile = droneProfiles[threat.kind];
+  const profile = droneProfile(threat.kind, threat.archetype);
   if (
     threat.state === 'TRACK' &&
     gap < flightConfig.telegraphRange &&
@@ -88,15 +90,28 @@ function advanceAttack(threat: FlightThreat, dt: number, context: FlightContext,
   }
   if (
     threat.state === 'ATTACK_TELEGRAPH' &&
-    threat.age - threat.telegraph >= combatConfig.telegraphSeconds &&
+    threat.age - threat.telegraph >=
+      combatConfig.telegraphSeconds *
+        (threat.archetype ? archetypes[threat.archetype].warning : 1) &&
     readable
   )
     threat.state = 'INTERCEPT';
   const committed = threat.state === 'INTERCEPT';
   const predicted = add(
     player,
-    scale(velocity, committed ? flightConfig.commitPrediction : flightConfig.trackPrediction),
+    scale(
+      velocity,
+      committed
+        ? flightConfig.commitPrediction
+        : flightConfig.trackPrediction *
+            (threat.archetype ? archetypes[threat.archetype].prediction : 1),
+    ),
   );
+  if (!committed && threat.archetype === 'flanker') {
+    const side = rightOf(context.forward);
+    const sign = dot(subtract(threat, player), side) < 0 ? -1 : 1;
+    Object.assign(predicted, add(predicted, scale(side, sign * Math.min(3, gap * 0.2))));
+  }
   threat.target = predicted;
   const speed = (committed ? profile.attackSpeed : profile.trackingSpeed) * speedScale;
   const desired = scale(

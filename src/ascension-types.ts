@@ -32,6 +32,8 @@ export interface Energy {
 }
 export interface Save {
   version: 2;
+  hp?: number;
+  shield?: number;
   pilot: Pilot;
   level: number;
   lives: number;

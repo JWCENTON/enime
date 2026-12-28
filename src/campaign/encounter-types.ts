@@ -8,8 +8,11 @@ export type Upgrade =
   | 'triple'
   | 'pierce'
   | 'explosive'
+  | 'electricity'
+  | 'regeneration'
   | 'tactical';
-export type Formation = 'fan' | 'left' | 'right' | 'split' | 'chevron';
+export type Formation =
+  'fan' | 'left' | 'right' | 'split' | 'chevron' | 'diagonal' | 'escort' | 'protective';
 export type Boss = 'watcher' | 'relay' | 'gatekeeper';
 export interface Sector {
   level: number;

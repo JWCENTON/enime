@@ -1,3 +1,4 @@
+import { targetingConfig } from '../config/targeting.ts';
 import { combatConfig } from '../config/combat.ts';
 import type { Threat, Barrier } from '../ascension.ts';
 import type { WorldSpace } from '../world/world-space.ts';
@@ -28,11 +29,12 @@ export class ProjectileCombatSystem {
         previous: frame.previous.get(t.id) ?? t,
         radius: {
           x: t.radius + 0.13 + tolerance,
-          y: t.radius + 0.18 + tolerance,
+          y: t.radius + targetingConfig.verticalTolerance,
           z: t.radius + 0.2,
         },
         alive: () => t.hp > 0 && !t.resolution,
-        hit: (power, point) => this.hit(t, power, point, frame),
+        acceptsImpact: (point) => frame.world.lineClear(point, t),
+        hit: (power, point, projectile) => this.hit(t, power, point, frame, projectile),
       });
     }
     for (const t of frame.barriers)
@@ -53,10 +55,40 @@ export class ProjectileCombatSystem {
       advanceProjectile(b, dt, colliders, solid, (a, b, r) => frame.world.sweepFootprints(a, b, r)),
     );
   }
-  private hit(t: Threat, power: number, point: Vec, frame: ProjectileFrame) {
+  private hit(
+    t: Threat,
+    power: number,
+    point: Vec,
+    frame: ProjectileFrame,
+    projectile: Projectile,
+  ) {
     t.hp -= power;
     frame.effect(point);
-    if (t.kind !== 'scout' || t.hp > 0) return;
+    const protectedByShield = frame
+      .nearby(t)
+      .some(
+        (other) =>
+          other !== t && other.archetype === 'shield' && other.hp > 0 && distance(other, t) < 3,
+      );
+    if (protectedByShield) t.hp += power * 0.3;
+    if (projectile.explosive || projectile.electric) {
+      const candidates = frame
+        .nearby(t)
+        .filter(
+          (other) =>
+            other !== t &&
+            other.hp > 0 &&
+            !other.resolution &&
+            distance(other, t) <= 2.4 &&
+            frame.world.lineClear(t, other),
+        )
+        .sort((a, b) => distance(a, t) - distance(b, t));
+      for (const other of candidates.slice(0, projectile.explosive ? 3 : 1)) {
+        other.hp -= power * (projectile.explosive ? 0.5 : 0.4);
+        frame.effect(other, projectile.explosive ? 0.8 : 0.35);
+      }
+    }
+    if (t.kind !== 'scout' || t.hp > 0 || projectile.explosive || projectile.electric) return;
     const nearby = frame
       .nearby(t)
       .filter(

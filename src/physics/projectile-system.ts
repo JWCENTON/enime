@@ -1,14 +1,18 @@
+import { targetingConfig } from '../config/targeting.ts';
 import { combatConfig } from '../config/combat.ts';
 import { impactTime } from '../projectiles.ts';
 import type { Vec } from '../steering.ts';
-import { add, distance, scale, subtract } from './vector.ts';
+import { add, approach, distance, normalize, scale, subtract } from './vector.ts';
 
 export interface Projectile extends Vec {
   power: number;
+  homingTarget?: number;
   vx?: number;
   vy?: number;
   vz?: number;
   penetration?: number;
+  explosive?: boolean;
+  electric?: boolean;
   hitIds?: number[];
   remainingRange?: number;
 }
@@ -19,7 +23,8 @@ export interface Collider {
   previous: Vec;
   radius: Vec;
   alive(): boolean;
-  hit(damage: number, position: Vec): void;
+  acceptsImpact?(position: Vec): boolean;
+  hit(damage: number, position: Vec, projectile: Projectile): void;
 }
 
 export function projectileVelocity(projectile: Projectile): Vec {
@@ -63,6 +68,20 @@ export function advanceProjectile(
   exactImpact?: (a: Vec, b: Vec, radius: number) => number,
 ): boolean {
   const start = { x: projectile.x, y: projectile.y, z: projectile.z };
+  if (projectile.homingTarget !== undefined) {
+    const target = colliders.find((c) => c.id === projectile.homingTarget && c.alive());
+    if (target) {
+      const heading = normalize(projectileVelocity(projectile));
+      const desired = normalize(subtract(target.position, start));
+      const velocity = scale(
+        normalize(approach(heading, desired, dt * targetingConfig.homingTurnRate)),
+        combatConfig.projectileSpeed,
+      );
+      projectile.vx = velocity.x;
+      projectile.vy = velocity.y;
+      projectile.vz = velocity.z;
+    }
+  }
   const displacement = scale(projectileVelocity(projectile), dt);
   const remaining = projectile.remainingRange ?? combatConfig.projectileRange;
   if (remaining <= 1e-7) return false;
@@ -76,12 +95,17 @@ export function advanceProjectile(
   for (const target of colliders) {
     if (!target.alive() || projectile.hitIds?.includes(target.id)) continue;
     const time = impactTime(start, end, target.previous, target.position, target.radius);
-    if (time !== undefined && time < blockedAt) hits.push({ target, time });
+    if (
+      time !== undefined &&
+      time < blockedAt &&
+      (target.acceptsImpact?.(interpolate(start, end, time)) ?? true)
+    )
+      hits.push({ target, time });
   }
   hits.sort((a, b) => a.time - b.time);
   for (const { target, time } of hits) {
     if (!target.alive()) continue;
-    target.hit(projectile.power, interpolate(start, end, time));
+    target.hit(projectile.power, interpolate(start, end, time), projectile);
     if ((projectile.penetration ?? 0) <= 0) return false;
     projectile.penetration = (projectile.penetration ?? 0) - 1;
     (projectile.hitIds ??= []).push(target.id);

@@ -6,14 +6,23 @@ const parts: Record<Boss, readonly string[]> = {
   relay: ['antennaL', 'antennaR'],
   gatekeeper: ['engineL', 'engineR'],
 };
-const formations: readonly Formation[] = ['fan', 'left', 'right', 'split', 'chevron'];
+const formations: readonly Formation[] = [
+  'fan',
+  'left',
+  'right',
+  'split',
+  'chevron',
+  'diagonal',
+  'escort',
+  'protective',
+];
 
 export function encounterSchedule(sector: Sector): Event[] {
   const { level, duration } = sector;
   const pairs: [Upgrade, Upgrade][] = [
     [sector.left, sector.right],
     level === 1 ? ['armor', 'double'] : ['rate', 'armor'],
-    ['damage', 'shield'],
+    level >= 8 ? ['electricity', 'regeneration'] : ['damage', 'shield'],
   ];
   const events: Event[] = pairs.map((offers, i) => ({
     at: [5, duration * 0.35, duration * 0.68][i],

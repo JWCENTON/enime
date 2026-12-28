@@ -7,6 +7,8 @@ export type Reward =
   | 'triple'
   | 'pierce'
   | 'explosive'
+  | 'electricity'
+  | 'regeneration'
   | 'armor'
   | 'health'
   | 'repair'
@@ -55,6 +57,8 @@ export const rewardLabels: Record<Reward, string> = {
   triple: 'POTRÓJNY STRZAŁ',
   pierce: 'PRZEBICIE',
   explosive: 'AMUNICJA WYBUCHOWA',
+  electricity: 'ŁUK ELEKTRYCZNY',
+  regeneration: 'REGENERACJA TARCZY',
   armor: 'PANCERZ',
   health: 'ZDROWIE',
   repair: 'NAPRAWA',
@@ -65,9 +69,9 @@ export const rewardLabels: Record<Reward, string> = {
   flight: 'LOT',
 };
 export const category = (r: Reward) =>
-  ['rate', 'damage', 'double', 'triple', 'pierce', 'explosive'].includes(r)
+  ['rate', 'damage', 'double', 'triple', 'pierce', 'explosive', 'electricity'].includes(r)
     ? 'weapon'
-    : ['armor', 'health', 'repair', 'shield'].includes(r)
+    : ['armor', 'health', 'repair', 'shield', 'regeneration'].includes(r)
       ? 'defense'
       : ['tactical', 'exo', 'mech'].includes(r)
         ? 'evolution'
@@ -82,8 +86,9 @@ export function canReward(p: Progression, r: Reward, level: number) {
   if (r === 'flight') return !p.flightUnlocked && heightLimit(level) >= 18;
   if (r === 'double') return p.projectileCount < 2;
   if (r === 'triple') return p.projectileCount < 3;
-  if (r === 'explosive') return false;
-  if (r === 'pierce') return !p.unlockedAbilities.includes(r);
+  if (r === 'regeneration') return p.shieldLevel > 0 && !p.unlockedAbilities.includes(r);
+  if (r === 'pierce' || r === 'explosive' || r === 'electricity')
+    return !p.unlockedAbilities.includes(r);
   return true;
 }
 export function applyReward(p: Progression, r: Reward, level: number) {
@@ -107,6 +112,7 @@ export function applyReward(p: Progression, r: Reward, level: number) {
       break;
     case 'pierce':
     case 'explosive':
+    case 'electricity':
       p.unlockedAbilities.push(r);
       p.weaponLevel++;
       break;
@@ -134,6 +140,10 @@ export function applyReward(p: Progression, r: Reward, level: number) {
       p.flightUnlocked = true;
       p.technologyLevel++;
       break;
+    case 'regeneration':
+      p.unlockedAbilities.push(r);
+      p.technologyLevel++;
+      break;
     case 'repair':
       break;
   }
@@ -152,9 +162,11 @@ export const rewardDetails: Record<Reward, string> = {
   rate: '+25% strzałów/s',
   damage: '+20% obrażeń',
   double: '2 pociski naraz',
-  triple: '3 pociski naraz',
+  triple: '3 pociski z rozrzutem',
   pierce: 'Przebija 1 cel',
-  explosive: 'Obrażenia obszarowe',
+  explosive: '50% obrażeń bliskim dronom',
+  electricity: 'Łuk: 40% obrażeń sąsiadowi',
+  regeneration: 'Odnawia 2 pkt tarczy/s',
   armor: '+20 HP · -5% obrażeń (maks. 50%)',
   health: '+20 maks. HP',
   repair: '+35 HP',

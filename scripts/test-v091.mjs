@@ -14,6 +14,7 @@ for (const fps of [15, 30, 60, 120]) {
       { x: 0, y: 0, z: -1 },
       [{ id: 1, position: target, radius: 0.5, priority: false, alive: true }],
       1,
+      'AIM_ASSIST',
     ),
     30,
   );

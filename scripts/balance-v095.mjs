@@ -2,9 +2,15 @@ import { Ascension } from '../src/ascension.ts';
 import { geographicWorld } from '../src/world/geography.ts';
 import { initialProgression, category } from '../src/progression.ts';
 import { mkdirSync, appendFileSync } from 'node:fs';
-const strategies = ['idle', 'beginner', 'aggressive', 'defensive', 'balanced', 'advanced'].filter(
-  (s) => !process.argv[5] || s === process.argv[5],
-);
+const strategies = [
+  'idle',
+  'beginner',
+  'aggressive',
+  'defensive',
+  'balanced',
+  'advanced',
+  ...(process.argv[5] === 'adaptive' ? ['adaptive'] : []),
+].filter((s) => !process.argv[5] || s === process.argv[5]);
 const runs = Number(process.argv[2] ?? 100);
 const mode = process.argv[3] ?? 'isolated';
 const output = process.argv[4] ?? `artifacts/v0.9.5/balance/${mode}-${Date.now()}.jsonl`;
@@ -23,7 +29,21 @@ function lane(b, strategy) {
       t.distanceMeters >= b.routeDistanceMeters - 1,
   );
   const preferred = strategy === 'defensive' ? 'defense' : 'weapon';
-  const reward = choices.find((t) => category(t.reward) === preferred) ?? choices[0];
+  const adaptive = strategy === 'adaptive';
+  const recovery =
+    adaptive && b.hp < b.maxHp * 0.8
+      ? (choices.find((t) => t.reward === 'repair') ??
+        choices.find((t) => t.reward === 'armor' || t.reward === 'shield'))
+      : undefined;
+  const defensiveChoice =
+    adaptive && b.progression.armorLevel < Math.floor(b.level / 2)
+      ? choices.find((t) => t.reward === 'armor')
+      : undefined;
+  const reward =
+    recovery ??
+    defensiveChoice ??
+    choices.find((t) => category(t.reward) === preferred) ??
+    choices[0];
   if (reward) {
     const projected = b.world.toView(b.routeDistanceMeters, reward);
     return projected.x;
@@ -35,7 +55,7 @@ function lane(b, strategy) {
   const boss = enemies.find(({ t }) => t.bossPart);
   if (boss) return boss.p.x;
   if (strategy === 'aggressive') return enemies.sort((a, c) => c.p.z - a.p.z)[0]?.p.x ?? 0;
-  if (strategy === 'advanced') {
+  if (strategy === 'advanced' || strategy === 'adaptive') {
     const danger = enemies.find(({ t, p }) => t.state === 'INTERCEPT' && p.z > -7);
     if (danger) return danger.p.x > 0 ? -3 : 3;
     return enemies.sort((a, c) => c.p.z - a.p.z)[0]?.p.x ?? Math.sin(b.time * 0.9) * 2;

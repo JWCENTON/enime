@@ -1,4 +1,5 @@
 import { Ascension, type Pilot, type Threat } from '../ascension.ts';
+import { applyReward, type Reward } from '../progression.ts';
 import { geographicWorld } from '../world/geography.ts';
 interface ScenarioHost {
   current(): Ascension;
@@ -29,8 +30,26 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       host.activate(battle, false, false);
       return;
     }
-    if (kind === 'boss') {
+    if (kind === 'boss' || kind === 'boss-equipped') {
       battle.level = [5, 10, 15].includes(Number(value)) ? Number(value) : 5;
+      if (kind === 'boss-equipped') {
+        const equipment: Reward[] = [
+          'rate',
+          'damage',
+          'double',
+          'armor',
+          'shield',
+          'rate',
+          'damage',
+          'armor',
+          'pierce',
+        ];
+        if (battle.level >= 10)
+          equipment.push('triple', 'explosive', 'rate', 'armor', 'shield', 'damage');
+        if (battle.level >= 15)
+          equipment.push('electricity', 'regeneration', 'rate', 'armor', 'damage');
+        for (const reward of equipment) applyReward(battle.progression, reward, battle.level);
+      }
       battle.startLevel();
     }
     if (kind === 'mixed') {
@@ -63,8 +82,9 @@ export function installDeveloperScenarios(host: ScenarioHost) {
         battle.barriers = [];
         break;
       case 'finish':
-      case 'boss': {
-        const gap = kind === 'boss' ? 5.1 : 0.2;
+      case 'boss':
+      case 'boss-equipped': {
+        const gap = kind.startsWith('boss') ? 5.1 : 0.2;
         battle.routeDistanceMeters = battle.routeLengthMeters - gap * 2.2;
         battle.prepareScenarioTime(battle.config.length - gap);
         battle.barriers = [];

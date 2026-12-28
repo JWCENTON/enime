@@ -23,6 +23,10 @@ export class EntityRenderer {
   private readonly dummy = new THREE.Object3D();
   private readonly hitboxes: THREE.InstancedMesh;
   private readonly warnings: THREE.InstancedMesh;
+  private screenCount = 0;
+  get screenVisibleCount() {
+    return this.screenCount;
+  }
 
   constructor(scene: THREE.Scene, game: HTMLElement, batches: BatchRenderer) {
     this.scene = scene;
@@ -156,12 +160,16 @@ export class EntityRenderer {
     override: number,
     overview: boolean,
   ) {
+    this.screenCount = 0;
     const groups: RenderInstance[][] = [[], [], []],
       active = new Set<number>();
     const draw = (name: string, items: RenderInstance[]) =>
       this.batches.draw(name, items, battle.world, battle.routeDistanceMeters);
     for (const t of battle.threats) {
-      if (t.kind !== 'scout') continue;
+      if (t.kind !== 'scout') {
+        if (this.visible(battle, t, camera)) this.screenCount++;
+        continue;
+      }
       active.add(t.id);
       const p = battle.world.toView(battle.routeDistanceMeters, t);
       this.projection.set(p.x, p.y, p.z).project(camera);
@@ -175,6 +183,14 @@ export class EntityRenderer {
         continue;
       this.bounds.set(p.x + 0.8, p.y, p.z).project(camera);
       const pixels = (Math.abs(this.bounds.x - this.projection.x) * this.game.clientWidth) / 2;
+      if (
+        this.projection.z >= -1 &&
+        this.projection.z <= 1 &&
+        Math.abs(this.projection.x) <= 1 &&
+        Math.abs(this.projection.y) <= 1 &&
+        pixels > 1
+      )
+        this.screenCount++;
       groups[this.scoutDetail(t.id, pixels, override)].push(this.instance(t, time, 0.72));
     }
     for (const id of this.droneLod.keys()) if (!active.has(id)) this.droneLod.delete(id);

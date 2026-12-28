@@ -47,7 +47,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       case 'boss': {
         const gap = kind === 'boss' ? 5.1 : 0.2;
         battle.routeDistanceMeters = battle.routeLengthMeters - gap * 2.2;
-        battle.time = battle.config.length - gap;
+        battle.prepareScenarioTime(battle.config.length - gap);
         battle.barriers = [];
         break;
       }

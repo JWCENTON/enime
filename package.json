@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node scripts/test.mjs && node scripts/test-mech.mjs && node scripts/test-steering.mjs && node scripts/test-v084.mjs && node scripts/test-v085.mjs && node scripts/test-chapter.mjs && node scripts/test-v091.mjs && node scripts/test-world-standard.mjs && node tests/regression/world-physics.mjs && node tests/regression/player-movement.mjs",
+    "test": "node scripts/test.mjs && node scripts/test-mech.mjs && node scripts/test-steering.mjs && node scripts/test-v084.mjs && node scripts/test-v085.mjs && node scripts/test-chapter.mjs && node scripts/test-v091.mjs && node scripts/test-world-standard.mjs && node tests/regression/world-physics.mjs && node tests/regression/player-movement.mjs && node tests/regression/campaign-hardening.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "dev:lan": "vite --host 0.0.0.0",
@@ -17,7 +17,7 @@
     "format:check": "prettier --check src scripts tests playwright.config.mjs eslint.config.mjs",
     "typecheck": "tsc --noEmit",
     "test:unit": "node scripts/test.mjs && node scripts/test-steering.mjs && node scripts/test-v084.mjs",
-    "test:integration": "node scripts/test-mech.mjs && node scripts/test-v085.mjs && node scripts/test-chapter.mjs && node scripts/test-v091.mjs && node scripts/test-world-standard.mjs && node tests/regression/world-physics.mjs && node tests/regression/player-movement.mjs",
+    "test:integration": "node scripts/test-mech.mjs && node scripts/test-v085.mjs && node scripts/test-chapter.mjs && node scripts/test-v091.mjs && node scripts/test-world-standard.mjs && node tests/regression/world-physics.mjs && node tests/regression/player-movement.mjs && node tests/regression/campaign-hardening.mjs",
     "test:coverage": "c8 --all --include=src/**/*.ts --reporter=text --reporter=html --reporter=json-summary npm test",
     "test:performance": "node scripts/profile-v094.mjs",
     "test:cycles": "depcruise --validate .dependency-cruiser.cjs src",

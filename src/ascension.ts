@@ -353,6 +353,10 @@ export class Ascension {
     return previous;
   }
 
+  prepareScenarioTime(time: number) {
+    this.time = time;
+    this.encounters.primeScenario(time);
+  }
   configureBenchmark(population: number, variant = 'scout') {
     if (!Number.isInteger(population) || population < 0 || population > 300)
       throw new RangeError('Benchmark population');

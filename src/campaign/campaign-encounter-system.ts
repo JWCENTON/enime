@@ -59,6 +59,10 @@ export class CampaignEncounterSystem {
     this.pendingParts = [];
     this.corePending = false;
   }
+  // Scenario setup consumes historical schedule entries before timed measurement begins.
+  primeScenario(time: number) {
+    this.director?.advance(time);
+  }
   advance(time: number, dt: number, difficulty: number, spawn: SpawnThreat, random: () => number) {
     if (this.director) {
       for (const event of this.director.advance(time)) this.event(event, spawn, random);

@@ -401,9 +401,8 @@ function render(time: number) {
       lives: battle.lives,
       hp: battle.hp,
       enemies: battle.threats.length,
-      visibleEnemies:
-        lodCounts.reduce((a, b) => a + b, 0) +
-        battle.threats.filter((t) => t.kind !== 'scout' && visible(t)).length,
+      visibleEnemies: entityRenderer.screenVisibleCount,
+      renderedScouts: lodCounts.reduce((a, b) => a + b, 0),
       explosions: battle.bursts.filter((b) => (b.size ?? 0) >= 0.8).length,
       missiles: battle.threats.filter((t) => t.kind === 'missile').length,
       models: assets.size,

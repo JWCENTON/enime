@@ -1,7 +1,8 @@
+import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
-import type { Ascension } from '../ascension.ts';
+
 import { ArmorAssembly } from '../armor-assembly';
 import { WeaponAssemblySystem } from '../weapon-assembly';
 import { pilotModel } from '../pilot-model';
@@ -44,7 +45,7 @@ export class CharacterRenderer {
       this.assets.get(name.startsWith('nova') ? 'nova-armor-kit' : 'kai-armor-kit'),
     );
   }
-  preview(pilot: string, battle: Ascension, angle: number, armor: number, dt: number) {
+  preview(pilot: string, battle: GameplayView, angle: number, armor: number, dt: number) {
     this.select(pilot + '-preview', 'Idle');
     if (!this.player) return;
     this.player.position.set(0, 0, 1.3);
@@ -54,7 +55,7 @@ export class CharacterRenderer {
     this.armor.update(armor, 1, dt);
     this.weapon.update(battle.progression, 1, this.assets, dt, false);
   }
-  update(battle: Ascension, previewArmor: number, dt: number, paused: boolean) {
+  update(battle: GameplayView, previewArmor: number, dt: number, paused: boolean) {
     this.select(battle.sector ? battle.pilot : pilotModel(battle.pilot, battle.stage), 'Shoot');
     if (!this.player) return;
     const foot = battle.world.toView(battle.routeDistanceMeters, battle.playerFoot);

@@ -1,5 +1,6 @@
+import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
-import type { Ascension } from '../ascension.ts';
+
 import { projectileVelocity } from '../physics/projectile-system.ts';
 import { add, scale } from '../physics/vector.ts';
 
@@ -57,11 +58,11 @@ export class EffectsRenderer {
     this.debugLines.frustumCulled = false;
     scene.add(this.debugLines);
   }
-  update(battle: Ascension, diagnostics: boolean) {
+  update(battle: GameplayView, diagnostics: boolean) {
     this.updateProjectiles(battle, diagnostics);
     this.updateExplosions(battle);
   }
-  private updateProjectiles(battle: Ascension, diagnostics: boolean) {
+  private updateProjectiles(battle: GameplayView, diagnostics: boolean) {
     const project = (point: { x: number; y: number; z: number }) =>
       battle.world.toView(battle.routeDistanceMeters, point);
     this.bolt.count = this.trail.count = Math.min(512, battle.bolts.length);
@@ -108,7 +109,7 @@ export class EffectsRenderer {
     this.debugLines.geometry.setDrawRange(0, diagnostics ? lineCount * 2 : 0);
     this.debugLines.geometry.attributes.position.needsUpdate = true;
   }
-  private updateExplosions(battle: Ascension) {
+  private updateExplosions(battle: GameplayView) {
     const explosions = battle.bursts.filter((b) => b.size).slice(0, 256);
     this.fire.count = this.flash.count = this.shock.count = explosions.length;
     this.smoke.count = explosions.length * 2;

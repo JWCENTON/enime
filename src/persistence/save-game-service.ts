@@ -39,19 +39,21 @@ function validProgression(value: unknown): value is Progression {
   );
 }
 
+function validMetadata(data: unknown): data is Record<string, unknown> {
+  return (
+    record(data) &&
+    integer(data.level, 1) &&
+    integer(data.lives, 0, 3) &&
+    integer(data.seed, 0, 0xffffffff) &&
+    (data.pilot === 'kai' || data.pilot === 'nova') &&
+    typeof data.lost === 'boolean'
+  );
+}
 export function decodeSave(raw: string | null): LoadResult {
   if (raw === null) return { status: 'missing' };
   try {
     const data: unknown = JSON.parse(raw);
-    if (
-      !record(data) ||
-      !integer(data.level, 1) ||
-      !integer(data.lives, 0, 3) ||
-      !integer(data.seed, 0, 0xffffffff) ||
-      (data.pilot !== 'kai' && data.pilot !== 'nova') ||
-      typeof data.lost !== 'boolean'
-    )
-      return { status: 'invalid', reason: 'Invalid campaign metadata' };
+    if (!validMetadata(data)) return { status: 'invalid', reason: 'Invalid campaign metadata' };
     if (data.version === 2 && validProgression(data.progression))
       return { status: 'valid', save: data as unknown as Save };
     if (data.version === 1 && integer(data.stage, 1) && finite(data.energy) && finite(data.damage))

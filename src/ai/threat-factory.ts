@@ -1,0 +1,69 @@
+import { combatConfig, droneProfiles } from '../config/combat.ts';
+import type { Threat, ThreatKind } from '../ascension.ts';
+import type { WorldSpace } from '../world/world-space.ts';
+import type { Vec } from '../steering.ts';
+import { distance, dot, normalize, subtract } from '../physics/vector.ts';
+export const scoutHealth = (level: number) =>
+  level === 1
+    ? 10
+    : level === 2
+      ? 15
+      : level === 3
+        ? 20
+        : Math.min(1e12, 20 + 6 * (level - 3) ** 1.25);
+interface SpawnContext {
+  world: WorldSpace;
+  routeDistance: number;
+  player: Vec;
+  forward: Vec;
+  level: number;
+  healthScale: number;
+  population: number;
+  id: () => number;
+}
+export function createThreat(
+  kind: ThreatKind,
+  z: number,
+  x: number,
+  y: number,
+  context: SpawnContext,
+): Threat | undefined {
+  if (
+    context.population >= (kind === 'scout' ? combatConfig.maxThreats - 4 : combatConfig.maxThreats)
+  )
+    return;
+  const { world, routeDistance, player, forward } = context;
+  const gap = Math.max(17.5, 2.5 - z),
+    forecast = Math.min(gap * 0.4, 14);
+  let position = world.offset(routeDistance + forecast, x, y, gap - forecast);
+  if (dot(subtract(position, player), forward) < gap * 0.65)
+    position = world.offset(routeDistance, x, y, gap);
+  const radius = droneProfiles[kind].radius;
+  position.y = Math.max(position.y, world.ground(position.x, position.z) + y);
+  for (let n = 0; n < 12 && world.solid(position, radius); n++) position.y += 1.2;
+  if (world.solid(position, radius)) return;
+  const predicted = world.at(routeDistance + gap * 0.42, 0, 1.3),
+    direction = normalize(subtract(predicted, position));
+  const hp =
+    kind === 'scout'
+      ? scoutHealth(context.level)
+      : droneProfiles[kind].health * context.healthScale;
+  return {
+    ...position,
+    id: context.id(),
+    kind,
+    vx: direction.x,
+    vy: direction.y,
+    vz: direction.z,
+    hp,
+    max: hp,
+    age: 0,
+    readable: 0,
+    telegraph: 0,
+    state: 'APPROACH',
+    radius,
+    target: predicted,
+    startGap: distance(position, player),
+    approachDirection: direction,
+  };
+}

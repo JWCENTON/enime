@@ -28,8 +28,7 @@ export interface FlightContext {
 
 /** World-space flight. The player tangent is only used to determine forward fairness. */
 export function updateFlight(threat: FlightThreat, dt: number, context: FlightContext) {
-  const { player, velocity, forward, readable, speedScale, trackAfter, mayTrack } = context;
-  const profile = droneProfiles[threat.kind];
+  const { player, forward, readable } = context;
   threat.age += dt;
   threat.readable = readable ? threat.readable + dt : 0;
   const delta = subtract(threat, player);
@@ -46,6 +45,12 @@ export function updateFlight(threat: FlightThreat, dt: number, context: FlightCo
     exitFlight(threat, forward);
     return;
   }
+  if (advanceApproach(threat, dt, context, gap)) return;
+  advanceAttack(threat, dt, context, gap);
+}
+function advanceApproach(threat: FlightThreat, dt: number, context: FlightContext, gap: number) {
+  const { player, forward, trackAfter, mayTrack } = context;
+  const profile = droneProfiles[threat.kind];
   const preparing = threat.state === 'APPROACH' || threat.state === 'REPOSITION';
   const trigger =
     threat.kind === 'scout' ? threat.startGap * (1 - trackAfter) : flightConfig.heavyTrackRange;
@@ -66,8 +71,13 @@ export function updateFlight(threat: FlightThreat, dt: number, context: FlightCo
         dt * flightConfig.approachAcceleration,
       ),
     );
-    return;
+    return true;
   }
+  return false;
+}
+function advanceAttack(threat: FlightThreat, dt: number, context: FlightContext, gap: number) {
+  const { player, velocity, readable, speedScale } = context;
+  const profile = droneProfiles[threat.kind];
   if (
     threat.state === 'TRACK' &&
     gap < flightConfig.telegraphRange &&

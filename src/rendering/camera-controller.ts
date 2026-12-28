@@ -1,5 +1,5 @@
+import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
-import type { Ascension } from '../ascension.ts';
 
 export class CameraController {
   readonly camera = new THREE.PerspectiveCamera(54, 1, 0.1, 180);
@@ -33,7 +33,7 @@ export class CameraController {
     );
     this.camera.updateMatrixWorld();
   }
-  prepare(battle: Ascension) {
+  prepare(battle: GameplayView) {
     const camera = this.camera,
       size = battle.physicalHeight / 1.7,
       factor = Math.max(1, 0.48 / camera.aspect);
@@ -66,7 +66,7 @@ export class CameraController {
     this.camera.updateMatrixWorld();
   }
   fit(
-    battle: Ascension,
+    battle: GameplayView,
     player: THREE.Object3D | undefined,
     blocked: (x: number, y: number, z: number, r: number) => boolean,
   ) {

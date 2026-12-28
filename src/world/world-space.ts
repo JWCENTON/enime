@@ -1,3 +1,4 @@
+import { RoadSurfaceIndex } from './road-surface-index.ts';
 import { Route, blocked, type Footprint } from '../navigation.ts';
 import type { Vec } from '../steering.ts';
 import { sweptFootprint } from '../physics/footprint-sweep.ts';
@@ -16,7 +17,7 @@ export class WorldSpace {
   private cachedFrame = { x: 0, z: 0, angle: 0, height: 0, c: 1, s: 0 };
   readonly route: Route;
   readonly ground: GroundSampler;
-  private readonly roadHalfWidth: number;
+  private readonly roadSurface: RoadSurfaceIndex;
   private readonly roadRise: number;
 
   constructor(
@@ -28,7 +29,7 @@ export class WorldSpace {
   ) {
     this.route = route;
     this.ground = ground;
-    this.roadHalfWidth = roadHalfWidth;
+    this.roadSurface = new RoadSurfaceIndex(route.points, roadHalfWidth);
     this.roadRise = roadRise;
     for (const footprint of footprints) {
       for (let x = this.cell(footprint.minX); x <= this.cell(footprint.maxX); x++) {
@@ -93,17 +94,7 @@ export class WorldSpace {
   surfaceHeight(x: number, z: number) {
     const terrain = this.ground(x, z);
     if (this.roadRise === 0) return terrain;
-    const points = this.route.points;
-    for (let i = 1; i < points.length; i++) {
-      const a = points[i - 1],
-        b = points[i],
-        dx = b.x - a.x,
-        dz = b.z - a.z,
-        len = dx * dx + dz * dz;
-      const t = len ? Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / len)) : 0;
-      if (Math.hypot(x - a.x - t * dx, z - a.z - t * dz) <= this.roadHalfWidth)
-        return terrain + this.roadRise;
-    }
+    if (this.roadSurface.contains(x, z)) return terrain + this.roadRise;
     return terrain;
   }
   sweepFootprints(a: Vec, b: Vec, radius: number): number {

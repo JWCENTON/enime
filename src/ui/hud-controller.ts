@@ -1,4 +1,5 @@
-import { stageNames, type Ascension } from '../ascension.ts';
+import type { GameplayView } from '../rendering/gameplay-view.ts';
+import { stageNames } from '../ascension.ts';
 import { regionForLevel } from '../campaign';
 import { rewardLabels, rewardDetails } from '../progression';
 
@@ -25,7 +26,7 @@ export class HUDController {
       percent = Math.max(0, Math.min(100, value)).toFixed(2) + '%';
     if (node.style.width !== percent) node.style.width = percent;
   }
-  update(battle: Ascension, previewArmor: number) {
+  update(battle: GameplayView, previewArmor: number) {
     const parts = battle.threats.filter((t) => t.bossPart);
     this.hidden('boss-hud', !parts.length);
     this.text('boss-name', battle.bossName.toUpperCase());

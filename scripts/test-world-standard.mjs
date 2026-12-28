@@ -18,7 +18,7 @@ for (let n = 1; n <= 15; n++) {
 }
 const b = new Ascension();
 b.step(1, 0);
-assert.equal(b.routeDistanceMeters, 2.2);
+assert(Math.abs(b.routeDistanceMeters - 2.2) < 1e-8);
 assert(b.routeLengthMeters > 580);
 assert(!JSON.stringify(firstPairs).includes('growth'));
 assert(!JSON.stringify(krakow).includes('growth'));
@@ -54,7 +54,7 @@ traversal.barriers = [];
 while (!traversal.completed) {
   traversal.hp = traversal.maxHp;
   traversal.step(0.25, 0, 0, () => false);
-  assert(traversal.time < 300);
+  assert(traversal.time < routeDurationSeconds(1) + 1);
 }
 assert.equal(traversal.routeDistanceMeters, traversal.routeLengthMeters);
 console.log('PASS: all measured lengths match source geometry; completion at physical endpoint');

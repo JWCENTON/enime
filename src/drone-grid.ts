@@ -1,6 +1,6 @@
 import type { SteeringThreat } from './steering.ts';
 export class DroneGrid<T extends SteeringThreat> {
-  private cells = new Map<string, T[]>();
+  private cells = new Map<number | string, T[]>();
   private cellSize: number;
   constructor(cellSize = 2) {
     this.cellSize = cellSize;
@@ -9,6 +9,9 @@ export class DroneGrid<T extends SteeringThreat> {
     return Math.floor(n / this.cellSize);
   }
   private key(x: number, y: number, z: number) {
+    const limit = 65536;
+    if (Math.abs(x) < limit && Math.abs(y) < limit && Math.abs(z) < limit)
+      return ((x + limit) * 131072 + (y + limit)) * 131072 + (z + limit);
     return x + ',' + y + ',' + z;
   }
   rebuild(items: T[]) {
@@ -35,9 +38,10 @@ export class DroneGrid<T extends SteeringThreat> {
     return out;
   }
   separate(items: T[], dt: number) {
+    const order = new Map(items.map((t, i) => [t, i]));
     for (let pass = 0; pass < 4; pass++) {
       this.rebuild(items);
-      const order = new Map(items.map((t, i) => [t, i]));
+
       for (const a of items) {
         if (a.resolution || a.kind === 'missile') continue;
         for (const b of this.nearby(a)) {

@@ -1,5 +1,6 @@
+import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
-import type { Ascension, Threat } from '../ascension.ts';
+import type { Threat } from '../ascension.ts';
 import { rewardModel, RewardOverlay } from '../reward-display';
 import { BatchRenderer, type RenderInstance } from './batch-renderer';
 import { ShadowSystem } from './shadow-system';
@@ -52,7 +53,7 @@ export class EntityRenderer {
     this.warnings.frustumCulled = false;
     scene.add(this.warnings);
   }
-  visible(battle: Ascension, t: Threat, camera: THREE.Camera) {
+  visible(battle: GameplayView, t: Threat, camera: THREE.Camera) {
     const p = battle.world.toView(battle.routeDistanceMeters, t);
     this.projection.set(p.x, p.y, p.z).project(camera);
     this.bounds.set(p.x + 0.35, p.y, p.z).project(camera);
@@ -65,7 +66,7 @@ export class EntityRenderer {
     );
   }
   update(
-    battle: Ascension,
+    battle: GameplayView,
     camera: THREE.Camera,
     time: number,
     lodOverride: number,
@@ -83,7 +84,7 @@ export class EntityRenderer {
     this.updateWarnings(battle, camera);
     return lod;
   }
-  private updateWarnings(battle: Ascension, camera: THREE.Camera) {
+  private updateWarnings(battle: GameplayView, camera: THREE.Camera) {
     let count = 0;
     for (const t of battle.threats) {
       if (t.state !== 'ATTACK_TELEGRAPH') continue;
@@ -98,7 +99,7 @@ export class EntityRenderer {
     this.warnings.count = count;
     this.warnings.instanceMatrix.needsUpdate = true;
   }
-  private updateDebug(battle: Ascension, enabled: boolean) {
+  private updateDebug(battle: GameplayView, enabled: boolean) {
     const targets = enabled
       ? [
           ...battle.threats.map((t) => ({ ...t, r: t.radius })),
@@ -149,7 +150,7 @@ export class EntityRenderer {
     };
   }
   private updateThreats(
-    battle: Ascension,
+    battle: GameplayView,
     camera: THREE.Camera,
     time: number,
     override: number,
@@ -203,7 +204,7 @@ export class EntityRenderer {
       );
     return groups.map((g) => g.length);
   }
-  private updateRewards(battle: Ascension, time: number, overview: boolean) {
+  private updateRewards(battle: GameplayView, time: number, overview: boolean) {
     this.batches.draw(
       'choice-capsule',
       battle.barriers
@@ -262,7 +263,7 @@ export class EntityRenderer {
     this.scene.add(sprite);
     return { sprite, canvas, hp: -1 };
   }
-  private updateLabels(battle: Ascension) {
+  private updateLabels(battle: GameplayView) {
     const active = new Set<number>();
     for (const t of battle.threats) {
       if (t.kind === 'scout') continue;

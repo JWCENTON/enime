@@ -1,3 +1,4 @@
+import { installDeveloperScenarios } from './diagnostics/developer-scenarios';
 import * as THREE from 'three';
 import { Ascension, type Pilot, type Save, type LegacySave, type Threat } from './ascension';
 import { AssetManager } from './rendering/asset-manager';
@@ -284,55 +285,23 @@ resize();
 function visible(t: Threat) {
   return entityRenderer.visible(battle, t, camera);
 }
-let shotTestTarget: Threat | undefined,
-  shotTestDistance = 0;
-if (import.meta.env.DEV)
-  Object.assign(window, {
-    enimeShotScenario: (distance: number) => {
-      battle = new Ascension(selected, 12345, 'HARD', undefined, geographicWorld);
-      worldManager.switch(1);
-      battle.routeDistanceMeters = 60;
-      battle.threats = [];
-      battle.barriers = [];
-      battle.spawnThreat('scout', -distance, 0, 1.3);
-      shotTestTarget = battle.threats[0];
-      shotTestDistance = distance;
-      Object.assign(
-        shotTestTarget,
-        battle.world.offset(battle.routeDistanceMeters, 0, 1.3, distance),
-      );
-      shotTestTarget.startGap = distance;
-      battle.aim.reset(battle.forward);
-      input.x = 0;
-      input.y = 0;
-      playing = true;
-      intro = 0;
-      paused = true;
-      el('selection').hidden = true;
-      return shotTestTarget.id;
-    },
-    enimeTerrainScenario: (distance: number) => {
-      battle = new Ascension(selected, 12345, 'HARD', undefined, geographicWorld);
-      worldManager.switch(1);
-      battle.routeDistanceMeters = distance;
-      battle.threats = [];
-      battle.barriers = [];
-      for (const [lane, height] of [
-        [-2, 1.3],
-        [2, 5],
-      ]) {
-        const t = battle.spawnThreat('scout', -18, lane, height);
-        if (t) Object.assign(t, battle.world.offset(distance, lane, height, 7));
-      }
-      input.x = 0;
-      input.y = 0;
-      playing = true;
-      intro = 0;
-      paused = true;
-      el('selection').hidden = true;
-    },
-  });
-
+const shotTestMetrics = import.meta.env.DEV
+  ? installDeveloperScenarios({
+      current: () => battle,
+      selected: () => selected,
+      activate: (next, hold, immortal) => {
+        battle = next;
+        worldManager.switch(battle.level);
+        input.x = battle.x;
+        input.y = battle.y;
+        playing = true;
+        intro = 0;
+        paused = hold;
+        invulnerable = immortal;
+        el('selection').hidden = true;
+      },
+    })
+  : () => undefined;
 let lastLost = false,
   lastComplete = false;
 const captureRate = import.meta.env.DEV
@@ -359,10 +328,13 @@ function render(time: number) {
   }
   input.advance(dt);
   cameraController.prepare(battle);
+  const simulationStarted = performance.now();
   clock.advance(dt, captureRate, !paused, (seconds) => {
     if (invulnerable) battle.hp = battle.maxHp;
     battle.step(seconds, input.x, input.y, visible);
   });
+  const simulationMs = performance.now() - simulationStarted;
+  const renderingStarted = performance.now();
   worldManager.current.update(battle.routeDistanceMeters);
   cameraController.prepare(battle);
   character.update(battle, previewArmor, dt, paused);
@@ -402,13 +374,12 @@ function render(time: number) {
   if (import.meta.env.DEV) {
     const timing = clock.percentiles();
     const metrics = {
-      shotTest: shotTestTarget
-        ? {
-            distance: shotTestDistance,
-            hp: shotTestTarget.hp,
-            resolution: shotTestTarget.resolution,
-          }
-        : undefined,
+      simulationMs,
+      renderingMs: performance.now() - renderingStarted,
+      geometries: renderer.info.memory.geometries,
+      textures: renderer.info.memory.textures,
+      shotTest: shotTestMetrics(),
+      claimedCount: battle.claimedPairs.size,
       armor: Math.max(previewArmor, battle.progression.armorLevel),
       armorParts: character.armorParts,
       assemblyReady: character.ready,
@@ -430,6 +401,10 @@ function render(time: number) {
       lives: battle.lives,
       hp: battle.hp,
       enemies: battle.threats.length,
+      visibleEnemies:
+        lodCounts.reduce((a, b) => a + b, 0) +
+        battle.threats.filter((t) => t.kind !== 'scout' && visible(t)).length,
+      explosions: battle.bursts.filter((b) => (b.size ?? 0) >= 0.8).length,
       missiles: battle.threats.filter((t) => t.kind === 'missile').length,
       models: assets.size,
       clip: character.clip,

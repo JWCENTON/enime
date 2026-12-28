@@ -49,6 +49,9 @@ function validMetadata(data: unknown): data is Record<string, unknown> {
     typeof data.lost === 'boolean'
   );
 }
+function optionalVitality(value: unknown) {
+  return value === undefined || (finite(value) && value >= 0);
+}
 export function decodeSave(raw: string | null): LoadResult {
   if (raw === null) return { status: 'missing' };
   try {
@@ -57,8 +60,8 @@ export function decodeSave(raw: string | null): LoadResult {
     if (
       data.version === 2 &&
       validProgression(data.progression) &&
-      (data.hp === undefined || (finite(data.hp) && data.hp >= 0)) &&
-      (data.shield === undefined || (finite(data.shield) && data.shield >= 0))
+      optionalVitality(data.hp) &&
+      optionalVitality(data.shield)
     )
       return { status: 'valid', save: data as unknown as Save };
     if (data.version === 1 && integer(data.stage, 1) && finite(data.energy) && finite(data.damage))

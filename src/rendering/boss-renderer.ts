@@ -47,7 +47,16 @@ export class BossRenderer {
     this.model.scale.setScalar(1.55);
     this.model.rotation.z = Math.sin(time * 0.002) * 0.07;
     this.model.updateMatrixWorld(true);
-    const coreMesh = this.model.getObjectByName('Core');
+    this.updateComponents(this.model, battle, parts, time, !!core);
+  }
+  private updateComponents(
+    model: THREE.Object3D,
+    battle: GameplayView,
+    parts: GameplayView['threats'],
+    time: number,
+    core: boolean,
+  ) {
+    const coreMesh = model.getObjectByName('Core');
     if (coreMesh) {
       coreMesh.visible = !!core;
       if (core) coreMesh.scale.setScalar(1 + 0.1 * Math.sin(time * 0.008));
@@ -58,15 +67,14 @@ export class BossRenderer {
       ['R', prefix + '.001'],
     ]) {
       const mesh =
-        this.model.getObjectByName(meshName) ??
-        this.model.getObjectByName(meshName.replace('.', '_'));
+        model.getObjectByName(meshName) ?? model.getObjectByName(meshName.replace('.', '_'));
       const part = parts.find((t) => t.bossPart?.endsWith(suffix));
       if (!mesh) continue;
       mesh.visible = !!part;
       if (part) {
         const v = battle.world.toView(battle.routeDistanceMeters, part);
         this.point.set(v.x, v.y, v.z);
-        mesh.position.copy(this.model.worldToLocal(this.point));
+        mesh.position.copy(model.worldToLocal(this.point));
         mesh.scale.setScalar(1 + 0.06 * Math.sin(time * 0.01));
       }
     }

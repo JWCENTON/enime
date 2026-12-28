@@ -4,9 +4,7 @@ import { Ascension, type Pilot, type Save, type LegacySave, type Threat } from '
 import { AssetManager } from './rendering/asset-manager';
 import { WorldManager } from './rendering/world-manager';
 
-import { chapterSectors } from './chapter-world';
-import { krakow } from './krakow';
-import mapSource from '../assets/world/krakow/sector.json';
+import { campaignRegistry } from './campaign/campaign-registry';
 
 import { geographicWorld } from './world/geography';
 import { BatchRenderer } from './rendering/batch-renderer';
@@ -14,9 +12,11 @@ import { EntityRenderer } from './rendering/entity-renderer';
 import { EffectsRenderer } from './rendering/effects-renderer';
 
 import { SaveGameService } from './persistence/save-game-service';
+import { GameSessionController } from './core/game-session-controller';
 import { SimulationClock } from './core/simulation-clock';
 import { CameraController } from './rendering/camera-controller';
 import { CharacterRenderer } from './rendering/character-renderer';
+import { CampaignMapController } from './ui/campaign-map-controller';
 import { HUDController } from './ui/hud-controller';
 import { InputController } from './input/input-controller';
 import './style.css';
@@ -64,10 +64,9 @@ const saveWarning =
 if (loadedSave.status === 'invalid') console.warn('Save validation failed:', loadedSave.reason);
 if (saved) selected = saved.pilot;
 let battle = new Ascension(selected, 12345, 'HARD', saved, geographicWorld),
-  playing = false,
-  paused = false,
   invulnerable = false,
   showDiagnostics = false;
+const session = new GameSessionController();
 const character = new CharacterRenderer(scene, assets);
 const hud = new HUDController();
 const clock = new SimulationClock();
@@ -80,67 +79,7 @@ let lodOverride = -1;
 const batchRenderer = new BatchRenderer(scene);
 const entityRenderer = new EntityRenderer(scene, game, batchRenderer, assets);
 const effectsRenderer = new EffectsRenderer(scene);
-function drawCampaignMap() {
-  const canvas = el('map-canvas') as HTMLCanvasElement,
-    c = canvas.getContext('2d')!;
-  canvas.width = 320;
-  canvas.height = 260;
-  c.fillStyle = '#0a2638';
-  c.fillRect(0, 0, 320, 260);
-  const minLat = 50.05,
-    maxLat = 50.115,
-    minLon = 19.92,
-    maxLon = 19.97;
-  const point = (lat: number, lon: number) => [
-    18 + ((lon - minLon) / (maxLon - minLon)) * 284,
-    242 - ((lat - minLat) / (maxLat - minLat)) * 224,
-  ];
-  c.strokeStyle = '#235b76';
-  c.lineWidth = 1;
-  for (let i = 0; i < 8; i++) {
-    c.beginPath();
-    c.moveTo(0, i * 35);
-    c.lineTo(320, i * 35);
-    c.stroke();
-  }
-  for (const water of mapSource.waterways.filter((w) => w.name === 'Wisła')) {
-    c.strokeStyle = '#287a9a';
-    c.lineWidth = 5;
-    c.beginPath();
-    water.points.forEach((v, i) => {
-      const [x, y] = point(
-        mapSource.origin[0] - v[0] / 111195,
-        mapSource.origin[1] - v[1] / (111195 * Math.cos((mapSource.origin[0] * Math.PI) / 180)),
-      );
-      if (i) c.lineTo(x, y);
-      else c.moveTo(x, y);
-    });
-    c.stroke();
-  }
-  c.strokeStyle = '#54d8ee';
-  c.lineWidth = 2;
-  c.beginPath();
-  chapterSectors.forEach((s, i) => {
-    const [x, y] = point(s.origin[0], s.origin[1]);
-    if (i) c.lineTo(x, y);
-    else c.moveTo(x, y);
-  });
-  c.stroke();
-  chapterSectors.forEach((s) => {
-    const [x, y] = point(s.origin[0], s.origin[1]);
-    c.fillStyle =
-      s.level < battle.level ? '#69e7a5' : s.level === battle.level ? '#ffe075' : '#7893a8';
-    c.beginPath();
-    c.arc(x, y, s.level % 5 === 0 ? 6 : 4, 0, Math.PI * 2);
-    c.fill();
-    c.fillStyle = '#eefcff';
-    c.font = '10px sans-serif';
-    c.fillText(String(s.level), x + 6, y - 4);
-  });
-  c.fillStyle = '#b8e3f4';
-  c.font = '12px sans-serif';
-  c.fillText('↑ MIECHÓW / WARSZAWA', 110, 14);
-}
+const campaignMap = new CampaignMapController(el('map-canvas') as HTMLCanvasElement, el('route'));
 function persist() {
   try {
     const checkpoint = battle.persistent();
@@ -159,8 +98,8 @@ function begin(resume: boolean) {
       ? new Ascension(saved.pilot, 12345, 'HARD', saved, geographicWorld)
       : new Ascension(selected, 12345, 'HARD', undefined, geographicWorld);
   worldManager.switch(battle.level);
-  playing = true;
-  paused = false;
+  if (resume) session.start();
+  else session.ready();
   intro = resume ? 0 : 4;
   el('skip-intro').hidden = resume;
   input.x = 0;
@@ -171,6 +110,7 @@ function begin(resume: boolean) {
 }
 el('kai').addEventListener('click', () => {
   selected = 'kai';
+  session.select();
   input.previewAngle = 0;
 
   el('kai').classList.add('selected');
@@ -178,6 +118,7 @@ el('kai').addEventListener('click', () => {
 });
 el('nova').addEventListener('click', () => {
   selected = 'nova';
+  session.select();
   input.previewAngle = 0;
 
   el('nova').classList.add('selected');
@@ -188,24 +129,30 @@ el('continue').addEventListener('click', () => begin(true));
 el('continue').hidden = !saved || saved.lives === 0;
 el('retry').addEventListener('click', () => {
   if (battle.retry()) {
+    session.start();
     input.x = 0;
     input.y = 0;
     persist();
   } else {
-    playing = false;
+    session.menu();
     el('selection').hidden = false;
     el('defeat').hidden = true;
   }
 });
 let nextRequested = false;
 function advanceSector() {
-  if (battle.completed && battle.level < 15 && !worldManager.ready(battle.level + 1)) {
+  if (
+    battle.completed &&
+    battle.level < campaignRegistry.lastLevel &&
+    !worldManager.ready(battle.level + 1)
+  ) {
     nextRequested = true;
     worldManager.prepare(battle.level + 1, renderer, camera);
     return;
   }
   nextRequested = false;
   if (battle.next()) {
+    session.start();
     worldManager.switch(battle.level);
     input.x = battle.x;
     input.y = battle.y;
@@ -215,30 +162,68 @@ function advanceSector() {
 el('next').addEventListener('click', advanceSector);
 el('skip-intro').addEventListener('click', () => {
   intro = 0;
+  session.start();
   el('skip-intro').hidden = true;
 });
 el('map').addEventListener('click', () => {
   el('campaign-map').hidden = false;
-  paused = true;
-  drawCampaignMap();
-  el('route').textContent = krakow
-    .map(
-      (s) =>
-        (s.level < battle.level ? '✓ ' : s.level === battle.level ? '● ' : '○ ') +
-        s.level +
-        ' ' +
-        s.location +
-        (s.boss ? ' ◆' : ''),
-    )
-    .join('\n');
+  session.openModal();
+  campaignMap.draw(battle.level);
 });
 el('close-map').addEventListener('click', () => {
   el('campaign-map').hidden = true;
-  paused = false;
+  session.closeModal();
 });
 el('pause').addEventListener('click', () => {
-  paused = !paused;
-  el('pause').textContent = paused ? '▶' : 'Ⅱ';
+  if (session.paused) session.resume();
+  else session.pause();
+  el('pause-menu').hidden = !session.paused;
+});
+el('resume-game').addEventListener('click', () => {
+  session.resume();
+  el('pause-menu').hidden = true;
+});
+el('restart-sector').addEventListener('click', () => {
+  if (!confirm('Rozpocząć sektor od punktu kontrolnego? Utracisz jedno życie.')) return;
+  battle.restart();
+  persist();
+  session.synchronize(battle.ended, false, false);
+  if (!battle.ended) session.start();
+  el('pause-menu').hidden = true;
+});
+el('exit-game').addEventListener('click', () => {
+  persist();
+  session.menu();
+  el('pause-menu').hidden = true;
+  el('selection').hidden = false;
+});
+el('pause-map').addEventListener('click', () => el('map').click());
+el('menu-map').addEventListener('click', () => el('map').click());
+for (const id of ['menu-settings', 'pause-settings'])
+  el(id).addEventListener('click', () => {
+    session.openModal();
+    el('settings-menu').hidden = false;
+  });
+el('close-settings').addEventListener('click', () => {
+  session.closeModal();
+  el('settings-menu').hidden = true;
+});
+const qualitySelect = el('quality-select') as HTMLSelectElement;
+qualitySelect.value = quality;
+qualitySelect.addEventListener('change', () => {
+  localStorage.setItem('enime-quality', qualitySelect.value);
+  renderer.setPixelRatio(
+    Math.min(
+      devicePixelRatio,
+      { LOW: 1, MEDIUM: 1.25, HIGH: 1.5, ULTRA: 2 }[qualitySelect.value] ?? 1.25,
+    ),
+  );
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && session.playing) {
+    session.pause();
+    el('pause-menu').hidden = !session.paused;
+  }
 });
 function debugKey(e: KeyboardEvent) {
   if (import.meta.env.DEV) {
@@ -283,7 +268,7 @@ function debugKey(e: KeyboardEvent) {
     }
   }
 }
-const input = new InputController(game, () => playing, debugKey);
+const input = new InputController(game, () => session.playing, debugKey);
 function resize() {
   cameraController.resize(game.clientWidth, game.clientHeight);
   renderer.setSize(game.clientWidth, game.clientHeight);
@@ -302,9 +287,9 @@ const shotTestMetrics = import.meta.env.DEV
         worldManager.switch(battle.level);
         input.x = battle.x;
         input.y = battle.y;
-        playing = true;
+        session.start();
         intro = 0;
-        paused = hold;
+        if (hold) session.pause();
         invulnerable = immortal;
         el('selection').hidden = true;
       },
@@ -318,16 +303,19 @@ const captureRate = import.meta.env.DEV
 function render(time: number) {
   const dt = clock.frame(time);
   if (!loaded) return;
-  if (playing && intro > 0) {
+  if (session.playing && !session.paused && intro > 0) {
     intro = Math.max(0, intro - dt);
     const k = 1 - intro / 4;
     camera.position.set(-80 * (1 - k), 85 * (1 - k) + 16, 45 * (1 - k) + 13);
     camera.lookAt(-48 * (1 - k), 8 * (1 - k), -95 * (1 - k) - 8 * k);
     renderer.render(scene, camera);
-    if (!intro) el('skip-intro').hidden = true;
+    if (!intro) {
+      session.start();
+      el('skip-intro').hidden = true;
+    }
     return;
   }
-  if (!playing) {
+  if (!session.playing) {
     input.previewAngle += dt * 0.15;
     character.preview(selected, battle, input.previewAngle, previewArmor, dt);
     cameraController.preview();
@@ -337,18 +325,21 @@ function render(time: number) {
   input.advance(dt);
   cameraController.prepare(battle);
   const simulationStarted = performance.now();
-  clock.advance(dt, captureRate, !paused, (seconds) => {
+  clock.advance(dt, captureRate, !session.paused, (seconds) => {
     if (invulnerable) battle.hp = battle.maxHp;
     battle.step(seconds, input.x, input.y, visible);
   });
   const simulationMs = performance.now() - simulationStarted;
   const renderingStarted = performance.now();
-  if (battle.level < 15 && battle.routeDistanceMeters / battle.routeLengthMeters >= 0.7)
+  if (
+    battle.level < campaignRegistry.lastLevel &&
+    battle.routeDistanceMeters / battle.routeLengthMeters >= 0.7
+  )
     worldManager.prepare(battle.level + 1, renderer, camera);
   if (nextRequested && battle.completed && worldManager.ready(battle.level + 1)) advanceSector();
   worldManager.current.update(battle.routeDistanceMeters);
   cameraController.prepare(battle);
-  character.update(battle, previewArmor, dt, paused);
+  character.update(battle, previewArmor, dt, session.paused);
   const occupancy = cameraController.fit(battle, character.player, (x, y, z, r) =>
     worldManager.current.cameraBlocked(x, y, z, r),
   );
@@ -362,6 +353,7 @@ function render(time: number) {
   );
   effectsRenderer.update(battle, showDiagnostics);
   hud.update(battle, previewArmor);
+  session.synchronize(battle.ended, battle.completed, !!battle.bossName);
   if (battle.ended && !lastLost) {
     persist();
     lastLost = true;
@@ -392,6 +384,8 @@ function render(time: number) {
       geometries: renderer.info.memory.geometries,
       textures: renderer.info.memory.textures,
       shotTest: shotTestMetrics(),
+      projectileResolutions: battle.projectileResolutions,
+      sessionState: session.state,
       claimedCount: battle.claimedPairs.size,
       armor: Math.max(previewArmor, battle.progression.armorLevel),
       armorParts: character.armorParts,

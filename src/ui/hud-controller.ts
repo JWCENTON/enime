@@ -1,6 +1,6 @@
 import type { GameplayView } from '../rendering/gameplay-view.ts';
 import { stageNames } from '../ascension.ts';
-import { regionForLevel } from '../campaign';
+import { campaignRegistry } from '../campaign/campaign-registry';
 import { rewardLabels, rewardDetails } from '../progression';
 
 export class HUDController {
@@ -38,13 +38,19 @@ export class HUDController {
     );
     this.text(
       'level',
-      'SEKTOR ' + battle.level + ' · ' + (battle.sector?.location ?? regionForLevel(battle.level)),
+      'SEKTOR ' + battle.level + ' · ' + (battle.sector?.location ?? 'TRYB NIESKOŃCZONY'),
     );
     this.text('radio', battle.sector?.radio ?? '');
     this.hidden('radio', battle.time > 5);
     this.text(
       'chapter-title',
-      battle.level === 15 ? 'Kraków opuszczony · Kierunek Miechów' : 'Sektor zabezpieczony',
+      campaignRegistry.isChapterEnd(battle.level)
+        ? 'Kraków opuszczony · Kierunek Miechów'
+        : 'Sektor zabezpieczony',
+    );
+    this.text(
+      'next',
+      campaignRegistry.isChapterEnd(battle.level) ? 'Tryb nieskończony' : 'Następny sektor',
     );
     this.text('stage', stageNames[Math.min(9, battle.stage - 1)]);
     this.text(
@@ -61,6 +67,14 @@ export class HUDController {
         battle.progression.fireRate.toFixed(2) +
         '/s · OSŁONA ' +
         Math.ceil(battle.shield),
+    );
+    this.text(
+      'hp-label',
+      `ZDROWIE ${Math.ceil(battle.hp)}/${battle.maxHp} · OSŁONA ${Math.ceil(battle.shield)}/${battle.progression.shieldLevel}`,
+    );
+    this.text(
+      'distance-label',
+      `DYSTANS ${Math.floor(battle.routeDistanceMeters)}/${Math.round(battle.routeLengthMeters)} m`,
     );
     this.width('hp', (100 * battle.hp) / battle.maxHp);
     this.text('hearts', '♥'.repeat(battle.lives) + '♡'.repeat(3 - battle.lives));

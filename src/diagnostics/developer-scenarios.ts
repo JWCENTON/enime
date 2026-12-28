@@ -84,10 +84,14 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       case 'finish':
       case 'boss':
       case 'boss-equipped': {
-        const gap = kind.startsWith('boss') ? 5.1 : 0.2;
+        const gap = kind.startsWith('boss') ? 5.1 : 0.1;
         battle.routeDistanceMeters = battle.routeLengthMeters - gap * 2.2;
         battle.prepareScenarioTime(battle.config.length - gap);
         battle.barriers = [];
+        if (kind === 'finish') {
+          battle.progression.projectileDamage = 1000;
+          battle.progression.fireRate = 6;
+        }
         break;
       }
     }
@@ -100,6 +104,8 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       return {
         distance: battle.routeDistanceMeters,
         forward: battle.forward,
+        lane: battle.x,
+        barriers: battle.barriers.map((t) => ({ ...t })),
         bolts: battle.bolts.map((b) => ({ ...b })),
         threats: battle.threats.map((t) => ({ ...t })),
         playerBlocked: battle.world.solid(battle.playerCenter, 0.45),

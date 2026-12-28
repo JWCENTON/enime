@@ -42,6 +42,22 @@ canvas {
   letter-spacing: 1.4px;
   color: #99d9eb;
 }
+#hp-label,
+#distance-label {
+  grid-column: span 2;
+}
+#pause-menu,
+#settings-menu {
+  gap: 12px;
+}
+#pause-menu button,
+#settings-menu button {
+  min-width: 180px;
+}
+#campaign-map,
+#settings-menu {
+  z-index: 5;
+}
 #hud strong {
   font-size: 20px;
 }
@@ -204,7 +220,7 @@ button {
 }
 #radio {
   position: absolute;
-  top: 145px;
+  top: 180px;
   left: 15px;
   right: 15px;
   z-index: 2;
@@ -215,10 +231,7 @@ button {
   text-align: center;
 }
 #boss-hud {
-  position: absolute;
-  top: 125px;
-  left: 15%;
-  right: 15%;
+  grid-column: span 2;
   padding: 7px;
   background: #4b1826df;
   z-index: 2;
@@ -322,4 +335,12 @@ button {
   padding-bottom: 5px;
   background: linear-gradient(90deg, #70d9ff var(--shield-health, 100%), #294353 0) bottom / 100%
     3px no-repeat;
+}
+
+#game:has(#selection:not([hidden])) #hud,
+#game:has(#selection:not([hidden])) > #map {
+  visibility: hidden;
+}
+#game:has(#pause-menu:not([hidden])) > #map {
+  visibility: hidden;
 }

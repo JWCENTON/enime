@@ -108,6 +108,8 @@ export function createWawel(scene: THREE.Scene) {
       const landmark = /Baszta|Katedr|Bazylika|Skarbiec/.test(b.name);
       const h = b.height;
       const hill = 0;
+      // All facade and roof details must share the extrusion base on sloped terrain.
+      const base = groundHeight(b.points[0][0], b.points[0][1]);
       if (!landmarkNames.includes(b.name)) polygon(b, landmark ? stone : masonry, h, hill);
 
       if (
@@ -126,7 +128,7 @@ export function createWawel(scene: THREE.Scene) {
               const t = n / Math.ceil(length / 2);
               facadeDetails.push({
                 x: a[0] - originX + dx * t,
-                y: groundHeight(a[0], a[1]) + floor * 3,
+                y: base + floor * 3,
                 z: a[1] - originZ + dz * t,
                 angle: Math.atan2(dx, dz),
               });
@@ -141,16 +143,7 @@ export function createWawel(scene: THREE.Scene) {
             Math.max(...b.points.map((p) => p[0])) - Math.min(...b.points.map((p) => p[0])),
           ),
         );
-        object(
-          cone,
-          roof,
-          cx,
-          hill + h + groundHeight(cx + originX, cz + originZ) + width * 0.29,
-          cz,
-          width,
-          width * 0.6,
-          width,
-        );
+        object(cone, roof, cx, hill + h + base + width * 0.29, cz, width, width * 0.6, width);
       }
     }
   }
@@ -170,6 +163,7 @@ export function createWawel(scene: THREE.Scene) {
     facadeFrames.setMatrixAt(i, windowDummy.matrix);
   });
   group.add(facadeWindows, facadeFrames);
+
   const pathVertices: number[] = [],
     pathUv: number[] = [],
     pathIndices: number[] = [];
@@ -321,17 +315,6 @@ export function createWawel(scene: THREE.Scene) {
         group.add(boulevardKit.group);
       }
       if (castle) {
-        const names = playable.buildings
-          .filter((b) => detailed.has(b.id) && b.name)
-          .map((b) => b.name.replaceAll(' ', '_'));
-        model.traverse((o) => {
-          if (
-            names.some(
-              (name) => o.name.startsWith(name) || o.name.replaceAll(' ', '_').startsWith(name),
-            )
-          )
-            o.visible = false;
-        });
         const { pivot, translation, yaw } = playable.castle;
         castle.rotation.y = yaw;
         castle.position.set(

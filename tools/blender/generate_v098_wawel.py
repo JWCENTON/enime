@@ -44,7 +44,7 @@ def mesh(name,verts,faces,mat):
  return o
 def slab(name,pts,base,h,mat):
  n=len(pts);verts=[xyz(x,z,base+y) for y in (0,h) for x,z in pts];faces=[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
- faces.append(tuple(range(n,n*2)));return mesh(name,verts,faces,mat)
+ faces.extend([tuple(reversed(range(n))),tuple(range(n,n*2))]);return mesh(name,verts,faces,mat)
 def roof(name,pts,base,h,mat,tower=False):
  """A continuous gable over each exact footprint; tower roofs use a polygonal hip."""
  cx=sum(p[0] for p in pts)/len(pts);cz=sum(p[1] for p in pts)/len(pts);n=len(pts)

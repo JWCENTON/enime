@@ -1,4 +1,4 @@
-import bpy, math, json
+import bpy, math, json, sys
 from pathlib import Path
 src=Path(__file__).with_name('generate.py')
 exec(compile(src.read_text(encoding='utf-8-sig').split("for name in ['soldier','zombie','heavy-mutant','assault-rifle'")[0],str(src),'exec'))
@@ -16,8 +16,11 @@ limestone=material('Warm limestone',(.68,.58,.43),0,.93)
 tiles=material('Red tile',(.41,.13,.09),0,.82)
 patina=material('Patinated copper',(.18,.34,.27),.4,.6)
 glass=material('Historic window',(.10,.16,.19),.2,.65)
+playable = '--playable' in sys.argv
+excluded = set(json.loads((ROOT/'assets/world/krakow/wawel-v098-buildings.json').read_text())) if playable else set()
 selected=[]
 for b in data['buildings']:
+    if b['id'] in excluded:continue
     name=b['name']
     if not any(n.lower() in name.lower() for n in ('Baszta','Katedr','Bazylika','Skarbiec','Dom Katedralny')):continue
     pts=b['points'][:-1];n=len(pts)
@@ -38,6 +41,6 @@ for b in data['buildings']:
                 t=j/max(2,int(length/2));x=a[0]+(bp[0]-a[0])*t;z=a[1]+(bp[1]-a[1])*t
                 win=shape('Inset window',(x+80.32,-(z+54.55),base+floor*3),(.55,.18,1.10),glass,'box',.02)
                 win.rotation_euler.z=math.atan2(-(bp[1]-a[1]),bp[0]-a[0])
-bpy.ops.export_scene.gltf(filepath=str(MODELS/'wawel-survey.glb'),export_format='GLB')
+bpy.ops.export_scene.gltf(filepath=str(MODELS/('wawel-survey-v098.glb' if playable else 'wawel-survey.glb')),export_format='GLB')
 print('Mapped landmark footprints',selected)
-(ROOT/'assets/world/krakow/wawel-landmarks.json').write_text(json.dumps(selected,ensure_ascii=False),encoding='utf8')
+if not playable: (ROOT/'assets/world/krakow/wawel-landmarks.json').write_text(json.dumps(selected,ensure_ascii=False),encoding='utf8')

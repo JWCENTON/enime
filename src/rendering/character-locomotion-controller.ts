@@ -91,6 +91,9 @@ export class CharacterLocomotionController {
       this.rootBase.copy(this.root.quaternion);
       this.root.rotateZ(this.lean);
     }
+    this.applyStrafe(player, lateral, dt);
+  }
+  private applyStrafe(player: THREE.Object3D, lateral: number, dt: number) {
     const phase = this.run ? (this.run.time / this.run.getClip().duration) * Math.PI * 2 : 0;
     const lateralWeight = THREE.MathUtils.clamp(-lateral / 3, -1, 1);
     this.strafe += (lateralWeight - this.strafe) * (1 - Math.exp(-dt * 10));

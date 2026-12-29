@@ -40,6 +40,7 @@ export class BatchRenderer {
       geometries.forEach((g) => g.dispose());
       if (!geometry) continue;
       const mesh = new THREE.InstancedMesh(geometry, material, capacity);
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       mesh.count = 0;
       mesh.frustumCulled = false;
       this.scene.add(mesh);
@@ -64,26 +65,37 @@ export class BatchRenderer {
     this.hoverFrames.set(name, frames);
   }
   draw(name: string, items: readonly RenderInstance[], world: WorldSpace, distance: number) {
+    const meshes = this.meshes.get(name);
+    if (!meshes?.length) return;
+    const count = Math.min(items.length, meshes[0].instanceMatrix.count);
+    for (const mesh of meshes) mesh.count = count;
+    if (!count) return;
     const angle = world.route.viewAngle(distance);
     const animation = this.hoverFrames.get(name);
-    for (const mesh of this.meshes.get(name) ?? []) {
-      mesh.count = Math.min(items.length, mesh.instanceMatrix.count);
-      for (let i = 0; i < mesh.count; i++) {
-        const item = items[i],
-          point = world.toView(distance, item);
-        const frame = animation?.[Math.floor((item.animationPhase ?? 0) * 32) % 32];
-        this.dummy.position.set(point.x, point.y + (frame?.height ?? 0) * item.scale, point.z);
-        this.dummy.scale.setScalar(item.scale);
-        this.dummy.rotation.set(
-          0,
-          (item.angle ?? 0) + angle,
-          (item.bank ?? 0) + (frame?.bank ?? 0),
-        );
-        this.dummy.updateMatrix();
-        mesh.setMatrixAt(i, this.dummy.matrix);
-      }
+    // Every material batch shares the same world transform for a given instance.
+    for (let i = 0; i < count; i++) {
+      const item = items[i];
+      const frame = animation?.[Math.floor((item.animationPhase ?? 0) * 32) % 32];
+      this.updateTransform(item, world.toView(distance, item), angle, frame);
+      for (const mesh of meshes) mesh.setMatrixAt(i, this.dummy.matrix);
+    }
+    for (const mesh of meshes) {
+      // Upload only the matrices that will actually be rendered.
+      mesh.instanceMatrix.clearUpdateRanges();
+      mesh.instanceMatrix.addUpdateRange(0, count * 16);
       mesh.instanceMatrix.needsUpdate = true;
     }
+  }
+  private updateTransform(
+    item: RenderInstance,
+    point: Vec,
+    angle: number,
+    frame?: { height: number; bank: number },
+  ) {
+    this.dummy.position.set(point.x, point.y + (frame?.height ?? 0) * item.scale, point.z);
+    this.dummy.scale.setScalar(item.scale);
+    this.dummy.rotation.set(0, (item.angle ?? 0) + angle, (item.bank ?? 0) + (frame?.bank ?? 0));
+    this.dummy.updateMatrix();
   }
   dispose() {
     for (const meshes of this.meshes.values())

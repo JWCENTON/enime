@@ -3,7 +3,7 @@
 ## V0.9.4
 Independent world physics, architecture extraction, deterministic encounter distribution, save validation, terrain-aware shadows, regression protection and quality tooling. No campaign expansion.
 
-Implemented and verified locally and in CI. See docs/CURRENT_STATUS.md and docs/OPEN_BLOCKERS.md for evidence and outstanding acceptance limitations. V0.9.6.2 is the active development milestone.
+Implemented and verified locally and in CI. See docs/CURRENT_STATUS.md and docs/OPEN_BLOCKERS.md for evidence and outstanding acceptance limitations. V0.9.6.2 is the current verified engineering milestone.
 
 ## V0.9.4.1 — Architecture hardening
 
@@ -23,7 +23,7 @@ Behavior-preserving refactoring, registry extension, typed ownership, test organ
 
 ## V0.9.6.2 — Combat presentation stability
 
-Stable camera reference, directional gait, terrain-cleared projectile presentation, restrained landmark cue and automatic graphics quality. Preserve simulation and equipment balance. Verification is tracked in docs/ACTIVE_TASK.md.
+Stable camera reference, directional gait, terrain-cleared projectile presentation, restrained landmark cue and automatic graphics quality. Preserve simulation and equipment balance. All 600 campaign records are identical, 31 browser tests passed, and the 10,045-position geographic camera regression passed. Actual recording and performance limitations are documented in docs/PRESENTATION_V0962.md and docs/PERFORMANCE.md.
 
 ## V0.9.7 — Commercial visual quality (planned)
 Primary benchmark: Sky Force Reloaded. Improve tree models, shoreline geometry, river rendering, building facades, recognizable Wawel architecture and an original professional Wawel Dragon model. Improve weapon visibility, explosions, mechanical debris, projectile trails, lighting, atmosphere, environmental destruction, character presentation and professional UI. Preserve original ENIME visual identity and asset rights.

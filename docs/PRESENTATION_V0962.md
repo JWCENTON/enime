@@ -49,3 +49,7 @@ Local evidence:
 - `scripts/capture-v0962.mjs` and `scripts/analyze-v0962-video.mjs` reproduce source capture and decoded counting.
 
 The owner retains final visual acceptance. No commercial art redesign, new campaign content or V0.9.7 implementation has started.
+
+## Final simulation and automated verification
+
+All six hundred continuous campaigns were rerun. Comparison of the complete records to V0.9.6.1 returned 600/600 identical, with zero differing records. The local characterization hash is unchanged. Local npm run quality passed and all 31 Playwright tests passed. The added geographic camera regression passed 10,045 samples. GitHub Actions Quality and E2E both passed on dffc93a, the implementation and evidence commit. Final synchronization of the documentation-only closure is checked against the remote ref. See docs/evidence/v0.9.6.2/campaign-parity.json.

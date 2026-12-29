@@ -134,3 +134,18 @@ An acceptance audit reproduced capped rate rewards being offered after their ava
 ## V0.9.6.1 behavior parity
 
 No campaign tuning was authorized. Repeated all six 100-seed continuous campaign strategies on the final simulation source. 600/600 records deep-equal to V0.9.6; zero differences. Completed campaigns: Idle 0, Beginner 0, Defensive 0, Balanced 99, Aggressive 100, Advanced 100. Maximum reached: sectors 1, 7, 5, 15, 15, 15 respectively (chapter completion is represented by progression beyond sector 15). No balance claim beyond preservation of baseline outcomes. The intended skill and defense balance improvements remain future design work. Evidence: docs/evidence/v0.9.6.1/final-parity.json and final-parity-digests.json.
+
+## V0.9.6.2 exact behavior parity
+
+All 600 continuous campaign attempts were rerun with the original 100 seeds per strategy, on the actual simulation. Every complete record, including each attempt, combat event, reward, equipment state, damage, life, health, sector, and completion result, is deeply equal to the V0.9.6.1 verified baseline. There are zero differences. No balancing parameters or combat physics were modified.
+
+| Strategy | Identical records | Chapter completions |
+|---|---:|---:|
+| idle | 100/100 | 0/100 |
+| beginner | 100/100 | 0/100 |
+| defensive | 100/100 | 0/100 |
+| balanced | 100/100 | 99/100 |
+| aggressive | 100/100 | 100/100 |
+| advanced | 100/100 | 100/100 |
+
+Full-record SHA-256 digests and per-strategy digests match: a06ca24f59d70420b825770449a108e38f1a240fa6f48b6bdcd28f17e668a262. Raw records: artifacts/v0.9.6.2/parity/. Machine-readable evidence: [campaign-parity.json](evidence/v0.9.6.2/campaign-parity.json).

@@ -44,15 +44,17 @@ export function createWawel(scene: THREE.Scene) {
     group.add(m);
     return m;
   }
-  for (const w of sector.waterways) {
-    if (
-      w.points.length > 3 &&
-      w.points[0][0] === w.points.at(-1)![0] &&
-      w.points[0][1] === w.points.at(-1)![1]
-    )
-      polygon(w, waterMat, 0, -0.015);
+  function addWaterFootprints() {
+    for (const w of sector.waterways) {
+      if (
+        w.points.length > 3 &&
+        w.points[0][0] === w.points.at(-1)![0] &&
+        w.points[0][1] === w.points.at(-1)![1]
+      )
+        polygon(w, waterMat, 0, -0.015);
+    }
   }
-
+  addWaterFootprints();
   const boxGeo = new THREE.BoxGeometry(1, 1, 1),
     cylinder = new THREE.CylinderGeometry(0.5, 0.5, 1, 12),
     cone = new THREE.ConeGeometry(0.5, 1, 12);
@@ -74,58 +76,61 @@ export function createWawel(scene: THREE.Scene) {
   }
   // Preserve mapped footprints. The play corridor follows the measured pedestrian route.
   const facadeDetails: { x: number; y: number; z: number; angle: number }[] = [];
-  for (const b of sector.buildings) {
-    const cx = b.points.reduce((a, p) => a + p[0], 0) / b.points.length - originX,
-      cz = b.points.reduce((a, p) => a + p[1], 0) / b.points.length - originZ;
+  function addMappedBuildings() {
+    for (const b of sector.buildings) {
+      const cx = b.points.reduce((a, p) => a + p[0], 0) / b.points.length - originX,
+        cz = b.points.reduce((a, p) => a + p[1], 0) / b.points.length - originZ;
 
-    const landmark = /Baszta|Katedr|Bazylika|Skarbiec/.test(b.name);
-    const h = b.height;
-    const hill = 0;
-    if (!landmarkNames.includes(b.name)) polygon(b, landmark ? stone : masonry, h, hill);
+      const landmark = /Baszta|Katedr|Bazylika|Skarbiec/.test(b.name);
+      const h = b.height;
+      const hill = 0;
+      if (!landmarkNames.includes(b.name)) polygon(b, landmark ? stone : masonry, h, hill);
 
-    if (
-      !landmarkNames.includes(b.name) &&
-      route.points.some((p) => Math.hypot(p.x - cx, p.z - cz) < 55)
-    ) {
-      for (let i = 1; i < b.points.length; i++) {
-        const a = b.points[i - 1],
-          e = b.points[i],
-          dx = e[0] - a[0],
-          dz = e[1] - a[1],
-          length = Math.hypot(dx, dz);
-        if (length < 2) continue;
-        for (let floor = 1; floor < h / 3; floor++)
-          for (let n = 1; n < Math.ceil(length / 2); n++) {
-            const t = n / Math.ceil(length / 2);
-            facadeDetails.push({
-              x: a[0] - originX + dx * t,
-              y: groundHeight(a[0], a[1]) + floor * 3,
-              z: a[1] - originZ + dz * t,
-              angle: Math.atan2(dx, dz),
-            });
-          }
+      if (
+        !landmarkNames.includes(b.name) &&
+        route.points.some((p) => Math.hypot(p.x - cx, p.z - cz) < 55)
+      ) {
+        for (let i = 1; i < b.points.length; i++) {
+          const a = b.points[i - 1],
+            e = b.points[i],
+            dx = e[0] - a[0],
+            dz = e[1] - a[1],
+            length = Math.hypot(dx, dz);
+          if (length < 2) continue;
+          for (let floor = 1; floor < h / 3; floor++)
+            for (let n = 1; n < Math.ceil(length / 2); n++) {
+              const t = n / Math.ceil(length / 2);
+              facadeDetails.push({
+                x: a[0] - originX + dx * t,
+                y: groundHeight(a[0], a[1]) + floor * 3,
+                z: a[1] - originZ + dz * t,
+                angle: Math.atan2(dx, dz),
+              });
+            }
+        }
+      }
+      if (landmark && !landmarkNames.includes(b.name)) {
+        const width = Math.max(
+          4,
+          Math.min(
+            14,
+            Math.max(...b.points.map((p) => p[0])) - Math.min(...b.points.map((p) => p[0])),
+          ),
+        );
+        object(
+          cone,
+          roof,
+          cx,
+          hill + h + groundHeight(cx + originX, cz + originZ) + width * 0.29,
+          cz,
+          width,
+          width * 0.6,
+          width,
+        );
       }
     }
-    if (landmark && !landmarkNames.includes(b.name)) {
-      const width = Math.max(
-        4,
-        Math.min(
-          14,
-          Math.max(...b.points.map((p) => p[0])) - Math.min(...b.points.map((p) => p[0])),
-        ),
-      );
-      object(
-        cone,
-        roof,
-        cx,
-        hill + h + groundHeight(cx + originX, cz + originZ) + width * 0.29,
-        cz,
-        width,
-        width * 0.6,
-        width,
-      );
-    }
   }
+  addMappedBuildings();
   const facadeWindows = new THREE.InstancedMesh(boxGeo, material(0x324855), facadeDetails.length),
     facadeFrames = new THREE.InstancedMesh(boxGeo, material(0xa38d76), facadeDetails.length),
     windowDummy = new THREE.Object3D();
@@ -146,17 +151,20 @@ export function createWawel(scene: THREE.Scene) {
     pathIndices: number[] = [];
   const rows = Math.ceil(route.length / 0.4),
     columns = 6;
-  for (let i = 0; i <= rows; i++)
-    for (let j = 0; j <= columns; j++) {
-      const p = route.world((route.length * i) / rows, -1.45 + (2.9 * j) / columns, 0);
-      pathVertices.push(p.x, groundHeight(p.x + originX, p.z + originZ) + 0.12, p.z);
-      pathUv.push(p.x * 0.5, p.z * 0.5);
-      if (i < rows && j < columns) {
-        const a = i * (columns + 1) + j,
-          b = a + columns + 1;
-        pathIndices.push(a, b, a + 1, a + 1, b, b + 1);
+  function buildPathVertices() {
+    for (let i = 0; i <= rows; i++)
+      for (let j = 0; j <= columns; j++) {
+        const p = route.world((route.length * i) / rows, -1.45 + (2.9 * j) / columns, 0);
+        pathVertices.push(p.x, groundHeight(p.x + originX, p.z + originZ) + 0.12, p.z);
+        pathUv.push(p.x * 0.5, p.z * 0.5);
+        if (i < rows && j < columns) {
+          const a = i * (columns + 1) + j,
+            b = a + columns + 1;
+          pathIndices.push(a, b, a + 1, a + 1, b, b + 1);
+        }
       }
-    }
+  }
+  buildPathVertices();
   const pathGeometry = new THREE.BufferGeometry();
   pathGeometry.setAttribute('position', new THREE.Float32BufferAttribute(pathVertices, 3));
   pathGeometry.setAttribute('uv', new THREE.Float32BufferAttribute(pathUv, 2));
@@ -176,58 +184,64 @@ export function createWawel(scene: THREE.Scene) {
   const routeSamples = Array.from({ length: Math.ceil(route.length / 5) + 1 }, (_, i) =>
     route.at(Math.min(route.length, i * 5)),
   );
-  for (const p of pois) {
-    const x = p.x - originX,
-      z = p.z - originZ,
-      y = groundHeight(p.x, p.z);
-    const distance = Math.min(...routeSamples.map((q) => Math.hypot(x - q.x, z - q.z)));
-    if (p.kind === 'tree') {
-      if (distance < 4.2 || distance > 125) continue;
-      const detail = distance < 55;
-      const species = Math.floor(Math.abs(Math.sin(p.x * 12.7 + p.z * 4.3)) * 3),
-        h = 3.0 + Math.abs(Math.sin(p.x * 7 + p.z)) * 3;
-      dummy.position.set(x, y + h * 0.35, z);
-      dummy.scale.set(0.18, h * 0.7, 0.18);
+  function addTree(p: (typeof pois)[number], x: number, y: number, z: number, distance: number) {
+    if (distance < 4.2 || distance > 125) return;
+    const detail = distance < 55;
+    const species = Math.floor(Math.abs(Math.sin(p.x * 12.7 + p.z * 4.3)) * 3),
+      h = 3.0 + Math.abs(Math.sin(p.x * 7 + p.z)) * 3;
+    dummy.position.set(x, y + h * 0.35, z);
+    dummy.scale.set(0.18, h * 0.7, 0.18);
+    dummy.updateMatrix();
+    trunks.setMatrixAt(trees, dummy.matrix);
+    for (let k = 0; k < (detail ? 3 : 0); k++) {
+      const a = k * 2.094 + p.x * 0.13;
+      dummy.position.set(x + Math.cos(a) * h * 0.12, y + h * 0.63, z + Math.sin(a) * h * 0.12);
+      dummy.rotation.set(Math.sin(a) * 0.55, 0, -Math.cos(a) * 0.55);
+      dummy.scale.set(0.09, h * 0.42, 0.09);
       dummy.updateMatrix();
-      trunks.setMatrixAt(trees, dummy.matrix);
-      for (let k = 0; k < (detail ? 3 : 0); k++) {
-        const a = k * 2.094 + p.x * 0.13;
-        dummy.position.set(x + Math.cos(a) * h * 0.12, y + h * 0.63, z + Math.sin(a) * h * 0.12);
-        dummy.rotation.set(Math.sin(a) * 0.55, 0, -Math.cos(a) * 0.55);
-        dummy.scale.set(0.09, h * 0.42, 0.09);
-        dummy.updateMatrix();
-        branches.setMatrixAt(branchCount++, dummy.matrix);
-      }
-      dummy.rotation.set(0, 0, 0);
-      for (let k = 0; k < (detail ? 5 : 1); k++) {
-        const a = k * 1.57 + p.z;
-        dummy.position.set(
-          x + Math.cos(a) * h * (k === 4 ? 0 : 0.19),
-          y + h * (k === 4 ? 0.94 : 0.73),
-          z + Math.sin(a) * h * (k === 4 ? 0 : 0.19),
-        );
-        dummy.scale.set(
-          h * (species === 0 ? 0.4 : species === 1 ? 0.26 : 0.32),
-          h * (species === 0 ? 0.42 : species === 1 ? 0.6 : 0.49),
-          h * (species === 0 ? 0.38 : species === 1 ? 0.25 : 0.3),
-        );
-        dummy.updateMatrix();
-        crowns.setMatrixAt(crownCount, dummy.matrix);
-        crowns.setColorAt(
-          crownCount++,
-          new THREE.Color().setHSL(0.24 + (k % 3) * 0.035, 0.39, 0.39 + (k % 2) * 0.07),
-        );
-      }
-      trees++;
-    } else if (
-      distance < 55 &&
-      (p.kind === 'lamp' ||
-        p.kind === 'bench' ||
-        p.kind === 'waste_basket' ||
-        p.kind === 'bicycle_parking')
-    )
-      streets.push({ kind: p.kind, x, y, z, angle: Math.sin(p.x * 3 + p.z) * Math.PI });
+      branches.setMatrixAt(branchCount++, dummy.matrix);
+    }
+    dummy.rotation.set(0, 0, 0);
+    for (let k = 0; k < (detail ? 5 : 1); k++) {
+      const a = k * 1.57 + p.z;
+      dummy.position.set(
+        x + Math.cos(a) * h * (k === 4 ? 0 : 0.19),
+        y + h * (k === 4 ? 0.94 : 0.73),
+        z + Math.sin(a) * h * (k === 4 ? 0 : 0.19),
+      );
+      dummy.scale.set(
+        h * [0.4, 0.26, 0.32][species],
+        h * [0.42, 0.6, 0.49][species],
+        h * [0.38, 0.25, 0.3][species],
+      );
+      dummy.updateMatrix();
+      crowns.setMatrixAt(crownCount, dummy.matrix);
+      crowns.setColorAt(
+        crownCount++,
+        new THREE.Color().setHSL(0.24 + (k % 3) * 0.035, 0.39, 0.39 + (k % 2) * 0.07),
+      );
+    }
+    trees++;
   }
+  function populateStreetScenery() {
+    for (const p of pois) {
+      const x = p.x - originX,
+        z = p.z - originZ,
+        y = groundHeight(p.x, p.z);
+      const distance = Math.min(...routeSamples.map((q) => Math.hypot(x - q.x, z - q.z)));
+      if (p.kind === 'tree') {
+        addTree(p, x, y, z, distance);
+      } else if (
+        distance < 55 &&
+        (p.kind === 'lamp' ||
+          p.kind === 'bench' ||
+          p.kind === 'waste_basket' ||
+          p.kind === 'bicycle_parking')
+      )
+        streets.push({ kind: p.kind, x, y, z, angle: Math.sin(p.x * 3 + p.z) * Math.PI });
+    }
+  }
+  populateStreetScenery();
   trunks.count = trees;
   crowns.count = crownCount;
   branches.count = branchCount;

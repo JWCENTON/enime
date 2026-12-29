@@ -201,6 +201,17 @@ export class EntityRenderer {
       Math.abs(this.projection.y) <= margin
     );
   }
+  private measureThreat(
+    kind: string,
+    p: { x: number; y: number; z: number },
+    camera: THREE.Camera,
+  ) {
+    const extent = kind === 'heavy' ? 1.5 : kind === 'missile' ? 1 : 0.8;
+    this.bounds.set(p.x + extent, p.y, p.z).project(camera);
+    const pixels = (Math.abs(this.bounds.x - this.projection.x) * this.game.clientWidth) / 2;
+    if (this.projectedInside(1) && pixels > 1) this.screenCount++;
+    return pixels;
+  }
   private updateThreats(
     battle: GameplayView,
     camera: THREE.Camera,
@@ -219,10 +230,7 @@ export class EntityRenderer {
       const p = battle.world.toView(battle.routeDistanceMeters, t);
       this.projection.set(p.x, p.y, p.z).project(camera);
       if (!overview && !this.projectedInside(1.4)) continue;
-      const extent = t.kind === 'heavy' ? 1.5 : t.kind === 'missile' ? 1 : 0.8;
-      this.bounds.set(p.x + extent, p.y, p.z).project(camera);
-      const pixels = (Math.abs(this.bounds.x - this.projection.x) * this.game.clientWidth) / 2;
-      if (this.projectedInside(1) && pixels > 1) this.screenCount++;
+      const pixels = this.measureThreat(t.kind, p, camera);
       if (t.bossPart && t.bossPart !== 'guardian') continue;
       const detail = this.droneDetail(t.id, pixels, override);
       if (t.kind === 'scout') scoutCounts[detail]++;

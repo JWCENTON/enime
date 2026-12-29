@@ -66,53 +66,59 @@ export function createCity(scene: THREE.Scene) {
   road.rotation.x = -Math.PI / 2;
   road.position.set(0, 0.01, -55);
   scene.add(road);
-  for (let z = -110; z < 20; z += 6) {
-    for (const x of [-2, 2]) add(white, x, 0.035, z, 0.07, 0.03, 2.4);
-    for (const side of [-1, 1]) {
-      add(concrete, side * 7.2, 0.13, z, 2.7, 0.28, 5.9);
-      add(amber, side * 5.9, 0.13, z, 0.13, 0.04, 2.6);
-      if (z % 12 === -2) {
-        add(steel, side * 6.8, 1.8, z, 0.12, 3.5, 0.12);
-        add(light, side * 6.55, 3.55, z, 0.55, 0.13, 0.25);
-      }
-      if (z % 18 === -2) {
-        add(steel, side * 8.2, 0.28, z, 1.4, 0.55, 2.6);
-        add(glass, side * 8.2, 0.68, z, 1.2, 0.4, 1.5);
-        add(amber, side * 8.2, 0.35, z + 1.32, 1.1, 0.12, 0.05);
+  function addRoadInfrastructure() {
+    for (let z = -110; z < 20; z += 6) {
+      for (const x of [-2, 2]) add(white, x, 0.035, z, 0.07, 0.03, 2.4);
+      for (const side of [-1, 1]) {
+        add(concrete, side * 7.2, 0.13, z, 2.7, 0.28, 5.9);
+        add(amber, side * 5.9, 0.13, z, 0.13, 0.04, 2.6);
+        if (z % 12 === -2) {
+          add(steel, side * 6.8, 1.8, z, 0.12, 3.5, 0.12);
+          add(light, side * 6.55, 3.55, z, 0.55, 0.13, 0.25);
+        }
+        if (z % 18 === -2) {
+          add(steel, side * 8.2, 0.28, z, 1.4, 0.55, 2.6);
+          add(glass, side * 8.2, 0.68, z, 1.2, 0.4, 1.5);
+          add(amber, side * 8.2, 0.35, z + 1.32, 1.1, 0.12, 0.05);
+        }
       }
     }
   }
-  for (const side of [-1, 1])
-    for (let row = 0; row < 3; row++)
-      for (let i = 0; i < 12; i++) {
-        const x = side * (11 + row * 9 + random() * 2),
-          z = 5 - i * 11 - random() * 3,
-          h = 9 + random() * 24,
-          w = 4 + random() * 3,
-          d = 5 + random() * 3;
-        add(concrete, x, h / 2, z, w, h, d);
-        add(steel, x, h / 2, z, w + 0.25, h * 0.88, d + 0.25);
-        add(glass, x, h / 2, z, w + 0.31, h * 0.75, d * 0.72);
-        add(concrete, x, h + 0.3, z, w * 0.65, 0.6, d * 0.75);
-        add(steel, x, h + 1.65, z, 0.25, 2.6, 0.25);
-        add(amber, x, h + 3, z, 0.32, 0.16, 0.32);
-        for (let k = 1; k < Math.floor(h / 2); k++) {
-          add(
-            k % 4 === 0 ? amber : light,
-            x - side * (w / 2 + 0.18),
-            k * 1.7,
-            z,
-            0.055,
-            0.2,
-            d * 0.65,
-          );
-          add(steel, x, k * 1.7 + 0.3, z, w + 0.38, 0.09, d + 0.38);
+  addRoadInfrastructure();
+  function addBuildingBlocks() {
+    for (const side of [-1, 1])
+      for (let row = 0; row < 3; row++)
+        for (let i = 0; i < 12; i++) {
+          const x = side * (11 + row * 9 + random() * 2),
+            z = 5 - i * 11 - random() * 3,
+            h = 9 + random() * 24,
+            w = 4 + random() * 3,
+            d = 5 + random() * 3;
+          add(concrete, x, h / 2, z, w, h, d);
+          add(steel, x, h / 2, z, w + 0.25, h * 0.88, d + 0.25);
+          add(glass, x, h / 2, z, w + 0.31, h * 0.75, d * 0.72);
+          add(concrete, x, h + 0.3, z, w * 0.65, 0.6, d * 0.75);
+          add(steel, x, h + 1.65, z, 0.25, 2.6, 0.25);
+          add(amber, x, h + 3, z, 0.32, 0.16, 0.32);
+          for (let k = 1; k < Math.floor(h / 2); k++) {
+            add(
+              k % 4 === 0 ? amber : light,
+              x - side * (w / 2 + 0.18),
+              k * 1.7,
+              z,
+              0.055,
+              0.2,
+              d * 0.65,
+            );
+            add(steel, x, k * 1.7 + 0.3, z, w + 0.38, 0.09, d + 0.38);
+          }
+          if (i % 3 === 0) {
+            add(light, x - side * (w / 2 + 0.2), h * 0.55, z, 0.05, 1.3, 1.7);
+            add(steel, x, h * 0.55 - 1, z, w + 0.8, 0.25, d + 0.8);
+          }
         }
-        if (i % 3 === 0) {
-          add(light, x - side * (w / 2 + 0.2), h * 0.55, z, 0.05, 1.3, 1.7);
-          add(steel, x, h * 0.55 - 1, z, w + 0.8, 0.25, d + 0.8);
-        }
-      }
+  }
+  addBuildingBlocks();
   for (let z = -95; z < -20; z += 25) {
     add(steel, 0, 7, z, 16, 0.55, 1.1);
     for (const x of [-6.6, 6.6]) add(steel, x, 3.5, z, 0.4, 7, 0.4);

@@ -1,6 +1,6 @@
 {
   "name": "enime",
-  "version": "0.9.6+1",
+  "version": "0.9.6+2",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -13,8 +13,8 @@
     "test:chapter-balance": "node scripts/balance-chapter.mjs",
     "lint": "eslint src --max-warnings 0",
     "lint:fix": "eslint src --fix",
-    "format": "prettier --write src scripts tests playwright.config.mjs eslint.config.mjs",
-    "format:check": "prettier --check src scripts tests playwright.config.mjs eslint.config.mjs",
+    "format": "prettier --write src scripts tests playwright.config.mjs eslint.config.mjs vite.config.ts",
+    "format:check": "prettier --check src scripts tests playwright.config.mjs eslint.config.mjs vite.config.ts",
     "typecheck": "tsc --noEmit",
     "test:unit": "node scripts/run-tests.mjs unit",
     "test:integration": "node scripts/run-tests.mjs integration",

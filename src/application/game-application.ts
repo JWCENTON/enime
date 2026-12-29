@@ -189,8 +189,11 @@ export function startApplication() {
     },
   );
   function resize() {
-    cameraController.resize(game.clientWidth, game.clientHeight);
-    renderer.setSize(game.clientWidth, game.clientHeight);
+    const width = game.clientWidth,
+      height = game.clientHeight;
+    cameraController.resize(width, height);
+    entityRenderer.resize(width, height);
+    renderer.setSize(width, height);
   }
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(game);

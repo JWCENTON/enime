@@ -128,12 +128,13 @@ export class CharacterLocomotionController {
       this.hit.reset().play();
       this.hitTime = this.hit.getClip().duration;
     }
-    this.hitTime = Math.max(0, this.hitTime - dt);
+    this.hitTime = Math.max(0, this.hitTime - sampleTime);
     const impact = Math.min(1, this.hitTime * 5);
     this.hit?.setEffectiveWeight(impact);
     this.upper?.setEffectiveWeight(1 - impact);
     this.lean +=
-      (THREE.MathUtils.clamp(-lateral * 0.025, -0.16, 0.16) - this.lean) * (1 - Math.exp(-dt * 12));
+      (THREE.MathUtils.clamp(-lateral * 0.025, -0.16, 0.16) - this.lean) *
+      (1 - Math.exp(-sampleTime * 12));
   }
   private applyWeights(forward: number, left: number, right: number, idle: number, rate: number) {
     for (const [action, weight] of [

@@ -28,7 +28,7 @@ try {
         deviceScaleFactor: dpr,
       });
       await page.addInitScript((p) => localStorage.setItem('enime-quality', p), profile);
-      await page.goto('http://localhost:5173/');
+      await page.goto(process.env.ENIME_BENCHMARK_URL ?? 'http://localhost:5173/');
       await page.waitForFunction(
         () => !document.querySelector('#start').disabled,
         {},

@@ -27,7 +27,9 @@ const threatNames = {
 /** Character-independent entity presentation and resource lifetime. */
 export class EntityRenderer {
   private readonly scene: THREE.Scene;
-  private readonly game: HTMLElement;
+  private viewportWidth = 1;
+  private viewportHeight = 1;
+  private readonly visiblePoint = { x: 0, y: 0, z: 0 };
   private readonly batches: BatchRenderer;
   private readonly shadowSystem: ShadowSystem;
   private readonly capsuleDamage: CapsuleDamageRenderer;
@@ -58,7 +60,6 @@ export class EntityRenderer {
     assets: Map<string, GLTF>,
   ) {
     this.scene = scene;
-    this.game = game;
     this.rewardCache = new RewardModelCache(assets);
     this.batches = batches;
     this.shadowSystem = new ShadowSystem(scene);
@@ -88,17 +89,23 @@ export class EntityRenderer {
     this.warnings.frustumCulled = false;
     scene.add(this.warnings);
   }
+  resize(width: number, height: number) {
+    this.viewportWidth = width;
+    this.viewportHeight = height;
+  }
+
   visible(battle: GameplayView, t: Threat, camera: THREE.Camera) {
-    const p = battle.world.toView(battle.routeDistanceMeters, t);
+    const p = battle.world.toViewInto(battle.routeDistanceMeters, t.x, t.y, t.z, this.visiblePoint);
     this.projection.set(p.x, p.y, p.z).project(camera);
-    this.bounds.set(p.x + 0.35, p.y, p.z).project(camera);
-    return (
+    if (!(
       this.projection.z < 1 &&
       this.projection.z > -1 &&
       Math.abs(this.projection.x) < 0.92 &&
-      Math.abs(this.projection.y) < 0.9 &&
-      (Math.abs(this.bounds.x - this.projection.x) * this.game.clientWidth) / 2 > 5
-    );
+      Math.abs(this.projection.y) < 0.9
+    ))
+      return false;
+    this.bounds.set(p.x + 0.35, p.y, p.z).project(camera);
+    return (Math.abs(this.bounds.x - this.projection.x) * this.viewportWidth) / 2 > 5;
   }
   update(
     battle: GameplayView,
@@ -210,7 +217,7 @@ export class EntityRenderer {
   ) {
     const extent = kind === 'heavy' ? 1.5 : kind === 'missile' ? 1 : 0.8;
     this.bounds.set(p.x + extent, p.y, p.z).project(camera);
-    const pixels = (Math.abs(this.bounds.x - this.projection.x) * this.game.clientWidth) / 2;
+    const pixels = (Math.abs(this.bounds.x - this.projection.x) * this.viewportWidth) / 2;
     if (this.projectedInside(1) && pixels > 1) this.screenCount++;
     return pixels;
   }
@@ -280,8 +287,8 @@ export class EntityRenderer {
           hp: t.hp,
           max: t.max,
           unlocked: t.unlocked,
-          x: this.game.clientWidth * (t.lane < 0 ? 0.25 : 0.75),
-          y: this.game.clientHeight * 0.36,
+          x: this.viewportWidth * (t.lane < 0 ? 0.25 : 0.75),
+          y: this.viewportHeight * 0.36,
           depth: gap,
         });
     }

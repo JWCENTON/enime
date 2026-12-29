@@ -38,9 +38,8 @@ export class IllustratedCampaignMap {
     root: HTMLElement,
     private readonly activateSector: () => void,
     signal: AbortSignal,
-    preload: (source: string) => void,
+    private readonly preload: (source: string) => void,
   ) {
-    Object.values(maps).forEach(preload);
     this.board.className = 'campaign-board';
     const paging = document.createElement('nav');
     paging.className = 'campaign-paging';
@@ -101,6 +100,7 @@ export class IllustratedCampaignMap {
     const map = view < 0 ? layout.country : layout.sections[view];
     const points: readonly MapPoint[] = map.points;
     this.selected = points.find((p) => this.status(p) === 'active') ?? points[0];
+    this.preload(asset(map.image));
     this.board.style.backgroundImage = `url("${asset(map.image)}")`;
     this.header.textContent =
       view < 0 ? 'Polska · Kampania' : 'Kraków · ' + layout.sections[view].area;

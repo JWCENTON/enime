@@ -4,6 +4,7 @@ import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 export class AssetManager {
   readonly models = new Map<string, GLTF>();
   private readonly loader = new GLTFLoader();
+  private readonly pending = new Map<string, Promise<GLTF>>();
   private readonly images = new Map<string, HTMLImageElement>();
   preloadImage(url: string) {
     if (this.images.has(url)) return;
@@ -12,13 +13,27 @@ export class AssetManager {
     image.src = url;
     this.images.set(url, image);
   }
-  async load(urls: Record<string, string>) {
+  async load(urls: Record<string, string>, progress?: (completed: number, total: number) => void) {
+    const entries = Object.entries(urls);
+    let completed = 0;
     await Promise.all(
-      Object.entries(urls).map(async ([path, url]) => {
-        this.models.set(
-          path.split('/').pop()!.replace('.glb', ''),
-          await this.loader.loadAsync(url),
-        );
+      entries.map(async ([path, url]) => {
+        const name = path.split('/').pop()!.replace('.glb', '');
+        if (!this.models.has(name)) {
+          let pending = this.pending.get(name);
+          if (!pending) {
+            pending = this.loader
+              .loadAsync(url)
+              .then((asset) => {
+                this.models.set(name, asset);
+                return asset;
+              })
+              .finally(() => this.pending.delete(name));
+            this.pending.set(name, pending);
+          }
+          await pending;
+        }
+        progress?.(++completed, entries.length);
       }),
     );
   }

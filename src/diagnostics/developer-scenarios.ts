@@ -5,7 +5,7 @@ import { configureBenchmark } from './benchmark-population.ts';
 interface ScenarioHost {
   current(): Ascension;
   selected(): Pilot;
-  activate(battle: Ascension, paused: boolean, invulnerable: boolean): void;
+  activate(battle: Ascension, paused: boolean, invulnerable: boolean): Promise<void>;
 }
 /** Local browser diagnostics, installed only by Vite development entry point. */
 export function installDeveloperScenarios(host: ScenarioHost) {
@@ -19,16 +19,14 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     }
     const battle = create();
     if (kind === 'boundary') {
-      prepareBoundary(battle, value);
-      return;
+      return prepareBoundary(battle, value);
     }
     prepareBossScenario(battle, kind, value);
     if (kind === 'mixed') {
       diagnosticAccess(battle).configureScenario({ level: 14 });
       diagnosticAccess(battle).startLevel();
       configureBenchmark(battle, 50, 'mixed');
-      host.activate(battle, false, false);
-      return;
+      return host.activate(battle, false, false);
     }
     diagnosticAccess(battle).configureScenario({ threats: [] });
     diagnosticAccess(battle).configureScenario({ bolts: [] });
@@ -74,7 +72,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       }
     }
     diagnosticAccess(battle).resetAim();
-    host.activate(battle, kind === 'route-hold', false);
+    return host.activate(battle, kind === 'route-hold', false);
   }
   function prepareRewardSector(battle: Ascension, value?: string | number) {
     if (battle.barriers.some((t) => t.reward === value)) return;
@@ -94,7 +92,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     diagnosticAccess(battle).configureScenario({ completed: true });
     diagnosticAccess(battle).configureScenario({ threats: [] });
     diagnosticAccess(battle).configureScenario({ barriers: [] });
-    host.activate(battle, false, false);
+    return host.activate(battle, false, false);
   }
   function prepareBossScenario(battle: Ascension, kind: string, value?: string | number) {
     if (kind === 'boss' || kind === 'boss-equipped') {
@@ -138,12 +136,10 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     enimeTestScenario: testScenario,
     enimeBenchmark: (population: number, variant = 'scout') => {
       if (variant === 'boss') {
-        testScenario('boss');
-        return;
+        return testScenario('boss');
       }
       if (variant === 'transition') {
-        testScenario('finish');
-        return;
+        return testScenario('finish');
       }
       const battle = create();
       // Wawel has an authored limit of twelve. Higher sustained loads use an existing city sector.
@@ -155,9 +151,9 @@ export function installDeveloperScenarios(host: ScenarioHost) {
         distance: Math.min(60, battle.routeLengthMeters / 3),
       });
       configureBenchmark(battle, population, variant);
-      host.activate(battle, false, true);
+      return host.activate(battle, false, true);
     },
-    enimeShotScenario: (distance: number) => {
+    enimeShotScenario: async (distance: number) => {
       const battle = create(host.selected());
       diagnosticAccess(battle).configureScenario({ distance: 60 });
       diagnosticAccess(battle).configureScenario({ threats: [] });
@@ -169,7 +165,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       Object.assign(target, battle.world.offset(battle.routeDistanceMeters, 0, 1.3, distance));
       target.startGap = distance;
       diagnosticAccess(battle).resetAim();
-      host.activate(battle, true, false);
+      await host.activate(battle, true, false);
       return target.id;
     },
     enimeTerrainScenario: (distance: number) => {
@@ -184,7 +180,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
         const t = diagnosticAccess(battle).spawnThreat('scout', -18, lane, height);
         if (t) Object.assign(t, battle.world.offset(distance, lane, height, 7));
       }
-      host.activate(battle, true, false);
+      return host.activate(battle, true, false);
     },
   });
   return () =>

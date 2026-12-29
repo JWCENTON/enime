@@ -31,9 +31,15 @@ export class WorldManager {
   constructor(
     private readonly scene: THREE.Scene,
     private readonly assets: AssetManager,
+    level = 1,
+    private readonly prepareAssets: (level: number) => Promise<void> = async () => {},
   ) {
-    this.current = createWawel(scene);
-    this.applyLighting(scene, 1);
+    this.level = level;
+    this.current =
+      level === 1
+        ? createWawel(scene)
+        : createChapterSector(scene, level, (name) => this.assets.clone(name));
+    this.applyLighting(scene, level);
   }
   attachLandmarks() {
     if (!('attachLandmarks' in this.current)) return;
@@ -79,6 +85,8 @@ export class WorldManager {
     camera: THREE.Camera,
   ) {
     const started = performance.now();
+    await this.prepareAssets(job.level);
+    if (job.cancelled) return;
     const builder = buildChapterSector(job.scene, job.level, (name) => this.assets.clone(name));
     let next = builder.next();
     while (!next.done) {

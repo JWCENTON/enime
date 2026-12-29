@@ -14,18 +14,16 @@ export class PilotTurntable {
   private pilot: Pilot;
   private pointer?: { id: number; x: number; index: number };
   private readonly image: HTMLImageElement;
-  private readonly status: HTMLElement;
   constructor(
     private readonly root: HTMLElement,
     pilot: Pilot,
     signal: AbortSignal,
-    preload: (source: string) => void,
+    private readonly preload: (source: string) => void,
   ) {
     this.pilot = pilot;
     this.image = document.createElement('img');
     this.image.draggable = false;
     this.image.className = 'pilot-frame';
-    this.status = document.createElement('output');
     const left = document.createElement('button'),
       right = document.createElement('button');
     left.textContent = '‹';
@@ -34,7 +32,7 @@ export class PilotTurntable {
     right.setAttribute('aria-label', 'Obróć w prawo');
     const controls = document.createElement('div');
     controls.className = 'pilot-dial';
-    controls.append(left, this.status, right);
+    controls.append(left, right);
     root.append(this.image, controls);
     left.addEventListener('click', () => this.move(-1), { signal });
     right.addEventListener('click', () => this.move(1), { signal });
@@ -81,10 +79,6 @@ export class PilotTurntable {
       { signal },
     );
     this.show();
-    for (const name of ['kai', 'nova'] as const)
-      for (const angle of angles) {
-        preload(url(name, angle));
-      }
     signal.addEventListener(
       'abort',
       () => {
@@ -104,9 +98,10 @@ export class PilotTurntable {
   }
   private show() {
     const angle = angles[((this.index % 8) + 8) % 8];
-    this.image.src = url(this.pilot, angle);
-    this.image.alt = this.pilot.toUpperCase() + ' • ' + angle + '°';
+    const source = url(this.pilot, angle);
+    this.preload(source);
+    this.image.src = source;
+    this.image.alt = this.pilot.toUpperCase();
     this.root.dataset.angle = String(angle);
-    this.status.textContent = angle + '° / 360°';
   }
 }

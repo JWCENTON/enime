@@ -6,6 +6,7 @@ import { installDeveloperScenarios } from '../diagnostics/developer-scenarios';
 import * as THREE from 'three';
 import { Ascension, type Pilot, type Save, type LegacySave, type Threat } from '../ascension';
 import { AssetManager } from '../rendering/asset-manager';
+import { missionAssets } from './mission-assets';
 import { WorldManager } from '../rendering/world-manager';
 
 import { geographicWorld } from '../world/geography';
@@ -30,40 +31,14 @@ import '../style.css';
 export function startApplication() {
   const lifecycle = new AbortController();
   const game = document.querySelector<HTMLElement>('#game')!;
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x56b8dc);
-  scene.fog = new THREE.Fog(0x56b8dc, 43, 105);
-  const cameraController = new CameraController(
-    import.meta.env.DEV
-      ? [44, 48, 52, 58].find(
-          (fov) => fov === Number(new URLSearchParams(location.search).get('cameraFov')),
-        )
-      : undefined,
-  );
-  const camera = cameraController.camera;
-  const mapCamera = new THREE.OrthographicCamera(-350, 350, 275, -275, 0.1, 1000);
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
-  game.prepend(renderer.domElement);
-  const gl = renderer.getContext(),
-    gpuInfo = gl.getExtension('WEBGL_debug_renderer_info'),
-    gpuName = gl.getParameter(gpuInfo ? gpuInfo.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
-  const quality =
-    (import.meta.env.DEV ? technicalQuality(localStorage.getItem('enime-quality')) : undefined) ??
-    selectQuality(
-      gpuName,
-      navigator.hardwareConcurrency || 4,
-      (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4,
-    );
-  renderer.setPixelRatio(Math.min(devicePixelRatio, qualityCaps[quality]));
-  scene.add(new THREE.HemisphereLight(0xc9eaff, 0x59645b, 1.05));
-  const sun = new THREE.DirectionalLight(0xffe6bc, 3.5);
-  sun.position.set(-12, 23, 9);
-  scene.add(sun);
   const assetManager = new AssetManager();
-  const worldManager = new WorldManager(scene, assetManager);
+  let scene: THREE.Scene, renderer: THREE.WebGLRenderer, cameraController: CameraController;
+  let camera: THREE.PerspectiveCamera, mapCamera: THREE.OrthographicCamera;
+  let gpuName: string, quality: ReturnType<typeof selectQuality>;
+  let worldManager: WorldManager, character: CharacterRenderer, batchRenderer: BatchRenderer;
+  let entityRenderer: EntityRenderer, effectsRenderer: EffectsRenderer;
+  let transitions: SectorTransitionCoordinator;
+  let resizeObserver: ResizeObserver | undefined;
   const urls = import.meta.glob(
     '../../assets/models/{iskra*,wawel-capsule*,wawel-icon-*,kai-v097,nova-v097,wawel-v098,smok-v0971,kai,nova,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,kai-armor-kit,nova-armor-kit,scout-drone,scout-drone-lod1,scout-drone-lod2,heavy-drone,heavy-drone-lod*,missile-lod*,drone-*-lod*,drone-flanker,drone-kamikaze,drone-hunter,drone-shield,drone-sniper,drone-carrier,drone-elite,missile,choice-capsule,wawel-castle,smok,sukiennice,mariacki,florian-gate,barbican,tram,townhouse,watcher,relay,gatekeeper,wawel-survey-v098,weapon-pistol,weapon-reinforced-pistol,weapon-dual-pistol,weapon-triple-pistol,weapon-smg,weapon-assault,weapon-railgun,weapon-minigun,weapon-plasma}.glb',
     { eager: true, query: '?url', import: 'default' },
@@ -89,7 +64,7 @@ export function startApplication() {
   const saves = new SaveCoordinator(localStorage);
   const saveWarning = saves.warning;
   if (saves.saved) selected = saves.saved.pilot;
-  let battle = createSimulation(selected, saves.saved);
+  let battle: Ascension;
   const pilotTurntable = new PilotTurntable(
     el('pilot-turntable'),
     selected,
@@ -104,20 +79,16 @@ export function startApplication() {
     overview: false,
   };
   const session = new GameSessionController();
-  const character = new CharacterRenderer(scene, assets);
   const hud = new HUDController();
   const clock = new SimulationClock();
   let loaded = false;
   let intro = 0;
 
-  const batchRenderer = new BatchRenderer(scene);
-  const entityRenderer = new EntityRenderer(scene, game, batchRenderer, assets);
-  const effectsRenderer = new EffectsRenderer(scene);
   const campaignMap = new IllustratedCampaignMap(
     el('campaign-map-content'),
     () => {
       el('close-map').click();
-      if (!session.playing && loaded) begin(!!saves.saved && saves.saved.lives > 0);
+      if (!session.playing) void begin(!!saves.saved && saves.saved.lives > 0);
       else if (battle.completed) transitions.request(battle);
     },
     lifecycle.signal,
@@ -134,26 +105,46 @@ export function startApplication() {
       el('notice').textContent = 'Nie udało się zapisać kampanii';
     }
   }
-  function begin(resume: boolean) {
-    battle =
-      resume && saves.saved && saves.saved.lives > 0
-        ? createSimulation(saves.saved.pilot, saves.saved)
-        : createSimulation(selected, undefined);
-    worldManager.switch(battle.level);
-    if (resume) session.start();
-    else session.ready();
-    intro = resume ? 0 : 4;
-    el('skip-intro').hidden = resume;
-    input.x = 0;
-    input.y = 0;
+  let starting = false;
+  async function begin(resume: boolean) {
+    if (starting || lifecycle.signal.aborted) return;
+    starting = true;
+    el('loading').hidden = false;
+    el('loading').textContent = 'Przygotowanie misji 0%';
+    try {
+      const saved = resume ? saves.saved : undefined;
+      const level = saved?.level ?? 1;
+      let pilot = saved?.pilot ?? selected;
+      await prepareRuntime(level, pilot, true);
+      while (!resume && pilot !== selected) {
+        pilot = selected;
+        await prepareRuntime(level, pilot, true);
+      }
+      if (lifecycle.signal.aborted) return;
+      battle = createSimulation(pilot, saved);
+      worldManager.switch(battle.level);
+      if (resume) session.start();
+      else session.ready();
+      intro = resume ? 0 : 4;
+      el('skip-intro').hidden = resume;
+      input.x = 0;
+      input.y = 0;
 
-    el('selection').hidden = true;
-    persist();
+      el('selection').hidden = true;
+      persist();
+      el('loading').hidden = true;
+    } catch (error) {
+      console.error('Mission preparation failed', error);
+      el('loading').textContent = 'Nie udało się przygotować misji. Spróbuj ponownie.';
+    } finally {
+      starting = false;
+    }
   }
   onClick('kai', () => {
     selected = 'kai';
     session.select();
     pilotTurntable.select(selected);
+    game.dataset.pilot = selected;
 
     el('kai').classList.add('selected');
     el('nova').classList.remove('selected');
@@ -162,12 +153,16 @@ export function startApplication() {
     selected = 'nova';
     session.select();
     pilotTurntable.select(selected);
+    game.dataset.pilot = selected;
 
     el('nova').classList.add('selected');
     el('kai').classList.remove('selected');
   });
-  onClick('start', () => begin(false));
-  onClick('continue', () => begin(true));
+  onClick('start', () => void begin(false));
+  onClick('continue', () => void begin(true));
+  game.dataset.pilot = selected;
+  el('loading').hidden = !saveWarning;
+  if (saveWarning) el('loading').textContent = saveWarning;
   el('continue').hidden = !saves.saved || saves.saved.lives === 0;
   onClick('retry', () => {
     if (battle.retry()) {
@@ -181,12 +176,6 @@ export function startApplication() {
       el('defeat').hidden = true;
     }
   });
-  const transitions = new SectorTransitionCoordinator(worldManager, renderer, camera, (next) => {
-    session.start();
-    input.x = next.x;
-    input.y = next.y;
-    persist();
-  });
   onClick('next', () => transitions.request(battle));
   onClick('skip-intro', () => {
     intro = 0;
@@ -196,14 +185,27 @@ export function startApplication() {
   bindSessionMenu(
     session,
     {
-      drawMap: () =>
+      drawMap: () => {
+        if (battle) {
+          campaignMap.draw({
+            level: battle.level,
+            hp: battle.hp,
+            maxHp: battle.maxHp,
+            lives: battle.lives,
+            completed: battle.completed,
+          });
+          return;
+        }
+        const saved = saves.saved;
+        const modern = saved?.version === 2 ? saved : undefined;
         campaignMap.draw({
-          level: battle.level,
-          hp: battle.hp,
-          maxHp: battle.maxHp,
-          lives: battle.lives,
-          completed: battle.completed,
-        }),
+          level: saved?.level ?? 1,
+          hp: modern?.hp ?? 100,
+          maxHp: modern?.progression.maxHealth ?? 100,
+          lives: saved?.lives ?? 3,
+          completed: false,
+        });
+      },
       restart: () => {
         battle.restart();
         persist();
@@ -218,7 +220,7 @@ export function startApplication() {
     game,
     () => session.playing,
     (event) => {
-      if (import.meta.env.DEV)
+      if (import.meta.env.DEV && loaded && battle)
         devControls?.handle(event, battle, () => {
           worldManager.switch(battle.level);
           input.x = 0;
@@ -232,9 +234,6 @@ export function startApplication() {
     entityRenderer.resize(width, height);
     renderer.setSize(width, height);
   }
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(game);
-  resize();
   function visible(t: Threat) {
     return entityRenderer.visible(battle, t, camera);
   }
@@ -242,7 +241,8 @@ export function startApplication() {
     ? installDeveloperScenarios({
         current: () => battle,
         selected: () => selected,
-        activate: (next, hold, immortal) => {
+        activate: async (next, hold, immortal) => {
+          await prepareRuntime(next.level, next.pilot, false);
           battle = next;
           worldManager.switch(battle.level);
           input.x = battle.x;
@@ -351,42 +351,109 @@ export function startApplication() {
         panel: el('diagnostics'),
       });
   }
-  assetManager
-    .load(urls)
-    .then(() => {
-      if (lifecycle.signal.aborted) return;
-      for (const name of [
-        ...droneRenderNames,
-        'choice-capsule',
-        'wawel-capsule',
-        'wawel-capsule-weapon',
-      ]) {
-        const asset = assets.get(name);
-        if (asset) batchRenderer.add(name, asset, 420);
+  const batched = new Set<string>();
+  async function loadMission(level: number, pilot: Pilot, progress = false) {
+    await assetManager.load(
+      missionAssets(urls, level, pilot),
+      progress
+        ? (done, total) => {
+            el('loading').textContent =
+              'Przygotowanie misji ' + Math.round((100 * done) / total) + '%';
+          }
+        : undefined,
+    );
+    if (batchRenderer) prepareBatches();
+  }
+  function prepareBatches() {
+    for (const name of [
+      ...droneRenderNames,
+      'choice-capsule',
+      'wawel-capsule',
+      'wawel-capsule-weapon',
+    ]) {
+      const asset = assets.get(name);
+      if (asset && !batched.has(name)) {
+        batchRenderer.add(name, asset, 420);
+        batched.add(name);
       }
-      worldManager.attachLandmarks();
-      if (lifecycle.signal.aborted) return;
-      loaded = true;
-      el('start').removeAttribute('disabled');
-      el('loading').hidden = !saveWarning;
-      if (saveWarning) el('loading').textContent = saveWarning;
-    })
-    .catch((e) => {
-      el('loading').textContent = String(e);
-      console.error(e);
-    });
-  renderer.setAnimationLoop(render);
+    }
+  }
+  async function prepareRuntime(level: number, pilot: Pilot, progress: boolean) {
+    await loadMission(level, pilot, progress);
+    if (loaded || lifecycle.signal.aborted) return;
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x56b8dc);
+    scene.fog = new THREE.Fog(0x56b8dc, 43, 105);
+    cameraController = new CameraController(
+      import.meta.env.DEV
+        ? [44, 48, 52, 58].find(
+            (fov) => fov === Number(new URLSearchParams(location.search).get('cameraFov')),
+          )
+        : undefined,
+    );
+    camera = cameraController.camera;
+    mapCamera = new THREE.OrthographicCamera(-350, 350, 275, -275, 0.1, 1000);
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.02;
+    game.prepend(renderer.domElement);
+    const gl = renderer.getContext(),
+      gpuInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    gpuName = gl.getParameter(gpuInfo ? gpuInfo.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+    quality =
+      (import.meta.env.DEV ? technicalQuality(localStorage.getItem('enime-quality')) : undefined) ??
+      selectQuality(
+        gpuName,
+        navigator.hardwareConcurrency || 4,
+        (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4,
+      );
+    renderer.setPixelRatio(Math.min(devicePixelRatio, qualityCaps[quality]));
+    scene.add(new THREE.HemisphereLight(0xc9eaff, 0x59645b, 1.05));
+    const sun = new THREE.DirectionalLight(0xffe6bc, 3.5);
+    sun.position.set(-12, 23, 9);
+    scene.add(sun);
+    worldManager = new WorldManager(scene, assetManager, level, (next) =>
+      loadMission(next, battle?.pilot ?? selected),
+    );
 
+    character = new CharacterRenderer(scene, assets);
+    batchRenderer = new BatchRenderer(scene);
+    entityRenderer = new EntityRenderer(scene, game, batchRenderer, assets);
+    effectsRenderer = new EffectsRenderer(scene);
+    transitions = new SectorTransitionCoordinator(worldManager, renderer, camera, (next) => {
+      session.start();
+      input.x = next.x;
+      input.y = next.y;
+      persist();
+    });
+
+    prepareBatches();
+    worldManager.attachLandmarks();
+    resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(game);
+    resize();
+    loaded = true;
+    renderer.setAnimationLoop(render);
+  }
+  requestAnimationFrame(() =>
+    setTimeout(() => {
+      if (lifecycle.signal.aborted) return;
+      void loadMission(1, selected).catch((error) =>
+        console.warn('Mission preload will retry on start', error),
+      );
+    }, 0),
+  );
   return () => {
     lifecycle.abort();
-    resizeObserver.disconnect();
+    resizeObserver?.disconnect();
     input.dispose();
-    renderer.setAnimationLoop(null);
-    worldManager.dispose();
-    batchRenderer.dispose();
-    effectsRenderer.dispose();
+    renderer?.setAnimationLoop(null);
+    worldManager?.dispose();
+    batchRenderer?.dispose();
+    effectsRenderer?.dispose();
     assetManager.dispose();
-    renderer.dispose();
-    renderer.domElement.remove();
+    renderer?.dispose();
+    renderer?.domElement.remove();
   };
 }

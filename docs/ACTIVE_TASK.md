@@ -1,3 +1,18 @@
+# Active task — V0.9.8.1
+
+Baseline a1356e72e04d19a1d32f7a0149858617976f74f4, develop. Authoritative `references/ENIME-V0981-LOCAL.md` was located and read in full. Preserve earlier accepted behavior except explicitly approved changes. No new cities.
+
+- [x] Baseline status, AGENTS, architecture, reference inventory; baseline quality passes.
+- [x] 1. Immediate menu; lazy sector load, hidden angles, requested views, retry/progress, save resume, production network timing and held GLB test.
+- [ ] 2. Integrate exact Dragon idle/fire assets with world anchors and existing physical event; supplied capsule shell/glass/icons/crack layers and no duplicates.
+- [ ] 3. Offline promenade profile, walkable width, terrain blend, full-route furniture, inward benches, rail anchors, physical lamp/prop clearance, open paved finale and route validation.
+- [ ] 4. Sequential tutorial scouts, first choice after tutorial, static 4/5–6 shot HP, clear mutually exclusive collection and fracture effects.
+- [ ] 5. Visible laser origins/telegraphs, remove Wawel missiles, aerial eligibility, committed evasive attacks/near misses, armored ISKRA eye-only damage and encounter timing.
+- [ ] 6. Reusable reference-driven scenery modules, surface and vegetation LOD, architectural landmarks, asset contract and measured transfer/memory.
+- [ ] 7. Quality, route/obstacle/laser/reward/guardian/persistence regressions, Playwright both pilots and 14 boundaries, seeded strategies, benchmarks, full real-time video and visual comparison, documentation and Git/CI.
+
+Previous release record:
+
 # Active task — V0.9.7.2 and V0.9.8
 Baseline 2e7c5a151bd9f7ba31504e6728ce2ca73dfafde9. Owner-approved LOCAL_TASK.md and subsequent reference integration extend scope. No V0.9.8.1.
 - [x] Inventory references recursively, ZIP entries and embedded images; read LOCAL_TASK.

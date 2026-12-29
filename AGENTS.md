@@ -44,3 +44,6 @@ The Stage 1 vertical slice is governed by references/ENIME-01-Menu-KAI-NOVA.png,
 
 ## V0.9.7.1
 Preserve accepted gameplay models, controls and XZ physics. Environment event definitions are route-keyed and should use the existing independent world-coordinate simulation, bounded threat population, resource ownership and read-only presentation. The V0.9.7.2 owner corrections are roadmap items until explicitly activated.
+
+## V0.9.8 playable geography policy
+Preserve original OSM/NMT data and provenance. The approved offline playable variant may artistically reposition coherent structures and straighten redundant loops for readable gameplay, with matching collision and rendering transforms. Keep metric scale and landmark order; validate candidate route and document divergences. Use pre-existing approved reference assets where available; production must not depend on references.

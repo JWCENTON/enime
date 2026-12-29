@@ -14,6 +14,7 @@ export interface DroneFrame {
   speedScale: number;
   trackAfter: number;
   activeLimit: number;
+  lockedCharge?: boolean;
   routeDistance?: number;
   lane?: number;
   visible?: (t: Threat) => boolean;
@@ -29,7 +30,7 @@ export class DroneMovementSystem {
     frame: DroneFrame,
     effect: (point: Vec, size: number) => void,
   ) {
-    const { player, previousPlayer, forward, world, visible } = frame;
+    const { player, previousPlayer, forward, world } = frame;
     const velocity = scale(subtract(player, previousPlayer), 1 / dt);
     const previous = new Map<number, Vec>();
     const slots = new AttackSlots(frame.activeLimit, threats);
@@ -39,10 +40,7 @@ export class DroneMovementSystem {
       const delta = subtract(t, player),
         ahead = dot(delta, forward),
         gap = distance(t, player);
-      const readable =
-        ahead > 0 &&
-        (visible ? visible(t) : gap < 50 && ahead > gap * 0.55) &&
-        (gap > 20 || world.lineClear(player, t));
+      const readable = this.readable(t, frame, ahead, gap);
       if (t.environmentFlight) {
         t.age += dt;
         t.x += t.environmentFlight.x * dt;
@@ -65,6 +63,7 @@ export class DroneMovementSystem {
         speedScale: frame.speedScale,
         trackAfter: frame.trackAfter,
         mayTrack: slots.available(t),
+        lockedCharge: frame.lockedCharge,
       });
       if (wasApproaching && t.state === 'TRACK') slots.reserve(t);
     }
@@ -72,6 +71,13 @@ export class DroneMovementSystem {
     for (const t of threats) this.resolveEnvironment(t, world, previous.get(t.id), dt, effect);
     this.grid.rebuild(threats);
     return previous;
+  }
+  private readable(t: Threat, frame: DroneFrame, ahead: number, gap: number) {
+    return (
+      ahead > 0 &&
+      (frame.visible ? frame.visible(t) : gap < 50 && ahead > gap * 0.55) &&
+      ((!frame.lockedCharge && gap > 20) || frame.world.lineClear(frame.player, t))
+    );
   }
   private isActive(threat: Threat) {
     return threat.hp > 0 && !threat.resolution;

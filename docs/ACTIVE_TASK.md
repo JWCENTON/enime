@@ -1,14 +1,11 @@
-# Active task — V0.9.7.1 Wawel environment, camera and Dragon event
-Baseline 5038fc89bb934b9ef9d6e70c51618261ed20882c. Preserve accepted gameplay models, controls, movement, XZ projectile physics, lives, rewards, campaign and OSM/NMT data. No V0.9.7.2.
-- [x] Inspect AGENTS, architecture, baseline and approved ENIME-02 reference.
-- [x] Capture baseline at repeatable route locations and compare FOV 44/48/52/58; choose stable 10–12% pilot occupancy and verify threat visibility.
-- [x] Audit actual landmark positions, physical dimensions, camera frustum, fog and occlusion; improve Wawel architecture without changing mapped footprints.
-- [x] Refine promenade, vegetation, water, street props, materials and lighting; visually inspect iterations.
-- [x] Improve Dragon sculpture and rock; configure a once-per-attempt, telegraphed environmental fire event with physical incoming drone formation, 2 s flame and 2–3 real drone defeats.
-- [x] Independent deterministic environmental event runtime, config, damage and presentation; second fictional event test and regression.
-- [x] Record complete normal-speed sector and event, same-coordinate comparison and final visual audit.
-- [x] Quality, Playwright, regression, sustained 12-drone benchmark, documentation and synchronized develop with Quality and E2E CI.
-
-Owner follow-up: V0.9.7.2 roadmap records early visible threats, stronger final charge with deliberate evasion, preserved sector-transition HP and no extra launchers. Do not implement that release now.
-
-Evidence: final normal-speed recording and decoded screenshots, 36 exact-coordinate camera samples, three geographic event regression seeds plus actual second-event damage, 10,045 camera position checks, final 58.12 FPS sustained hardware benchmark, local Quality pass and both GitHub jobs green on c2c194e. The release evidence commit requires a final SHA/CI check. Final visual acceptance remains with the owner.
+# Active task — V0.9.7.2 and V0.9.8
+Baseline 2e7c5a151bd9f7ba31504e6728ce2ca73dfafde9. Owner-approved LOCAL_TASK.md and subsequent reference integration extend scope. No V0.9.8.1.
+- [x] Inventory references recursively, ZIP entries and embedded images; read LOCAL_TASK.
+- [x] V0.9.7.2 baseline visibility of heavy/missile, committed attacks and avoidance, HP continuity all boundaries, tests, recordings, benchmark and separate commit.
+- [ ] V0.9.8 offline playable route variant and castle/landmark alignment, collision/render synchronization, route and event schedules, original data retained, 14 route audit.
+- [ ] Integrate supplied boulevard GLBs with instancing, LOD and baked placement; compare variants.
+- [ ] Eight discrete original KAI/NOVA views using shared turntable; no 3D menu model.
+- [ ] Latest Krakow-15 and country map assets and real campaign state, HP/lives, navigation/save/reload, no demo progression.
+- [ ] Dragon source inventory, compare supplied video and existing 3D event; use hybrid where available, preserve physical event.
+- [ ] Actual visual checks, full normal-speed recording, three sustained benchmark repetitions, load/memory, route validation, quality, Playwright, docs and GitHub develop/CI.
+Missing ZIPs at initial inspection: Pilot/map/Dragon asset archives. HTML contains eight images per pilot and map assets. Use exact embedded artwork; no reconstruction of absent transparent Dragon frames. Bulwary archive already extracted by owner.

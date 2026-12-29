@@ -79,6 +79,7 @@ export class CombatCoordinator {
         routeDistance: frame.routeDistanceMeters,
         lane: frame.x,
         trackAfter: frame.sector?.trackAfter ?? 0.68,
+        lockedCharge: isWawelSlice(frame.sector),
         activeLimit: isWawelSlice(frame.sector)
           ? frame.routeDistanceMeters / frame.routeLengthMeters > 0.55
             ? stageOne.lateAttackSlots

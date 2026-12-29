@@ -23,6 +23,7 @@ export interface FlightThreat extends SteeringThreat {
   startGap: number;
   approachDirection?: Vec;
   exitAge?: number;
+  committedDirection?: Readonly<Vec>;
 }
 export interface FlightContext {
   player: Vec;
@@ -32,6 +33,7 @@ export interface FlightContext {
   speedScale: number;
   trackAfter: number;
   mayTrack: boolean;
+  lockedCharge?: boolean;
 }
 
 /** World-space flight. The player tangent is only used to determine forward fairness. */
@@ -110,6 +112,10 @@ function advanceAttack(threat: FlightThreat, dt: number, context: FlightContext,
   const behavior = threat.definition ?? archetypes[threat.archetype ?? 'scout'];
   updateAttackTelegraph(threat, gap, readable, behavior.warning);
   const committed = threat.state === 'INTERCEPT';
+  if (committed && context.lockedCharge) {
+    advanceLockedCharge(threat, dt, context, profile.attackSpeed, gap);
+    return;
+  }
   const predicted = add(
     player,
     scale(
@@ -139,6 +145,26 @@ function advanceAttack(threat: FlightThreat, dt: number, context: FlightContext,
       dt * (committed ? flightConfig.commitAcceleration : flightConfig.trackAcceleration),
     ),
   );
+}
+function advanceLockedCharge(
+  threat: FlightThreat,
+  dt: number,
+  context: FlightContext,
+  attackSpeed: number,
+  gap: number,
+) {
+  const speed = Math.min(flightConfig.maxSpeed, attackSpeed * context.speedScale);
+  if (!threat.committedDirection) {
+    // Predict the forward interception once, so a late lateral dodge remains effective.
+    const arrival = Math.min(1.6, gap / (speed + 2.2));
+    const forwardVelocity = scale(
+      context.forward,
+      Math.max(0, dot(context.velocity, context.forward)),
+    );
+    threat.target = add(context.player, scale(forwardVelocity, arrival));
+    threat.committedDirection = normalize(subtract(threat.target, threat));
+  }
+  move(threat, dt, scale(threat.committedDirection, speed));
 }
 function move(threat: FlightThreat, dt: number, velocity: Vec) {
   threat.vx = velocity.x;

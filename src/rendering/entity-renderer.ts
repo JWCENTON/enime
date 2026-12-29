@@ -102,10 +102,13 @@ export class EntityRenderer {
       this.projection.z < 1 &&
       this.projection.z > -1 &&
       Math.abs(this.projection.x) < 0.92 &&
-      Math.abs(this.projection.y) < 0.9
+      this.projection.y > -0.9 &&
+      this.projection.y < (isWawelSlice(battle.sector) ? 0.63 : 0.9)
     ))
       return false;
-    this.bounds.set(p.x + 0.35, p.y, p.z).project(camera);
+    this.bounds
+      .set(p.x + (isWawelSlice(battle.sector) ? t.radius : 0.35), p.y, p.z)
+      .project(camera);
     return (Math.abs(this.bounds.x - this.projection.x) * this.viewportWidth) / 2 > 5;
   }
   update(

@@ -1,18 +1,15 @@
 import * as THREE from 'three';
 import { category, rewardDetails, rewardLabels, type Reward } from './progression';
+function rewardColor(r: Reward) {
+  const kind = category(r);
+  if (r === 'repair' || r === 'health') return 0x45d98b;
+  if (r === 'armor') return 0x8eabc0;
+  return kind === 'weapon' ? 0xff9a32 : kind === 'defense' ? 0x4abaff : 0xb76cf4;
+}
 export function rewardModel(r: Reward) {
   const group = new THREE.Group(),
     kind = category(r);
-  const color =
-    r === 'repair' || r === 'health'
-      ? 0x45d98b
-      : r === 'armor'
-        ? 0x8eabc0
-        : kind === 'weapon'
-          ? 0xff9a32
-          : kind === 'defense'
-            ? 0x4abaff
-            : 0xb76cf4;
+  const color = rewardColor(r);
   const mat = new THREE.MeshStandardMaterial({ color, metalness: 0.55, roughness: 0.28 }),
     dark = new THREE.MeshStandardMaterial({ color: 0x233141, metalness: 0.65, roughness: 0.45 });
   function box(x: number, y: number, z: number, w: number, h: number, d: number, m = mat) {

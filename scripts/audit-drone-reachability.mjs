@@ -17,10 +17,21 @@ for (const slope of [-0.2, 0, 0.2])
         ]),
         (_x, z) => -z * slope,
       );
-      const b = new Ascension('kai', 123, 'HARD', undefined, () => world);
+      let diagnostics;
+      const b = new Ascension(
+        'kai',
+        123,
+        'HARD',
+        undefined,
+        () => world,
+        undefined,
+        (value) => {
+          diagnostics = value;
+        },
+      );
       b.threats = [];
       b.barriers = [];
-      b.prepareScenarioTime(0.01);
+      diagnostics.prepareScenarioTime(0.01);
       const t = b.spawnThreat(
         profile.body,
         -35,

@@ -1,3 +1,4 @@
+import { diagnosticAccess, createDiagnosticSimulation } from '../diagnostics/simulation-access.ts';
 import { installDeveloperScenarios } from '../diagnostics/developer-scenarios';
 import * as THREE from 'three';
 import { Ascension, type Pilot, type Save, type LegacySave, type Threat } from '../ascension';
@@ -12,7 +13,7 @@ import { BatchRenderer } from '../rendering/batch-renderer';
 import { EntityRenderer } from '../rendering/entity-renderer';
 import { EffectsRenderer } from '../rendering/effects-renderer';
 
-import { SaveGameService } from '../persistence/save-game-service';
+import { SaveCoordinator } from './save-coordinator';
 import { GameSessionController } from '../core/game-session-controller';
 import { SimulationClock } from '../core/simulation-clock';
 import { CameraController } from '../rendering/camera-controller';
@@ -59,18 +60,15 @@ export function startApplication() {
   const onClick = (id: string, handler: () => void) =>
     el(id).addEventListener('click', handler, { signal: lifecycle.signal });
 
+  const createSimulation = (pilot: Pilot, saved?: Save | LegacySave) =>
+    import.meta.env.DEV
+      ? createDiagnosticSimulation(pilot, saved)
+      : new Ascension(pilot, 12345, 'HARD', saved, geographicWorld);
   let selected: Pilot = 'kai';
-  const saves = new SaveGameService(localStorage);
-  const loadedSave = saves.load();
-  let saved: Save | LegacySave | undefined =
-    loadedSave.status === 'valid' ? loadedSave.save : undefined;
-  const saveWarning =
-    loadedSave.status === 'invalid'
-      ? 'Zapis wymaga naprawy. Możesz świadomie rozpocząć nową kampanię.'
-      : '';
-  if (loadedSave.status === 'invalid') console.warn('Save validation failed:', loadedSave.reason);
-  if (saved) selected = saved.pilot;
-  let battle = new Ascension(selected, 12345, 'HARD', saved, geographicWorld),
+  const saves = new SaveCoordinator(localStorage);
+  const saveWarning = saves.warning;
+  if (saves.saved) selected = saves.saved.pilot;
+  let battle = createSimulation(selected, saves.saved),
     invulnerable = false,
     showDiagnostics = false;
   const session = new GameSessionController();
@@ -91,7 +89,6 @@ export function startApplication() {
     try {
       const checkpoint = battle.persistent();
       saves.store(checkpoint);
-      saved = checkpoint;
       el('continue').hidden = checkpoint.lives === 0;
     } catch (error) {
       console.error('Save failed', error);
@@ -101,9 +98,9 @@ export function startApplication() {
   }
   function begin(resume: boolean) {
     battle =
-      resume && saved && saved.lives > 0
-        ? new Ascension(saved.pilot, 12345, 'HARD', saved, geographicWorld)
-        : new Ascension(selected, 12345, 'HARD', undefined, geographicWorld);
+      resume && saves.saved && saves.saved.lives > 0
+        ? createSimulation(saves.saved.pilot, saves.saved)
+        : createSimulation(selected, undefined);
     worldManager.switch(battle.level);
     if (resume) session.start();
     else session.ready();
@@ -133,7 +130,7 @@ export function startApplication() {
   });
   onClick('start', () => begin(false));
   onClick('continue', () => begin(true));
-  el('continue').hidden = !saved || saved.lives === 0;
+  el('continue').hidden = !saves.saved || saves.saved.lives === 0;
   onClick('retry', () => {
     if (battle.retry()) {
       session.start();
@@ -212,7 +209,9 @@ export function startApplication() {
       }
       if (e.key === 'F8') {
         e.preventDefault();
-        battle.configureScenario({ level: (battle.level % campaignRegistry.lastLevel) + 1 });
+        diagnosticAccess(battle).configureScenario({
+          level: (battle.level % campaignRegistry.lastLevel) + 1,
+        });
         battle.startLevel();
         worldManager.switch(battle.level);
         input.x = 0;
@@ -259,8 +258,6 @@ export function startApplication() {
         },
       })
     : () => undefined;
-  let lastLost = false,
-    lastComplete = false;
   const captureRate = import.meta.env.DEV
     ? Math.max(
         1,
@@ -290,16 +287,6 @@ export function startApplication() {
 
     return false;
   }
-  function persistTransitions() {
-    if (battle.ended && !lastLost) {
-      persist();
-      lastLost = true;
-    } else if (!battle.ended) lastLost = false;
-    if (battle.completed && !lastComplete) {
-      persist();
-      lastComplete = true;
-    } else if (!battle.completed) lastComplete = false;
-  }
   function render(time: number) {
     const dt = clock.frame(time);
     if (!loaded) return;
@@ -308,7 +295,7 @@ export function startApplication() {
     cameraController.prepare(battle);
     const simulationStarted = performance.now();
     clock.advance(dt, captureRate, !session.paused, (seconds) => {
-      if (invulnerable) battle.configureScenario({ hp: battle.maxHp });
+      if (invulnerable) diagnosticAccess(battle).configureScenario({ hp: battle.maxHp });
       battle.step(seconds, input.x, input.y, visible);
     });
     const simulationMs = performance.now() - simulationStarted;
@@ -336,7 +323,7 @@ export function startApplication() {
     effectsRenderer.update(battle, showDiagnostics);
     hud.update(battle, previewArmor);
     session.synchronize(battle.ended, battle.completed, !!battle.bossName);
-    persistTransitions();
+    saves.persistTransitions(battle, persist);
     if (overview && 'overview' in worldManager.current) {
       mapCamera.left = -350;
       mapCamera.right = 350;

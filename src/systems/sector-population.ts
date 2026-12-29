@@ -1,3 +1,4 @@
+import { campaignRegistry, type CampaignRegistry } from '../campaign/campaign-registry.ts';
 import { combatConfig } from '../config/combat.ts';
 import type { WorldSpace } from '../world/world-space.ts';
 import type { Barrier } from '../ascension-types.ts';
@@ -10,9 +11,10 @@ export function createSectorRewards(
   progression: Progression,
   world: WorldSpace,
   nextId: () => number,
+  registry: CampaignRegistry = campaignRegistry,
 ): Barrier[] {
   const barriers: Barrier[] = [];
-  for (const plan of planRewardPairs(level, progression)) {
+  for (const plan of planRewardPairs(level, progression, registry)) {
     const pair = nextId();
     for (let i = 0; i < plan.offers.length; i++) {
       const lane = i ? combatConfig.capsuleLane : -combatConfig.capsuleLane;

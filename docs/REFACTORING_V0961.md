@@ -19,3 +19,14 @@ Before source changes, tests/architecture/behavior-characterization.mjs captured
 ## Remaining work
 
 Check ACTIVE_TASK.md for actual test and measurement results. Legacy Battle and several large geographic/rendering functions retain existing complexity warnings. The architecture is incrementally hardened, not a fully isolated domain runtime. No independent gameplay bug was fixed in this release.
+
+## Independent review follow-up
+
+- Diagnostic scenario operations are ECMAScript private methods. The development adapter receives a capability during construction and stores it in a WeakMap. Normal production construction receives no capability.
+- Pilot and difficulty are readonly, and damage setter is TypeScript-private for legacy fixtures. Other mutable scalar state and collections still need further encapsulation.
+- Chapter difficulty is supplied through the injected registry. A second test-only chapter executes the actual Ascension simulation with a distinct health and impact scale, encounter and reward schedule.
+- SaveCoordinator owns save loading, checkpoint storage and transition persistence. Remaining rendering and sector transition responsibilities are still in the application coordinator.
+- Domain dependency checking includes world, persistence, navigation, and additional root domain modules. A deliberately forbidden fixture verifies the rule detects a presentation import.
+- Characterization digest remains unchanged after review changes. The previous full 600 campaign record comparison was exact; a new full campaign batch after review is outstanding.
+- Separate strict-option audits: 203 diagnostics for noUncheckedIndexedAccess, 31 for exactOptionalPropertyTypes.
+- Nine lint warnings remain (zero errors). Reward model color selection was extracted. Legacy simulation, active simulation, world generation, diagnostics and entity rendering still require targeted complexity work.

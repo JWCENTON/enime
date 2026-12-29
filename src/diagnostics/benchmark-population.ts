@@ -1,17 +1,18 @@
+import { diagnosticAccess } from './simulation-access.ts';
 import type { Ascension } from '../ascension.ts';
 import { archetypes, waveArchetype } from '../config/enemy-archetypes.ts';
 export function configureBenchmark(battle: Ascension, population: number, variant = 'scout') {
   if (!Number.isInteger(population) || population < 0 || population > 300)
     throw new RangeError('Benchmark population');
   if (variant === 'projectiles') {
-    battle.configureScenarioEquipment({
+    diagnosticAccess(battle).configureScenarioEquipment({
       fireRate: 6,
       projectileCount: 3,
       unlockedAbilities: ['pierce'],
     });
   }
-  battle.configureScenario({ threats: [] });
-  battle.configureScenario({ barriers: [] });
+  diagnosticAccess(battle).configureScenario({ threats: [] });
+  diagnosticAccess(battle).configureScenario({ barriers: [] });
   const refresh = () => {
     for (
       let i = battle.threats.length, tries = 0;
@@ -38,6 +39,6 @@ export function configureBenchmark(battle: Ascension, population: number, varian
         i++;
     }
   };
-  battle.setEncounterSource(refresh);
+  diagnosticAccess(battle).setEncounterSource(refresh);
   refresh();
 }

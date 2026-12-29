@@ -22,3 +22,12 @@ Previous release evidence and remaining acceptance gaps: ACTIVE_TASK_V096.md. No
 - [x] Domain boundaries and stricter return/switch checks; 234 diagnostics in combined unchecked-index/exact-optional audit remain migration debt.
 - [ ] Final quality/E2E, full 600 exact record comparisons, isolated performance and CI.
 
+
+## Independent review checklist
+
+- [x] 600/600 exact campaign comparisons before review changes.
+- [x] Sustained hardware benchmark matrix and transition benchmark (transition target unmet).
+- [x] Diagnostic capability and injected chapter difficulty, actual second chapter simulation fixture.
+- [x] Save coordination and expanded dependency rules with negative fixture.
+- [ ] Remaining lint warnings, complete state encapsulation, weapon/enemy behavioral extensibility, further application decomposition.
+- [ ] Full final-source simulation batch, final browser and CI checks.

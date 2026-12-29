@@ -1,4 +1,3 @@
-import { campaignRegistry } from '../campaign/campaign-registry.ts';
 /** Chapter difficulty is authored independently of the unbounded post-chapter campaign. */
 export const krakowDifficulty = Object.freeze({
   baseImpactScale: 0.36,
@@ -8,8 +7,7 @@ export const krakowDifficulty = Object.freeze({
   initialAttackSlots: 1,
   progressionAttackSlots: 1,
 });
-export function chapterCombatScale(level: number) {
-  const offset = Math.max(0, Math.min(campaignRegistry.lastLevel - 1, level - 1));
+export function chapterCombatScale(offset: number) {
   return {
     damage:
       offset >= 1 && offset <= 3

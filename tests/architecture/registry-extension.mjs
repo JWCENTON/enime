@@ -4,7 +4,16 @@ import { RewardRegistry, initialProgression, canReward } from '../../src/progres
 const added = { ...campaignRegistry.sector(15), level: 16, routeId: 'test-only' };
 const registry = new CampaignRegistry([
   ...campaignRegistry.chapters,
-  { id: 'fixture', name: 'Fixture', sectors: [added] },
+  {
+    id: 'fixture',
+    name: 'Fixture',
+    sectors: [added],
+    difficulty: {
+      scale: () => ({ damage: 2, health: 3 }),
+      initialAttackSlots: 2,
+      progressionAttackSlots: 4,
+    },
+  },
 ]);
 assert.equal(registry.lastLevel, 16);
 assert.equal(registry.sector(16), added);
@@ -55,3 +64,23 @@ for (const [id, definition] of Object.entries(archetypes)) {
   const profile = droneProfile(definition.body, id);
   assert(profile.health > 0 && profile.approachSpeed > 0);
 }
+
+import { Ascension } from '../../src/ascension.ts';
+const initial = new Ascension().save();
+const simulation = new Ascension(
+  'kai',
+  123,
+  'HARD',
+  { ...initial, level: 16 },
+  undefined,
+  registry,
+);
+assert.equal(simulation.config.health, 3);
+assert.equal(simulation.config.damage, 2);
+assert.equal(simulation.sector, added);
+assert.equal(simulation.configureScenario, undefined);
+const heavy = simulation.spawnThreat('heavy', -30, 0, 3);
+assert.equal(heavy.max, droneProfile('heavy').health * 3);
+simulation.step(1 / 60, 0);
+assert(simulation.time > 0);
+assert(simulation.barriers.length > 0);

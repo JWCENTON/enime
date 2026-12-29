@@ -11,7 +11,6 @@ import { DroneMovementSystem } from './ai/drone-movement-system.ts';
 import { sectorObjectives } from './campaign/sector-objectives.ts';
 import { terrainSlopeDirection } from './physics/terrain-slope-sampler.ts';
 import { prepareAimTargets } from './physics/aim-targets.ts';
-import { chapterCombatScale, krakowDifficulty } from './config/krakow-difficulty.ts';
 import { CampaignEncounterSystem } from './campaign/campaign-encounter-system.ts';
 import { CheckpointService } from './persistence/checkpoint-service.ts';
 import { createSectorRewards, spawnInitialFormation } from './systems/sector-population.ts';
@@ -25,7 +24,7 @@ export { scoutHealth } from './ai/threat-factory.ts';
 import { add, distance } from './physics/vector.ts';
 
 import type { Sector } from './campaign/encounter-types.ts';
-import { campaignRegistry } from './campaign/campaign-registry.ts';
+import { campaignRegistry, type CampaignRegistry } from './campaign/campaign-registry.ts';
 import {
   initialProgression,
   applyReward,
@@ -70,8 +69,22 @@ export const stageNames = [
   'Sky titan',
   'Orbital mech',
 ];
+export interface SimulationDiagnostics {
+  configureScenario(position: {
+    level?: number;
+    distance?: number;
+    hp?: number;
+    threats?: Threat[];
+    barriers?: Barrier[];
+    bolts?: Bolt[];
+  }): void;
+  applyScenarioReward(reward: Reward): boolean;
+  configureScenarioEquipment(equipment: Partial<Progression>): void;
+  prepareScenarioTime(time: number): void;
+  setEncounterSource(source: () => void): void;
+}
 export class Ascension {
-  pilot: Pilot;
+  readonly pilot: Pilot;
   private levelValue = 1;
   get level(): number {
     return this.levelValue;
@@ -174,7 +187,8 @@ export class Ascension {
   get combatStatistics() {
     return this.combatStats.snapshot();
   }
-  private readonly encounters = new CampaignEncounterSystem();
+  private readonly encounters: CampaignEncounterSystem;
+  private readonly registry: CampaignRegistry;
   private readonly checkpoints = new CheckpointService();
   private readonly weapons = new WeaponSystem();
   private readonly projectileCombat = new ProjectileCombatSystem();
@@ -202,20 +216,27 @@ export class Ascension {
   world!: WorldSpace;
   private readonly worldFactory: WorldFactory;
   private encounterSource?: () => void;
-  difficulty: Difficulty;
+  readonly difficulty: Difficulty;
   constructor(
     pilot: Pilot = 'kai',
     seed = 12345,
     difficulty: Difficulty = 'HARD',
     saved?: Save | LegacySave,
-    worldFactory: WorldFactory = (level) =>
-      straightWorld(
-        campaignRegistry.isAuthored(level)
-          ? routeLengthMeters(level)
-          : levelConfig(level).length * TRAVEL_SPEED_METERS_PER_SECOND,
-      ),
+    worldFactory?: WorldFactory,
+    registry: CampaignRegistry = campaignRegistry,
+    installDiagnostics?: (access: SimulationDiagnostics) => void,
   ) {
-    this.worldFactory = worldFactory;
+    this.registry = registry;
+    this.encounters = new CampaignEncounterSystem(registry);
+    this.worldFactory =
+      worldFactory ??
+      ((level) =>
+        straightWorld(
+          registry === campaignRegistry && registry.isAuthored(level)
+            ? routeLengthMeters(level)
+            : (registry.sector(level)?.duration ?? levelConfig(level).length) *
+                TRAVEL_SPEED_METERS_PER_SECOND,
+        ));
     this.difficulty = difficulty;
     this.pilot = saved?.pilot ?? pilot;
     this.seed = saved?.seed ?? seed;
@@ -233,6 +254,13 @@ export class Ascension {
       );
     }
     this.checkpoints.capture(this.save());
+    installDiagnostics?.({
+      configureScenario: this.#configureScenario.bind(this),
+      applyScenarioReward: this.#applyScenarioReward.bind(this),
+      configureScenarioEquipment: this.#configureScenarioEquipment.bind(this),
+      prepareScenarioTime: this.#prepareScenarioTime.bind(this),
+      setEncounterSource: this.#setEncounterSource.bind(this),
+    });
     this.ended = saved?.lost ?? false;
     if (this.ended) this.hp = 0;
     if (saved?.version === 2 && saved.chapterCompleted) {
@@ -252,7 +280,7 @@ export class Ascension {
   get damage() {
     return this.progressionValue.projectileDamage;
   }
-  set damage(v: number) {
+  private set damage(v: number) {
     this.progressionValue.projectileDamage = v;
   }
   get maxHp() {
@@ -265,14 +293,15 @@ export class Ascension {
     return this.world.route.length;
   }
   get sector(): Sector | undefined {
-    return campaignRegistry.sector(this.level);
+    return this.registry.sector(this.level);
   }
   get config() {
     const cfg = levelConfig(this.level);
     return this.sector
       ? {
           ...cfg,
-          ...chapterCombatScale(this.level),
+          damage: this.registry.difficulty(this.level).damage,
+          health: this.registry.difficulty(this.level).health,
           length: this.sector.duration,
           speed: this.sector.speed,
           boss: !!this.sector.boss,
@@ -328,6 +357,7 @@ export class Ascension {
       this.progressionValue,
       this.world,
       () => ++this.nextId,
+      this.registry,
     );
   }
 
@@ -396,7 +426,7 @@ export class Ascension {
   heal(amount: number) {
     this.vitality.heal(amount, this.maxHp);
   }
-  configureScenario(position: {
+  #configureScenario(position: {
     level?: number;
     distance?: number;
     hp?: number;
@@ -411,10 +441,10 @@ export class Ascension {
     if (position.barriers) this.barriers = position.barriers;
     if (position.bolts) this.bolts = position.bolts;
   }
-  applyScenarioReward(reward: Reward) {
+  #applyScenarioReward(reward: Reward) {
     return applyReward(this.progressionValue, reward, this.level);
   }
-  configureScenarioEquipment(equipment: Partial<Progression>) {
+  #configureScenarioEquipment(equipment: Partial<Progression>) {
     Object.assign(this.progressionValue, equipment);
   }
   restart() {
@@ -472,11 +502,11 @@ export class Ascension {
     return previous;
   }
 
-  prepareScenarioTime(time: number) {
+  #prepareScenarioTime(time: number) {
     this.time = time;
     this.encounters.primeScenario(time);
   }
-  setEncounterSource(source: () => void) {
+  #setEncounterSource(source: () => void) {
     this.encounterSource = source;
   }
   private advanceEncounter(dt: number, difficulty: number) {
@@ -507,9 +537,13 @@ export class Ascension {
         lane: this.x,
         trackAfter: this.sector?.trackAfter ?? 0.68,
         activeLimit: this.sector
-          ? Math.max(krakowDifficulty.initialAttackSlots, this.sector.activeLimit - 1) +
+          ? Math.max(
+              this.registry.difficulty(this.level).initialAttackSlots,
+              this.sector.activeLimit - 1,
+            ) +
             Math.floor(
-              (krakowDifficulty.progressionAttackSlots * this.routeDistanceMeters) /
+              (this.registry.difficulty(this.level).progressionAttackSlots *
+                this.routeDistanceMeters) /
                 this.routeLengthMeters,
             )
           : 4 + Math.floor((4 * this.routeDistanceMeters) / this.routeLengthMeters),

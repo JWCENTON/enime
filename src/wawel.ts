@@ -19,7 +19,7 @@ const originX = WAWEL_ORIGIN.x,
 const transform = (p: number[]) => new THREE.Vector2(p[0] - originX, -(p[1] - originZ));
 export function createWawel(scene: THREE.Scene) {
   scene.background = new THREE.Color(0x8db5cb);
-  scene.fog = new THREE.Fog(0x8db5cb, 75, 280);
+  scene.fog = new THREE.Fog(0xb5cfd1, 65, 178);
   const material = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.82 });
   const masonry = material(0xd0b798),
     roof = material(0x803e35),

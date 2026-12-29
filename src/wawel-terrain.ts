@@ -88,9 +88,9 @@ export function riverMesh(originX: number, originZ: number) {
     transparent: false,
     uniforms: { time: { value: 0 } },
     vertexShader:
-      'varying vec3 p;varying float range;void main(){p=position;vec4 view=modelViewMatrix*vec4(position,1.);range=length(view.xyz);gl_Position=projectionMatrix*view;}',
+      'varying vec3 p;varying vec3 viewPoint;void main(){p=position;vec4 view=modelViewMatrix*vec4(position,1.);viewPoint=view.xyz;gl_Position=projectionMatrix*view;}',
     fragmentShader:
-      'varying vec3 p;varying float range;uniform float time;void main(){float a=sin(p.x*3.1+p.z*.7+time*1.1+sin(p.z*.18)*2.);float b=sin(p.z*2.7-p.x*.4-time*.8+sin(p.x*.31));float f=pow(max(0.,a*b),5.);float sheen=.5+.5*sin(p.z*.045+p.x*.018);vec3 c=mix(vec3(.10,.26,.30),vec3(.30,.49,.51),sheen);gl_FragColor=vec4(mix(c+f*.23,vec3(.71,.81,.82),smoothstep(80.,290.,range)),1.);}',
+      'varying vec3 p;varying vec3 viewPoint;uniform float time;void main(){float a=sin(p.x*3.1+p.z*.7+time*1.1+sin(p.z*.18)*2.);float b=sin(p.z*2.7-p.x*.4-time*.8+sin(p.x*.31));float f=pow(max(0.,a*b),5.);float sheen=.5+.5*sin(p.z*.045+p.x*.018);vec3 c=mix(vec3(.10,.26,.30),vec3(.30,.49,.51),sheen);gl_FragColor=vec4(mix(c+f*.23,vec3(.71,.81,.82),smoothstep(65.,178.,length(viewPoint))),1.);}',
   });
   return { mesh: new THREE.Mesh(geo, material), material };
 }

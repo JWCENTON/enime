@@ -111,3 +111,18 @@ The first campaign balance batch was deliberately stopped after 502 unique runs 
 ## Owner XZ combat and progression correction
 
 The completed prior 600-run series returned 0/0/0/12/100/100 chapter completions (idle, beginner, defensive, balanced, aggressive, advanced; 100 per strategy). Nominal late weapon DPS was 1275.46 versus initial 15; guardians often died in under one second. A separate 60-run pilot batch after XZ collision and independent altitude behaviour yielded 0/0/0/10/10/10. Beginner reached sector 3, defensive sector 5, while all three weapon-biased approaches completed every run. The new authored chapter limits are fire rate 3.7 and projectile damage 36. Each existing upgrade still applies its published percentage, no earned value is reduced, and post-chapter limits remain unchanged. The change constrains the opportunity pool and does not scale enemies against player DPS. Capsule health remains unchanged. Raw results from the distinct revisions are in `artifacts/v0.9.6/balance/final-600/` and `owner-xz-pilot/`; the final configuration has its own `owner-final-600/` directory.
+
+### Completed final 600 campaign attempts
+
+All six strategies completed 100 unique deterministic seeds using actual simulation, fixed dt 1/30, with persistent equipment, health, retries and three lives. The strict summarizer passed. These strategy agents use simulation coordinates for lane decisions and therefore are approximate play styles, not human skill estimates. Percentages below are conditional on reaching the sector.
+
+| Strategy | S1 | S2 | S3 | S4 | S5 | Highest reached | Chapter wins | Lives consumed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Idle | 0% | — | — | — | — | 1 | 0/100 | 300 |
+| Beginner | 100% | 58% | 3% | 100% | 100% | 7 | 0/100 | 300 |
+| Defensive | 100% | 100% | 94% | 63% | 0% | 5 | 0/100 | 300 |
+| Balanced | 100% | 100% | 100% | 100% | 100% | 15 | 99/100 | 3 |
+| Aggressive | 100% | 100% | 100% | 100% | 100% | 15 | 100/100 | 0 |
+| Advanced | 100% | 100% | 100% | 100% | 100% | 15 | 100/100 | 0 |
+
+The chapter cap reduced peak median nominal weapon DPS to 393.66 (69.1% reduction from 1275.46), but aggressive and advanced still dominate these deterministic strategies. Balanced improves materially after the owner XZ change; beginner stalls sharply at sector 3 and defensive at Watcher. The balance objectives are therefore only partially met. No hidden target correction or adaptive enemy strength is used. Full per-sector completion, vitality, reward distributions, damage sources, guardian times and inactivity are in `evidence/v0.9.6/owner-final-balance-summary.json`; raw JSONL remains in `artifacts/v0.9.6/balance/owner-final-600/`.

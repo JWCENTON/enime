@@ -6,21 +6,21 @@ Baseline develop b7d9348269526cb78d9039b19337226df6777f0e. Preserve V0.9.5 evide
 
 - [ ] OOP/SOLID: extract real responsibilities, avoid Ascension/main growth; simulation independent of browser and rendering.
 - [ ] Combat: accurate GLB-sized swept hit volumes, forward-only immutable launch, first impact/piercing, separate damage/destruction/terrain/expiry effects, diagnostic causes DRONE_HIT/CAPSULE_HIT/BUILDING_HIT/TERRAIN_HIT/RANGE_EXPIRED/PIERCING_CONTINUE, visual alignment.
-- [ ] TerrainSlopeSampler: smoothed launch slope, immutable trajectory, real obstacle occlusion, NMT/road consistency.
-- [ ] Wawel Dragon turn: audit OSM nodes, tangents, angle wrapping and view/camera transforms; preserve geometry; smooth orientation and camera; record real and slow motion.
-- [ ] KAI/NOVA locomotion: independent legs and upper body, gait/stride, knees/ankles/hips, strafing, slope foot contact, equipment weight, recoil/hit/transition. Human 1.7 m.
+- [x] TerrainSlopeSampler: smoothed launch slope, immutable trajectory, real footprint occlusion. Owner correction: terrain does not absorb ordinary shots.
+- [x] Wawel Dragon turn: audited OSM nodes, tangents and view transforms; removed exact reversal; normal/slow capture and additional landmark framing review.
+- [x] KAI/NOVA locomotion: independent animated legs and upper body, lateral stepping, gait speed, recoil/hit transitions. Owner correction: lightweight locomotion without runtime IK. Human 1.7 m.
 - [ ] Capsule durability sector 1 30/50/60/70 HP, tune for 2–3 s typical focused fire; readable Polish labels, glass, reward icons, cracks, bar and exclusive pair collection. No automatic progression.
 - [x] Session controller: MAIN_MENU, CHARACTER_SELECTION, READY, PLAYING, PAUSED, GUARDIAN_FIGHT, SECTOR_COMPLETED, GAME_OVER; main/pause menu, confirmed restart, checkpoint integrity, map returns to prior state, blur pause, settings.
 - [x] HUD: labeled health/route progress/shield/lives, guardian health, mobile readability.
 - [ ] Guardian each sector: unique elite/miniboss except full bosses 5/10/15; visible approach, distinct behavior/silhouette/weakness, defeat gate, first fight 8–12 s, dodge space, victory/medal/stats.
-- [ ] CampaignRegistry: authored chapters/sectors/routes/encounters/rewards/guardians/progress; remove scattered 15-clamping, accurate map/completion, explicit separate endless mode; no new city geometry.
-- [ ] Balance: 100 full campaigns per six approved strategies with seeds, all 15 sectors and finals, death location, equipment, capsule/boss timing, lives; preserve deliberate aiming and defensive value.
+- [x] CampaignRegistry: authored chapters/sectors/routes/encounters/rewards/guardians/progress; central authored boundary, map/completion, explicit separate endless mode; no new city geometry.
+- [x] Balance verification: 100 full campaign attempts per six approved strategies with seeds, sector outcomes, equipment, guardian timing and lives. Balance acceptance remains open because the scripted strategy results are still polarized.
 - [ ] Strict quality, unit/integration/regressions including 15/30/60/120 FPS, slope/turn/capsule/boss/session/save, Playwright, dependency cycles, performance and <100 ms transition target.
 - [ ] Actual videos: full first sector without invulnerability, dragon turn real/slow, slow hits, all capsule pairs, both pilots, guardians, transitions, pause/restart/menu; inspect and correct.
 - [ ] Docs, evidence artifacts/v0.9.6, logical commits/push develop, matching local/remote SHA and CI. Preserve earlier unmet acceptance targets.
 
 - [x] RouteValidator: audit all 15 routes, duplicates, reversals, orientation, building collisions and geographic connections; validate future generated routes.
-- [ ] Reachability of drones at different altitudes and slopes without automatic targeting; capsule destruction timing across weapon configurations.
+- [x] Reachability of drones at different altitudes and slopes without automatic targeting (90/90); 224 capsule configurations across nine weapon models.
 
 ## Progress
 
@@ -63,7 +63,12 @@ Baseline clean and verified against owner SHA. Initial audit: 4 m vertical colli
 - [x] Landmark camera cue at the original OSM Dragon coordinates. Closest point 13.647 m at route metre 262.5. Corrected camera capture shows both monument and pilot; scenic cue temporarily reduces pilot screen occupancy.
 - [x] Distinct single/dual/triple pistol, ammunition, vest and shield reward displays, periodic float, cached meshes. Actual weapon GLBs change when rewards are acquired.
 - [x] Previous 600 campaign results collected; separate XZ pilot batch 60/60 completed: idle/beginner/defensive 0, balanced/aggressive/advanced 10 each. Chapter-only rate and damage upgrade ceilings reduce cumulative DPS; previously earned equipment is retained.
-- [ ] Final 600 campaign results, isolated benchmark, source commit, final CI and evidence.
+- [x] Final 600 campaign attempts collected, 100 unique seeds per strategy. Complete chapter wins 0/0/0/99/100/100. Peak median nominal DPS 393.66; remaining strategy imbalance documented.
+- [x] Isolated 5×60-second mixed-load benchmarks completed both before and after instance upload optimization. Final FPS 59.98/59.67/58.93/54.94/44.75 at 25/50/100/150/200 drones. Transition max 216.6 ms; target remains open.
+- [x] Final optimized renderer quality gate passed (15 ESLint warnings, zero errors, strict TS, format, dependency cycles, tests and build), 29/29 browser scenarios passed again. Source commit `9b7e48e17e386afa5c1bd4eb00de4468d273b92f`, verified remote SHA and GitHub Actions Quality 52416146655 success. Final evidence and documentation prepared for delivery.
 - Previous 600 campaign results: 0/0/0/12/100/100 completions, 100 per strategy. Previous quality and 29 browser tests passed.
 - Normal-speed XZ defensive browser run completed 576.047862 m at 269.58 simulation seconds, 140 HP, 3 lives, all 4 choices, 251 drone hits, 22 capsule hits, 23 building hits, zero terrain hits. Report `artifacts/v0.9.6/gameplay-results-defensive-owner-xz.json`, video `artifacts/v0.9.6/videos/complete-sector-defensive-owner-xz/page@525b45c3fd9b18af62a0c76cc639cdc2.webm`.
 - Browser suite 28 passed, one interrupted by reload during edit; isolated rerun of both V0.9.6 scenarios passed 2/2.
+- Full rerun after final reward GLB integration: 29/29 PASS, including all fourteen scene boundaries. Coverage 49.98% lines / 84.04% branches for the owner XZ revision. Original weapon assets tested in the capsule and after actual acquisition. Intermediate remote and local SHA match `9b5f87856894cb150e0798d5126b54dc39a99e76`; GitHub Actions Quality run 52408833525 passed.
+- [x] Late acceptance audit reproduced unavailable planned rate rewards after the chapter cap was reached in an earlier pair. The planner reserves maximum capped weapon acquisition across previous mutually exclusive choices before the sector starts, preserving authored shield health and avoiding reward replacement/pop-in. Regression enumerates all reachable earlier choice paths in each of the fifteen sectors and passes.
+- [ ] Re-run the 600 campaign attempts on the corrected reward planner in `artifacts/v0.9.6/balance/owner-reserved-600/`; earlier 600-run evidence remains separate. Current source SHA `47f06158178318cde04dd554a9a5614ccd163ccd` matches remote, GitHub Actions Quality 52417131486 success, local quality and 29/29 final Playwright scenarios passed.

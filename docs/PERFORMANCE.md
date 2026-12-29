@@ -185,3 +185,35 @@ The later LOD/foot-placement version was measured with the final campaign balanc
 Raw files: `artifacts/v0.9.6/performance/release-mixed-concurrent/`. At 200 drones: 1,620 frames, 60.0161 s, 161.66 mean visible enemies, mean draw calls 202.40, triangles 499,702, JS heap 134.89 MB. The 200-drone fallback target is not met under concurrent load. LOD preserves recognizable silhouettes with reduced triangles, while the number of GPU resources increases because more original model variants are loaded. The final per-cell neighbor cache avoids duplicate grid queries.
 
 Transition tests under concurrent load: first 233.4 ms max, one-resource idle disposal 216.7 ms, bounded previous-sector retention 233.3 ms, then shared reward geometry and realistic offscreen prewarming 200.0 ms max. Latest p50/p95/p99 16.7/16.8/16.9 ms, 886 frames over 15.0165 s. All 14 staged boundary switches have passed Playwright. The <100 ms worst-frame target remains open; actual renderer/GPU/OS scheduling must be distinguished from the <1 ms scene swap CPU operation. Raw evidence in `release-transition-concurrent/`, `transition-idle-disposal/`, `transition-retained-sector/`, `transition-shared-rewards/`.
+
+## Owner XZ correction benchmarks
+
+The following actual 60-second sustained scenarios were measured at 390×844, DPR 1, MEDIUM, hardware Intel UHD 620 via ANGLE D3D11, after 5 seconds warm-up. Concurrent campaign workers were running; the data is not a controlled isolated hardware comparison.
+
+| Target | Mean active | Frames | FPS | p50 ms | p95 ms | p99 ms | max ms |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 25 | 25.21 | 3418 | 56.95 | 16.7 | 33.2 | 33.4 | 50.0 |
+| 50 | 49.98 | 3571 | 59.50 | 16.7 | 16.8 | 17.1 | 33.5 |
+| 100 | 99.94 | 2712 | 45.19 | 16.7 | 33.4 | 33.4 | 66.6 |
+| 150 | 149.85 | 2491 | 41.51 | 16.7 | 33.4 | 50.0 | 100.0 |
+| 200 | 199.79 | 1554 | 25.89 | 33.4 | 50.1 | 116.8 | 200.0 |
+
+At 200 enemies there were 162.03 mean visible, 194.58 draw calls, 498,965 triangles, mean simulation 22.42 ms and rendering submission 14.75 ms; heap 111.1 MB. Simulation and rendering times are CPU elapsed measurements; raw rAF intervals are independent of fixed simulation dt. Raw evidence: `artifacts/v0.9.6/performance/owner-mixed-concurrent/`. Transition scenario `owner-transition-concurrent/` had 885 frames over 15.0165 s, p50/p95/p99 16.7/16.8/16.9 ms, max 200 ms. The high-load target and worst-frame transition target remain unmet. Physical mobile measurements are unavailable.
+
+## Isolated owner revision and instance upload optimization
+
+All six hundred campaign workers finished before the two isolated benchmark matrices. Identical 60-second durations, 5-second warm-up, MEDIUM, 390×844, DPR 1, same hardware GPU and seeded mixed scenario. The optimization computes each instance transform once for all material batches, skips empty buffers, and updates only the active range of dynamic instance matrices. It changes no simulation rules or geometry.
+
+| Target | V0.9.5 FPS | Owner XZ FPS before | Final FPS | Frames | p50 ms | p95 ms | p99 ms | max ms |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 25 | 60.00 | 58.37 | 59.98 | 3600 | 16.7 | 16.8 | 16.8 | 33.4 |
+| 50 | 60.00 | 59.08 | 59.67 | 3581 | 16.7 | 16.8 | 16.9 | 50.0 |
+| 100 | 59.82 | 49.24 | 58.93 | 3537 | 16.7 | 16.8 | 33.3 | 33.5 |
+| 150 | 59.82 | 52.67 | 54.94 | 3297 | 16.7 | 33.3 | 33.4 | 50.1 |
+| 200 | 54.77 | 33.29 | 44.75 | 2686 | 16.7 | 33.4 | 33.5 | 83.4 |
+
+Final 200-drone mean population 199.79 and mean visible 162.78, mean 196.83 draw calls, 501,975 triangles, 120.33 MB JS heap. Mean CPU simulation 10.65 ms, rendering submission 10.66 ms, 1% low 21.86 FPS. The isolated 200-drone average is improved by 34.4% over the pre-optimization owner revision, but below V0.9.5 and the 1% low remains below 30 FPS. Actual workload populations and detailed render statistics are recorded with every case. The graphics asset set differs from V0.9.5, so the historical FPS comparison is not a single-variable benchmark.
+
+Isolated transition: 887 frames over 15.0166 s, p50/p95/p99 16.7/16.8/16.8 ms, max 216.6 ms. CPU scene swap has passed the staged browser boundaries, but the user-visible frame hitch target is still unmet. Raw frame intervals and aggregated metrics are in `evidence/v0.9.6/owner-mixed-isolated.json`, `owner-batch-isolated.json` and local `artifacts/v0.9.6/performance/owner-transition-isolated/`. Full per-frame samples remain local for all cases. These are Intel UHD 620 desktop measurements, not physical phone results.
+
+Separate software renderer spot checks (`ENIME_BENCHMARK_BACKEND=swiftshader`) at the same viewport and profile: 25 drones, 35 frames / 15.4665 s, 2.26 FPS, p50/p95/p99 433.4/483.4/516.7 ms; 100 drones, 26 frames / 15.6166 s, 1.66 FPS, p50/p95/p99 600.0/633.4/650.0 ms. Actual renderer ANGLE Google Vulkan SwiftShader Device (Subzero). These short runs cannot characterize hardware or mobile performance. Raw files `artifacts/v0.9.6/performance/owner-swiftshader/`.

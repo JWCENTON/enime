@@ -23,4 +23,4 @@ See ACTIVE_TASK.md for the authoritative open work and BALANCE_REPORT.md for mea
 
 ## V0.9.6 active corrective release
 
-See ACTIVE_TASK.md. Existing Krakow gameplay only: combat accuracy, slope-aware shooting, route validation, session/HUD, capsule durability, guardian fights, independent locomotion, balance and browser evidence. V0.9.7 character redesign remains deferred.
+See ACTIVE_TASK.md. Existing Krakow gameplay only: XZ combat accuracy, slope-aware immutable launch, route validation, session/HUD, capsule durability, guardian fights, lightweight directional locomotion, landmark presentation, equipment choices, balance and browser evidence. V0.9.7 character redesign remains deferred. Geographic connector clearance, full visual acceptance and sustained mobile performance remain open.

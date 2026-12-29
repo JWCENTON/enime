@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { Battle, levelConfig } from '../src/battle.ts';
+import { Battle, levelConfig } from '../../src/battle.ts';
 const b = new Battle();
 assert.equal(b.squad, 1);
 assert.equal(b.lives, 3);

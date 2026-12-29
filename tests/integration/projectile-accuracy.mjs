@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { impactTime } from '../src/projectiles.ts';
-import { AimController } from '../src/physics/aim-controller.ts';
-import { scale } from '../src/physics/vector.ts';
-import { Ascension } from '../src/ascension.ts';
+import { impactTime } from '../../src/projectiles.ts';
+import { AimController } from '../../src/physics/aim-controller.ts';
+import { scale } from '../../src/physics/vector.ts';
+import { Ascension } from '../../src/ascension.ts';
 for (const fps of [15, 30, 60, 120]) {
   const dt = 1 / fps;
   let start = { x: 0, y: 1, z: 0 },

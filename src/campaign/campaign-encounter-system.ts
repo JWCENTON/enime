@@ -5,7 +5,7 @@ export type { SpawnThreat } from './boss-controller.ts';
 import type { Event, Formation, Sector } from './encounter-types.ts';
 import { EncounterDirector } from './encounter-director.ts';
 import { combatConfig } from '../config/combat.ts';
-import { krakow } from '../krakow.ts';
+import { campaignRegistry, type CampaignRegistry } from './campaign-registry.ts';
 import { levelConfig } from '../config/difficulty.ts';
 function lane(formation: Formation, index: number) {
   switch (formation) {
@@ -34,6 +34,10 @@ export class CampaignEncounterSystem {
   private missile = false;
   private heavy = false;
   private boss = false;
+  private readonly registry: CampaignRegistry;
+  constructor(registry: CampaignRegistry = campaignRegistry) {
+    this.registry = registry;
+  }
   private readonly guardian = new SectorGuardianController();
   private readonly bossController = new BossController();
   get bossName() {
@@ -47,7 +51,7 @@ export class CampaignEncounterSystem {
   }
   reset(level: number) {
     this.level = level;
-    this.sector = krakow[level - 1];
+    this.sector = this.registry.sector(level);
     this.director = this.sector ? new EncounterDirector(this.sector) : undefined;
     this.nextSpawn = 0;
     this.missile = this.heavy = this.boss = false;

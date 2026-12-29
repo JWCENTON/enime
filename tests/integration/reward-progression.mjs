@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { Ascension } from '../src/ascension.ts';
-import { applyReward, heightLimit, initialProgression } from '../src/progression.ts';
+import { Ascension } from '../../src/ascension.ts';
+import { applyReward, heightLimit, initialProgression } from '../../src/progression.ts';
 const b = new Ascension('nova');
 b.barriers = [];
 b.threats = [];

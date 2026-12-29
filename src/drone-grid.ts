@@ -5,6 +5,7 @@ export class DroneGrid<T extends SteeringThreat> {
   private readonly neighborCache = new Map<number | string, T[]>();
   private readonly cellPool: T[][] = [];
   private readonly neighborPool: T[][] = [];
+  private readonly order = new Map<T, number>();
   constructor(cellSize = 2) {
     this.cellSize = cellSize;
   }
@@ -63,7 +64,9 @@ export class DroneGrid<T extends SteeringThreat> {
     return candidates;
   }
   separate(items: T[], dt: number) {
-    const order = new Map(items.map((t, i) => [t, i]));
+    const order = this.order;
+    order.clear();
+    items.forEach((t, i) => order.set(t, i));
     for (let pass = 0; pass < 4; pass++) {
       this.rebuild(items);
       let changed = false;
@@ -73,46 +76,51 @@ export class DroneGrid<T extends SteeringThreat> {
         for (const b of this.nearbyCached(a)) {
           if ((order.get(b) ?? 0) <= (order.get(a) ?? 0) || b.resolution || b.kind === 'missile')
             continue;
-          let dx = b.x - a.x,
-            dy = b.y - a.y,
-            dz = b.z - a.z;
-          let distance = Math.hypot(dx, dy, dz);
-          const minimum = a.radius + b.radius;
-          if (distance < 0.00001) {
-            dx = 1e-5;
-            dy = 0;
-            dz = 0;
-            distance = 1e-5;
-          }
-          if (distance < minimum) {
-            changed = true;
-            const ux = dx / distance,
-              uy = dy / distance,
-              uz = dz / distance;
-            const move = (minimum - distance) * 0.5;
-            a.x -= ux * move;
-            a.y -= uy * move;
-            a.z -= uz * move;
-            b.x += ux * move;
-            b.y += uy * move;
-            b.z += uz * move;
-          }
-          const predicted = Math.hypot(
-            dx + (b.vx - a.vx) * dt * 3,
-            dy + (b.vy - a.vy) * dt * 3,
-            dz + (b.vz - a.vz) * dt * 3,
-          );
-          if (predicted < minimum + 0.15 && distance > 1e-5) {
-            changed = true;
-            const force = Math.min(0.35, dt * 4);
-            a.vx -= (dx / distance) * force;
-            b.vx += (dx / distance) * force;
-            a.vy -= (dy / distance) * force;
-            b.vy += (dy / distance) * force;
-          }
+          if (this.separatePair(a, b, dt)) changed = true;
         }
       }
       if (!changed) break;
     }
+  }
+  private separatePair(a: T, b: T, dt: number) {
+    let changed = false;
+    let dx = b.x - a.x,
+      dy = b.y - a.y,
+      dz = b.z - a.z;
+    let distance = Math.hypot(dx, dy, dz);
+    const minimum = a.radius + b.radius;
+    if (distance < 0.00001) {
+      dx = 1e-5;
+      dy = 0;
+      dz = 0;
+      distance = 1e-5;
+    }
+    if (distance < minimum) {
+      changed = true;
+      const ux = dx / distance,
+        uy = dy / distance,
+        uz = dz / distance;
+      const move = (minimum - distance) * 0.5;
+      a.x -= ux * move;
+      a.y -= uy * move;
+      a.z -= uz * move;
+      b.x += ux * move;
+      b.y += uy * move;
+      b.z += uz * move;
+    }
+    const predicted = Math.hypot(
+      dx + (b.vx - a.vx) * dt * 3,
+      dy + (b.vy - a.vy) * dt * 3,
+      dz + (b.vz - a.vz) * dt * 3,
+    );
+    if (predicted < minimum + 0.15 && distance > 1e-5) {
+      changed = true;
+      const force = Math.min(0.35, dt * 4);
+      a.vx -= (dx / distance) * force;
+      b.vx += (dx / distance) * force;
+      a.vy -= (dy / distance) * force;
+      b.vy += (dy / distance) * force;
+    }
+    return changed;
   }
 }

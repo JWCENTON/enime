@@ -1,27 +1,69 @@
 import type { Progression } from '../progression.ts';
-export function weaponModel(p: Progression, level: number) {
-  if (p.projectileCount >= 3) return 'weapon-triple-pistol';
-  if (p.projectileCount === 2) return 'weapon-dual-pistol';
-  if (level >= 50 && p.weaponLevel >= 15) return 'weapon-plasma';
-  if (level >= 35 && p.weaponLevel >= 12) return 'weapon-minigun';
-  if (level >= 25 && p.weaponLevel >= 9) return 'weapon-railgun';
-  if (level >= 15 && p.weaponLevel >= 7) return 'weapon-assault';
-  if (level >= 8 && p.weaponLevel >= 5) return 'weapon-smg';
-  return p.weaponLevel > 1 ? 'weapon-reinforced-pistol' : 'weapon-pistol';
+export interface WeaponDefinition {
+  readonly model: string;
+  readonly muzzleLength: number;
+  readonly available: (
+    p: Pick<Progression, 'projectileCount' | 'weaponLevel'>,
+    level: number,
+  ) => boolean;
 }
-
-export const weaponSockets: Readonly<Record<string, number>> = Object.freeze({
-  'weapon-pistol': 0.32 * 0.91,
-  'weapon-reinforced-pistol': 0.43 * 0.91,
-  'weapon-dual-pistol': 0.4 * 0.91,
-  'weapon-triple-pistol': 0.45 * 0.91,
-  'weapon-smg': 0.58 * 0.91,
-  'weapon-assault': 0.76 * 0.91,
-  'weapon-railgun': 0.95 * 0.91,
-  'weapon-minigun': 0.82 * 0.91,
-  'weapon-plasma': 0.8 * 0.91,
+const tier = (
+  model: string,
+  length: number,
+  minLevel: number,
+  minWeaponLevel: number,
+): WeaponDefinition => ({
+  model,
+  muzzleLength: length * 0.91,
+  available: (p, l) => l >= minLevel && p.weaponLevel >= minWeaponLevel,
 });
+/** Selection order is the original explicit precedence, including multi-shot variants. */
+export const weaponDefinitions: readonly WeaponDefinition[] = [
+  {
+    model: 'weapon-triple-pistol',
+    muzzleLength: 0.45 * 0.91,
+    available: (p) => p.projectileCount >= 3,
+  },
+  {
+    model: 'weapon-dual-pistol',
+    muzzleLength: 0.4 * 0.91,
+    available: (p) => p.projectileCount === 2,
+  },
+  tier('weapon-plasma', 0.8, 50, 15),
+  tier('weapon-minigun', 0.82, 35, 12),
+  tier('weapon-railgun', 0.95, 25, 9),
+  tier('weapon-assault', 0.76, 15, 7),
+  tier('weapon-smg', 0.58, 8, 5),
+  {
+    model: 'weapon-reinforced-pistol',
+    muzzleLength: 0.43 * 0.91,
+    available: (p) => p.weaponLevel > 1,
+  },
+  { model: 'weapon-pistol', muzzleLength: 0.32 * 0.91, available: () => true },
+];
+export function selectWeapon(
+  p: Pick<Progression, 'projectileCount' | 'weaponLevel'>,
+  level: number,
+  definitions: readonly WeaponDefinition[] = weaponDefinitions,
+) {
+  return (
+    definitions.find((d) => d.available(p, level)) ??
+    weaponDefinitions[weaponDefinitions.length - 1]
+  );
+}
+export function weaponModel(
+  p: Pick<Progression, 'projectileCount' | 'weaponLevel'>,
+  level: number,
+) {
+  return selectWeapon(p, level).model;
+}
+export const weaponSockets: Readonly<Record<string, number>> = Object.freeze(
+  Object.fromEntries(weaponDefinitions.map((d) => [d.model, d.muzzleLength])),
+);
 export const weaponMount = Object.freeze({ height: 0.98, forward: 0.3, spacing: 0.09 });
-export function muzzleLength(p: Progression, level: number) {
-  return weaponSockets[weaponModel(p, level)] ?? weaponSockets['weapon-pistol'];
+export function muzzleLength(
+  p: Pick<Progression, 'projectileCount' | 'weaponLevel'>,
+  level: number,
+) {
+  return selectWeapon(p, level).muzzleLength;
 }

@@ -25,3 +25,7 @@ Read `docs/ACTIVE_TASK.md` after context compaction and before resuming an activ
 ## Geographic route validation
 
 Validate every newly generated or edited geographic route with RouteValidator before replacing the active dataset. Record exact backtracks, duplicate nodes, suspicious turns, abrupt heading discontinuities, swept building intersections and geographic boundary gaps. Preserve genuine OSM turns and measured distances. A candidate route must not be presented as playable until collision and continuity checks pass.
+
+## Behavioral parity
+
+Architecture-only releases must preserve gameplay values, random consumption, event ordering, save schema and observable outcomes. Characterize before refactoring, compare individual seeded results, enforce module boundaries and document independent defects separately. Single source of truth for rules; use composition and pure calculations where appropriate.

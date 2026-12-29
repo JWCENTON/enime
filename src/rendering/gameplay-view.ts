@@ -1,6 +1,6 @@
 import type { Ascension, Barrier, Threat } from '../ascension.ts';
 import type { Projectile } from '../physics/projectile-system.ts';
-import type { Progression } from '../progression.ts';
+import type { ProgressionView } from '../progression.ts';
 /** Presentation has no access to mutation commands or writable gameplay collections. */
 export type GameplayView = Readonly<
   Pick<
@@ -32,7 +32,7 @@ export type GameplayView = Readonly<
     | 'transform'
   >
 > & {
-  readonly progression: Readonly<Progression>;
+  readonly progression: ProgressionView;
   readonly aim: Readonly<Pick<Ascension['aim'], 'direction' | 'selectedTarget'>>;
   readonly threats: readonly Readonly<Threat>[];
   readonly barriers: readonly Readonly<Barrier>[];

@@ -3,24 +3,31 @@ import {
   applyReward,
   canReward,
   firstPairs,
+  reservesReward,
   type Progression,
   type Reward,
 } from '../progression.ts';
-import { director, validPair, krakow } from '../krakow.ts';
+import { campaignRegistry, type CampaignRegistry } from '../campaign/campaign-registry.ts';
+import { EncounterDirector } from '../campaign/encounter-director.ts';
+import { validPair } from '../campaign/reward-choice.ts';
 import { TRAVEL_SPEED_METERS_PER_SECOND } from '../route-metrics.ts';
 export interface RewardPairPlan {
   offers: readonly Reward[];
   distanceMeters: number;
   health: readonly number[];
 }
-export function planRewardPairs(level: number, progression: Progression): RewardPairPlan[] {
-  const sector = krakow[level - 1];
+export function planRewardPairs(
+  level: number,
+  progression: Progression,
+  registry: CampaignRegistry = campaignRegistry,
+): RewardPairPlan[] {
+  const sector = registry.sector(level);
   if (sector) {
     const plan: RewardPairPlan[] = [];
     // Reserve the maximum possible upgrade usage across earlier choices. The pair is
     // authored before gameplay, so neither branch may turn a later visible reward invalid.
     const reserved = { ...progression, unlockedAbilities: [...progression.unlockedAbilities] };
-    for (const event of director(level).advance(sector.duration)) {
+    for (const event of new EncounterDirector(sector).advance(sector.duration)) {
       if (event.kind !== 'choice') continue;
       const pair = validPair(event.offers, (r) => canReward(reserved, r, level));
       if (pair) {
@@ -32,19 +39,7 @@ export function planRewardPairs(level: number, progression: Progression): Reward
         // Shield regeneration is a prerequisite-based reward: only entry equipment is
         // guaranteed. Reserve capped weapon upgrades without inventing new prerequisites.
         for (const reward of pair) {
-          if (
-            [
-              'rate',
-              'damage',
-              'double',
-              'triple',
-              'pierce',
-              'explosive',
-              'electricity',
-              'regeneration',
-            ].includes(reward)
-          )
-            applyReward(reserved, reward, level);
+          if (reservesReward(reward)) applyReward(reserved, reward, level);
         }
       }
     }

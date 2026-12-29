@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
-import type { Progression } from './progression';
+import type { ProgressionView } from './progression';
 import { weaponModel, weaponMount } from './config/weapons';
 export { weaponModel };
 export class WeaponAssemblySystem {
@@ -19,7 +19,7 @@ export class WeaponAssemblySystem {
     this.name = '';
     this.sockets = [];
   }
-  update(p: Progression, level: number, assets: Map<string, GLTF>, dt: number, fire: boolean) {
+  update(p: ProgressionView, level: number, assets: Map<string, GLTF>, dt: number, fire: boolean) {
     if (!this.player) return;
     const name = weaponModel(p, level);
     if (name !== this.name) {

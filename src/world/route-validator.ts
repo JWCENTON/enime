@@ -84,5 +84,6 @@ export class RouteValidator {
     const distance = gap(end, start);
     if (distance > 1)
       return { kind: 'SECTOR_GAP', distance, detail: 'Endpoints differ by more than one metre' };
+    return undefined;
   }
 }

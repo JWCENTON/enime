@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { Route } from '../src/navigation.ts';
-import { Ascension } from '../src/ascension.ts';
+import { Route } from '../../src/navigation.ts';
+import { Ascension } from '../../src/ascension.ts';
 import {
   routeLengthMeters,
   routeDurationSeconds,
   TRAVEL_SPEED_METERS_PER_SECOND,
-} from '../src/route-metrics.ts';
-import { firstPairs, initialProgression, applyReward } from '../src/progression.ts';
-import { krakow } from '../src/krakow.ts';
+} from '../../src/route-metrics.ts';
+import { firstPairs, initialProgression, applyReward } from '../../src/progression.ts';
+import { krakow } from '../../src/krakow.ts';
 for (let n = 1; n <= 15; n++) {
   assert(
     Math.abs(routeLengthMeters(n) / TRAVEL_SPEED_METERS_PER_SECOND - routeDurationSeconds(n)) <

@@ -40,7 +40,8 @@ function validProgression(value: unknown): value is Progression {
   );
 }
 
-function validMetadata(data: unknown): data is Record<string, unknown> {
+type SaveMetadata = Pick<Save, 'level' | 'lives' | 'seed' | 'pilot' | 'lost'>;
+function validMetadata(data: unknown): data is Record<string, unknown> & SaveMetadata {
   return (
     record(data) &&
     integer(data.level, 1) &&
@@ -53,24 +54,29 @@ function validMetadata(data: unknown): data is Record<string, unknown> {
 function optionalVitality(value: unknown) {
   return value === undefined || (finite(value) && value >= 0);
 }
+function validCurrent(
+  data: Record<string, unknown> & SaveMetadata,
+): data is Save & Record<string, unknown> {
+  return (
+    data.version === 2 &&
+    validProgression(data.progression) &&
+    optionalVitality(data.hp) &&
+    optionalVitality(data.shield) &&
+    (data.chapterCompleted === undefined ||
+      (data.chapterCompleted === true && campaignRegistry.isChapterEnd(data.level) && !data.lost))
+  );
+}
+function validLegacy(
+  data: Record<string, unknown> & SaveMetadata,
+): data is LegacySave & Record<string, unknown> {
+  return data.version === 1 && integer(data.stage, 1) && finite(data.energy) && finite(data.damage);
+}
 export function decodeSave(raw: string | null): LoadResult {
   if (raw === null) return { status: 'missing' };
   try {
     const data: unknown = JSON.parse(raw);
     if (!validMetadata(data)) return { status: 'invalid', reason: 'Invalid campaign metadata' };
-    if (
-      data.version === 2 &&
-      validProgression(data.progression) &&
-      optionalVitality(data.hp) &&
-      optionalVitality(data.shield) &&
-      (data.chapterCompleted === undefined ||
-        (data.chapterCompleted === true &&
-          campaignRegistry.isChapterEnd(data.level as number) &&
-          !data.lost))
-    )
-      return { status: 'valid', save: data as unknown as Save };
-    if (data.version === 1 && integer(data.stage, 1) && finite(data.energy) && finite(data.damage))
-      return { status: 'valid', save: data as unknown as LegacySave };
+    if (validCurrent(data) || validLegacy(data)) return { status: 'valid', save: data };
     return { status: 'invalid', reason: 'Unsupported or incomplete save schema' };
   } catch (error) {
     return { status: 'invalid', reason: error instanceof Error ? error.message : String(error) };

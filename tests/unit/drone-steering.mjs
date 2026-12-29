@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { Ascension } from '../src/ascension.ts';
-import { sweptContact } from '../src/steering.ts';
+import { Ascension } from '../../src/ascension.ts';
+import { sweptContact } from '../../src/steering.ts';
 const fresh = (kind) => {
   const b = new Ascension();
   b.threats = [];

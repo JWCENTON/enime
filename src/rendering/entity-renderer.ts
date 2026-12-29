@@ -44,6 +44,8 @@ export class EntityRenderer {
   private readonly hitboxes: THREE.InstancedMesh;
   private readonly warnings: THREE.InstancedMesh;
   private screenCount = 0;
+  private readonly threatGroups = new Map<string, RenderInstance[]>();
+  private readonly activeThreatIds = new Set<number>();
   get screenVisibleCount() {
     return this.screenCount;
   }
@@ -191,6 +193,14 @@ export class EntityRenderer {
       animationPhase: (time * 0.001 + t.id * 0.137) % 1,
     };
   }
+  private projectedInside(margin: number) {
+    return (
+      this.projection.z >= -1 &&
+      this.projection.z <= 1 &&
+      Math.abs(this.projection.x) <= margin &&
+      Math.abs(this.projection.y) <= margin
+    );
+  }
   private updateThreats(
     battle: GameplayView,
     camera: THREE.Camera,
@@ -199,32 +209,20 @@ export class EntityRenderer {
     overview: boolean,
   ) {
     this.screenCount = 0;
-    const groups = new Map<string, RenderInstance[]>();
-    const active = new Set<number>();
+    const groups = this.threatGroups;
+    for (const instances of groups.values()) instances.length = 0;
+    const active = this.activeThreatIds;
+    active.clear();
     const scoutCounts = [0, 0, 0];
     for (const t of battle.threats) {
       active.add(t.id);
       const p = battle.world.toView(battle.routeDistanceMeters, t);
       this.projection.set(p.x, p.y, p.z).project(camera);
-      if (
-        !overview &&
-        (this.projection.z < -1 ||
-          this.projection.z > 1 ||
-          Math.abs(this.projection.x) > 1.4 ||
-          Math.abs(this.projection.y) > 1.4)
-      )
-        continue;
+      if (!overview && !this.projectedInside(1.4)) continue;
       const extent = t.kind === 'heavy' ? 1.5 : t.kind === 'missile' ? 1 : 0.8;
       this.bounds.set(p.x + extent, p.y, p.z).project(camera);
       const pixels = (Math.abs(this.bounds.x - this.projection.x) * this.game.clientWidth) / 2;
-      if (
-        this.projection.z >= -1 &&
-        this.projection.z <= 1 &&
-        Math.abs(this.projection.x) <= 1 &&
-        Math.abs(this.projection.y) <= 1 &&
-        pixels > 1
-      )
-        this.screenCount++;
+      if (this.projectedInside(1) && pixels > 1) this.screenCount++;
       if (t.bossPart && t.bossPart !== 'guardian') continue;
       const detail = this.droneDetail(t.id, pixels, override);
       if (t.kind === 'scout') scoutCounts[detail]++;

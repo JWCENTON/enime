@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { Ascension, scoutHealth } from '../src/ascension.ts';
-import { pilotModel } from '../src/pilot-model.ts';
-import { DroneGrid } from '../src/drone-grid.ts';
-import { Route, blocked, footprint } from '../src/navigation.ts';
+import { Ascension, scoutHealth } from '../../src/ascension.ts';
+import { pilotModel } from '../../src/pilot-model.ts';
+import { DroneGrid } from '../../src/drone-grid.ts';
+import { Route, blocked, footprint } from '../../src/navigation.ts';
 const battle = new Ascension();
 battle.threats = [];
 battle.barriers = [];

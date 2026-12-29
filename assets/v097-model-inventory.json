@@ -1,0 +1,212 @@
+[
+  {
+    "name": "iskra-armored-lod1.glb",
+    "bytes": 285384,
+    "triangles": 9558,
+    "clips": [
+      "Rotor spin"
+    ],
+    "rotorNodes": [
+      "Rotor_1_1",
+      "Rotor_1_-1",
+      "Rotor_-1_1",
+      "Rotor_-1_-1"
+    ],
+    "textures": 0
+  },
+  {
+    "name": "iskra-armored-lod2.glb",
+    "bytes": 245664,
+    "triangles": 7382,
+    "clips": [
+      "Rotor spin"
+    ],
+    "rotorNodes": [
+      "Rotor_1_1",
+      "Rotor_1_-1",
+      "Rotor_-1_1",
+      "Rotor_-1_-1"
+    ],
+    "textures": 0
+  },
+  {
+    "name": "iskra-armored.glb",
+    "bytes": 512392,
+    "triangles": 17702,
+    "clips": [
+      "Rotor spin"
+    ],
+    "rotorNodes": [
+      "Rotor_1_1",
+      "Rotor_1_-1",
+      "Rotor_-1_1",
+      "Rotor_-1_-1"
+    ],
+    "textures": 0
+  },
+  {
+    "name": "iskra-lod1.glb",
+    "bytes": 259380,
+    "triangles": 9234,
+    "clips": [
+      "Rotor spin"
+    ],
+    "rotorNodes": [
+      "Rotor_1_1",
+      "Rotor_1_-1",
+      "Rotor_-1_1",
+      "Rotor_-1_-1"
+    ],
+    "textures": 0
+  },
+  {
+    "name": "iskra-lod2.glb",
+    "bytes": 219664,
+    "triangles": 7058,
+    "clips": [
+      "Rotor spin"
+    ],
+    "rotorNodes": [
+      "Rotor_1_1",
+      "Rotor_1_-1",
+      "Rotor_-1_1",
+      "Rotor_-1_-1"
+    ],
+    "textures": 0
+  },
+  {
+    "name": "iskra.glb",
+    "bytes": 484544,
+    "triangles": 17378,
+    "clips": [
+      "Rotor spin"
+    ],
+    "rotorNodes": [
+      "Rotor_1_1",
+      "Rotor_1_-1",
+      "Rotor_-1_1",
+      "Rotor_-1_-1"
+    ],
+    "textures": 0
+  },
+  {
+    "name": "kai-v097-preview.glb",
+    "bytes": 2428624,
+    "triangles": 50128,
+    "clips": [
+      "Idle",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit",
+      "Run"
+    ],
+    "rotorNodes": [],
+    "textures": 0
+  },
+  {
+    "name": "kai-v097.glb",
+    "bytes": 1247824,
+    "triangles": 20548,
+    "clips": [
+      "Idle",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit",
+      "Run"
+    ],
+    "rotorNodes": [],
+    "textures": 0
+  },
+  {
+    "name": "nova-v097-preview.glb",
+    "bytes": 2487448,
+    "triangles": 51556,
+    "clips": [
+      "Idle",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit",
+      "Run"
+    ],
+    "rotorNodes": [],
+    "textures": 0
+  },
+  {
+    "name": "nova-v097.glb",
+    "bytes": 1285552,
+    "triangles": 21444,
+    "clips": [
+      "Idle",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit",
+      "Run"
+    ],
+    "rotorNodes": [],
+    "textures": 0
+  },
+  {
+    "name": "smok-v097.glb",
+    "bytes": 82112,
+    "triangles": 2960,
+    "clips": [],
+    "rotorNodes": [],
+    "textures": 0
+  },
+  {
+    "name": "wawel-capsule-weapon.glb",
+    "bytes": 149720,
+    "triangles": 6336,
+    "clips": [],
+    "rotorNodes": [],
+    "textures": 0
+  },
+  {
+    "name": "wawel-capsule.glb",
+    "bytes": 149720,
+    "triangles": 6336,
+    "clips": [],
+    "rotorNodes": [],
+    "textures": 0
+  },
+  {
+    "name": "wawel-icon-double.glb",
+    "bytes": 8068,
+    "triangles": 256,
+    "clips": [],
+    "rotorNodes": [],
+    "textures": 0
+  },
+  {
+    "name": "wawel-icon-rate.glb",
+    "bytes": 4412,
+    "triangles": 112,
+    "clips": [],
+    "rotorNodes": [],
+    "textures": 0
+  },
+  {
+    "name": "wawel-icon-shield.glb",
+    "bytes": 5560,
+    "triangles": 160,
+    "clips": [],
+    "rotorNodes": [],
+    "textures": 0
+  },
+  {
+    "name": "wawel-v097.glb",
+    "bytes": 5521156,
+    "triangles": 35936,
+    "clips": [],
+    "rotorNodes": [],
+    "textures": 3
+  }
+]

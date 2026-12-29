@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import playable from '../../assets/world/krakow/wawel-playable-v098.json' with { type: 'json' };
 import { Vector3 } from 'three';
 import { geographicWorld } from '../../src/world/geography.ts';
 import { landmarkFraming } from '../../src/rendering/landmark-framing.ts';
@@ -88,7 +89,11 @@ const realWorld = geographicWorld(1);
 const landmarkCamera = new CameraController();
 landmarkCamera.resize(390, 844);
 let visibleSeconds = 0;
-for (let distance = 210; distance < 252; distance += 2.2 / 60) {
+for (
+  let distance = playable.distanceMapping['210'];
+  distance < playable.distanceMapping['252'];
+  distance += 2.2 / 60
+) {
   const battle = {
     world: realWorld,
     routeDistanceMeters: distance,

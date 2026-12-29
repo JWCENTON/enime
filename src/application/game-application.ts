@@ -20,12 +20,12 @@ import { SimulationClock } from '../core/simulation-clock';
 import { qualityCaps, selectQuality, technicalQuality } from '../rendering/graphics-quality';
 import { CameraController } from '../rendering/camera-controller';
 import { CharacterRenderer } from '../rendering/character-renderer';
-import { CampaignMapController } from '../ui/campaign-map-controller';
+import { IllustratedCampaignMap } from '../ui/illustrated-campaign-map';
+import { PilotTurntable } from '../ui/pilot-turntable';
 import { HUDController } from '../ui/hud-controller';
 import { bindSessionMenu } from '../ui/session-menu-controller';
 import { InputController } from '../input/input-controller';
 import '../style.css';
-import menuBackgroundUrl from '../../assets/menu/wawel-hangar-v097.png?url';
 
 export function startApplication() {
   const lifecycle = new AbortController();
@@ -65,22 +65,18 @@ export function startApplication() {
   const assetManager = new AssetManager();
   const worldManager = new WorldManager(scene, assetManager);
   const urls = import.meta.glob(
-    '../../assets/models/{iskra*,wawel-capsule*,wawel-icon-*,kai-v097*,nova-v097*,wawel-v0971,smok-v0971,kai,nova,kai-preview,nova-preview,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,kai-armor-kit,nova-armor-kit,scout-drone,scout-drone-lod1,scout-drone-lod2,heavy-drone,heavy-drone-lod*,missile-lod*,drone-*-lod*,drone-flanker,drone-kamikaze,drone-hunter,drone-shield,drone-sniper,drone-carrier,drone-elite,missile,choice-capsule,wawel-castle,smok,sukiennice,mariacki,florian-gate,barbican,tram,townhouse,watcher,relay,gatekeeper,wawel-survey,weapon-pistol,weapon-reinforced-pistol,weapon-dual-pistol,weapon-triple-pistol,weapon-smg,weapon-assault,weapon-railgun,weapon-minigun,weapon-plasma}.glb',
+    '../../assets/models/{iskra*,wawel-capsule*,wawel-icon-*,kai-v097,nova-v097,wawel-v098,smok-v0971,kai,nova,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,kai-armor-kit,nova-armor-kit,scout-drone,scout-drone-lod1,scout-drone-lod2,heavy-drone,heavy-drone-lod*,missile-lod*,drone-*-lod*,drone-flanker,drone-kamikaze,drone-hunter,drone-shield,drone-sniper,drone-carrier,drone-elite,missile,choice-capsule,wawel-castle,smok,sukiennice,mariacki,florian-gate,barbican,tram,townhouse,watcher,relay,gatekeeper,wawel-survey,weapon-pistol,weapon-reinforced-pistol,weapon-dual-pistol,weapon-triple-pistol,weapon-smg,weapon-assault,weapon-railgun,weapon-minigun,weapon-plasma}.glb',
     { eager: true, query: '?url', import: 'default' },
   ) as Record<string, string>;
+  Object.assign(
+    urls,
+    import.meta.glob('../../assets/models/bulwary-v098/*.glb', {
+      eager: true,
+      query: '?url',
+      import: 'default',
+    }),
+  );
   const assets = assetManager.models;
-  const menuBackground = new THREE.TextureLoader().load(menuBackgroundUrl);
-  menuBackground.colorSpace = THREE.SRGBColorSpace;
-  const menuScene = new THREE.Scene();
-  menuScene.background = menuBackground;
-  menuScene.add(new THREE.HemisphereLight(0xdbebff, 0x354457, 1.35));
-  const menuKey = new THREE.DirectionalLight(0xffe6ce, 3.8);
-  menuKey.position.set(-2, 3, 5);
-  menuScene.add(menuKey);
-  const menuRim = new THREE.DirectionalLight(0x9cadff, 2.4);
-  menuRim.position.set(3, 3, -4);
-  menuScene.add(menuRim);
-  const menuCharacter = new CharacterRenderer(menuScene, assets);
   const el = (id: string) => document.getElementById(id)!;
   const onClick = (id: string, handler: () => void) =>
     el(id).addEventListener('click', handler, { signal: lifecycle.signal });
@@ -94,6 +90,12 @@ export function startApplication() {
   const saveWarning = saves.warning;
   if (saves.saved) selected = saves.saved.pilot;
   let battle = createSimulation(selected, saves.saved);
+  const pilotTurntable = new PilotTurntable(
+    el('pilot-turntable'),
+    selected,
+    lifecycle.signal,
+    assetManager.preloadImage.bind(assetManager),
+  );
   const devControls = import.meta.env.DEV ? new DeveloperControls() : undefined;
   const controls = devControls ?? {
     previewArmor: 0,
@@ -111,7 +113,16 @@ export function startApplication() {
   const batchRenderer = new BatchRenderer(scene);
   const entityRenderer = new EntityRenderer(scene, game, batchRenderer, assets);
   const effectsRenderer = new EffectsRenderer(scene);
-  const campaignMap = new CampaignMapController(el('map-canvas') as HTMLCanvasElement, el('route'));
+  const campaignMap = new IllustratedCampaignMap(
+    el('campaign-map-content'),
+    () => {
+      el('close-map').click();
+      if (!session.playing && loaded) begin(!!saves.saved && saves.saved.lives > 0);
+      else if (battle.completed) transitions.request(battle);
+    },
+    lifecycle.signal,
+    assetManager.preloadImage.bind(assetManager),
+  );
   function persist() {
     try {
       const checkpoint = battle.persistent();
@@ -142,7 +153,7 @@ export function startApplication() {
   onClick('kai', () => {
     selected = 'kai';
     session.select();
-    input.previewAngle = 0;
+    pilotTurntable.select(selected);
 
     el('kai').classList.add('selected');
     el('nova').classList.remove('selected');
@@ -150,7 +161,7 @@ export function startApplication() {
   onClick('nova', () => {
     selected = 'nova';
     session.select();
-    input.previewAngle = 0;
+    pilotTurntable.select(selected);
 
     el('nova').classList.add('selected');
     el('kai').classList.remove('selected');
@@ -185,7 +196,14 @@ export function startApplication() {
   bindSessionMenu(
     session,
     {
-      drawMap: () => campaignMap.draw(battle.level),
+      drawMap: () =>
+        campaignMap.draw({
+          level: battle.level,
+          hp: battle.hp,
+          maxHp: battle.maxHp,
+          lives: battle.lives,
+          completed: battle.completed,
+        }),
       restart: () => {
         battle.restart();
         persist();
@@ -257,10 +275,7 @@ export function startApplication() {
       return true;
     }
     if (!session.playing) {
-      input.previewAngle += dt * 0.15;
-      menuCharacter.preview(selected, input.previewAngle, dt);
-      cameraController.preview();
-      renderer.render(menuScene, camera);
+      // Approved eight-view photography is rendered by the DOM turntable.
       return true;
     }
 
@@ -371,7 +386,6 @@ export function startApplication() {
     batchRenderer.dispose();
     effectsRenderer.dispose();
     assetManager.dispose();
-    menuBackground.dispose();
     renderer.dispose();
     renderer.domElement.remove();
   };

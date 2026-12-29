@@ -4,6 +4,14 @@ import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 export class AssetManager {
   readonly models = new Map<string, GLTF>();
   private readonly loader = new GLTFLoader();
+  private readonly images = new Map<string, HTMLImageElement>();
+  preloadImage(url: string) {
+    if (this.images.has(url)) return;
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = url;
+    this.images.set(url, image);
+  }
   async load(urls: Record<string, string>) {
     await Promise.all(
       Object.entries(urls).map(async ([path, url]) => {
@@ -41,5 +49,6 @@ export class AssetManager {
     textures.forEach((t) => t.dispose());
     materials.forEach((m) => m.dispose());
     this.models.clear();
+    this.images.clear();
   }
 }

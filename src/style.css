@@ -545,3 +545,135 @@ button {
   color: #eaffff;
   font-size: 16px;
 }
+
+/* V0.9.8 owner-approved discrete pilot portraits and illustrated campaign map. */
+#selection {
+  background:
+    linear-gradient(180deg, #071019c9, transparent 35%, #06101ad9 100%),
+    url('../assets/menu/wawel-hangar-v097.png') center / cover;
+  padding: 18px 22px max(16px, env(safe-area-inset-bottom));
+}
+#selection .brand h1 {
+  font-size: clamp(42px, 12vw, 68px);
+}
+#selection .brand small {
+  font-size: 10px;
+}
+#selection .brand p {
+  margin: 3px 0;
+}
+#selection .poland-flag {
+  margin: 5px auto;
+}
+#selection .dragon-crest {
+  max-height: 36px;
+}
+#pilot-turntable {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 40px;
+  touch-action: none;
+  cursor: grab;
+}
+#pilot-turntable .pilot-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  border-radius: 12px;
+}
+.pilot-dial {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--accent);
+  font: 700 12px monospace;
+}
+.pilot-dial button {
+  font-size: 20px;
+  padding: 3px 14px;
+  min-width: 40px;
+  border-radius: 20px;
+}
+#selection .pick {
+  margin-top: 6px;
+}
+#campaign-map {
+  padding: 12px;
+  align-content: start;
+  overflow-y: auto;
+  background: #071622;
+}
+#campaign-map-content {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+#campaign-map-content h2 {
+  margin: 4px 0;
+  font-size: 20px;
+  color: #dcf7ff;
+}
+.campaign-board {
+  width: min(100%, 48dvh);
+  aspect-ratio: 764/1024;
+  position: relative;
+  background-size: 100% 100%;
+  background-position: center;
+  border: 1px solid #6ac9cbaa;
+  border-radius: 8px;
+}
+.campaign-paging {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+}
+.campaign-paging button {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.campaign-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 4px 7px;
+  font-size: 11px;
+  white-space: nowrap;
+  line-height: 1.2;
+  background: #18384ddf;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px #000;
+}
+.campaign-pin.active {
+  border-color: #81ffdb;
+  color: #acffe9;
+  background: #113b39;
+}
+.campaign-pin.done {
+  border-color: #89d981;
+  color: #b9ff9f;
+}
+.campaign-pin.locked {
+  background: #26313edb;
+  border-color: #7893a8;
+  color: #adbac5;
+}
+.campaign-info {
+  margin: 0;
+  padding: 7px;
+  font-size: 12px;
+  min-height: 32px;
+}
+.campaign-action,
+#close-map {
+  font-size: 13px;
+  padding: 8px 14px;
+}
+.campaign-action:disabled {
+  opacity: 0.5;
+}

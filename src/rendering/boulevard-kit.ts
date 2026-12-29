@@ -1,0 +1,59 @@
+import * as THREE from 'three';
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import variant from '../../assets/world/krakow/wawel-playable-v098.json';
+type Placement = (typeof variant.props)[number];
+const CHUNK_METERS = 24;
+const FAR_METERS = 36;
+/** Static world-space instancing with one LOD decision per kind and route chunk. */
+export class BoulevardKit {
+  readonly group = new THREE.Group();
+  private readonly instances: THREE.InstancedMesh[] = [];
+  constructor(assets: ReadonlyMap<string, GLTF>) {
+    const cells = new Map<string, Placement[]>();
+    for (const p of variant.props) {
+      const key = p.kind + ':' + Math.floor(p.distance / CHUNK_METERS);
+      const list = cells.get(key) ?? [];
+      list.push(p);
+      cells.set(key, list);
+    }
+    for (const list of cells.values()) this.addChunk(list, assets);
+  }
+  private addChunk(points: Placement[], assets: ReadonlyMap<string, GLTF>) {
+    const kind = points[0].kind,
+      high = assets.get(kind),
+      low = assets.get(kind + '-low');
+    if (!high || !low) return;
+    const center = points[0];
+    const lod = new THREE.LOD();
+    lod.position.set(center.x, center.y, center.z);
+    lod.addLevel(this.batch(high, points, center), 0);
+    lod.addLevel(this.batch(low, points, center), FAR_METERS, 0.12);
+    this.group.add(lod);
+  }
+  private batch(asset: GLTF, points: Placement[], center: Placement) {
+    const group = new THREE.Group();
+    asset.scene.updateMatrixWorld(true);
+    asset.scene.traverse((node) => {
+      if (!(node instanceof THREE.Mesh)) return;
+      const mesh = new THREE.InstancedMesh(node.geometry, node.material, points.length);
+      const dummy = new THREE.Object3D();
+      points.forEach((p, i) => {
+        dummy.position.set(p.x - center.x, p.y - center.y, p.z - center.z);
+        dummy.rotation.y = p.angle;
+        dummy.updateMatrix();
+        dummy.matrix.multiply(node.matrixWorld);
+        mesh.setMatrixAt(i, dummy.matrix);
+      });
+      mesh.computeBoundingSphere();
+      mesh.userData.sharedAsset = true;
+      this.instances.push(mesh);
+      group.add(mesh);
+    });
+    return group;
+  }
+  dispose() {
+    this.group.removeFromParent();
+    for (const mesh of this.instances) mesh.dispose();
+    this.instances.length = 0;
+  }
+}

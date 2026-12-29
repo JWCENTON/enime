@@ -1,5 +1,6 @@
 import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import assert from 'node:assert/strict';
+import playable from '../../assets/world/krakow/wawel-playable-v098.json' with { type: 'json' };
 import fs from 'node:fs';
 import { Route } from '../../src/navigation.ts';
 import {
@@ -19,7 +20,7 @@ for (let n = 1; n <= 15; n++) {
 const b = scenarioSimulation();
 b.step(1, 0);
 assert(Math.abs(b.routeDistanceMeters - 2.2) < 1e-8);
-assert(Math.abs(b.routeLengthMeters - 576.0478617567526) < 0.001);
+assert(Math.abs(b.routeLengthMeters - playable.length) < 0.001);
 assert(!JSON.stringify(firstPairs).includes('growth'));
 assert(!JSON.stringify(krakow).includes('growth'));
 const p = initialProgression();
@@ -41,7 +42,9 @@ console.log(
   'PASS: 15 measured route lengths, fixed human height, removed growth, long-range hits 5–50m',
 );
 
-const first = JSON.parse(fs.readFileSync('assets/world/krakow/wawel-route.json', 'utf8')).points;
+const first = JSON.parse(
+  fs.readFileSync('assets/world/krakow/wawel-playable-v098.json', 'utf8'),
+).points;
 const chapters = JSON.parse(fs.readFileSync('assets/world/krakow/chapter-sectors.json', 'utf8'));
 for (let level = 1; level <= 15; level++) {
   const points = level === 1 ? first : chapters[level - 1].route;

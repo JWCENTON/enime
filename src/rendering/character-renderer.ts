@@ -26,7 +26,7 @@ export class CharacterRenderer {
     this.scene = scene;
     this.assets = assets;
   }
-  private select(name: string, clip: string) {
+  private select(name: string) {
     if (this.modelName === name && this.player) return;
     const asset = this.assets.get(name);
     if (!asset) return;
@@ -39,26 +39,14 @@ export class CharacterRenderer {
     this.player = clone(asset.scene);
     this.scene.add(this.player);
     this.mixer = new THREE.AnimationMixer(this.player);
-    this.activeClip = clip;
-    if (clip === 'RunningFire') this.locomotion.attach(this.mixer, asset.animations);
-    else {
-      const animation = asset.animations.find((a) => a.name === clip) ?? asset.animations[0];
-      if (animation) this.mixer.clipAction(animation).play();
-    }
+    this.activeClip = 'RunningFire';
+    this.locomotion.attach(this.mixer, asset.animations);
     this.modelName = name;
     this.weapon.attach(this.player);
     this.armor.attach(
       this.player,
       this.assets.get(name.startsWith('nova') ? 'nova-armor-kit' : 'kai-armor-kit'),
     );
-  }
-  preview(pilot: string, angle: number, dt: number) {
-    this.select(pilot + '-v097-preview', 'Idle');
-    if (!this.player) return;
-    this.player.position.set(0, 0, 1.3);
-    this.player.scale.setScalar(1.95);
-    this.player.rotation.y = angle;
-    this.mixer?.update(dt);
   }
   update(battle: GameplayView, previewArmor: number, dt: number, paused: boolean) {
     this.select(
@@ -67,7 +55,6 @@ export class CharacterRenderer {
         : battle.sector
           ? battle.pilot
           : pilotModel(battle.pilot, battle.stage),
-      'RunningFire',
     );
     if (!this.player) return;
     const foot = battle.world.toView(battle.routeDistanceMeters, battle.playerFoot);

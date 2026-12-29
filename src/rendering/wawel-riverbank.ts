@@ -25,7 +25,7 @@ export function riverRailings(route: Route) {
   const group = new THREE.Group();
   const segments: { x: number; y: number; z: number; angle: number; length: number }[] = [];
   let last: THREE.Vector3 | undefined;
-  for (let distance = 0; distance <= route.length; distance += 2) {
+  for (let distance = 150; distance <= route.length; distance += 2) {
     let edge: THREE.Vector3 | undefined;
     for (let offset = 4.8; offset < 15; offset += 0.6) {
       const probe = route.world(distance, -offset, 0);

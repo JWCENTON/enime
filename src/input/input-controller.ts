@@ -4,7 +4,6 @@ import { clamp } from '../physics/vector';
 export class InputController {
   x = 0;
   y = 0;
-  previewAngle = 0;
   private readonly keys = new Set<string>();
   private readonly abort = new AbortController();
   private drag = false;
@@ -28,7 +27,7 @@ export class InputController {
     game.addEventListener(
       'pointerdown',
       (e) => {
-        if ((e.target as HTMLElement).closest('button')) return;
+        if (!isPlaying() || (e.target as HTMLElement).closest('button')) return;
         this.drag = true;
         this.pointerDirection = 0;
         this.lastX = e.clientX;
@@ -48,7 +47,7 @@ export class InputController {
           if (direction) this.pointerDirection = direction;
           this.x = clamp(this.x + delta, -combatConfig.maxLane, combatConfig.maxLane);
           this.y -= (e.clientY - this.lastY) * 0.025;
-        } else this.previewAngle += (e.clientX - this.lastX) * 0.02;
+        }
         this.lastX = e.clientX;
         this.lastY = e.clientY;
       },

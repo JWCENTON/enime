@@ -3,7 +3,12 @@ import { wawelSurface } from './rendering/wawel-surfaces';
 import riverArea from '../assets/world/krakow/wawel-river-area.json';
 import terrain from '../assets/world/krakow/wawel-terrain.json';
 import ortho from '../assets/world/krakow/wawel-ortho.png?url';
-import { gridToLocal, groundHeight, localToGrid } from './world/terrain-height';
+import playable from '../assets/world/krakow/wawel-playable-v098.json';
+import {
+  gridToLocal,
+  playableGroundHeight as groundHeight,
+  localToGrid,
+} from './world/terrain-height';
 export { gridToLocal, groundHeight, localToGrid };
 export function terrainMesh(originX: number, originZ: number) {
   const positions: number[] = [],
@@ -17,7 +22,7 @@ export function terrainMesh(originX: number, originZ: number) {
       const i = y * terrain.width + x;
       positions.push(
         p.x - originX,
-        terrain.water[i] ? Math.min(0.18, terrain.values[i]) : terrain.values[i],
+        terrain.water[i] ? Math.min(0.18, terrain.values[i]) : playable.terrainValues[i],
         p.z - originZ,
       );
       uv.push((e - 566550) / 700, (n - 243000) / 550);
@@ -87,10 +92,36 @@ export function riverMesh(originX: number, originZ: number) {
     side: THREE.DoubleSide,
     transparent: false,
     uniforms: { time: { value: 0 } },
-    vertexShader:
-      'varying vec3 p;varying vec3 viewPoint;void main(){p=position;vec4 view=modelViewMatrix*vec4(position,1.);viewPoint=view.xyz;gl_Position=projectionMatrix*view;}',
-    fragmentShader:
-      'varying vec3 p;varying vec3 viewPoint;uniform float time;void main(){float wave=sin(p.x*2.4+p.z*.8+time*1.3)+.55*sin(p.x*5.7-p.z*2.1-time*1.8)+.3*sin(p.z*8.2+p.x*.6+time*.6);float sheen=pow(max(0.,wave*.43+.13),3.);float distanceFade=smoothstep(10.,100.,length(viewPoint));vec3 c=mix(vec3(.12,.29,.30),vec3(.40,.58,.64),distanceFade);gl_FragColor=vec4(mix(c+sheen*vec3(.36,.29,.17),vec3(.71,.81,.82),smoothstep(100.,355.,length(viewPoint))),1.);}',
+    vertexShader: `
+       varying vec3 p, viewPoint, worldPoint, axisX, axisZ;
+       void main(){
+         p=position;
+         worldPoint=(modelMatrix*vec4(position,1.)).xyz;
+         axisX=normalize(modelMatrix[0].xyz); axisZ=normalize(modelMatrix[2].xyz);
+         vec4 view=modelViewMatrix*vec4(position,1.);viewPoint=view.xyz;
+         gl_Position=projectionMatrix*view;
+       }`,
+    fragmentShader: `
+       varying vec3 p,viewPoint,worldPoint,axisX,axisZ;uniform float time;
+       void main(){
+         float ripples=sin(p.x*.31+p.z*.17+time*.34);
+         float a=p.x*1.35+p.z*.43+time*.7+ripples*.8;
+         float b=p.x*.48-p.z*2.7-time*.9+sin(p.x*.15)*1.2;
+         float attenuation=1.-smoothstep(20.,95.,length(viewPoint));
+         float sx=(cos(a)*.045+cos(b)*.025)*attenuation;
+         float sz=(cos(a)*.025-cos(b)*.06)*attenuation;
+         vec3 normal=normalize(vec3(0.,1.,0.)+axisX*sx+axisZ*sz);
+         vec3 eye=normalize(cameraPosition-worldPoint);
+         float fresnel=.035+.8*pow(1.-clamp(dot(eye,normal),0.,1.),3.);
+         vec3 reflected=reflect(-eye,normal);
+         vec3 sky=mix(vec3(.57,.72,.76),vec3(.17,.43,.62),clamp(reflected.y,0.,1.));
+         float sun=pow(max(0.,dot(normal,normalize(eye+normalize(vec3(-.48,.65,.59))))),36.);
+         float current=.5+.22*sin(p.z*.043+p.x*.051+time*.11);
+         vec3 base=mix(vec3(.09,.23,.26),vec3(.16,.36,.38),current);
+         float broad=sin(p.x*.22+p.z*.11+time*.4)*.025;
+         vec3 color=mix(base,sky,fresnel)+sun*vec3(.32,.23,.12)+broad;
+         gl_FragColor=vec4(mix(color,vec3(.71,.81,.82),smoothstep(100.,355.,length(viewPoint))),1.);
+       }`,
   });
   return { mesh: new THREE.Mesh(geo, material), material };
 }

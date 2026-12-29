@@ -75,6 +75,17 @@ def roof(name,pts,base,h,mat,tower=False):
     if len(part)<3:continue
     k=len(verts);verts.extend([xyz(x,z,base+h*(1-min(1,abs(side((x,z)))/half))) for x,z in part])
     faces.extend([(k,k+i,k+i+1) for i in range(1,len(part)-1)])
+  # Close the facade beneath the two sloped roof planes along every outer edge.
+  gable_verts=[];gable_faces=[]
+  def roof_height(p):return base+h*(1-min(1,abs(side(p))/half))
+  for a,b in zip(pts,pts[1:]+pts[:1]):
+   da=side(a);db=side(b);segments=[a,b]
+   if da*db<0:
+    t=da/(da-db);segments.insert(1,(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))
+   for left,right in zip(segments,segments[1:]):
+    if max(roof_height(left),roof_height(right))<=base+.001:continue
+    k=len(gable_verts);gable_verts.extend([xyz(*left,base),xyz(*right,base),xyz(*right,roof_height(right)),xyz(*left,roof_height(left))]);gable_faces.append((k,k+1,k+2,k+3))
+  if gable_faces:mesh('Historic enclosed gables',gable_verts,gable_faces,limestone)
  return mesh(name,verts,faces,mat)
 details={}
 def detail_box(label,loc,dims,mat,rot):

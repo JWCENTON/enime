@@ -112,6 +112,7 @@ export function buildFoliage(placements: readonly FoliagePlacement[]) {
     emissive: new THREE.Color(0x344c20),
     emissiveIntensity: 0.28,
   });
+  applyCameraFoliageFade(material);
   for (const batch of cells.values()) {
     const mesh = new THREE.InstancedMesh(batch[0].detail ? hi : lo, material, batch.length);
     batch.forEach((v, i) => {
@@ -122,4 +123,16 @@ export function buildFoliage(placements: readonly FoliagePlacement[]) {
     group.add(mesh);
   }
   return group;
+}
+
+/** Fade very near branches/crowns without changing geographic positions. */
+export function applyCameraFoliageFade(material: THREE.MeshStandardMaterial) {
+  material.alphaToCoverage = true;
+  material.alphaTest = Math.max(0.02, material.alphaTest);
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <alphatest_fragment>',
+      'diffuseColor.a *= smoothstep(7.0, 10.0, length(vViewPosition));\n#include <alphatest_fragment>',
+    );
+  };
 }

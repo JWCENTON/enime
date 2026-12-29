@@ -51,6 +51,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
         diagnosticAccess(battle).configureScenario({ barriers: [] });
         break;
       case 'route':
+      case 'route-hold':
         diagnosticAccess(battle).configureScenario({ distance: Number(value) });
         diagnosticAccess(battle).configureScenario({ barriers: [] });
         break;
@@ -73,7 +74,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       }
     }
     diagnosticAccess(battle).resetAim();
-    host.activate(battle, false, false);
+    host.activate(battle, kind === 'route-hold', false);
   }
   function prepareRewardSector(battle: Ascension, value?: string | number) {
     if (battle.barriers.some((t) => t.reward === value)) return;

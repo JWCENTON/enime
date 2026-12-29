@@ -48,7 +48,7 @@ try {
         enemies: m.enemies,
         visible: m.visibleEnemies,
         occupancy: m.occupancy,
-        event: m.environmentEvents,
+        event: structuredClone(m.environmentEvents),
         drawCalls: m.drawCalls,
         triangles: m.triangles,
       });

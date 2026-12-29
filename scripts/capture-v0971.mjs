@@ -1,6 +1,6 @@
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
-const dir = 'artifacts/v0.9.7.1/comparison';
+const dir = 'artifacts/v0.9.7.1/comparison-final';
 fs.mkdirSync(dir, { recursive: true });
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -20,8 +20,8 @@ for (const fov of [44, 48, 52, 58]) {
     {},
     { timeout: 90000 },
   );
-  for (const d of [60, 152, 200, 225, 250, 350, 480, 540]) {
-    await page.evaluate((d) => window.enimeTestScenario('route', d), d);
+  for (const d of [4.4, 60, 152, 200, 225, 250, 350, 480, 540]) {
+    await page.evaluate((d) => window.enimeTestScenario('route-hold', d), d);
     await page.waitForFunction(
       (d) => window.enime?.distance >= d && window.enime?.distance < d + 3,
       d,

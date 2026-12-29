@@ -4,7 +4,11 @@ import { applyWorldView, disposeOwnedWorld } from './rendering/world-view';
 import { createWawelSky } from './rendering/wawel-sky';
 import { treeShadows } from './rendering/wawel-tree-shadows';
 import { riverRailings } from './rendering/wawel-riverbank';
-import { buildFoliage, type FoliagePlacement } from './rendering/wawel-foliage';
+import {
+  applyCameraFoliageFade,
+  buildFoliage,
+  type FoliagePlacement,
+} from './rendering/wawel-foliage';
 import { wawelSurface } from './rendering/wawel-surfaces';
 import { surfaceTexture } from './surfaces';
 import { buildStreetProps } from './street-props';
@@ -196,6 +200,8 @@ export function createWawel(scene: THREE.Scene) {
     ),
     branches = new THREE.InstancedMesh(cylinder, material(0x65513c), pois.length * 3),
     dummy = new THREE.Object3D();
+  applyCameraFoliageFade(trunks.material);
+  applyCameraFoliageFade(branches.material);
   const treeShadowPoints: { x: number; z: number; height: number }[] = [];
   let trees = 0,
     branchCount = 0;

@@ -1,3 +1,9 @@
+import {
+  moveLegacyEnemies,
+  advanceLegacyShots,
+  resolveLegacyCasualties,
+  scheduleLegacyBoss,
+} from './legacy-battle-combat.ts';
 import { levelConfig, type Difficulty, type SegmentType } from './config/difficulty.ts';
 export { levelConfig, type Difficulty, type SegmentType };
 export type Reward =
@@ -373,6 +379,16 @@ export class Battle {
     this.totalTime += dt;
     const c = this.config,
       diff = this.difficulty === 'NORMAL' ? 0.75 : this.difficulty === 'NIGHTMARE' ? 1.3 : 1;
+    const positions = this.moveFormation(dt, target);
+    this.scheduleRewards(c);
+    this.scheduleEnemies(dt, c, diff);
+    moveLegacyEnemies(this, positions, dt, c, diff);
+    const w = weaponStats[this.weapon];
+    this.fireWeapons(dt, positions, w);
+    advanceLegacyShots(this, dt, w);
+    resolveLegacyCasualties(this, positions, c);
+  }
+  private moveFormation(dt: number, target: number) {
     const next = Math.max(-3.7, Math.min(3.7, target)),
       oldX = this.x;
     this.x += Math.max(-dt * 8, Math.min(dt * 8, next - this.x));
@@ -386,6 +402,9 @@ export class Battle {
       return { s, x: this.x + f.x, z: f.z };
     });
     for (const t of this.targets) t.z += dt * 2.2;
+    return positions;
+  }
+  private scheduleRewards(c: ReturnType<typeof levelConfig>) {
     if (this.time > 20 + this.event * 9 && this.time < c.length - 5) {
       const kinds: Reward[] =
         this.level === 1
@@ -427,6 +446,8 @@ export class Battle {
       );
       this.event++;
     }
+  }
+  private scheduleEnemies(dt: number, c: ReturnType<typeof levelConfig>, diff: number) {
     this.spawnTimer -= dt;
     if (this.spawnTimer <= 0 && this.time < c.length - 13) {
       const type =
@@ -442,72 +463,13 @@ export class Battle {
       this.spawn(-30, type);
       this.spawnTimer = 1.1 / (diff * c.throughput);
     }
-    if (this.time >= 20 && !this.bossDefeated && !this.boss) {
-      this.spawn(-10, 3, 0);
-      this.boss = this.enemies.at(-1);
-      this.bossTimer = 5;
-    }
-    if (
-      c.boss &&
-      this.time >= c.length - 16 &&
-      this.bossDefeated &&
-      !this.enemies.some((e) => e.type === 6)
-    ) {
-      this.spawn(-13, 6, 0);
-      this.boss = this.enemies.at(-1);
-      this.bossDefeated = false;
-    }
-    for (const e of this.enemies) {
-      if (e.hp <= 0) continue;
-      let nearest = positions[0],
-        distance = Infinity;
-      for (const p of positions) {
-        const dist = Math.hypot(p.x - e.x, p.z - e.z);
-        if (dist < distance) {
-          distance = dist;
-          nearest = p;
-        }
-      }
-      if (!nearest) break;
-      const radius = e.type === 3 || e.type === 6 ? 1.25 : 0.48;
-      const ranged = e.type === 5 ? 4 : radius + 0.3;
-      if (distance <= ranged) {
-        e.attack -= dt;
-        if (e.attack <= 0) {
-          let damage =
-            (e.type === 3 ? 22 : e.type === 6 ? 30 : e.type === 4 ? 18 : 7) * c.damage * diff;
-          damage = Math.max(0.2, damage - this.upgrades.armor);
-          const shield = Math.min(this.upgrades.shield, damage);
-          this.upgrades.shield -= shield;
-          nearest.s.hp -= damage - shield;
-          e.attack = e.type === 5 ? 2 : c.attackInterval;
-          this.hit(nearest.x, nearest.z, 'hit');
-          if (e.type === 4) e.hp = 0;
-        }
-      } else {
-        const speed = e.speed * diff * (e.slow > 0 ? 0.5 : 1);
-        e.slow = Math.max(0, e.slow - dt);
-        const steer =
-          e.z > -0.8
-            ? Math.max(-0.65, Math.min(0.65, nearest.x - e.x))
-            : Math.sin(e.id * 1.73 + this.time * 0.18) * 0.14;
-        const nx = Math.max(-4.4, Math.min(4.4, e.x + steer * speed * dt)),
-          nz = e.z + Math.sign(nearest.z - e.z) * speed * dt;
-        const blocked = this.dividers.some(
-          (d) => Math.abs(nz - d.z) < d.length / 2 && Math.abs(nx - d.x) < radius,
-        );
-        const giant =
-          this.boss &&
-          this.boss !== e &&
-          this.boss.hp > 0 &&
-          Math.hypot(nx - this.boss.x, nz - this.boss.z) < 1.2;
-        if (!blocked && !giant) {
-          e.x = nx;
-          e.z = nz;
-        } else e.x = Math.max(-4.4, Math.min(4.4, e.x + Math.sign(e.x || 1) * speed * dt * 0.5));
-      }
-    }
-    const w = weaponStats[this.weapon];
+    scheduleLegacyBoss(this, c);
+  }
+  private fireWeapons(
+    dt: number,
+    positions: { s: Soldier; x: number; z: number }[],
+    w: (typeof weaponStats)[number],
+  ) {
     this.fireTimer -= dt;
     if (this.fireTimer <= 0) {
       this.fireTimer = 1 / (w[1] * this.upgrades.rate);
@@ -529,74 +491,6 @@ export class Battle {
               hitIds: [],
             });
           }
-    }
-    for (let i = this.shots.length - 1; i >= 0; i--) {
-      const s = this.shots[i],
-        old = s.z;
-      s.z -= s.speed * dt;
-      let victim: Enemy | Target | undefined;
-      const check = (e: Enemy | Target, r: number) => {
-        if (
-          e.hp > 0 &&
-          !s.hitIds.includes(e.id) &&
-          Math.abs(e.x - s.x) < r &&
-          e.z >= s.z - 0.35 &&
-          e.z <= old + 0.35 &&
-          (!victim || e.z > victim.z)
-        )
-          victim = e;
-      };
-      for (const e of this.enemies) check(e, e.type === 3 || e.type === 6 ? 1.05 : 0.33);
-      for (const t of this.targets) check(t, 0.85);
-      if (
-        this.dividers.some(
-          (d) =>
-            Math.abs(s.x - d.x) < 0.22 && old >= d.z - d.length / 2 && s.z <= d.z + d.length / 2,
-        )
-      ) {
-        this.shots.splice(i, 1);
-        continue;
-      }
-      if (victim) {
-        const v = victim as Enemy | Target;
-        v.hp -= s.power;
-        this.hit(v.x, v.z, 'hit');
-        s.hitIds.push(v.id);
-        const splash = Math.max(w[5], this.upgrades.splash);
-        if (splash > 0)
-          for (const e of this.enemies)
-            if (e !== v && Math.hypot(e.x - v.x, e.z - v.z) < splash) e.hp -= s.power * 0.5;
-        if ('slow' in v && this.upgrades.freeze) v.slow = 2;
-        if (s.penetration-- <= 0) this.shots.splice(i, 1);
-      } else if (s.start - s.z > 29) this.shots.splice(i, 1);
-    }
-    this.enemies = this.enemies.filter((e) => {
-      if (e.hp > 0) return true;
-      this.kills++;
-      this.hit(e.x, e.z, 'death', e.type === 3 ? 3 : 1);
-      if (e === this.boss) {
-        this.boss = undefined;
-        this.bossDefeated = true;
-      }
-      return false;
-    });
-    this.targets = this.targets.filter((t) => {
-      if (t.hp <= 0) {
-        this.apply(t.kind, t.reward);
-        this.hit(t.x, t.z, t.kind === 'recruit' || t.kind === 'rescue' ? 'recruit' : 'weapon', 2);
-        return false;
-      }
-      return t.z < 4;
-    });
-    for (const p of positions) if (p.s.hp <= 0) this.hit(p.x, p.z, 'death', 1.5);
-    this.soldiers = this.soldiers.filter((s) => s.hp > 0);
-    if (!this.squad) {
-      this.ended = true;
-      this.lives = Math.max(0, this.lives - 1);
-    }
-    if (!this.ended && this.time >= c.length && (!c.boss || this.bossDefeated)) {
-      this.completed = true;
-      this.victory = false;
     }
   }
 }

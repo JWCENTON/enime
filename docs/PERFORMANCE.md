@@ -315,3 +315,5 @@ After restarting the same Vite project server (no graphics or scenario changes),
 ## V0.9.8.1 performance
 
 See `V0981_RELEASE.md` for cold/warm production resource timings and both sustained 12-drone measurements. Clean Intel UHD 620, MEDIUM, DPR 1, 390×844: 51.99 FPS over 60.0165 s, 3120 samples, p50/p95/p99 16.7/33.4/50 ms, max 950 ms. Mobile hardware and texture-byte accounting remain unverified.
+
+Follow-up `cf2db30`: 58.33 FPS, 60.0161 s, 3501 intervals, p50/p95/p99 16.7/16.8/16.8 ms, max 733.4 ms, JS heap 129.24 MB. Same hardware, viewport, DPR and quality. Raw samples are in `artifacts/v0.9.8.1/performance-12-fractures`. Final guardian recorded window: 54.63 FPS and p99 33.4 ms. Long startup/streaming stalls remain visible in the tail.

@@ -9,7 +9,7 @@ Baseline a1356e72e04d19a1d32f7a0149858617976f74f4, develop. Authoritative `refer
 - [x] 4. Sequential tutorial scouts, first choice after tutorial, static 4/5–6 shot HP, clear mutually exclusive collection and fracture effects.
 - [x] 5. Visible laser origins/telegraphs, remove Wawel missiles, aerial eligibility, committed evasive attacks/near misses, armored ISKRA eye-only damage and encounter timing.
 - [x] 6. Reusable reference-driven scenery modules, surface and vegetation LOD, architectural landmarks, asset contract and measured transfer/memory.
-- [ ] 7. Quality, route/obstacle/laser/reward/guardian/persistence regressions, Playwright both pilots and 14 boundaries, seeded strategies, benchmarks, full real-time video and visual comparison, documentation and Git/CI.
+- [x] 7. Quality, route/obstacle/laser/reward/guardian/persistence regressions, Playwright both pilots and 14 boundaries, seeded strategies, benchmarks, full real-time video and visual comparison, documentation and Git/CI.
 
 Previous release record:
 
@@ -33,4 +33,11 @@ V0.9.7.2 CI succeeded on 0a8d4ed. V0.9.8 final route 500.515292 m; all three lan
 Owner follow-up: read `references/ENIME-ISKRA/ISKRA/LOCAL_TASK.md` and `references/ENIME-Wisla-Wawel/Wawel/LOCAL_TASK.md` in full. ISKRA and the Wawel comparison take priority. Actual supplied six ISKRA GLBs, pure laser/eye helpers, eye-only damage, alternating beam sockets and threshold escorts are integrated. Supplied helper tests 6/6; production-path eye/armor/dodge test passed and actual 1/6/12 drone and guardian screenshots reviewed. The legacy finale was obstructed, so the authored variant relocates the end to 227.978 m with 24 m of paved continuation and a longitudinal profile, exact prior/source data retained; the original 500.515 m route was reviewed at 250/280/300/330/350/380/420/450/480/500. New capsule modules and anchored Dragon images integrated; the Dragon is visible in the actual 185 m screenshot after relocation. Stone balustrade and selected linden modules are in the gameplay scene; existing river shader and original castle reconstruction retained. Tutorial and durability changes integrated. Current verification is running, remaining eye/laser edge cases, full actual gameplay, asset performance and documentation pending. The newest source changes have not yet been committed; stage 1 commit eaa4c1d is pushed.
 
 
-V0.9.8.1 verification: source commit 49b5baf was pushed, remote SHA matched. CI 52638916320 quality and e2e succeeded; local quality and 34/34 browser tests passed. Full normal-speed recording completed with 48.5 HP, 3 lives, and 2 physical Dragon kills. Both pilots in 390x844, 430x932 and 1920x1080 were started successfully. Fracture pool and dimmed unchosen capsule added in follow-up; integration test passed. Final follow-up quality/CI and recording pending. First-sector laser and scenery phase completed with documented deviations: other-sector laser conversion, 14 geographic boundary gaps, 60 FPS/15 MB targets and full cache eviction remain open. See V0981_RELEASE.md.
+V0.9.8.1 verification: source commit 49b5baf was pushed, remote SHA matched. CI 52638916320 quality and e2e succeeded; local quality and 34/34 browser tests passed. Full normal-speed recording completed with 48.5 HP, 3 lives, and 2 physical Dragon kills. Both pilots in 390x844, 430x932 and 1920x1080 were started successfully. Fracture pool and dimmed unchosen capsule added in follow-up; integration test passed. Final follow-up quality passed; 34/34 local Playwright, actual full recording, and CI 52640730996 quality/e2e passed. First-sector laser and scenery phase completed with documented deviations: other-sector laser conversion, 14 geographic boundary gaps, 60 FPS/15 MB targets and full cache eviction remain open. See V0981_RELEASE.md.
+
+Open release deviations (not marked completed):
+- [ ] Convert missile-capable legacy non-Wawel drone archetypes to lasers without removing independent missile encounters.
+- [ ] Resolve the fourteen existing geographical boundary gaps.
+- [ ] Meet the additional 15 MB transfer budget and eliminate long frame spikes; verify actual mobile hardware.
+- [ ] Implement safe cross-sector cache eviction and measure GPU texture bytes.
+- [ ] Commercial visual acceptance and additional architectural detail remain open.

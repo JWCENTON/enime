@@ -23,3 +23,5 @@ Connector audit supplemental source acquisition (2026-12-28): three official Ope
 - `connector-14-15-north-source.osm`: https://api.openstreetmap.org/api/0.6/map?bbox=19.951,50.095,19.961,50.112
 
 The initial larger 14–15 query returned HTTP 400; the two smaller overlapping extracts succeeded. These are supplemental offline route-network sources, not yet active game geometry. Existing attribution and original landmarks are preserved.
+
+V0.9.7 final water rendering uses the complete 487-node outer way 25132633 of OpenStreetMap multipolygon 6080041 (ODbL 1.0, OpenStreetMap contributors). Offline extractor tools/geography/extract-wawel-river.mjs reads the original authorized osm-source.osm. Inner member 373827928 is absent in this local extract, recorded explicitly in wawel-river-area.json. The render uses a measured water-surface elevation from the NMT water mask; NMT terrain and physics along the route remain intact. The art mesh follows 33 OSM building outlines and 310 mapped wall segments; roof details and heights are stylized estimates. The original route and source data are unchanged.

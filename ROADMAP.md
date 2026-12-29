@@ -19,11 +19,13 @@ Continuous player collision, corrected surface route, responsibility extraction,
 See docs/ACTIVE_TASK.md. Correct geography and projectile accuracy, independent locomotion, capsule choices, session lifecycle, sector guardians, campaign balance and verification.
 
 ## V0.9.6.1 — Architecture hardening (verified)
-Behavior-preserving refactoring, registry extension, typed ownership, test organization, CI Chromium verification and measured performance. 600/600 exact final campaign records and zero ESLint warnings. The transition frame-time target remains open; see docs/PERFORMANCE.md. V0.9.7 remains outside scope.
+Behavior-preserving refactoring, registry extension, typed ownership, test organization, CI Chromium verification and measured performance. 600/600 exact final campaign records and zero ESLint warnings. The transition frame-time target remains open; see docs/PERFORMANCE.md. V0.9.7 is now the subsequent approved vertical slice.
 
 ## V0.9.6.2 — Combat presentation stability
 
 Stable camera reference, directional gait, terrain-cleared projectile presentation, restrained landmark cue and automatic graphics quality. Preserve simulation and equipment balance. All 600 campaign records are identical, 31 browser tests passed, and the 10,045-position geographic camera regression passed. Actual recording and performance limitations are documented in docs/PRESENTATION_V0962.md and docs/PERFORMANCE.md.
 
-## V0.9.7 — Commercial visual quality (planned)
+## V0.9.7 — Wawel commercial vertical slice
 Primary benchmark: Sky Force Reloaded. Improve tree models, shoreline geometry, river rendering, building facades, recognizable Wawel architecture and an original professional Wawel Dragon model. Improve weapon visibility, explosions, mechanical debris, projectile trails, lighting, atmosphere, environmental destruction, character presentation and professional UI. Preserve original ENIME visual identity and asset rights.
+
+The approved art direction is captured in the three ENIME owner references. The campaign plan covers 100 sectors within Poland, culminating in Warsaw. Only the existing 15 Krakow sectors are playable; no additional cities were implemented in V0.9.7.

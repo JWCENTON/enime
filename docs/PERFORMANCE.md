@@ -264,3 +264,17 @@ A complete final-source matrix, after multiple recording experiments, produced t
 Final transition: 15.0331 s, 680 frames, p50/p95/p99 16.7/33.4/33.5 ms, max 333.3 ms. The previous under-100-ms compositor hitch target remains unresolved. All fourteen logical browser transitions pass.
 
 Machine-readable summaries, actual measured populations, 1% lows, JS heap, GPU resources, raw file paths and durations: [benchmark-summary.json](evidence/v0.9.6.2/benchmark-summary.json). Raw frame records and screenshots are local under artifacts/v0.9.6.2/benchmark-final, benchmark-visibility-cache, benchmark-clean, benchmark-retest, benchmark-baseline-same-session and transition-final. Actual decoded video unique-frame counts are recorded in PRESENTATION_V0962.md. Video recording throughput is not equivalent to the unrecorded hardware benchmark.
+
+## V0.9.7 Wawel visual workload
+Intel UHD 620, Chrome ANGLE D3D11, MEDIUM, 390x844 DPR 1, 5 s warmup, real elapsed requestAnimationFrame samples, 12 sustained ISKRA-class threats. Measured initial leafy crown geometry cost 1.62 million triangles per frame. Spatially clustered foliage batches and two detail levels retain leaf silhouettes, share resources and permit camera frustum culling.
+
+| Case | Duration ms | Frames | FPS | p50 ms | p95 ms | p99 ms | max ms | Mean triangles | Mean draws |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial visual iteration | 60032.8 | 2469 | 41.13 | 16.8 | 33.4 | 33.5 | 50.0 | 1622231 | 126.0 |
+| Optimized foliage | 60016.3 | 3599 | 59.97 | 16.7 | 16.8 | 16.9 | 33.4 | 491973 | 143.4 |
+
+Optimized case: mean 11.98 active, 11.38 visible, 1% low 55.24 FPS; two frames above 33 ms and none above 50 ms; JS heap 155399706 bytes, 48 textures, mean 546.91 geometries. Raw reports in artifacts/v0.9.7/performance/BENCHMARK_012-MEDIUM.json and optimized/BENCHMARK_012-MEDIUM.json. Concurrent headless balance sampling occurred during part of the optimized measurement. Physical mobile measurements remain outstanding. This is measured device performance, not a guarantee of other devices.
+
+Final V0.9.7 source benchmark (after original river-area mesh and atmospheric dome): 60.0005 FPS over 60,016.2 ms, 3601 real elapsed frames, 5 s warmup. p50/p95/p99/max 16.7/16.8/16.8/21.6 ms, 1% low 57.80 FPS, no frame above 33 ms. Mean active/visible 11.98/11.89, mean calls 144.91, mean triangles 487334, 48 textures, mean 547.81 geometries, JS heap 150972577 bytes. Same Intel UHD 620, MEDIUM, 390x844 DPR 1. Source verification includes concurrent CPU quality checks; no phone measurement. Higher diagnostic populations now use sector 2 (dense variant uses sector 8) so the authored 12-threat Wawel limit cannot silently truncate a load test. See evidence/v0.9.7/benchmark-summary.json for the raw frame intervals and complete metadata.
+
+Release retest after the final water-fog correction: 59.9837 FPS, 3600 samples over 60016.3 ms after five-second warmup. p50/p95/p99/max 16.7/16.8/16.9/33.3 ms; 1% low 57.01 FPS. Actual population 10–12 (mean 11.98), visible 10–12 (mean 11.89), mean 144.68 draw calls and 490503 triangles. This is the latest source measurement. Raw: artifacts/v0.9.7/performance/release/BENCHMARK_012-MEDIUM.json.

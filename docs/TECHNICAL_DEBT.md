@@ -51,3 +51,8 @@ Strictness audit on the final source: `noUncheckedIndexedAccess` 201 diagnostics
 ## V0.9.6.2
 
 Presentation rules are isolated from the domain. The camera uses a constant physical reference, the gait uses authored lower-body tracks, and vertical projectile clearance is a pure rendering calculation. Viewport visibility avoids repeated DOM queries. The rendering path still depends on a live frustum as the fairness observation adapter. The high-load benchmark and capture path exhibit substantial machine-state variance, and the 100 ms transition compositor frame budget remains unmet. These are measurable open performance issues; there has been no reduction of enemy populations, resolution or art to conceal them.
+
+## V0.9.7
+- The initial 12-ISKRA hardware run exposed foliage submission cost; spatial tile batches and distance detail reduced mean triangles by ~70% and measured average reached 59.97 FPS.
+- Current visually authored Wawel is based on existing survey data. Roof silhouettes, historic surfaces, humanoid proportions, hair, cloth, atmospheric lighting, mechanical materials, vegetation and detailed small props still differ visibly from the polished illustrative owner references. The 3D assets are actual rendered work and remain subject to artistic iteration/owner acceptance.
+- Further physical-device testing and asset compression/load-on-demand remain open; the production bundle emits the existing large-chunk warning.

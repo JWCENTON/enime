@@ -149,3 +149,17 @@ All 600 continuous campaign attempts were rerun with the original 100 seeds per 
 | advanced | 100/100 | 100/100 |
 
 Full-record SHA-256 digests and per-strategy digests match: a06ca24f59d70420b825770449a108e38f1a240fa6f48b6bdcd28f17e668a262. Raw records: artifacts/v0.9.6.2/parity/. Machine-readable evidence: [campaign-parity.json](evidence/v0.9.6.2/campaign-parity.json).
+
+## V0.9.7 Wawel-only tuning
+Three six-strategy, six-seed rounds (108 measured sector attempts; actual geographic simulation, fixed 1/30 s). The initial 0.36 impact scale and sparse waves made idle play too safe. More frequent formations, flanking ISKRA, 2–3 simultaneous attack slots and a 130 HP guardian increased pressure. At impact scale 0.64 beginner completion fell to 0/6; reduced to 0.50 for the final candidate. All six final strategies complete 6/6; the sample is small. Idle consumes substantially more health and collects no equipment, so it remains playable but inefficient. Guardian fight median roughly 8 seconds.
+
+| Strategy | Completion | Remaining HP median | Damage median | Kills median |
+|---|---:|---:|---:|---:|
+| Idle | 6/6 | 44.5 | 94.5 | 101 |
+| Beginner | 6/6 | 41 | 87.5 | 98 |
+| Defensive | 6/6 | 100 | 3.5 | 117 |
+| Balanced | 6/6 | 93.5 | 31.5 | 120 |
+| Aggressive | 6/6 | 100 | 7 | 122 |
+| Advanced | 6/6 | 100 | 3.5 | 124 |
+
+Script: node scripts/run-balance-v096.mjs 6 stage-one artifacts/v0.9.7/balance-final . Raw JSONL preserved locally (initial, tuned and final directories). None of these trials used invulnerability. The Stage 1 difficulty change is intentional. Isolated behavioral snapshots for sectors 2–16 match the baseline exactly; retained progression entering sector 2 differs by design.

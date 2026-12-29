@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.7 — Wawel vertical slice
+- Stage 1 capped at 12 mechanical threats, ISKRA standard and armored guardian.
+- Timed rewards and a checkpointed first-clear damage bonus.
+- Original pilot and ISKRA models, atmospheric menu, Wawel building reconstruction, stone paving, foliage, river-bank rails and reward holograms.
+- Poland-only campaign roadmap: 100 sectors, Warsaw finale. Other surveyed sectors retained.
+
 ## 0.9.6.2 — Camera stability, movement and projectile visibility
 - Stable physical-reference combat camera, bounded landmark cue and obstacle recovery.
 - Directional gait blending and responsive lateral input reversal.

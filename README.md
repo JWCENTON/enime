@@ -1,6 +1,6 @@
 # ENIME — Mech Ascension
 
-Current development version: V0.9.6.2 (npm 0.9.6+2). Original science-fiction arcade shooter, set in Krakow in 2087.
+Current development version: V0.9.7 (npm 0.9.7). Original science-fiction arcade shooter, set in Krakow in 2087.
 
 ## Local development
 
@@ -9,7 +9,7 @@ Current development version: V0.9.6.2 (npm 0.9.6+2). Original science-fiction ar
 - Run npm run quality for compilation including a DOM-free domain configuration, zero-warning lint, formatting, dependency boundaries, tests and production build. Use npm run test:coverage, npm run test:e2e and npm run benchmark for separate verification.
 - Stop the server with Ctrl+C in its terminal.
 
-Choose KAI or NOVA. Drag horizontally or use A/D / arrow keys to move; firing is automatic and ordinary weapons fire directly forward. Destroy the selected capsule shield and collect the equipment. Eliminations do not grant automatic progression, and the human pilot is 1.7 m tall. Campaign checkpoints preserve equipment, identity and three lives.
+Choose KAI or NOVA. Drag horizontally or use A/D / arrow keys to move; firing is automatic and ordinary weapons fire directly forward. Destroy the selected capsule shield and collect the reward. Wawel offers one-hit protection, +30% fire rate for 10 seconds, and double shot for 8 seconds; the first successful clear grants +5% permanent damage once. Eliminations do not grant automatic progression, and the human pilot is 1.7 m tall. Campaign checkpoints preserve equipment, identity and three lives.
 
 Development-only controls include F3 diagnostics, F4 evolution preview, F6 heavy drone, F7 missile, F8 sector preview, F9 invulnerability and F10 geographic overview. The captureRate query parameter and shot scenario hook are development verification tools.
 

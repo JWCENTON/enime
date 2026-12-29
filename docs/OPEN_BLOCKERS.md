@@ -43,3 +43,6 @@ Final candidate benchmark 183.3 ms maximum transition frame; 100 ms remains unme
 ## V0.9.6.2 presentation limitations
 
 The ruin/landmark art and geographic/visual acceptance remain separate owner decisions. The new Dragon cue is visible for 7.77 seconds in the reference-frustum test. The requested recording minimum of 30 distinct captured FPS was not sustained by the tested MediaRecorder codecs/manual-frame or raw readback paths on this workstation, even when ordinary unrecorded rendering ran near 60 FPS. The four final video files and decoded pixel counts are preserved. The final benchmark matrix includes a substantial inconsistent slowdown relative to the earlier clean runs; there is no verified physical phone result. The final transition maximum is 333.3 ms, exceeding the earlier 100 ms target. See PRESENTATION_V0962.md and PERFORMANCE.md.
+
+## V0.9.7 visual acceptance
+The Stage 1 implementation has an actual original animated four-rotor drone, separate pilot previews, PBR terrain and mapped building reconstruction. The artistic benchmark remains materially higher than the current procedural real-time stylization. The reference shows a wider promenade and different composition than the surveyed pedestrian route. Physical mobile GPU verification, art refinement and owner acceptance remain open. No new regions were generated.

@@ -1,24 +1,18 @@
-# Active task — V0.9.6.2 (implementation and verification complete)
+# Active task — V0.9.7 Commercial Quality Vertical Slice
+Baseline develop 7fc361c370a8e523de8ffa2bbb3f9d71eb1d5cfd.
+Scope: Wawel Stage 1 only. Preserve existing other sectors and saves. No V0.9.8.
+- [x] Inspect approved references ENIME-01-Menu-KAI-NOVA.png, ENIME-02-Rozgrywka-Wawel.png, ENIME-03-ISKRA-Wawel.png, AGENTS.md and architecture.
+- [x] Stage 1 authored ISKRA population <=12, one-hit scouts, formation and ranged telegraphs; armored finale and no surprise spawns.
+- [x] Stage 1 exclusive one-hit shield, +30% rate for 10 seconds, double shot for 8 seconds, +5% permanent damage once on first clear; preserve checkpoint and old saves.
+- [x] Polish-only planned 100-sector campaign ending in Warsaw; remove Moscow direction in presentation.
+- [x] Original KAI/NOVA menu models, fixed base outfit/pistol, selectable 360° preview, cyan/violet accents, Polish patches, dragon emblem, Wawel background.
+- [x] Original Blender ISKRA four animated ducted rotors, panelled armored hull, orange sensor, armored variant, impact/attack VFX; reward capsule models and readability.
+- [x] Wawel real OSM route/footprints preserved; detailed brick, roofs, promenade, natural foliage, river, street props, lighting/shadows, camera and compact HUD.
+- [x] Inspect actual screenshots and compare all three references; iterate.
+- [x] Quality, regression Stage 2+, existing save tests, Playwright, 12-drone hardware benchmark, gameplay recordings and actual visual evidence.
+- [x] Asset provenance/licences, documentation, logical commits.
+- [ ] Push develop, CI quality/e2e and matching SHA.
 
-Baseline develop dfcfea8f2fa29080b2cf4c3c562a5a14c6896cab. Preserve V0.9.6.1 architecture, simulation XZ hit detection, per-shot world velocity, campaign balance, saves, world data and FORWARD_ONLY firing. No V0.9.7.
+References reviewed: 01 dark industrial hangar framing at sunset, bust-length detailed human pilots with dark tactical fabric and silver armor, cyan/purple piping, Poland patch, stylized dragon crest; 02 lit river promenade, stone paving and balustrade, Wawel masonry/roof silhouettes, substantial foliage, compact angled HUD, vivid low-volume tracers; 03 graphite four ducted rotors with polished metal rings and orange emissive sensor, clear cylindrical silver-ended capsules with colored holographic icons. Reference art is guidance, rendering will use original models. Note that requested physical occupancy 8–10% overrides the larger figure in the illustrative image.
 
-- [x] Baseline capture and camera diagnostics (position, FOV, pitch, target, occupancy and causes).
-- [x] Stable physical-reference pilot framing, constant normal combat distance/FOV/pitch, lateral invariance, terrain smoothing and collision-safe obstacle recovery.
-- [x] Responsive directional locomotion, smooth heading at turns, separate weapon/body/camera presentation; no IK.
-- [x] Projectile/trail presentation follows clearance above terrain, preserves trajectory XZ, depth testing and physical collision rules.
-- [x] Bounded Dragon cue begins at 210 m, presents the monument around 214–230 m before fading for the turn; natural return.
-- [x] Remove quality menu and select quality automatically; retain explicit technical profiles for benchmarks.
-- [x] Regression scenarios at 15/30/60/120 FPS, left/right, turns, slopes, firing, camera animation independence.
-- [x] Capture actual before/after screenshots and real-time recording; inspect decoded frames and count unique frames; benchmark comparable scenarios. The tested recording paths did not sustain 30 distinct captured FPS; actual measured video results and performance variability are documented separately.
-- [x] Full local quality and Playwright (31/31); geographic camera audit (10,045 samples, all 15 sectors).
-- [x] Exact repeat 600 campaign parity against V0.9.6.1 (600/600, zero differences).
-- [x] Documentation and focused commits; develop was synchronized throughout, and GitHub Actions Quality and E2E passed on aa7b3e4, 8cc8105 and dffc93a. The final documentation-only parity closure is verified against the remote ref in the delivery report.
-
-## Evidence
-
-- Camera, locomotion, projectile and video: docs/PRESENTATION_V0962.md. The same turn's maximum measured reference displacement decreased from 29.60 to 0.96 pixels. Ordinary reference occupancy 8–10%; 7.77 seconds projected Dragon visibility; 10,045 legal geographic camera positions without clipping or obstruction-limit events.
-- Performance: docs/PERFORMANCE.md and docs/evidence/v0.9.6.2/benchmark-summary.json. The early clean runs were near 60 FPS for 25–150 drones and 49.79 FPS at 200 after viewport caching. The later complete benchmark was slower and the transition maximum 333.3 ms; both are documented. No physical phone acceptance is claimed.
-- Parity: docs/evidence/v0.9.6.2/campaign-parity.json; raw records artifacts/v0.9.6.2/parity/. Full record digest matched a06ca24f59d70420b825770449a108e38f1a240fa6f48b6bdcd28f17e668a262.
-- Visual evidence: artifacts/v0.9.6.2/before/, release-30/, comparisons/ and decoded video count JSON. The video-recording limitation remains explicit; the measured captured unique FPS was 18.53–28.20 across the four final scenarios.
-
-The completed V0.9.6.1 checklist is archived as ACTIVE_TASK_V0961.md. The commercial graphics and balance backlog and V0.9.7 are outside this release. Owner visual acceptance remains pending.
+Verified: isolated stage 2–16 snapshots identical to baseline, 108 stage-one trials over three iterations, final 12-drone hardware benchmark 59.98 FPS. Visual acceptance remains owner-controlled; 31 browser scenarios passed, two focused final browser retests passed, and physical first-clear replay regression passed. The full normal-speed sector recording and final 90-second recording are decoded and inspected. Await GitHub Quality and E2E on the pushed SHA.

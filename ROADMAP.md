@@ -18,8 +18,8 @@ Continuous player collision, corrected surface route, responsibility extraction,
 
 See docs/ACTIVE_TASK.md. Correct geography and projectile accuracy, independent locomotion, capsule choices, session lifecycle, sector guardians, campaign balance and verification.
 
-## V0.9.6.1 — Architecture hardening (active)
-Behavior-preserving refactoring, registry extension, typed ownership, test organization, CI Chromium verification and measured performance. V0.9.7 remains outside scope.
+## V0.9.6.1 — Architecture hardening (verified)
+Behavior-preserving refactoring, registry extension, typed ownership, test organization, CI Chromium verification and measured performance. 600/600 exact final campaign records and zero ESLint warnings. The transition frame-time target remains open; see docs/PERFORMANCE.md. V0.9.7 remains outside scope.
 
 ## V0.9.7 — Commercial visual quality (planned)
 Primary benchmark: Sky Force Reloaded. Improve tree models, shoreline geometry, river rendering, building facades, recognizable Wawel architecture and an original professional Wawel Dragon model. Improve weapon visibility, explosions, mechanical debris, projectile trails, lighting, atmosphere, environmental destruction, character presentation and professional UI. Preserve original ENIME visual identity and asset rights.

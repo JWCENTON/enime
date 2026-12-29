@@ -87,11 +87,13 @@ test('drone remains physically continuous during real turn', async ({ page }) =>
 test('corrected outdoor route remains open before former cave and near cathedral', async ({
   page,
 }) => {
-  await scenario(page, 'route', 337);
-  await page.waitForFunction(() => window.enime?.distance > 339);
+  // Old surveyed 337 m projects to 292.8 m after the approved loop removal.
+  await scenario(page, 'route', 292.8);
+  await page.waitForFunction(() => window.enime?.distance > 294.8);
   expect(await page.evaluate(() => window.enimeSnapshot().playerBlocked)).toBe(false);
-  await page.evaluate(() => window.enimeTestScenario('route', 567));
-  await page.waitForFunction(() => window.enime?.distance > 569);
+  // The former 567 m detour is removed; verify the new approach to the same endpoint.
+  await page.evaluate(() => window.enimeTestScenario('route', 490));
+  await page.waitForFunction(() => window.enime?.distance > 498);
   expect(await page.evaluate(() => window.enimeSnapshot().playerBlocked)).toBe(false);
 });
 test('normal completion gate transitions to sector two', async ({ page }) => {

@@ -9,51 +9,91 @@ const subset = (clip: THREE.AnimationClip, name: string, lower: boolean) =>
     clip.duration,
     clip.tracks.filter((t) => lowerBody(t) === lower).map((t) => t.clone()),
   );
-
-/** Keep gait, firing and hit response on independent animation layers. */
+const STRAFE_ANGLE = THREE.MathUtils.degToRad(75);
+/** Reorient the original authored stride, retaining its knee and ankle articulation. */
+export function directionalRun(clip: THREE.AnimationClip, name: string, yaw: number) {
+  const result = subset(clip, name, true);
+  const turn = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+  const rotation = new THREE.Quaternion();
+  for (const track of result.tracks) {
+    if (!/thigh[LR]\.quaternion$/i.test(track.name)) continue;
+    for (let i = 0; i < track.values.length; i += 4) {
+      rotation.fromArray(track.values, i).premultiply(turn).normalize().toArray(track.values, i);
+    }
+  }
+  return result;
+}
+interface MovementSample {
+  x: number;
+  z: number;
+  lane: number;
+  distance: number;
+  hp: number;
+  level: number;
+}
+export function gaitWeights(
+  forwardSpeed: number,
+  lateralSpeed: number,
+  previous: number,
+  dt: number,
+) {
+  const direction = Math.atan2(lateralSpeed, Math.max(0, forwardSpeed));
+  const target = THREE.MathUtils.clamp(direction / STRAFE_ANGLE, -1, 1);
+  const strafe = previous + (target - previous) * (1 - Math.exp(-dt * 12));
+  const weight = Math.min(1, Math.hypot(forwardSpeed, lateralSpeed) / 0.8);
+  return {
+    strafe,
+    forward: weight * (1 - Math.abs(strafe)),
+    left: weight * Math.max(0, -strafe),
+    right: weight * Math.max(0, strafe),
+    idle: 1 - weight,
+  };
+}
+/** Independent phase-synchronized lower-body gait and upper-body shooting layers. */
 export class CharacterLocomotionController {
   private run?: THREE.AnimationAction;
+  private left?: THREE.AnimationAction;
+  private right?: THREE.AnimationAction;
   private idle?: THREE.AnimationAction;
   private upper?: THREE.AnimationAction;
   private hit?: THREE.AnimationAction;
-  private previous?: {
-    x: number;
-    z: number;
-    lane: number;
-    distance: number;
-    hp: number;
-    level: number;
-  };
+  private previous?: MovementSample;
   private lean = 0;
-  private root?: THREE.Object3D;
-  private readonly legs = new Map<THREE.Object3D, THREE.Quaternion>();
   private strafe = 0;
+  private root?: THREE.Object3D;
   private readonly rootBase = new THREE.Quaternion();
   private hitTime = 0;
+  private sampleElapsed = 0;
+  private gait = { strafe: 0, forward: 0, left: 0, right: 0, idle: 1 };
   attach(mixer: THREE.AnimationMixer, clips: readonly THREE.AnimationClip[]) {
     const run = clips.find((c) => c.name === 'Run'),
       idle = clips.find((c) => c.name === 'Idle'),
       shoot = clips.find((c) => c.name === 'Shoot'),
       hit = clips.find((c) => c.name === 'Hit');
     this.run = run ? mixer.clipAction(subset(run, 'RunningFire', true)).play() : undefined;
+    // The pilot faces local +Z, while positive route lane is local -X.
+    this.left = run
+      ? mixer.clipAction(directionalRun(run, 'StrideLeft', STRAFE_ANGLE)).play()
+      : undefined;
+    this.right = run
+      ? mixer.clipAction(directionalRun(run, 'StrideRight', -STRAFE_ANGLE)).play()
+      : undefined;
     this.idle = idle ? mixer.clipAction(subset(idle, 'Standing', true)).play() : undefined;
     this.upper = shoot ? mixer.clipAction(subset(shoot, 'Firing', false)).play() : undefined;
     this.hit = hit ? mixer.clipAction(subset(hit, 'Damage', false)) : undefined;
     this.hit?.setLoop(THREE.LoopOnce, 1);
     this.previous = undefined;
     this.root = undefined;
-    this.legs.clear();
     this.strafe = 0;
     this.lean = 0;
     this.hitTime = 0;
+    this.sampleElapsed = 0;
+    this.gait = { strafe: 0, forward: 0, left: 0, right: 0, idle: 1 };
+    this.applyWeights(0, 0, 0, 1, 1);
   }
-  beforeAnimation() {
-    for (const [bone, rotation] of this.legs) bone.quaternion.copy(rotation);
+  prepare(battle: GameplayView, dt: number) {
     if (this.root) this.root.quaternion.copy(this.rootBase);
-  }
-  update(battle: GameplayView, player: THREE.Object3D, dt: number) {
     if (dt <= 0) return;
-
     const current = {
       ...battle.playerFoot,
       lane: battle.x,
@@ -62,19 +102,28 @@ export class CharacterLocomotionController {
       level: battle.level,
     };
     const previous =
-      this.previous?.level === current.level && this.previous.distance <= current.distance
+      this.previous?.level === current.level &&
+      this.previous.distance <= current.distance &&
+      current.distance - this.previous.distance < 8
         ? this.previous
         : current;
+    this.sampleElapsed += dt;
+    const movement = Math.hypot(current.x - previous.x, current.z - previous.z);
+    // Rendering can run faster than the fixed-step simulation. Keep the last gait on
+    // intervening frames rather than alternating between running and idle.
+    if (movement === 0 && current.hp === previous.hp && this.sampleElapsed < 0.05 && this.previous)
+      return;
+    const sampleTime = this.sampleElapsed;
+    this.sampleElapsed = 0;
     this.previous = current;
-    const speed = Math.hypot(current.x - previous.x, current.z - previous.z) / dt;
-    const lateral = (current.lane - previous.lane) / dt;
-    const weight = Math.min(1, speed / 0.8);
-    if (this.run) {
-      this.run.timeScale =
-        Math.min(1.7, speed / 2.2) * (1 - Math.min(0.15, battle.progression.armorLevel * 0.015));
-      this.run.setEffectiveWeight(weight);
-    }
-    this.idle?.setEffectiveWeight(1 - weight);
+    const speed = movement / sampleTime;
+    const lateral = (current.lane - previous.lane) / sampleTime;
+    const forward = (current.distance - previous.distance) / sampleTime;
+    this.gait = gaitWeights(forward, lateral, this.strafe, sampleTime);
+    this.strafe = this.gait.strafe;
+    const rate =
+      Math.min(1.7, speed / 2.2) * (1 - Math.min(0.15, battle.progression.armorLevel * 0.015));
+    this.applyWeights(this.gait.forward, this.gait.left, this.gait.right, this.gait.idle, rate);
     if (current.hp < previous.hp && this.hit) {
       this.hit.reset().play();
       this.hitTime = this.hit.getClip().duration;
@@ -84,33 +133,29 @@ export class CharacterLocomotionController {
     this.hit?.setEffectiveWeight(impact);
     this.upper?.setEffectiveWeight(1 - impact);
     this.lean +=
-      (Math.max(-0.16, Math.min(0.16, -lateral * 0.025)) - this.lean) * (1 - Math.exp(-dt * 12));
-    // Body banking is presentation-only; the world-space weapon retains its own direction.
+      (THREE.MathUtils.clamp(-lateral * 0.025, -0.16, 0.16) - this.lean) * (1 - Math.exp(-dt * 12));
+  }
+  private applyWeights(forward: number, left: number, right: number, idle: number, rate: number) {
+    for (const [action, weight] of [
+      [this.run, forward],
+      [this.left, left],
+      [this.right, right],
+    ] as const) {
+      if (action) {
+        action.timeScale = rate;
+        action.setEffectiveWeight(weight);
+      }
+    }
+    this.idle?.setEffectiveWeight(idle);
+  }
+  apply(player: THREE.Object3D) {
     this.root ??= player.getObjectByName('root');
     if (this.root) {
       this.rootBase.copy(this.root.quaternion);
       this.root.rotateZ(this.lean);
     }
-    this.applyStrafe(player, lateral, dt);
   }
-  private applyStrafe(player: THREE.Object3D, lateral: number, dt: number) {
-    const phase = this.run ? (this.run.time / this.run.getClip().duration) * Math.PI * 2 : 0;
-    const lateralWeight = THREE.MathUtils.clamp(-lateral / 3, -1, 1);
-    this.strafe += (lateralWeight - this.strafe) * (1 - Math.exp(-dt * 10));
-    // Rotate the animated thigh into alternating side steps; restore before the mixer advances.
-    for (const [name, offset] of [
-      ['thighL', 0],
-      ['thighR', Math.PI],
-    ] as const) {
-      const bone = player.getObjectByName(name);
-      if (!bone) continue;
-      let base = this.legs.get(bone);
-      if (!base) {
-        base = new THREE.Quaternion();
-        this.legs.set(bone, base);
-      }
-      base.copy(bone.quaternion);
-      bone.rotateZ(this.strafe * (0.18 + 0.32 * Math.sin(phase + offset)));
-    }
+  get weights() {
+    return this.gait;
   }
 }

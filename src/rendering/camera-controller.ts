@@ -1,27 +1,58 @@
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
-import { landmarkFraming } from './landmark-framing';
+import { landmarkFraming } from './landmark-framing.ts';
+import { CameraClearance } from './camera-clearance.ts';
 
+const COMBAT = Object.freeze({
+  fov: 58,
+  height: 10.4,
+  distanceBehindPilot: 11.5,
+  pitch: THREE.MathUtils.degToRad(22),
+  lookDistance: 30,
+  terrainResponse: 12,
+  yawResponse: 8,
+  landmarkFov: 3,
+  landmarkLift: 0.8,
+  landmarkRetract: 2.4,
+  landmarkYaw: THREE.MathUtils.degToRad(12),
+});
+type Blocked = (x: number, y: number, z: number, radius: number) => boolean;
+
+/** A stable camera rig follows the route reference, never the animated character bounds. */
 export class CameraController {
-  readonly camera = new THREE.PerspectiveCamera(54, 1, 0.1, 180);
+  readonly camera = new THREE.PerspectiveCamera(COMBAT.fov, 1, 0.1, 300);
+  private readonly nominalPosition = new THREE.Vector3();
+  private readonly nominalTarget = new THREE.Vector3();
   private readonly target = new THREE.Vector3();
-  private readonly bounds = new THREE.Box3();
-  private readonly sightPoint = new THREE.Vector3();
-  private readonly playerCenter = new THREE.Vector3();
-  private readonly corner = new THREE.Vector3();
-  private frameCounter = 0;
-  private readonly localBounds = new THREE.Box3();
-  private previousModel?: THREE.Object3D;
+  private readonly pilotCenter = new THREE.Vector3();
+  private readonly head = new THREE.Vector3();
+  private readonly bottom = new THREE.Vector3();
+  private readonly clearance = new CameraClearance();
+  private previousWorld?: GameplayView['world'];
+  private previousDistance = -1;
+  private anchorHeight = 0;
+  private yaw = 0;
+  private correctionReasons: string[] = [];
+  private landmarkWeight = 0;
+
   resize(width: number, height: number) {
-    this.camera.aspect = width / height;
+    this.camera.aspect = width / Math.max(1, height);
     this.camera.updateProjectionMatrix();
   }
+  reset() {
+    this.previousWorld = undefined;
+    this.clearance.reset();
+  }
   preview() {
+    this.reset();
+    this.camera.fov = COMBAT.fov;
+    this.camera.updateProjectionMatrix();
     this.camera.position.set(0, 3.8, 8.5);
     this.camera.lookAt(0, 1.8, 0);
     this.camera.updateMatrixWorld();
   }
   intro(progress: number) {
+    this.reset();
     this.camera.position.set(
       -80 * (1 - progress),
       85 * (1 - progress) + 16,
@@ -34,97 +65,110 @@ export class CameraController {
     );
     this.camera.updateMatrixWorld();
   }
-  prepare(battle: GameplayView) {
-    const camera = this.camera,
-      size = battle.physicalHeight / 1.7,
-      factor = Math.max(1, 0.48 / camera.aspect);
+  prepare(battle: GameplayView, dt = 0) {
+    const { world, routeDistanceMeters: distance } = battle;
+    const size = battle.physicalHeight / 1.7;
+    const center = world.at(distance);
+    const viewCenter = world.toView(distance, center);
+    const foot = world.toView(distance, battle.playerFoot);
+    const reset =
+      this.previousWorld !== world ||
+      distance < this.previousDistance ||
+      distance - this.previousDistance > 8;
+    this.correctionReasons = [];
+    this.previousWorld = world;
+    this.previousDistance = distance;
     const cue = landmarkFraming(battle);
-    const far = Math.max(300, size * 90),
-      fov = Math.min(80, 58 + Math.log2(size) * 2 + (cue?.weight ?? 0) * 18);
-    if (camera.far !== far || camera.fov !== fov) {
-      camera.far = far;
-      camera.fov = fov;
-      camera.updateProjectionMatrix();
+    const weight = cue ? cue.weight * THREE.MathUtils.smoothstep(-cue.point.z, 18, 30) : 0;
+    this.landmarkWeight = weight;
+    const ahead = world.toView(distance, world.at(distance + 14.5));
+    const routeYaw = Math.atan2(THREE.MathUtils.clamp(ahead.x * 0.35, -2, 2), COMBAT.lookDistance);
+    const cueYaw = Math.sign(cue?.point.x ?? 0) * COMBAT.landmarkYaw * weight;
+    const targetYaw = THREE.MathUtils.clamp(
+      routeYaw + cueYaw,
+      -COMBAT.landmarkYaw,
+      COMBAT.landmarkYaw,
+    );
+    if (reset) {
+      this.anchorHeight = center.y;
+      this.yaw = targetYaw;
+      this.clearance.reset();
+      this.correctionReasons.push('rig-reset');
+    } else if (dt > 0) {
+      this.anchorHeight +=
+        (center.y - this.anchorHeight) * (1 - Math.exp(-dt * COMBAT.terrainResponse));
+      this.yaw += (targetYaw - this.yaw) * (1 - Math.exp(-dt * COMBAT.yawResponse));
     }
-    const foot = battle.world.toView(battle.routeDistanceMeters, battle.playerFoot);
-    const ahead = battle.world.toView(
-      battle.routeDistanceMeters,
-      battle.world.at(battle.routeDistanceMeters + 14.5),
-    );
-    camera.position.set(
-      battle.x * 0.6,
-      10 * factor + foot.y + size * 0.7,
-      10 * factor + size * 1.7,
-    );
-    this.target.set(
-      Math.max(-2, Math.min(2, ahead.x * 0.35)) + battle.x * 0.6,
-      foot.y,
-      Math.min(-8, ahead.z * 0.85 - 6),
-    );
-    if (cue) {
-      this.camera.position.x += cue.point.x * 0.42 * cue.weight;
-      this.camera.position.y += 9 * cue.weight;
-      this.camera.position.z += 16 * cue.weight;
-      this.target.x += cue.point.x * 0.4 * cue.weight;
-      this.target.z += (Math.min(0, cue.point.z) - this.target.z) * 0.4 * cue.weight;
+    if (Math.abs(center.y - this.anchorHeight) > 0.001)
+      this.correctionReasons.push('terrain-follow');
+    if (weight > 0) this.correctionReasons.push('landmark');
+    const fov = COMBAT.fov + COMBAT.landmarkFov * weight;
+    const far = Math.max(300, size * 90);
+    if (this.camera.fov !== fov || this.camera.far !== far) {
+      this.camera.fov = fov;
+      this.camera.far = far;
+      this.camera.updateProjectionMatrix();
     }
-    this.look();
+    const anchor = this.anchorHeight - (center.y - viewCenter.y);
+    // During the landmark cue, follow the lane more closely to preserve the pilot's screen space.
+    const followX = foot.x * (0.6 + 0.4 * weight);
+    this.nominalPosition.set(
+      followX,
+      anchor + COMBAT.height * size + COMBAT.landmarkLift * weight,
+      viewCenter.z + COMBAT.distanceBehindPilot * size + COMBAT.landmarkRetract * weight,
+    );
+    this.nominalTarget.set(
+      this.nominalPosition.x + Math.sin(this.yaw) * COMBAT.lookDistance,
+      this.nominalPosition.y - Math.tan(COMBAT.pitch) * COMBAT.lookDistance,
+      this.nominalPosition.z - Math.cos(this.yaw) * COMBAT.lookDistance,
+    );
+    this.pilotCenter.set(foot.x, foot.y + battle.physicalHeight * 0.5, foot.z);
+    this.applyPose(this.clearance.offset);
   }
-  private look() {
+  private applyPose(offset: number) {
+    this.camera.position.copy(this.nominalPosition);
+    this.target.copy(this.nominalTarget);
+    if (offset > 0) {
+      this.camera.position.y += offset;
+      this.camera.position.z -= offset * 0.35;
+      this.target.y += offset * 0.18;
+    }
     this.camera.lookAt(this.target);
     this.camera.updateMatrixWorld();
   }
-  fit(
-    battle: GameplayView,
-    player: THREE.Object3D | undefined,
-    blocked: (x: number, y: number, z: number, r: number) => boolean,
-  ) {
-    if (!player) return 0;
-    if (this.previousModel !== player || this.frameCounter++ % 6 === 0) {
-      this.previousModel = player;
-      this.localBounds.setFromObject(player);
-      this.localBounds.translate(player.position.clone().negate());
-    }
-    this.bounds.copy(this.localBounds).translate(player.position);
-    let occupancy = 0;
-    const maximum = battle.progression.armorLevel ? 0.14 : 0.12;
-    const minimum = landmarkFraming(battle) ? 0 : 0.09;
-    for (let n = 0; n < 5; n++) {
-      occupancy = this.measure();
-      if (occupancy <= maximum && occupancy >= minimum) break;
-      const factor = occupancy > maximum ? 1.18 : 0.88;
-      this.camera.position.y = this.target.y + (this.camera.position.y - this.target.y) * factor;
-      this.camera.position.z *= factor;
-      this.look();
-    }
-    this.bounds.getCenter(this.playerCenter);
-    // A clear camera location is insufficient if a wall crosses the view of the pilot.
-    for (let n = 0; n < 12 && this.viewBlocked(blocked); n++) {
-      this.camera.position.y += 1.5;
-      this.camera.position.z *= 0.94;
-      this.look();
-    }
-    return this.measure();
+  fit(battle: GameplayView, blocked: Blocked, dt: number) {
+    const correction = this.clearance.update(dt, (offset) => {
+      this.applyPose(offset);
+      return this.clearance.viewBlocked(this.camera.position, this.pilotCenter, blocked);
+    });
+    this.applyPose(correction.offset);
+    if (correction.reason) this.correctionReasons.push(correction.reason);
+    return this.referenceProjection(battle).occupancy;
   }
-  private viewBlocked(blocked: (x: number, y: number, z: number, r: number) => boolean) {
-    const camera = this.camera.position;
-    if (blocked(camera.x, camera.y, camera.z, 0.35)) return true;
-    for (let i = 1; i < 12; i++) {
-      this.sightPoint.lerpVectors(camera, this.playerCenter, i / 12);
-      if (blocked(this.sightPoint.x, this.sightPoint.y, this.sightPoint.z, 0.12)) return true;
-    }
-    return false;
+  private referenceProjection(battle: GameplayView) {
+    const foot = battle.world.toView(battle.routeDistanceMeters, battle.playerFoot);
+    this.head.set(foot.x, foot.y + battle.physicalHeight, foot.z).project(this.camera);
+    this.bottom.set(foot.x, foot.y, foot.z).project(this.camera);
+    return {
+      occupancy: Math.abs(this.head.y - this.bottom.y) / 2,
+      pilotY: (1 - (this.head.y + this.bottom.y) / 2) / 2,
+      pilotX: (1 + (this.head.x + this.bottom.x) / 2) / 2,
+    };
   }
-  private measure() {
-    let low = 1,
-      high = -1;
-    for (const x of [this.bounds.min.x, this.bounds.max.x])
-      for (const y of [this.bounds.min.y, this.bounds.max.y])
-        for (const z of [this.bounds.min.z, this.bounds.max.z]) {
-          this.corner.set(x, y, z).project(this.camera);
-          low = Math.min(low, this.corner.y);
-          high = Math.max(high, this.corner.y);
-        }
-    return (high - low) / 2;
+  diagnostics(battle: GameplayView) {
+    return {
+      ...this.referenceProjection(battle),
+      position: this.camera.position.toArray(),
+      target: this.target.toArray(),
+      fov: this.camera.fov,
+      pitch: Math.atan2(
+        this.camera.position.y - this.target.y,
+        Math.hypot(this.camera.position.x - this.target.x, this.camera.position.z - this.target.z),
+      ),
+      targetDistance: this.camera.position.distanceTo(this.target),
+      landmarkWeight: this.landmarkWeight,
+      obstacleOffset: this.clearance.offset,
+      corrections: this.correctionReasons.map((reason) => ({ reason })),
+    };
   }
 }

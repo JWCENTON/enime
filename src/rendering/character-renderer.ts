@@ -1,3 +1,4 @@
+import { RouteOrientationController } from './route-orientation-controller';
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
@@ -17,6 +18,7 @@ export class CharacterRenderer {
   private modelName = '';
   private priorShots = 0;
   private readonly locomotion = new CharacterLocomotionController();
+  private readonly orientation = new RouteOrientationController();
   private activeClip = '';
   player?: THREE.Object3D;
   constructor(scene: THREE.Scene, assets: Map<string, GLTF>) {
@@ -32,6 +34,7 @@ export class CharacterRenderer {
       this.mixer?.stopAllAction();
       this.mixer?.uncacheRoot(this.player);
     }
+    this.orientation.reset();
     this.player = clone(asset.scene);
     this.scene.add(this.player);
     this.mixer = new THREE.AnimationMixer(this.player);
@@ -66,15 +69,11 @@ export class CharacterRenderer {
     if (!this.player) return;
     const foot = battle.world.toView(battle.routeDistanceMeters, battle.playerFoot);
     this.player.position.set(foot.x, foot.y, foot.z);
-    const heading = battle.world.vectorToView(
-      battle.routeDistanceMeters,
-      battle.world.forward(battle.routeDistanceMeters),
-    );
-    this.player.rotation.y = Math.atan2(heading.x, heading.z);
+    this.player.rotation.y = this.orientation.update(battle, paused ? 0 : dt);
     this.player.scale.setScalar(battle.physicalHeight / 1.7);
-    this.locomotion.beforeAnimation();
+    this.locomotion.prepare(battle, paused ? 0 : dt);
     this.mixer?.update(paused ? 0 : dt);
-    this.locomotion.update(battle, this.player, paused ? 0 : dt);
+    this.locomotion.apply(this.player);
     this.armor.update(
       Math.max(previewArmor, battle.progression.armorLevel, battle.stage === 2 ? 2 : 0),
       1,
@@ -91,6 +90,9 @@ export class CharacterRenderer {
     this.weapon.aim(direction, this.player.rotation.y);
     this.priorShots = battle.shotsFired;
     this.player.updateMatrixWorld(true);
+  }
+  get gait() {
+    return this.locomotion.weights;
   }
   get model() {
     return this.modelName;

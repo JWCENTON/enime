@@ -48,16 +48,13 @@ canvas {
 #distance-label {
   grid-column: span 2;
 }
-#pause-menu,
-#settings-menu {
+#pause-menu {
   gap: 12px;
 }
-#pause-menu button,
-#settings-menu button {
+#pause-menu button {
   min-width: 180px;
 }
-#campaign-map,
-#settings-menu {
+#campaign-map {
   z-index: 5;
 }
 #hud strong {

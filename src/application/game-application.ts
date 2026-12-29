@@ -17,6 +17,7 @@ import { EffectsRenderer } from '../rendering/effects-renderer';
 import { SaveCoordinator } from './save-coordinator';
 import { GameSessionController } from '../core/game-session-controller';
 import { SimulationClock } from '../core/simulation-clock';
+import { qualityCaps, selectQuality, technicalQuality } from '../rendering/graphics-quality';
 import { CameraController } from '../rendering/camera-controller';
 import { CharacterRenderer } from '../rendering/character-renderer';
 import { CampaignMapController } from '../ui/campaign-map-controller';
@@ -35,10 +36,6 @@ export function startApplication() {
   const camera = cameraController.camera;
   const mapCamera = new THREE.OrthographicCamera(-350, 350, 275, -275, 0.1, 1000);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
-  const quality = localStorage.getItem('enime-quality') ?? 'MEDIUM';
-  const pixelCap =
-    quality === 'LOW' ? 1 : quality === 'HIGH' ? 1.5 : quality === 'ULTRA' ? 2 : 1.25;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, pixelCap));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
@@ -46,6 +43,14 @@ export function startApplication() {
   const gl = renderer.getContext(),
     gpuInfo = gl.getExtension('WEBGL_debug_renderer_info'),
     gpuName = gl.getParameter(gpuInfo ? gpuInfo.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+  const quality =
+    (import.meta.env.DEV ? technicalQuality(localStorage.getItem('enime-quality')) : undefined) ??
+    selectQuality(
+      gpuName,
+      navigator.hardwareConcurrency || 4,
+      (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4,
+    );
+  renderer.setPixelRatio(Math.min(devicePixelRatio, qualityCaps[quality]));
   scene.add(new THREE.HemisphereLight(0xc9eaff, 0x59645b, 1.05));
   const sun = new THREE.DirectionalLight(0xffe6bc, 3.5);
   sun.position.set(-12, 23, 9);
@@ -169,9 +174,7 @@ export function startApplication() {
         if (!battle.ended) session.start();
       },
       exit: persist,
-      setPixelRatio: (value) => renderer.setPixelRatio(value),
     },
-    quality,
     lifecycle.signal,
   );
   const input = new InputController(
@@ -222,8 +225,7 @@ export function startApplication() {
     if (session.playing && !session.paused && intro > 0) {
       intro = Math.max(0, intro - dt);
       const k = 1 - intro / 4;
-      camera.position.set(-80 * (1 - k), 85 * (1 - k) + 16, 45 * (1 - k) + 13);
-      camera.lookAt(-48 * (1 - k), 8 * (1 - k), -95 * (1 - k) - 8 * k);
+      cameraController.intro(k);
       renderer.render(scene, camera);
       if (!intro) {
         session.start();
@@ -245,7 +247,7 @@ export function startApplication() {
     const dt = clock.frame(time);
     if (!loaded) return;
     if (renderMenuOrIntro(dt)) return;
-    input.advance(dt);
+    input.advance(dt, battle.x);
     cameraController.prepare(battle);
     const simulationStarted = performance.now();
     clock.advance(dt, captureRate, !session.paused, (seconds) => {
@@ -256,10 +258,12 @@ export function startApplication() {
     const renderingStarted = performance.now();
     transitions.update(battle);
     worldManager.current.update(battle.routeDistanceMeters);
-    cameraController.prepare(battle);
+    cameraController.prepare(battle, session.paused ? 0 : dt);
     character.update(battle, controls.previewArmor, dt, session.paused);
-    const occupancy = cameraController.fit(battle, character.player, (x, y, z, r) =>
-      worldManager.current.cameraBlocked(x, y, z, r),
+    const occupancy = cameraController.fit(
+      battle,
+      (x, y, z, r) => worldManager.current.cameraBlocked(x, y, z, r),
+      session.paused ? 0 : dt,
     );
     const lodCounts = entityRenderer.update(
       battle,
@@ -298,6 +302,9 @@ export function startApplication() {
         showDiagnostics: controls.showDiagnostics,
         lodCounts,
         occupancy,
+        cameraTelemetry: cameraController.diagnostics(battle),
+        projectilePresentation: effectsRenderer.projectilePresentation,
+        qualityProfile: quality,
         simulationMs,
         renderingStarted,
         shotTestMetrics,

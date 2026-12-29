@@ -3,8 +3,14 @@ import * as THREE from 'three';
 
 import { projectileVelocity } from '../physics/projectile-system.ts';
 import { add, scale } from '../physics/vector.ts';
+import { projectileGeometry, projectileLift } from './projectile-presentation.ts';
 
 export class EffectsRenderer {
+  private lifted = 0;
+  private maxLift = 0;
+  get projectilePresentation() {
+    return { lifted: this.lifted, maxLift: this.maxLift };
+  }
   private readonly dummy = new THREE.Object3D();
   private readonly forward = new THREE.Vector3(0, 0, 1);
   private readonly direction = new THREE.Vector3();
@@ -67,15 +73,20 @@ export class EffectsRenderer {
     const project = (point: { x: number; y: number; z: number }) =>
       battle.world.toView(battle.routeDistanceMeters, point);
     this.bolt.count = this.trail.count = Math.min(512, battle.bolts.length);
+    this.lifted = this.maxLift = 0;
+    const surface = (x: number, z: number) => battle.world.surfaceHeight(x, z);
     for (let i = 0; i < this.bolt.count; i++) {
       const b = battle.bolts[i],
         p = project(b),
         velocity = projectileVelocity(b),
         v = battle.world.vectorToView(battle.routeDistanceMeters, velocity);
-      this.dummy.position.set(p.x, p.y, p.z);
+      const lift = projectileLift(b, velocity, surface);
+      if (lift > 0) this.lifted++;
+      this.maxLift = Math.max(this.maxLift, lift);
+      this.dummy.position.set(p.x, p.y + lift, p.z);
       this.direction.set(v.x, v.y, v.z).normalize();
       this.dummy.quaternion.setFromUnitVectors(this.forward, this.direction);
-      this.dummy.scale.set(0.075, 0.075, 0.65);
+      this.dummy.scale.set(0.075, 0.075, projectileGeometry.bodyLength);
       this.dummy.updateMatrix();
       this.bolt.setMatrixAt(i, this.dummy.matrix);
       this.boltColor.setHex(
@@ -89,9 +100,9 @@ export class EffectsRenderer {
       );
       this.bolt.setColorAt(i, this.boltColor);
       this.trail.setColorAt(i, this.boltColor);
-      const tail = project(add(b, scale(velocity, -0.025)));
-      this.dummy.position.set(tail.x, tail.y, tail.z);
-      this.dummy.scale.set(0.12, 0.12, 1.15);
+      const tail = project(add(b, scale(velocity, -projectileGeometry.trailDelay)));
+      this.dummy.position.set(tail.x, tail.y + lift, tail.z);
+      this.dummy.scale.set(0.12, 0.12, projectileGeometry.trailLength);
       this.dummy.updateMatrix();
       this.trail.setMatrixAt(i, this.dummy.matrix);
       if (diagnostics)

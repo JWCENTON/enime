@@ -17,6 +17,9 @@ interface FrameDiagnosticContext {
   showDiagnostics: boolean;
   lodCounts: number[];
   occupancy: number;
+  cameraTelemetry: unknown;
+  projectilePresentation: unknown;
+  qualityProfile: string;
   simulationMs: number;
   renderingStarted: number;
   shotTestMetrics: () => unknown;
@@ -37,6 +40,9 @@ export function publishFrameDiagnostics(context: FrameDiagnosticContext) {
     showDiagnostics,
     lodCounts,
     occupancy,
+    cameraTelemetry,
+    projectilePresentation,
+    qualityProfile,
     simulationMs,
     renderingStarted,
     shotTestMetrics,
@@ -66,6 +72,9 @@ export function publishFrameDiagnostics(context: FrameDiagnosticContext) {
     stage: battle.stage,
     physicalHeight: battle.physicalHeight,
     occupancy,
+    cameraTelemetry,
+    projectilePresentation,
+    qualityProfile,
     weapon: character.weaponName,
     shots: battle.progression.projectileCount,
     pilot: battle.pilot,
@@ -83,6 +92,9 @@ export function publishFrameDiagnostics(context: FrameDiagnosticContext) {
     missiles: battle.threats.filter((t) => t.kind === 'missile').length,
     models: assets.size,
     clip: character.clip,
+    gait: character.gait,
+    bodyYaw: character.player?.rotation.y,
+    dpr: renderer.getPixelRatio(),
     drawCalls: renderer.info.render.calls,
     triangles: renderer.info.render.triangles,
     p50: timing.p50,

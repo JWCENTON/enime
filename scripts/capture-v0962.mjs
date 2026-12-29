@@ -25,13 +25,20 @@ async function record(name, distance, duration, steering) {
   await page.evaluate((d) => window.enimeTestScenario('route', d), distance);
   await page.waitForFunction(() => window.enime?.cameraTelemetry && window.enime.time > 0.1);
   await page.evaluate(
-    (fps) => {
+    ({ fps, preferredCodec, bitRate, manual }) => {
       const canvas = document.querySelector('#game > canvas');
-      const stream = canvas.captureStream(fps);
-      const mimeType = ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm'].find((t) =>
-        MediaRecorder.isTypeSupported(t),
-      );
-      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 4_000_000 });
+      const stream = canvas.captureStream(manual ? 0 : fps);
+      const track = stream.getVideoTracks()[0];
+      let nextCapture = 0;
+      const mimeType = [
+        preferredCodec,
+        'video/webm;codecs=vp8',
+        'video/webm;codecs=vp9',
+        'video/webm',
+      ]
+        .filter(Boolean)
+        .find((t) => MediaRecorder.isTypeSupported(t));
+      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: bitRate });
       const chunks = [],
         rows = [];
       recorder.ondataavailable = (e) => {
@@ -40,6 +47,10 @@ async function record(name, distance, duration, steering) {
       const started = performance.now();
       let handle;
       function sample(now) {
+        if (manual && now >= nextCapture) {
+          track.requestFrame();
+          nextCapture = now + 1000 / fps - 0.25;
+        }
         const m = window.enime;
         rows.push({
           elapsed: now - started,
@@ -68,7 +79,12 @@ async function record(name, distance, duration, steering) {
       };
       recorder.start();
     },
-    Number(process.env.ENIME_CAPTURE_FPS ?? 60),
+    {
+      fps: Number(process.env.ENIME_CAPTURE_FPS ?? 60),
+      preferredCodec: process.env.ENIME_CAPTURE_CODEC ?? '',
+      bitRate: Number(process.env.ENIME_CAPTURE_BITRATE ?? 4000000),
+      manual: process.env.ENIME_CAPTURE_MANUAL === '1',
+    },
   );
   await page.screenshot({ path: `${output}/${name}-start.png` });
   const start = Date.now();
@@ -103,7 +119,11 @@ async function record(name, distance, duration, steering) {
     });
     return { data, rows: c.rows, elapsed, mimeType: c.recorder.mimeType };
   });
-  fs.writeFileSync(`${output}/${name}.webm`, Buffer.from(result.data.split(',')[1], 'base64'));
+  const extension = result.mimeType.startsWith('video/mp4') ? 'mp4' : 'webm';
+  fs.writeFileSync(
+    `${output}/${name}.${extension}`,
+    Buffer.from(result.data.split(',')[1], 'base64'),
+  );
   fs.writeFileSync(
     `${output}/${name}-telemetry.json`,
     JSON.stringify({ elapsed: result.elapsed, rows: result.rows, errors }, null, 2),
@@ -114,6 +134,8 @@ async function record(name, distance, duration, steering) {
   reports.push({
     name,
     elapsedMs: result.elapsed,
+    mimeType: result.mimeType,
+    requestedFps: Number(process.env.ENIME_CAPTURE_FPS ?? 60),
     frames: rows.length,
     fps: (rows.length * 1000) / result.elapsed,
     maximumPilotJumpPx: Math.max(...jumps),

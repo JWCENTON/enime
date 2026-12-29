@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.6.2 — Camera stability, movement and projectile visibility
+- Stable physical-reference combat camera, bounded landmark cue and obstacle recovery.
+- Directional gait blending and responsive lateral input reversal.
+- Terrain-clearance projectile rendering with unchanged XZ combat and depth testing.
+- Automatic graphics selection; development benchmark profiles retained.
+- Verification details in docs/ACTIVE_TASK.md and docs/PERFORMANCE.md.
+
 ## 0.9.6 — development milestone
 - Owner final correction: XZ combat with footprint occlusion, directional leg animation without runtime IK, geographically positioned landmark camera cue, distinct floating rewards, and chapter weapon budget.
 - Route validation, corrected Wawel reversal and independent smooth view orientation.

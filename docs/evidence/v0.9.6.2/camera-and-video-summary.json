@@ -1,0 +1,339 @@
+{
+  "before": {
+    "summary": [
+      {
+        "name": "straight-strafe",
+        "elapsedMs": 12735.299999982119,
+        "frames": 760,
+        "fps": 59.67664680070882,
+        "maximumPilotJumpPx": 1.1244338793403585e-12,
+        "occupancy": [
+          0.05988308064415654,
+          0.059883080644156816
+        ],
+        "corrections": 1520,
+        "errors": []
+      },
+      {
+        "name": "dragon-turn",
+        "elapsedMs": 23946.40000000596,
+        "frames": 1433,
+        "fps": 59.84198042292968,
+        "maximumPilotJumpPx": 29.603924776361524,
+        "occupancy": [
+          0.027644127317772674,
+          0.064715835103962
+        ],
+        "corrections": 952,
+        "errors": []
+      },
+      {
+        "name": "slope-fire",
+        "elapsedMs": 12961.199999988079,
+        "frames": 748,
+        "fps": 57.710705798898864,
+        "maximumPilotJumpPx": 0.01617950398020307,
+        "occupancy": [
+          0.05983238500472304,
+          0.05986400088805899
+        ],
+        "corrections": 1496,
+        "errors": []
+      }
+    ],
+    "scenarios": {
+      "straight-strafe": {
+        "distance": [
+          60.5866666666667,
+          88.41666666666363
+        ],
+        "lane": [
+          -3.7,
+          0.9675999999999824
+        ],
+        "fov": [
+          58,
+          58
+        ],
+        "correctionReasons": {
+          "animated-bounds-large": 1520
+        },
+        "projectileLiftFrames": 0,
+        "maxProjectileLiftMeters": 0,
+        "maxLeftGait": 0,
+        "maxRightGait": 0
+      },
+      "dragon-turn": {
+        "distance": [
+          224.43999999999994,
+          277.0566666666759
+        ],
+        "lane": [
+          0,
+          0
+        ],
+        "fov": [
+          58,
+          76
+        ],
+        "correctionReasons": {
+          "animated-bounds-large": 952
+        },
+        "projectileLiftFrames": 0,
+        "maxProjectileLiftMeters": 0,
+        "maxLeftGait": 0,
+        "maxRightGait": 0
+      },
+      "slope-fire": {
+        "distance": [
+          310.58666666666704,
+          339.0766666666853
+        ],
+        "lane": [
+          0,
+          0
+        ],
+        "fov": [
+          58,
+          58
+        ],
+        "correctionReasons": {
+          "animated-bounds-large": 1496
+        },
+        "projectileLiftFrames": 0,
+        "maxProjectileLiftMeters": 0,
+        "maxLeftGait": 0,
+        "maxRightGait": 0
+      }
+    }
+  },
+  "release-30": {
+    "summary": [
+      {
+        "name": "straight-strafe",
+        "elapsedMs": 13271.300000011921,
+        "frames": 608,
+        "fps": 45.81314566014285,
+        "maximumPilotJumpPx": 8.398027887710839,
+        "occupancy": [
+          0.08255229287916466,
+          0.08786457778529128
+        ],
+        "corrections": 584,
+        "errors": []
+      },
+      {
+        "name": "dragon-turn",
+        "elapsedMs": 24436.20000001788,
+        "frames": 1154,
+        "fps": 47.225018619881794,
+        "maximumPilotJumpPx": 0.9622485649294004,
+        "occupancy": [
+          0.07223821843124065,
+          0.08713928436618074
+        ],
+        "corrections": 1296,
+        "errors": []
+      },
+      {
+        "name": "dragon-early",
+        "elapsedMs": 16287.800000011921,
+        "frames": 764,
+        "fps": 46.906273407055636,
+        "maximumPilotJumpPx": 0.9283293896806342,
+        "occupancy": [
+          0.07220092597336583,
+          0.08713203828197671
+        ],
+        "corrections": 1310,
+        "errors": []
+      },
+      {
+        "name": "slope-fire",
+        "elapsedMs": 13296,
+        "frames": 651,
+        "fps": 48.962093862815884,
+        "maximumPilotJumpPx": 4.70447841115965,
+        "occupancy": [
+          0.0866312002843912,
+          0.08775454233080499
+        ],
+        "corrections": 512,
+        "errors": []
+      }
+    ],
+    "scenarios": {
+      "straight-strafe": {
+        "distance": [
+          60.62333333333337,
+          89.62666666666347
+        ],
+        "lane": [
+          -3.7,
+          1.2014000000000051
+        ],
+        "fov": [
+          58,
+          58
+        ],
+        "correctionReasons": {
+          "terrain-follow": 584
+        },
+        "projectileLiftFrames": 104,
+        "maxProjectileLiftMeters": 2.296675643526449,
+        "maxLeftGait": 0.9818127933557276,
+        "maxRightGait": 0.9869192842419512
+      },
+      "dragon-turn": {
+        "distance": [
+          224.51333333333326,
+          278.23000000000997
+        ],
+        "lane": [
+          0,
+          0
+        ],
+        "fov": [
+          58,
+          61
+        ],
+        "correctionReasons": {
+          "terrain-follow": 974,
+          "landmark": 322
+        },
+        "projectileLiftFrames": 340,
+        "maxProjectileLiftMeters": 13.882918760007634,
+        "maxLeftGait": 0,
+        "maxRightGait": 0
+      },
+      "dragon-early": {
+        "distance": [
+          210.43999999999994,
+          246.26333333332846
+        ],
+        "lane": [
+          0,
+          0
+        ],
+        "fov": [
+          58,
+          61
+        ],
+        "correctionReasons": {
+          "terrain-follow": 702,
+          "landmark": 608
+        },
+        "projectileLiftFrames": 143,
+        "maxProjectileLiftMeters": 1.408332395327439,
+        "maxLeftGait": 0,
+        "maxRightGait": 0
+      },
+      "slope-fire": {
+        "distance": [
+          310.4033333333336,
+          339.62666666668565
+        ],
+        "lane": [
+          0,
+          0
+        ],
+        "fov": [
+          58,
+          58
+        ],
+        "correctionReasons": {
+          "terrain-follow": 512
+        },
+        "projectileLiftFrames": 79,
+        "maxProjectileLiftMeters": 1.8696234486438157,
+        "maxLeftGait": 0,
+        "maxRightGait": 0
+      }
+    }
+  },
+  "videoAnalysis": [
+    {
+      "tag": "before",
+      "name": "straight-strafe",
+      "unique": 564,
+      "callbacks": 564,
+      "presented": 567,
+      "lastTime": 12.492,
+      "duration": 12.4929,
+      "uniqueFps": 45.14564272506784
+    },
+    {
+      "tag": "before",
+      "name": "dragon-turn",
+      "unique": 1209,
+      "callbacks": 1209,
+      "presented": 1274,
+      "lastTime": 23.56,
+      "duration": 23.5608,
+      "uniqueFps": 51.31404706122033
+    },
+    {
+      "tag": "before",
+      "name": "slope-fire",
+      "unique": 527,
+      "callbacks": 527,
+      "presented": 546,
+      "lastTime": 12.627,
+      "duration": 12.6275,
+      "uniqueFps": 41.73431003761632
+    },
+    {
+      "tag": "release-30",
+      "name": "straight-strafe",
+      "unique": 280,
+      "callbacks": 280,
+      "presented": 281,
+      "lastTime": 12.65,
+      "duration": 12.650099,
+      "uniqueFps": 22.13421412749418
+    },
+    {
+      "tag": "release-30",
+      "name": "dragon-turn",
+      "unique": 500,
+      "callbacks": 500,
+      "presented": 500,
+      "lastTime": 23.728,
+      "duration": 23.7284,
+      "uniqueFps": 21.071795822727196
+    },
+    {
+      "tag": "release-30",
+      "name": "slope-fire",
+      "unique": 366,
+      "callbacks": 366,
+      "presented": 366,
+      "lastTime": 12.977,
+      "duration": 12.977299,
+      "uniqueFps": 28.203095266588218
+    },
+    {
+      "tag": "release-30",
+      "name": "dragon-early",
+      "unique": 281,
+      "callbacks": 281,
+      "presented": 281,
+      "lastTime": 15.166,
+      "duration": 15.166099,
+      "uniqueFps": 18.528166010257483
+    }
+  ],
+  "alternateManual": [
+    {
+      "tag": "release-manual",
+      "name": "straight-strafe",
+      "unique": 273,
+      "callbacks": 273,
+      "presented": 273,
+      "lastTime": 12.763,
+      "duration": 12.763099,
+      "uniqueFps": 21.389789423399442
+    }
+  ],
+  "characterization": "d5b36c889cde35495a406e3287d1c50d856df24b8b98d174187480de34d25862"
+}

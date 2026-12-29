@@ -33,3 +33,7 @@ Architecture-only releases must preserve gameplay values, random consumption, ev
 ## Domain capability boundary (V0.9.6.1)
 
 Simulation state mutation belongs to domain mechanisms. Scenario staging, forced rewards, synthetic spawns, arbitrary sector resets and random-stream access are available only through an explicitly injected test/development capability. Keep immutable cached equipment snapshots and typed readonly moving-entity views. The quality gate must reject ESLint warnings and compile the domain without DOM types.
+
+## Combat presentation stability (V0.9.6.2)
+
+Use a fixed physical reference for camera framing. Never resize the combat camera from animated model bounds. Treat terrain clearance for projectiles as presentation-only; preserve XZ collision and launch velocity. Keep technical quality profiles available to development benchmarks, and select the player-facing graphics profile automatically.

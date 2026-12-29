@@ -1,0 +1,137 @@
+[
+  {
+    "level": 1,
+    "checked": 289,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.07223481303539453
+  },
+  {
+    "level": 2,
+    "checked": 142,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08700725558010605
+  },
+  {
+    "level": 3,
+    "checked": 98,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08700725558010605
+  },
+  {
+    "level": 4,
+    "checked": 61,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08700725558010605
+  },
+  {
+    "level": 5,
+    "checked": 127,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08700725558010602
+  },
+  {
+    "level": 6,
+    "checked": 112,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08700725558010605
+  },
+  {
+    "level": 7,
+    "checked": 250,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08700725558010602
+  },
+  {
+    "level": 8,
+    "checked": 172,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08700725558010602
+  },
+  {
+    "level": 9,
+    "checked": 174,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.087007255580106
+  },
+  {
+    "level": 10,
+    "checked": 35,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08700725558010602
+  },
+  {
+    "level": 11,
+    "checked": 101,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08700725558010602
+  },
+  {
+    "level": 12,
+    "checked": 55,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08700725558010602
+  },
+  {
+    "level": 13,
+    "checked": 110,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.087007255580106
+  },
+  {
+    "level": 14,
+    "checked": 118,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08700725558010602
+  },
+  {
+    "level": 15,
+    "checked": 165,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.087007255580106
+  }
+]

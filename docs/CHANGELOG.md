@@ -23,3 +23,11 @@ Default forward-only automatic shooting, optional targeting technology modes, bo
 - Authored capsule HP 30/50/60/70, independent session states and pause/checkpoint UI, explicit endless label, route map and sector guardian completion gates.
 - Separate animation layers and damage reactions using existing pilot models.
 - Release verification remains tracked in ACTIVE_TASK.md; this entry records implementation, not owner acceptance.
+
+## V0.9.6.2
+
+- Replace animated bounding-box camera feedback with stable physical-reference framing and retained obstacle clearance.
+- Blend directional lower-body animation; retain independent weapon aiming and rebase lateral input reversals.
+- Keep projectile visuals above sampled terrain while preserving physical XZ trajectories and depth testing.
+- Present the Dragon earlier with a bounded camera cue, and remove redundant player graphics settings.
+- Add four-frame-rate presentation regressions and repeatable browser capture/decoded-video diagnostics.

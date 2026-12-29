@@ -244,3 +244,23 @@ Source a9a18962e38024e976b9ece51b039aba64411ef1, Intel UHD 620 ANGLE D3D11, 390x
 | 200 | 44.75 | 54.52 | 3272 | 16.7 | 33.3 | 33.4 | 33.9 |
 
 Final transition: 15000.0 ms duration, 886 frames, p50 16.7 ms, p95 16.8 ms, p99 17.1 ms, max 183.3 ms. The target under 100 ms remains unmet; tracing and multiple optimization iterations are documented above. Prior transition max 216.6 ms. The 150- and 200-drone throughput goals are approached, with 200-drone repeat 56.10 FPS and final matrix 54.52 FPS. Actual frame intervals, draw calls, geometry, texture, entity, JS heap, low FPS and long frame counters are retained in docs/evidence/v0.9.6.1/performance-summary.json; full per-frame records and screenshots are local. No hardware phone acceptance is claimed.
+
+## V0.9.6.2 camera and locomotion benchmark
+
+Source implementation commit: 8cc81052c2c60292b63e0ace58682444f62af7bb. Intel UHD 620, Chrome ANGLE D3D11, 390×844, DPR 1, MEDIUM, seeded mixed benchmark with sustained populations. Each case uses five seconds of warm-up and 60 seconds of measured real requestAnimationFrame elapsed intervals. Frame time is independent of clamped simulation dt.
+
+The historical V0.9.6.1 release averages were 60.00/60.00/59.97/59.83/54.52 FPS at 25/50/100/150/200 (check the archived per-case results for exact values). In this session the archived baseline was run independently on a fresh Vite server: 25 drones 59.98 FPS and 200 drones 40.36 FPS. The initial V0.9.6.2 measurements were slow while a long-lived development server used substantial CPU. Excluding generated evidence from Vite's watcher and restarting the server recovered the early clean run. At 25/50/100/150 the clean/retested cases observed 59.95/59.83/59.90/59.93 FPS. The viewport-cache optimization avoided repeated layout-size reads, offscreen second projections and temporary world-to-view vectors; the first 200-drone retest reached 49.79 FPS.
+
+A complete final-source matrix, after multiple recording experiments, produced the following lower results. The cause of the later slowdown was not isolated. AC was connected and the Windows power scheme was Balanced. Both the clean and slower measurements are retained to expose repeatability limitations; no stable 60 FPS guarantee or physical-phone result is claimed.
+
+| Drones | FPS | Measured frames | p50 ms | p95 ms | p99 ms | max ms | Mean visible | Mean calls | Mean triangles |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 25 | 36.27 | 2178 | 33.3 | 33.5 | 50.1 | 66.7 | 21.5 | 184.9 | 296152 |
+| 50 | 31.97 | 1919 | 33.3 | 50.1 | 66.8 | 100.0 | 41.7 | 131.1 | 304987 |
+| 100 | 22.83 | 1370 | 33.4 | 83.3 | 100.1 | 149.9 | 78.4 | 259.2 | 460582 |
+| 150 | 26.28 | 1577 | 33.4 | 66.6 | 83.4 | 133.4 | 121.8 | 133.3 | 438476 |
+| 200 | 16.23 | 974 | 50.1 | 100.1 | 133.3 | 183.3 | 158.5 | 201.5 | 530655 |
+
+Final transition: 15.0331 s, 680 frames, p50/p95/p99 16.7/33.4/33.5 ms, max 333.3 ms. The previous under-100-ms compositor hitch target remains unresolved. All fourteen logical browser transitions pass.
+
+Machine-readable summaries, actual measured populations, 1% lows, JS heap, GPU resources, raw file paths and durations: [benchmark-summary.json](evidence/v0.9.6.2/benchmark-summary.json). Raw frame records and screenshots are local under artifacts/v0.9.6.2/benchmark-final, benchmark-visibility-cache, benchmark-clean, benchmark-retest, benchmark-baseline-same-session and transition-final. Actual decoded video unique-frame counts are recorded in PRESENTATION_V0962.md. Video recording throughput is not equivalent to the unrecorded hardware benchmark.

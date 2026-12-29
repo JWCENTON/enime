@@ -1,0 +1,167 @@
+[
+  {
+    "level": 1,
+    "checked": 1156,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.06847263096922451,
+    "issues": []
+  },
+  {
+    "level": 2,
+    "checked": 568,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08632028996849664,
+    "issues": []
+  },
+  {
+    "level": 3,
+    "checked": 392,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.0863181724174103,
+    "issues": []
+  },
+  {
+    "level": 4,
+    "checked": 244,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08610038648743706,
+    "issues": []
+  },
+  {
+    "level": 5,
+    "checked": 508,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08684739173369266,
+    "issues": []
+  },
+  {
+    "level": 6,
+    "checked": 448,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08692401936739724,
+    "issues": []
+  },
+  {
+    "level": 7,
+    "checked": 1000,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08113527488108002,
+    "issues": []
+  },
+  {
+    "level": 8,
+    "checked": 688,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.0804951306520178,
+    "issues": []
+  },
+  {
+    "level": 9,
+    "checked": 696,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.0856114919611711,
+    "issues": []
+  },
+  {
+    "level": 10,
+    "checked": 140,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08201560207924086,
+    "issues": []
+  },
+  {
+    "level": 11,
+    "checked": 404,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08530660801309312,
+    "issues": []
+  },
+  {
+    "level": 12,
+    "checked": 220,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08684545662742224,
+    "issues": []
+  },
+  {
+    "level": 13,
+    "checked": 440,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08671006217085478,
+    "issues": []
+  },
+  {
+    "level": 14,
+    "checked": 472,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08672052315712747,
+    "issues": []
+  },
+  {
+    "level": 15,
+    "checked": 660,
+    "invalid": 0,
+    "limit": 0,
+    "acquired": 0,
+    "clipped": 0,
+    "maxLift": 0,
+    "minimum": 0.08393674372048801,
+    "issues": []
+  }
+]

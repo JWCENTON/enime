@@ -1,4 +1,4 @@
-# Current status — V0.9.5 active development
+# Current status
 
 The V0.9.4.1 material below is historical; current release evidence and scope are tracked in ACTIVE_TASK.md.
 
@@ -48,3 +48,9 @@ Local Chromium final optimized result: 29/29 passed, all 14 boundary scenarios p
 ## V0.9.6.1 engineering verification complete
 
 Final simulation source a9a1896 reproduced all 600 V0.9.6 campaign records exactly. Final domain and production bundle quality checks pass, ESLint zero errors and warnings, 29/29 local Playwright and both source GitHub Actions jobs passed. Final sustained performance 60.00/60.00/59.97/59.83/54.52 FPS at 25/50/100/150/200 mixed drones. Actual peak transition frame 183.3 ms remains above the 100 ms goal and is recorded as performance debt. The release preserves behavior, geography, pilot identity, art, saves and difficulty. No new gameplay or art release has begun.
+
+## V0.9.6.2 presentation engineering
+
+Package and root lockfile versions are 0.9.6+2. The existing camera now uses a stable 1.7 m reference, with independent directional gait, responsive reversal, route orientation, terrain-aware visual projectile clearance and bounded obstacle recovery. The Dragon is visible in the earlier landmark cue. Player graphics quality is selected automatically and technical profiles are available only in development. The simulation domain is unchanged.
+
+Local quality passed (strict TypeScript, lint with zero warnings, Prettier, 124 modules/252 dependencies, unit/integration/regression/architecture, production build and production diagnostic boundary). All 31 Playwright tests passed, including 14 sector boundaries. The matching final-code hardware screenshots, videos, side-by-side comparisons, decoded unique frame counts and benchmark results are documented in PRESENTATION_V0962.md and PERFORMANCE.md. The recording path did not reach 30 unique FPS consistently; current high-load and transition measurements remain variable. Six hundred campaign parity is in progress. V0.9.7 is outside scope.

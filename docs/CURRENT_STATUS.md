@@ -57,3 +57,5 @@ Local quality passed (strict TypeScript, lint with zero warnings, Prettier, 124 
 
 ## V0.9.7
 Wawel-only playable vertical slice with 12-threat limit, fixed pilot height, ISKRA and armored guardian, temporary choices and one-time +5% first-clear reward. New live rotatable pilot previews, original GLBs and licensed CC0 PBR maps. Real 576.048 m route and other stages preserved. The 100-sector Poland-only story plan ends in Warsaw. Full 31-browser suite passed with all 14 boundaries; the added first-clear UI assertion and physical replay regression also passed. All strict quality checks and production build pass; isolated 2–16 characterization matches the baseline. Final hardware 12-drone benchmark 60.00 FPS. A genuine complete-sector recording and comparison art are available locally. Commercial visual and physical mobile-device acceptance remain open. See V097_VERTICAL_SLICE.md.
+
+V0.9.7.1 adds a configuration-driven environmental event runtime, refined Wawel reconstruction, 52-degree portrait camera and local visual evidence. Accepted controls, motion, pilots and XZ combat remain in place. See docs/V0971_WAWEL.md for actual evidence and limitations.

@@ -23,3 +23,6 @@ V0.9.6: `kai.glb` and `nova.glb` retain the original ENIME meshes and add ankle 
 - Stylized Wawel Dragon original sculpture, placed at existing mapped landmark, tools/blender/generate_v097_dragon.py.
 - Original menu environment artwork generated with OpenAI ImageGen for ENIME; assets/menu/wawel-hangar-v097.png. Artistic brief: portrait-format futuristic industrial hangar overlooking Wawel Castle at sunset, atmospheric warm skyline and cool interior light, open center for actual live 3D pilot, no characters, no text, no marks.
 - Owner-supplied art references were reviewed but are not incorporated as distributed game textures or models.
+
+## V0.9.7.1
+Original Blender reconstruction refinements: tools/blender/generate_v0971_wawel.py and generate_v0971_dragon.py generate assets/models/wawel-v0971.glb and smok-v0971.glb. Existing OSM footprints and GUGiK NMT provenance remain unchanged. Existing CC0 Poly Haven masonry textures are reused (including tinted roof material); the new leaf atlas, water shader, ornamental street furniture details and flame shader are original ENIME work. No new external asset source.

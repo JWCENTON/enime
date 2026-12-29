@@ -46,6 +46,29 @@ system.advance(frame, 1, () => undefined);
 assert.equal(system.views[0].phase, 'COMPLETE');
 system.advance(frame, 1, () => undefined);
 assert.equal(system.views[0].elapsed, 1.5);
+// The second authored event also exercises the actual spawn port and damage policy.
+system.reset([{ ...custom, formation: [0] }]);
+frame.routeDistanceMeters = 8;
+const spawn = () => {
+  const threat = { id: 100, hp: 10, x: 0, y: 0, z: 0 };
+  frame.threats.push(threat);
+  return threat;
+};
+for (let i = 0; i < 180; i++) {
+  system.advance(frame, 1 / 60, spawn);
+  for (const threat of frame.threats) {
+    if (!threat.environmentFlight || threat.hp <= 0) continue;
+    for (const axis of ['x', 'y', 'z']) threat[axis] += threat.environmentFlight[axis] / 60;
+  }
+  frame.routeDistanceMeters += 2.2 / 60;
+}
+assert.equal(frame.threats.length, 1);
+assert.equal(frame.threats[0].hp, 0);
+assert.equal(system.views[0].kills, 1);
+assert.equal(system.views[0].phase, 'COMPLETE');
+system.reset([custom]);
+assert.equal(system.views.length, 0);
+
 assert(insideFlame({ x: 0, y: 2, z: 0 }, { x: 0, y: 2, z: 10 }, { x: 0, y: 2, z: 5 }, 1));
 assert(!insideFlame({ x: 0, y: 2, z: 0 }, { x: 0, y: 2, z: 10 }, { x: 3, y: 2, z: 5 }, 1));
 console.log(

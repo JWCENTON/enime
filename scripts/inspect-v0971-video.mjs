@@ -2,10 +2,9 @@ import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 const root = 'artifacts/v0.9.7.1/videos';
 const tag = process.env.ENIME_RECORD_TAG ?? 'wawel-real-time';
-const times =
-  tag === 'wawel-real-time'
-    ? [2, 12, 35, 70, 99.8, 100.6, 101.2, 102, 121, 160, 220, 244, 265, 270]
-    : [2, 12, 35, 70, 85];
+const times = tag.includes('real-time')
+  ? [2, 12, 35, 70, 99.8, 100.6, 101.2, 102, 121, 160, 220, 244, 265, 270]
+  : [2, 12, 35, 70, 85];
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,

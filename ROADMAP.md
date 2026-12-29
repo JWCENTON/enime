@@ -29,3 +29,10 @@ Stable camera reference, directional gait, terrain-cleared projectile presentati
 Primary benchmark: Sky Force Reloaded. Improve tree models, shoreline geometry, river rendering, building facades, recognizable Wawel architecture and an original professional Wawel Dragon model. Improve weapon visibility, explosions, mechanical debris, projectile trails, lighting, atmosphere, environmental destruction, character presentation and professional UI. Preserve original ENIME visual identity and asset rights.
 
 The approved art direction is captured in the three ENIME owner references. The campaign plan covers 100 sectors within Poland, culminating in Warsaw. Only the existing 15 Krakow sectors are playable; no additional cities were implemented in V0.9.7.
+
+## V0.9.7.2 — Owner-approved gameplay follow-up (planned)
+- No additional missile launchers.
+- Large drones and missiles must be observable early, with no sudden near-player arrivals.
+- Improve surviving drones' final committed charges while retaining deliberate dodge counterplay.
+- Preserve actual remaining HP on sector transitions; remove automatic full healing.
+- Retain the accepted V0.9.7.1 rendering, controls, projectile physics and architecture.

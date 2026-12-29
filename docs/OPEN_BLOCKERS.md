@@ -46,3 +46,5 @@ The ruin/landmark art and geographic/visual acceptance remain separate owner dec
 
 ## V0.9.7 visual acceptance
 The Stage 1 implementation has an actual original animated four-rotor drone, separate pilot previews, PBR terrain and mapped building reconstruction. The artistic benchmark remains materially higher than the current procedural real-time stylization. The reference shows a wider promenade and different composition than the surveyed pedestrian route. Physical mobile GPU verification, art refinement and owner acceptance remain open. No new regions were generated.
+
+V0.9.7.1: commercial visual acceptance remains with the owner. Real mapped landmark visibility is limited by the terrain and narrow portrait framing. Physically based reflection capture, fully surveyed architectural heights and more realistic vegetation/facade art remain future art tasks. Device-level mobile FPS is not certified.

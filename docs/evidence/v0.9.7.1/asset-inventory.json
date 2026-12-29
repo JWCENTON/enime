@@ -1,0 +1,23 @@
+{
+  "generator": "Blender 5.3.1",
+  "assets": [
+    {
+      "name": "wawel-v0971",
+      "file": "assets/models/wawel-v0971.glb",
+      "bytes": 8570304,
+      "triangles": 74977,
+      "meshes": 5,
+      "materials": 5,
+      "animations": []
+    },
+    {
+      "name": "smok-v0971",
+      "file": "assets/models/smok-v0971.glb",
+      "bytes": 132176,
+      "triangles": 3848,
+      "meshes": 60,
+      "materials": 3,
+      "animations": []
+    }
+  ]
+}

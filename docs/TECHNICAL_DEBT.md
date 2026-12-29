@@ -56,3 +56,6 @@ Presentation rules are isolated from the domain. The camera uses a constant phys
 - The initial 12-ISKRA hardware run exposed foliage submission cost; spatial tile batches and distance detail reduced mean triangles by ~70% and measured average reached 59.97 FPS.
 - Current visually authored Wawel is based on existing survey data. Roof silhouettes, historic surfaces, humanoid proportions, hair, cloth, atmospheric lighting, mechanical materials, vegetation and detailed small props still differ visibly from the polished illustrative owner references. The 3D assets are actual rendered work and remain subject to artistic iteration/owner acceptance.
 - Further physical-device testing and asset compression/load-on-demand remain open; the production bundle emits the existing large-chunk warning.
+
+## V0.9.7.1
+Environment events are generic but the flyby currently supports a fixed world-space authored trajectory and a volume-shaped fire effect only. Future events may need additional effect strategies. Camera/foliage and distant landmark composition must continue to be reviewed in the actual game. The restart-sensitive performance variation and isolated long frame are documented in PERFORMANCE.md.

@@ -59,3 +59,6 @@
 - Correct outdoor OSM route and continuous player collision; retain valid buildings.
 - Further extract movement, combat, AI, weapon, reward, campaign and checkpoint responsibilities; restrict presentation state access.
 - Sustained drone-population benchmarks and expanded regression/browser verification.
+
+## V0.9.7.1 — Wawel composition and Dragon event
+Refined geographically anchored architecture, foliage, promenade, warm sector lighting and Vistula surface. New camera comparisons and a configuration-driven once-per-attempt environmental flyby/fire event. See docs/V0971_WAWEL.md and artifacts/v0.9.7.1.

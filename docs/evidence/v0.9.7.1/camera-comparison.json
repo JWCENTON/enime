@@ -1,0 +1,934 @@
+[
+  {
+    "fov": 44,
+    "d": 4.4,
+    "distance": 4.4,
+    "occupancy": 0.13602679908081194,
+    "pilotY": 0.7934111239708829,
+    "pilotX": 0.6531041707346822,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -1.800896245217365,
+      1.9684667902639115,
+      -13.445897427092781
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 43,
+    "triangles": 198560
+  },
+  {
+    "fov": 44,
+    "d": 60,
+    "distance": 60,
+    "occupancy": 0.13581141611717815,
+    "pilotY": 0.7925833779407638,
+    "pilotX": 0.5,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -6.217248937900876e-16,
+      1.9684667902639115,
+      -13.5
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 138,
+    "triangles": 455904
+  },
+  {
+    "fov": 44,
+    "d": 152,
+    "distance": 152,
+    "occupancy": 0.13581141611717815,
+    "pilotY": 0.7925833779407638,
+    "pilotX": 0.5000000000000002,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -2.7977620220553944e-15,
+      1.9684667902639115,
+      -13.5
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 133,
+    "triangles": 414752
+  },
+  {
+    "fov": 44,
+    "d": 200,
+    "distance": 200,
+    "occupancy": 0.13581183566790633,
+    "pilotY": 0.7925849901450774,
+    "pilotX": 0.49324576429065187,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      0.07958158237049069,
+      1.9684667902639115,
+      -13.499894446010096
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 69,
+    "triangles": 341544
+  },
+  {
+    "fov": 45.5,
+    "d": 225,
+    "distance": 225,
+    "occupancy": 0.12523450111185075,
+    "pilotY": 0.7854823610942816,
+    "pilotX": 0.25370057294923465,
+    "position": [
+      -1.5992219402184567,
+      7.02,
+      17.1
+    ],
+    "target": [
+      4.631512891801504,
+      2.2684667902639113,
+      -12.245833493923001
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 1,
+    "obstacleOffset": 0,
+    "corrections": [
+      {
+        "reason": "landmark"
+      }
+    ],
+    "drawCalls": 127,
+    "triangles": 416428
+  },
+  {
+    "fov": 44,
+    "d": 250,
+    "distance": 250,
+    "occupancy": 0.13587100521998816,
+    "pilotY": 0.7928123678003273,
+    "pilotX": 0.4194952078670054,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      0.9481035188322955,
+      1.9684667902639115,
+      -13.48501458591571
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 76,
+    "triangles": 363244
+  },
+  {
+    "fov": 44,
+    "d": 350,
+    "distance": 350,
+    "occupancy": 0.13581205912835254,
+    "pilotY": 0.7925858488350891,
+    "pilotX": 0.4916383220186276,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      0.09852104999222924,
+      1.9684667902639115,
+      -13.499838226275628
+    ],
+    "pitch": 0.15707963267948963,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 56,
+    "triangles": 274509
+  },
+  {
+    "fov": 44,
+    "d": 480,
+    "distance": 480,
+    "occupancy": 0.13581613628843855,
+    "pilotY": 0.7926015161479836,
+    "pilotX": 0.5226551426280103,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -0.26692450714010507,
+      1.9684667902639115,
+      -13.498812498288796
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 41,
+    "triangles": 177812
+  },
+  {
+    "fov": 45.5,
+    "d": 540,
+    "distance": 540,
+    "occupancy": 0.1349463582572134,
+    "pilotY": 0.9454179202047556,
+    "pilotX": 0.7547445799933397,
+    "position": [
+      1.5937397966217082,
+      7.02,
+      17.1
+    ],
+    "target": [
+      -4.61563603437196,
+      5.972376915247568,
+      -12.25036033491704
+    ],
+    "pitch": 0.034906585039886584,
+    "targetDistance": 30.018286328964653,
+    "landmarkWeight": 1,
+    "obstacleOffset": 0,
+    "corrections": [
+      {
+        "reason": "landmark"
+      }
+    ],
+    "drawCalls": 129,
+    "triangles": 270178
+  },
+  {
+    "fov": 48,
+    "d": 4.4,
+    "distance": 4.4,
+    "occupancy": 0.12343857450912524,
+    "pilotY": 0.7662582015663632,
+    "pilotX": 0.6389355679513067,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -1.800896245217365,
+      1.9684667902639115,
+      -13.445897427092781
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 43,
+    "triangles": 198560
+  },
+  {
+    "fov": 48,
+    "d": 60,
+    "distance": 60,
+    "occupancy": 0.12324312356722145,
+    "pilotY": 0.7655070570073209,
+    "pilotX": 0.5,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -6.217248937900876e-16,
+      1.9684667902639115,
+      -13.5
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 159,
+    "triangles": 462064
+  },
+  {
+    "fov": 48,
+    "d": 152,
+    "distance": 152,
+    "occupancy": 0.12324312356722145,
+    "pilotY": 0.7655070570073209,
+    "pilotX": 0.5000000000000002,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -2.7977620220553944e-15,
+      1.9684667902639115,
+      -13.5
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 135,
+    "triangles": 422788
+  },
+  {
+    "fov": 48,
+    "d": 200,
+    "distance": 200,
+    "occupancy": 0.1232435042917858,
+    "pilotY": 0.7655085200146374,
+    "pilotX": 0.4938708163869588,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      0.07958158237049069,
+      1.9684667902639115,
+      -13.499894446010096
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 74,
+    "triangles": 368304
+  },
+  {
+    "fov": 49.5,
+    "d": 225,
+    "distance": 225,
+    "occupancy": 0.11391424163524752,
+    "pilotY": 0.7596768971455391,
+    "pilotX": 0.27596419358412,
+    "position": [
+      -1.5992219402184567,
+      7.02,
+      17.1
+    ],
+    "target": [
+      4.631512891801504,
+      2.2684667902639113,
+      -12.245833493923001
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 1,
+    "obstacleOffset": 0,
+    "corrections": [
+      {
+        "reason": "landmark"
+      }
+    ],
+    "drawCalls": 145,
+    "triangles": 418136
+  },
+  {
+    "fov": 48,
+    "d": 250,
+    "distance": 250,
+    "occupancy": 0.12329719816102838,
+    "pilotY": 0.7657148556325372,
+    "pilotX": 0.42694530159349997,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      0.9481035188322955,
+      1.9684667902639115,
+      -13.48501458591571
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 79,
+    "triangles": 378644
+  },
+  {
+    "fov": 48,
+    "d": 350,
+    "distance": 350,
+    "occupancy": 0.12324370707270194,
+    "pilotY": 0.7655092992395527,
+    "pilotX": 0.49241213042209603,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      0.09852104999222924,
+      1.9684667902639115,
+      -13.499838226275628
+    ],
+    "pitch": 0.15707963267948963,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 56,
+    "triangles": 274509
+  },
+  {
+    "fov": 48,
+    "d": 480,
+    "distance": 480,
+    "occupancy": 0.12324740692326422,
+    "pilotY": 0.7655235166642305,
+    "pilotX": 0.5205585850008948,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -0.26692450714010507,
+      1.9684667902639115,
+      -13.498812498288796
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 41,
+    "triangles": 177812
+  },
+  {
+    "fov": 49.5,
+    "d": 540,
+    "distance": 540,
+    "occupancy": 0.12274821974640526,
+    "pilotY": 0.9051554814400304,
+    "pilotX": 0.7317175808822295,
+    "position": [
+      1.5937397966217082,
+      7.02,
+      17.1
+    ],
+    "target": [
+      -4.61563603437196,
+      5.972376915247568,
+      -12.25036033491704
+    ],
+    "pitch": 0.034906585039886584,
+    "targetDistance": 30.018286328964653,
+    "landmarkWeight": 1,
+    "obstacleOffset": 0,
+    "corrections": [
+      {
+        "reason": "landmark"
+      }
+    ],
+    "drawCalls": 137,
+    "triangles": 284962
+  },
+  {
+    "fov": 52,
+    "d": 4.4,
+    "distance": 4.4,
+    "occupancy": 0.11268140684767114,
+    "pilotY": 0.7430548866635742,
+    "pilotX": 0.6268279005990637,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -1.800896245217365,
+      1.9684667902639115,
+      -13.445897427092781
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 43,
+    "triangles": 198560
+  },
+  {
+    "fov": 52,
+    "d": 60,
+    "distance": 60,
+    "occupancy": 0.1125029886571581,
+    "pilotY": 0.7423692012852762,
+    "pilotX": 0.5,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -6.217248937900876e-16,
+      1.9684667902639115,
+      -13.5
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 178,
+    "triangles": 466404
+  },
+  {
+    "fov": 52,
+    "d": 152,
+    "distance": 152,
+    "occupancy": 0.1125029886571581,
+    "pilotY": 0.7423692012852762,
+    "pilotX": 0.5000000000000002,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -2.7977620220553944e-15,
+      1.9684667902639115,
+      -13.5
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 135,
+    "triangles": 422788
+  },
+  {
+    "fov": 52,
+    "d": 200,
+    "distance": 200,
+    "occupancy": 0.11250333620313152,
+    "pilotY": 0.7423705367974798,
+    "pilotX": 0.49440494970805,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      0.07958158237049069,
+      1.9684667902639115,
+      -13.499894446010096
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 76,
+    "triangles": 393304
+  },
+  {
+    "fov": 53.5,
+    "d": 225,
+    "distance": 225,
+    "occupancy": 0.10418821721693258,
+    "pilotY": 0.7375056233324122,
+    "pilotX": 0.2950924227896902,
+    "position": [
+      -1.5992219402184567,
+      7.02,
+      17.1
+    ],
+    "target": [
+      4.631512891801504,
+      2.2684667902639113,
+      -12.245833493923001
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 1,
+    "obstacleOffset": 0,
+    "corrections": [
+      {
+        "reason": "landmark"
+      }
+    ],
+    "drawCalls": 146,
+    "triangles": 422136
+  },
+  {
+    "fov": 52,
+    "d": 250,
+    "distance": 250,
+    "occupancy": 0.11255235087094834,
+    "pilotY": 0.7425588911089273,
+    "pilotX": 0.4333117202137797,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      0.9481035188322955,
+      1.9684667902639115,
+      -13.48501458591571
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 84,
+    "triangles": 393288
+  },
+  {
+    "fov": 52,
+    "d": 350,
+    "distance": 350,
+    "occupancy": 0.11250352131251895,
+    "pilotY": 0.742371248116126,
+    "pilotX": 0.49307338226794206,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      0.09852104999222924,
+      1.9684667902639115,
+      -13.499838226275628
+    ],
+    "pitch": 0.15707963267948963,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 57,
+    "triangles": 275509
+  },
+  {
+    "fov": 52,
+    "d": 480,
+    "distance": 480,
+    "occupancy": 0.11250689873621439,
+    "pilotY": 0.7423842265503051,
+    "pilotX": 0.5187669882766428,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -0.26692450714010507,
+      1.9684667902639115,
+      -13.498812498288796
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 41,
+    "triangles": 177812
+  },
+  {
+    "fov": 53.5,
+    "d": 540,
+    "distance": 540,
+    "occupancy": 0.11226794822442182,
+    "pilotY": 0.8705632122984995,
+    "pilotX": 0.7119334799878942,
+    "position": [
+      1.5937397966217082,
+      7.02,
+      17.1
+    ],
+    "target": [
+      -4.61563603437196,
+      5.972376915247568,
+      -12.25036033491704
+    ],
+    "pitch": 0.034906585039886584,
+    "targetDistance": 30.018286328964653,
+    "landmarkWeight": 1,
+    "obstacleOffset": 0,
+    "corrections": [
+      {
+        "reason": "landmark"
+      }
+    ],
+    "drawCalls": 145,
+    "triangles": 285762
+  },
+  {
+    "fov": 58,
+    "d": 4.4,
+    "distance": 4.4,
+    "occupancy": 0.09914756777111816,
+    "pilotY": 0.7138622646072884,
+    "pilotX": 0.6115949669222132,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -1.800896245217365,
+      1.9684667902639115,
+      -13.445897427092781
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 43,
+    "triangles": 198560
+  },
+  {
+    "fov": 58,
+    "d": 60,
+    "distance": 60,
+    "occupancy": 0.09899057887534224,
+    "pilotY": 0.713258934923924,
+    "pilotX": 0.5,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -6.217248937900876e-16,
+      1.9684667902639115,
+      -13.5
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 208,
+    "triangles": 488304
+  },
+  {
+    "fov": 58,
+    "d": 152,
+    "distance": 152,
+    "occupancy": 0.09899057887534224,
+    "pilotY": 0.713258934923924,
+    "pilotX": 0.5000000000000002,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -2.7977620220553944e-15,
+      1.9684667902639115,
+      -13.5
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 137,
+    "triangles": 427820
+  },
+  {
+    "fov": 58,
+    "d": 200,
+    "distance": 200,
+    "occupancy": 0.0989908846785702,
+    "pilotY": 0.7132601100316052,
+    "pilotX": 0.49507695507605926,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      0.07958158237049069,
+      1.9684667902639115,
+      -13.499894446010096
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 79,
+    "triangles": 403340
+  },
+  {
+    "fov": 59.5,
+    "d": 225,
+    "distance": 225,
+    "occupancy": 0.09188251652044699,
+    "pilotY": 0.709453764950235,
+    "pilotX": 0.319294116445144,
+    "position": [
+      -1.5992219402184567,
+      7.02,
+      17.1
+    ],
+    "target": [
+      4.631512891801504,
+      2.2684667902639113,
+      -12.245833493923001
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.373953773640086,
+    "landmarkWeight": 1,
+    "obstacleOffset": 0,
+    "corrections": [
+      {
+        "reason": "landmark"
+      }
+    ],
+    "drawCalls": 167,
+    "triangles": 439792
+  },
+  {
+    "fov": 58,
+    "d": 250,
+    "distance": 250,
+    "occupancy": 0.09903401233587503,
+    "pilotY": 0.7134258416494617,
+    "pilotX": 0.44132145733162526,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      0.9481035188322955,
+      1.9684667902639115,
+      -13.48501458591571
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 86,
+    "triangles": 394308
+  },
+  {
+    "fov": 58,
+    "d": 350,
+    "distance": 350,
+    "occupancy": 0.09899104755500257,
+    "pilotY": 0.7132607359158184,
+    "pilotX": 0.4939053183641713,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      0.09852104999222924,
+      1.9684667902639115,
+      -13.499838226275628
+    ],
+    "pitch": 0.15707963267948963,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 62,
+    "triangles": 288753
+  },
+  {
+    "fov": 58,
+    "d": 480,
+    "distance": 480,
+    "occupancy": 0.09899401932607024,
+    "pilotY": 0.7132721555476667,
+    "pilotX": 0.5165129393932189,
+    "position": [
+      0,
+      6.72,
+      16.5
+    ],
+    "target": [
+      -0.26692450714010507,
+      1.9684667902639115,
+      -13.498812498288796
+    ],
+    "pitch": 0.15707963267948966,
+    "targetDistance": 30.37395377364009,
+    "landmarkWeight": 0,
+    "obstacleOffset": 0,
+    "corrections": [],
+    "drawCalls": 41,
+    "triangles": 177812
+  },
+  {
+    "fov": 59.5,
+    "d": 540,
+    "distance": 540,
+    "occupancy": 0.09900794814416564,
+    "pilotY": 0.8267958833098575,
+    "pilotX": 0.6869019549079949,
+    "position": [
+      1.5937397966217082,
+      7.02,
+      17.1
+    ],
+    "target": [
+      -4.61563603437196,
+      5.972376915247568,
+      -12.25036033491704
+    ],
+    "pitch": 0.034906585039886584,
+    "targetDistance": 30.018286328964653,
+    "landmarkWeight": 1,
+    "obstacleOffset": 0,
+    "corrections": [
+      {
+        "reason": "landmark"
+      }
+    ],
+    "drawCalls": 159,
+    "triangles": 287274
+  }
+]

@@ -41,3 +41,6 @@ Use a fixed physical reference for camera framing. Never resize the combat camer
 ## V0.9.7 owner art and gameplay direction
 
 The Stage 1 vertical slice is governed by references/ENIME-01-Menu-KAI-NOVA.png, ENIME-02-Rozgrywka-Wawel.png and ENIME-03-ISKRA-Wawel.png. Scope is Wawel only; preserve existing sectors and saves. ISKRA crowd cap 12; one-hit shield and timed weapon rewards; exclusive first-clear +5% damage. The planned story ends in Warsaw. Keep original assets, explicit licensing and the stable camera/XZ combat contract.
+
+## V0.9.7.1
+Preserve accepted gameplay models, controls and XZ physics. Environment event definitions are route-keyed and should use the existing independent world-coordinate simulation, bounded threat population, resource ownership and read-only presentation. The V0.9.7.2 owner corrections are roadmap items until explicitly activated.

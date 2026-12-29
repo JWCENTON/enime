@@ -1,12 +1,12 @@
 # ENIME — Mech Ascension
 
-Current development version: V0.9.5 (npm 0.9.5). Original science-fiction arcade shooter, set in Krakow in 2087.
+Current development version: V0.9.6.1 (npm 0.9.6+1). Original science-fiction arcade shooter, set in Krakow in 2087.
 
 ## Local development
 
 - Install dependencies with npm install.
 - Run npm run dev:lan to start the local Vite server.
-- Run npm run quality for compilation, lint, formatting, dependency cycles, tests and production build. Use npm run test:coverage, npm run test:e2e and npm run benchmark for separate verification.
+- Run npm run quality for compilation including a DOM-free domain configuration, zero-warning lint, formatting, dependency boundaries, tests and production build. Use npm run test:coverage, npm run test:e2e and npm run benchmark for separate verification.
 - Stop the server with Ctrl+C in its terminal.
 
 Choose KAI or NOVA. Drag horizontally or use A/D / arrow keys to move; firing is automatic and ordinary weapons fire directly forward. Destroy the selected capsule shield and collect the equipment. Eliminations do not grant automatic progression, and the human pilot is 1.7 m tall. Campaign checkpoints preserve equipment, identity and three lives.

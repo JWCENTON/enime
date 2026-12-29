@@ -64,3 +64,18 @@ The original pilot rigs now include ankleL/ankleR joints and seven actual GLB an
 
 ## V0.9.6.1
 See REFACTORING_V0961.md and ARCHITECTURE_DECISIONS.md. PlayerVitality and SectorPopulation own health/life and initial population behavior. RewardRegistry and WeaponDefinition unify rule configuration. CampaignRegistry accepts multiple authored chapter definitions. Explicit application lifetime and SessionMenuController own browser subscriptions; domain/presentation boundaries are checked automatically. Ascension remains an extensive coordinator with typed read access and legacy scenario adapters.
+
+## V0.9.6.1 release candidate architecture
+
+| File | V0.9.6 | V0.9.6.1 |
+|---|---:|---:|
+| main.ts | 456 | 3 |
+| ascension.ts | 638 | 504 |
+| battle.ts | 602 | 496 |
+| application/game-application.ts | not present | 335 |
+
+Physical line counts include comments and blank lines; the configured lint thresholds ignore those lines. The simulation owns ECMAScript-private lifecycle and scalar state, and exposes read-only typed entity views. Equipment uses a cached frozen snapshot published only after changes. Replacing entities, setting health, resetting a sector, invoking synthetic enemy spawns, forcing equipment and altering the random stream are restricted to an explicitly injected diagnostic capability. Test fixtures use that capability. The rendering layer reads live entity references with readonly nested types to avoid cloning hundreds of entities on each frame; runtime deep-freezing of moving entities is deliberately avoided.
+
+SectorRuntime owns seeded randomness, entity IDs, world creation, cached level configuration and encounter progression. CombatCoordinator composes flight, weapons, swept projectile impacts, contact resolution and actual combat statistics. PlayerEquipment owns form updates and snapshot publication; PlayerVitality owns damage, shield and life arithmetic. SaveCoordinator and SectorTransitionCoordinator own browser checkpoint persistence and staged readiness, while DeveloperControls and frame-diagnostics isolate debug interaction and reporting. Legacy combat has separate melee, movement, projectile and casualty responsibilities. Geographic generators retain deterministic geometry, with focused construction functions.
+
+Chapter difficulty, reward availability and checkpoint completion use the supplied campaign registry. The test-only chapter executes a real sector with custom difficulty. Weapons can inject fire-pattern, speed and damage policy through definitions; enemy variants can carry an explicit definition consumed by factory, flight and impact logic. RewardSystem applies injected definitions through the real exclusive collection path. Tests exercise actual projectile impacts, custom flight, collection and changed damage. No test-only definitions enter production campaign content. Node-only compilation and dependency-cruiser enforce domains without DOM, Three.js or rendering imports. ESLint fails on any warning.

@@ -29,3 +29,7 @@ Validate every newly generated or edited geographic route with RouteValidator be
 ## Behavioral parity
 
 Architecture-only releases must preserve gameplay values, random consumption, event ordering, save schema and observable outcomes. Characterize before refactoring, compare individual seeded results, enforce module boundaries and document independent defects separately. Single source of truth for rules; use composition and pure calculations where appropriate.
+
+## Domain capability boundary (V0.9.6.1)
+
+Simulation state mutation belongs to domain mechanisms. Scenario staging, forced rewards, synthetic spawns, arbitrary sector resets and random-stream access are available only through an explicitly injected test/development capability. Keep immutable cached equipment snapshots and typed readonly moving-entity views. The quality gate must reject ESLint warnings and compile the domain without DOM types.

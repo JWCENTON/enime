@@ -221,3 +221,26 @@ Separate software renderer spot checks (`ENIME_BENCHMARK_BACKEND=swiftshader`) a
 ## V0.9.6.1 measured results
 
 Intel UHD 620, Chrome ANGLE D3D11, 390x844, DPR 1, MEDIUM, five seconds warm-up, 60 seconds per sustained mixed population. FPS at 25/50/100/150/200: 60.00/60.00/60.00/60.00/58.00. Previous V0.9.6: 59.98/59.67/58.93/54.94/44.75. Raw samples are stored locally under artifacts/v0.9.6.1/performance/mixed-isolated. Transition scenario: 15.0165 seconds, 887 frames, p50 16.7 ms, p95/p99 16.8 ms, maximum 200.1 ms; previous maximum 216.6 ms. Target below 100 ms remains unmet. This transition measurement ran alongside quality checks. No mobile hardware measurement was performed.
+
+## V0.9.6.1 final profiling iterations
+
+The first release-candidate 200-drone measurement was 44.16 FPS, average simulation submission 10.88 ms, rendering submission 10.71 ms. The candidate then eliminated redundant distance calculations in the drone grid, cached immutable archetype profiles, preserved exact contact calculations, and avoided a dynamic object spread in the threat factory. A 60-second isolated 200-drone repeat measured 47.89 FPS. Numeric spatial keys in building/road indexes, early component rejection for distant road segments, reused view-vector output and removal of unused surface-normal calculations in shadow rendering improved the next isolated repeat to 56.10 FPS (3367 frames, 60.0161 s, p50 16.7 ms, p95 33.3 ms, p99 33.4 ms, max 50.1 ms, average simulation 7.20 ms, average rendering 9.21 ms). The actual mean enemy population was 199.81 and average triangles 502,955. No reduction in scene resolution, visual quality, or simulated population was used. Full final matrix is pending in ACTIVE_TASK.md.
+
+Transition investigation measured 200.1 ms, 216.7 ms, 150.0 ms, 166.7 ms and 182.7 ms across different warmup and compositor experiments. A separate trace-enabled run was 200.0 ms and recorded a 207.715 ms GPU-main task, including 206.672 ms in RasterDecoderImpl::DoEndRasterCHROMIUM::Flush. CPU render submission did not account for that complete delay. Default framebuffer warmup, bulk initial batch warmup, and CSS compositing experiments were removed after failing to consistently improve the hitch. The final implementation retains geometry upload outside view and asynchronous GPU readiness fencing. The 100 ms transition target is not yet demonstrated; the final repeat records actual elapsed frames and the remaining hardware/compositor limitation.
+
+Local evidence: artifacts/v0.9.6.1/performance/optimized-200, optimized-world-200, transition-trace, transition-fenced, transition-display-warm, transition-compositor. Chromium trace is a separate instrumented diagnostic and not a clean performance result.
+
+
+## V0.9.6.1 final source measurements
+
+Source a9a18962e38024e976b9ece51b039aba64411ef1, Intel UHD 620 ANGLE D3D11, 390x844, DPR 1, MEDIUM, seeded mixed benchmark with 5 s warmup, each measured for at least 60 seconds. Actual requestAnimationFrame elapsed intervals, independent of fixed or clamped simulation steps.
+
+| Drones | V0.9.6 FPS | V0.9.6.1 FPS | Frames | p50 ms | p95 ms | p99 ms | max ms |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 25 | 59.98 | 60.00 | 3601 | 16.7 | 16.8 | 16.8 | 17.7 |
+| 50 | 59.67 | 60.00 | 3601 | 16.7 | 16.8 | 16.8 | 19.4 |
+| 100 | 58.93 | 59.97 | 3599 | 16.7 | 16.8 | 16.9 | 33.4 |
+| 150 | 54.94 | 59.83 | 3591 | 16.7 | 16.8 | 16.9 | 33.5 |
+| 200 | 44.75 | 54.52 | 3272 | 16.7 | 33.3 | 33.4 | 33.9 |
+
+Final transition: 15000.0 ms duration, 886 frames, p50 16.7 ms, p95 16.8 ms, p99 17.1 ms, max 183.3 ms. The target under 100 ms remains unmet; tracing and multiple optimization iterations are documented above. Prior transition max 216.6 ms. The 150- and 200-drone throughput goals are approached, with 200-drone repeat 56.10 FPS and final matrix 54.52 FPS. Actual frame intervals, draw calls, geometry, texture, entity, JS heap, low FPS and long frame counters are retained in docs/evidence/v0.9.6.1/performance-summary.json; full per-frame records and screenshots are local. No hardware phone acceptance is claimed.

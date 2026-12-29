@@ -19,3 +19,7 @@ Generate original assets through the existing Blender scripts, record licenses, 
 ## Sectors and chapters
 
 Define a ChapterDefinition with contiguous global sector IDs, original route data, encounter timing and authored reward schedule. Register it in CampaignRegistry. Inject the registry into encounter/reward planning tests. New geography needs its own WorldFactory integration, validation through RouteValidator, guardian configuration, map data, and save migration review. Active V0.9.6.1 intentionally retains the Krakow-only world and endless arena.
+
+## V0.9.6.1 extension contracts
+
+The optional weapon definition `firePattern` defines count, lateral muzzle offset and spread. `projectileSpeed` and `damageMultiplier` override the standard defaults explicitly. A test weapon uses a two-projectile pattern and verifies actual swept hits on two targets. EnemyDefinition supplies health, speed, prediction, warning and impact multipliers; ThreatFactory, DroneAI and CombatCoordinator consume the same definition. A test-only enemy physically advances in the real simulation. RewardSystem.collectWith tests a registered fixture reward through exclusive acquisition and verifies subsequent actual shot damage. Chapter difficulty and checkpoint completion are injected through CampaignRegistry, with a second chapter simulation fixture. Tests must retain the default production catalog and golden characterization digest.

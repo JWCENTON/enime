@@ -1,5 +1,11 @@
 import { capsuleHealth } from '../config/reward-durability.ts';
-import { canReward, firstPairs, type Progression, type Reward } from '../progression.ts';
+import {
+  applyReward,
+  canReward,
+  firstPairs,
+  type Progression,
+  type Reward,
+} from '../progression.ts';
 import { director, validPair, krakow } from '../krakow.ts';
 import { TRAVEL_SPEED_METERS_PER_SECOND } from '../route-metrics.ts';
 export interface RewardPairPlan {
@@ -11,15 +17,36 @@ export function planRewardPairs(level: number, progression: Progression): Reward
   const sector = krakow[level - 1];
   if (sector) {
     const plan: RewardPairPlan[] = [];
+    // Reserve the maximum possible upgrade usage across earlier choices. The pair is
+    // authored before gameplay, so neither branch may turn a later visible reward invalid.
+    const reserved = { ...progression, unlockedAbilities: [...progression.unlockedAbilities] };
     for (const event of director(level).advance(sector.duration)) {
       if (event.kind !== 'choice') continue;
-      const pair = validPair(event.offers, (r) => canReward(progression, r, level));
-      if (pair)
+      const pair = validPair(event.offers, (r) => canReward(reserved, r, level));
+      if (pair) {
         plan.push({
           offers: pair,
           distanceMeters: 12.5 + event.at * TRAVEL_SPEED_METERS_PER_SECOND,
           health: pair.map((reward) => capsuleHealth(level, plan.length, reward)),
         });
+        // Shield regeneration is a prerequisite-based reward: only entry equipment is
+        // guaranteed. Reserve capped weapon upgrades without inventing new prerequisites.
+        for (const reward of pair) {
+          if (
+            [
+              'rate',
+              'damage',
+              'double',
+              'triple',
+              'pierce',
+              'explosive',
+              'electricity',
+              'regeneration',
+            ].includes(reward)
+          )
+            applyReward(reserved, reward, level);
+        }
+      }
     }
     return plan;
   }

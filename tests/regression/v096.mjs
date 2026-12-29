@@ -6,7 +6,7 @@ import { WorldSpace } from '../../src/world/world-space.ts';
 import { terrainSlopeDirection } from '../../src/physics/terrain-slope-sampler.ts';
 import { WeaponSystem } from '../../src/systems/weapon-system.ts';
 import { ProjectileCombatSystem } from '../../src/systems/projectile-combat-system.ts';
-import { initialProgression, applyReward } from '../../src/progression.ts';
+import { initialProgression, applyReward, canReward } from '../../src/progression.ts';
 import { capsuleHealth } from '../../src/config/reward-durability.ts';
 import { GameSessionController } from '../../src/core/game-session-controller.ts';
 import { CampaignEncounterSystem } from '../../src/campaign/campaign-encounter-system.ts';
@@ -232,3 +232,28 @@ for (let i = 0; i < 30; i++) {
 assert(capped.fireRate <= 3.7 && capped.projectileDamage <= 36);
 assert(applyReward(capped, 'rate', 16));
 console.log('PASS: XZ ridge and solid footprint, altitude-aligned impact, chapter upgrade budget');
+
+import { planRewardPairs } from '../../src/systems/reward-planner.ts';
+for (let level = 1; level <= 15; level++) {
+  const entry = initialProgression();
+  for (let i = 0; i < 3; i++) applyReward(entry, 'rate', 1);
+  const plan = planRewardPairs(level, entry);
+  let branches = [entry];
+  for (const pair of plan) {
+    const next = [];
+    for (const state of branches) {
+      next.push(state);
+      for (const reward of pair.offers) {
+        assert(
+          canReward(state, reward, level),
+          'planned reward remains valid on every earlier path',
+        );
+        const choice = structuredClone(state);
+        applyReward(choice, reward, level);
+        next.push(choice);
+      }
+    }
+    branches = next;
+  }
+}
+console.log('PASS: all planned capsule choices remain valid across prior paths');

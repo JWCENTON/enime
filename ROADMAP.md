@@ -39,3 +39,7 @@ The approved art direction is captured in the three ENIME owner references. The 
 
 ## V0.9.8
 Authored playable Wawel environment, discrete owner-approved pilot turntable and real campaign-map integration. Geographic sources remain intact. Evidence and limits: docs/V098_WORLD_AND_MENU.md.
+
+## V0.9.8.1
+
+Integrated owner-provided ISKRA and armored ISKRA models, visible laser attacks, direct eye weak point and threshold escorts, revised Wawel introduction and authored promenade, capsule modules and anchored Dragon artwork. Local quality and full real-time completion passed. Remaining measured performance, visual and cross-sector laser gaps are recorded in [V0981_RELEASE.md](docs/V0981_RELEASE.md) and [OPEN_BLOCKERS.md](docs/OPEN_BLOCKERS.md).

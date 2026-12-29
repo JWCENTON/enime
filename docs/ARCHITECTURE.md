@@ -95,3 +95,7 @@ The separate menu scene owns the fixed-outfit 3D preview, background and key/rim
 
 ## V0.9.8 — Authored geography and approved asset presentation
 The domain consumes one offline playable route dataset containing the route, metric length, transformed castle footprints, retaining wall volumes, terrain samples, prop placement, and event anchors. The original source datasets remain unchanged. The renderer uses the same ground samples, building transform and wall descriptions. The boulevard kit uses static per-chunk instances, shared GLB geometry/materials and LOD hysteresis. PilotTurntable shows discrete original images in menu only. IllustratedCampaignMap uses route IDs from the approved JSON and current campaign state; selecting the active sector delegates to existing application/session/checkpoint operations.
+
+## V0.9.8.1 integration
+
+The existing domain systems own laser lock timing, XZ eye collision, near-miss resolution and guardian escort thresholds. `IskraLaserSystem`, `iskra-combat` and `iskra` configuration are independent of Three.js. `DragonPresentation`, `LaserRenderer` and `WawelCapsuleRenderer` consume simulation state and borrow original asset resources. `generate-v0981-promenade.mjs` prepares the physical path profile and prop placements offline; WorldSpace uses the same profile/footprints as rendering. MissionAssets narrows loading to the active sector, with shared AssetManager caching.

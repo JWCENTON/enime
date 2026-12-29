@@ -163,3 +163,7 @@ Three six-strategy, six-seed rounds (108 measured sector attempts; actual geogra
 | Advanced | 6/6 | 100 | 3.5 | 124 |
 
 Script: node scripts/run-balance-v096.mjs 6 stage-one artifacts/v0.9.7/balance-final . Raw JSONL preserved locally (initial, tuned and final directories). None of these trials used invulnerability. The Stage 1 difficulty change is intentional. Isolated behavioral snapshots for sectors 2–16 match the baseline exactly; retained progression entering sector 2 differs by design.
+
+## V0.9.8.1 Wawel balance
+
+36 deterministic HARD attempts after guardian tuning: idle 0/12, beginner 12/12, experienced 12/12. Mean remaining HP 0/77.83/80.10; mean guardian time for successful policies 17.13 s and 14.80 s respectively. The physical keyboard-input run took 125.10 simulation seconds and ended at 48.5 HP and three lives. The autonomous policies are stronger than an untrained user and do not establish population-level difficulty. See `V0981_RELEASE.md` and the raw local `balance.json`.

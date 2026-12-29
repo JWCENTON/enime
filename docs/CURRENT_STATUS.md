@@ -64,3 +64,7 @@ V0.9.7.1 adds a configuration-driven environmental event runtime, refined Wawel 
 Implemented the offline authored Wawel variant, supplied boulevard kit, shared cached pilot turntable and illustrated campaign map. The actual normal-speed sector recording completes at 500.515292 m with all three lives; the Dragon event destroys three drones and the checkpoint resumes sector 2 after reload. See V098_WORLD_AND_MENU.md and evidence/v0.9.8.
 
 Final qualification: quality and 33/33 browser tests succeeded, including all 14 sector transitions. The final full recording and clean three-run hardware matrix are documented in V098_WORLD_AND_MENU.md and PERFORMANCE.md. The server was restarted and returned HTTP 200 on port 5173. The post-capture slowdown remains recorded alongside the successful clean retests.
+
+## V0.9.8.1 status
+
+Source commit 49b5baf was pushed to develop, matched remote SHA and passed local quality. First sector completed in actual browser with three lives; the source browser suite passed 34/34 and both source CI jobs passed; follow-up presentation quality passed and the final follow-up browser suite is running. See `V0981_RELEASE.md` for the verified measurements and remaining scope.

@@ -69,3 +69,9 @@ Refined geographically anchored architecture, foliage, promenade, warm sector li
 ## V0.9.8 — Authored playable Wawel and owner-approved assets
 - Original geography retained as a surveyed reference; offline 500.52 m playable route, wider promenade, matching moved castle/wall collisions, authored terrain and event anchors.
 - Exact eight-view pilot turntable, illustrated country and four Krakow campaign maps with real progression, supplied boulevard kit and retained physical Dragon event.
+
+## V0.9.8.1
+
+- Lazy mission preparation and instant pilot/map interaction.
+- Authored 227.978 m Wawel promenade, shared stone rail and terrain profile, owner-supplied ISKRA laser behavior and weak-point guardian, escort waves, original Dragon alpha presentation and capsule parts.
+- Resized PBR maps and contextual imagery, updated castle asset, deterministic regression coverage and real-time first-sector verification.

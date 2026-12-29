@@ -22,3 +22,7 @@ See docs/ARCHITECTURE.md, docs/CURRENT_STATUS.md and docs/PERFORMANCE.md for arc
 V0.9.7.1 Wawel reconstruction and camera/event development: see [technical notes](docs/V0971_WAWEL.md).
 
 V0.9.8 uses an offline, owner-authorized 500.515 m playable Wawel variant; the original surveyed 576.048 m route remains in the source dataset. The main menu uses exact eight-angle approved pilot images and the campaign map uses approved backgrounds and actual checkpoint progress. See [world and menu notes](docs/V098_WORLD_AND_MENU.md).
+
+## V0.9.8.1
+
+The first-sector owner-supplied drone and Wawel integration uses the existing engine. The release evidence and limitations are documented in [V0981_RELEASE](docs/V0981_RELEASE.md).

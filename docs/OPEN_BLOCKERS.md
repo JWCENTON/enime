@@ -56,5 +56,5 @@ Four named ZIPs were absent from the reference inventory. Exact approved pilot a
 
 - Strict geographic inter-sector continuity still reports fourteen gaps; the Wawel endpoint change is approved, but the boundary gap is not eliminated.
 - Physical-device mobile FPS and memory are unverified.
-- Legacy non-Wawel missile-capable archetypes still require laser conversion. Dedicated glass shards and a graded deactivation visual for the unchosen capsule are outstanding.
+- Legacy non-Wawel missile-capable archetypes still require laser conversion. Pooled glass shards and a dimming retirement visual are now implemented and covered by an integration test.
 - Visual acceptance remains with the owner. The supplied Wawel modules were compared; the mapped castle and animated river were retained and selected stone rail, vegetation and spire modules integrated.

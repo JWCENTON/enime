@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022"], "types": ["node"] },
+  "include": ["src/ai/**/*.ts", "src/campaign/**/*.ts", "src/config/**/*.ts", "src/core/**/*.ts", "src/physics/**/*.ts", "src/systems/**/*.ts", "src/world/**/*.ts", "src/persistence/**/*.ts", "src/ascension.ts", "src/ascension-types.ts", "src/battle.ts", "src/legacy-battle-combat.ts", "src/campaign.ts", "src/drone-grid.ts", "src/krakow.ts", "src/navigation.ts", "src/progression.ts", "src/projectiles.ts", "src/route-metrics.ts", "src/steering.ts"]
+}

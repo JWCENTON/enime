@@ -36,6 +36,16 @@ try {
       );
       await page.evaluate(([n, v]) => window.enimeBenchmark(n, v), [population, variant]);
       await page.waitForTimeout(5000);
+      const trace =
+        process.env.ENIME_BENCHMARK_TRACE === '1'
+          ? await page.context().newCDPSession(page)
+          : undefined;
+      if (trace)
+        await trace.send('Tracing.start', {
+          categories:
+            'devtools.timeline,v8,gpu,blink.user_timing,cc,disabled-by-default-gpu.service',
+          transferMode: 'ReturnAsStream',
+        });
       const result = await page.evaluate(
         async ([duration, variant]) => {
           if (variant === 'transition')
@@ -110,6 +120,20 @@ try {
         [duration, variant],
       );
       const name = `BENCHMARK_${String(population).padStart(3, '0')}-${profile}`;
+      if (trace) {
+        const complete = new Promise((resolve) => trace.once('Tracing.tracingComplete', resolve));
+        await trace.send('Tracing.end');
+        const { stream } = await complete;
+        const data = [];
+        for (;;) {
+          const chunk = await trace.send('IO.read', { handle: stream });
+          data.push(chunk.data);
+          if (chunk.eof) break;
+        }
+        await trace.send('IO.close', { handle: stream });
+        fs.writeFileSync(`${output}/${name}.trace.json`, data.join(''));
+        await trace.detach();
+      }
       fs.writeFileSync(
         `${output}/${name}.json`,
         JSON.stringify({ name, population, profile, variant, warmupMs: 5000, ...result }, null, 2),

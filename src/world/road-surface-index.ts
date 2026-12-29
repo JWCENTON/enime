@@ -1,3 +1,4 @@
+import { spatialCellKey } from './spatial-cell-key.ts';
 import type { Point } from '../navigation.ts';
 interface Segment {
   a: Point;
@@ -7,7 +8,7 @@ interface Segment {
 }
 /** Pre-index the road strip: contact shadows repeatedly sample arbitrary world points. */
 export class RoadSurfaceIndex {
-  private readonly cells = new Map<string, Segment[]>();
+  private readonly cells = new Map<number | string, Segment[]>();
   private readonly cellSize = 8;
   private readonly halfWidth: number;
   constructor(points: readonly Point[], halfWidth: number) {
@@ -29,7 +30,7 @@ export class RoadSurfaceIndex {
           z <= this.cell(Math.max(a.z, b.z) + halfWidth);
           z++
         ) {
-          const key = x + ',' + z;
+          const key = spatialCellKey(x, z);
           const entries = this.cells.get(key);
           if (entries) entries.push(segment);
           else this.cells.set(key, [segment]);
@@ -40,12 +41,17 @@ export class RoadSurfaceIndex {
     return Math.floor(n / this.cellSize);
   }
   contains(x: number, z: number) {
-    for (const segment of this.cells.get(this.cell(x) + ',' + this.cell(z)) ?? []) {
+    const entries = this.cells.get(spatialCellKey(this.cell(x), this.cell(z)));
+    if (!entries) return false;
+    for (const segment of entries) {
       const { a, dx, dz, lengthSquared } = segment;
       const t = lengthSquared
         ? Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / lengthSquared))
         : 0;
-      if (Math.hypot(x - a.x - t * dx, z - a.z - t * dz) <= this.halfWidth) return true;
+      const offsetX = x - a.x - t * dx,
+        offsetZ = z - a.z - t * dz;
+      if (Math.abs(offsetX) > this.halfWidth || Math.abs(offsetZ) > this.halfWidth) continue;
+      if (Math.hypot(offsetX, offsetZ) <= this.halfWidth) return true;
     }
     return false;
   }

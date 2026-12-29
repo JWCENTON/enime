@@ -57,12 +57,11 @@ export function createThreat(
       ? scoutHealth(context.level) *
         (definition?.health ?? (archetype ? archetypes[archetype].health : 1))
       : droneProfile(kind, archetype, definition).health * context.healthScale;
-  return {
+  const threat: Threat = {
     ...position,
     id: context.id(),
     kind,
     archetype,
-    ...(definition ? { definition } : {}),
     vx: direction.x,
     vy: direction.y,
     vz: direction.z,
@@ -77,4 +76,6 @@ export function createThreat(
     startGap: distance(position, player),
     approachDirection: direction,
   };
+  if (definition) threat.definition = definition;
+  return threat;
 }

@@ -1,3 +1,4 @@
+import { spatialCellKey } from './spatial-cell-key.ts';
 import { RoadSurfaceIndex } from './road-surface-index.ts';
 import { Route, blocked, type Footprint } from '../navigation.ts';
 import type { Vec } from '../steering.ts';
@@ -11,7 +12,7 @@ export interface WorldFactory {
 
 /** Fixed sector coordinates; the view transform is a rigid translation and rotation. */
 export class WorldSpace {
-  private readonly cells = new Map<string, Footprint[]>();
+  private readonly cells = new Map<number | string, Footprint[]>();
   private readonly cellSize = 16;
   private cachedDistance = NaN;
   private cachedFrame = { x: 0, z: 0, angle: 0, height: 0, c: 1, s: 0 };
@@ -34,7 +35,7 @@ export class WorldSpace {
     for (const footprint of footprints) {
       for (let x = this.cell(footprint.minX); x <= this.cell(footprint.maxX); x++) {
         for (let z = this.cell(footprint.minZ); z <= this.cell(footprint.maxZ); z++) {
-          const key = x + ',' + z;
+          const key = spatialCellKey(x, z);
           const entries = this.cells.get(key) ?? [];
           entries.push(footprint);
           this.cells.set(key, entries);
@@ -78,14 +79,16 @@ export class WorldSpace {
     return this.cachedFrame;
   }
   toView(distance: number, point: Vec): Vec {
+    return this.toViewInto(distance, point.x, point.y, point.z, { x: 0, y: 0, z: 0 });
+  }
+  toViewInto(distance: number, x: number, y: number, z: number, out: Vec): Vec {
     const f = this.frame(distance),
-      dx = point.x - f.x,
-      dz = point.z - f.z;
-    return {
-      x: f.c * dx + f.s * dz,
-      y: point.y - f.height,
-      z: -f.s * dx + f.c * dz + VIEW_PLAYER_Z,
-    };
+      dx = x - f.x,
+      dz = z - f.z;
+    out.x = f.c * dx + f.s * dz;
+    out.y = y - f.height;
+    out.z = -f.s * dx + f.c * dz + VIEW_PLAYER_Z;
+    return out;
   }
   fromView(distance: number, point: Vec): Vec {
     const f = this.frame(distance),
@@ -119,7 +122,9 @@ export class WorldSpace {
         z <= this.cell(Math.max(a.z, b.z) + radius);
         z++
       ) {
-        for (const footprint of this.cells.get(x + ',' + z) ?? []) {
+        const entries = this.cells.get(spatialCellKey(x, z));
+        if (!entries) continue;
+        for (const footprint of entries) {
           if (visited.has(footprint)) continue;
           visited.add(footprint);
           first = Math.min(first, sweptFootprint(a, b, radius, footprint, this.ground, planar));
@@ -149,7 +154,7 @@ export class WorldSpace {
       return 'TERRAIN_HIT';
     for (let x = this.cell(point.x - radius); x <= this.cell(point.x + radius); x++) {
       for (let z = this.cell(point.z - radius); z <= this.cell(point.z + radius); z++) {
-        const entries = this.cells.get(x + ',' + z);
+        const entries = this.cells.get(spatialCellKey(x, z));
         if (entries && blocked(point, radius, point.y - height, entries)) return 'BUILDING_HIT';
       }
     }

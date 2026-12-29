@@ -46,6 +46,7 @@ export class EntityRenderer {
   private screenCount = 0;
   private readonly threatGroups = new Map<string, RenderInstance[]>();
   private readonly activeThreatIds = new Set<number>();
+  private readonly shadowTargets: { x: number; y: number; z: number; radius: number }[] = [];
   get screenVisibleCount() {
     return this.screenCount;
   }
@@ -108,10 +109,11 @@ export class EntityRenderer {
     overview: boolean,
   ) {
     this.updateDebug(battle, diagnostics);
-    this.shadowSystem.update(battle.world, battle.routeDistanceMeters, [
-      { ...battle.playerFoot, radius: (battle.physicalHeight / 1.7) * 0.95 },
-      ...battle.threats.map((t) => ({ ...t, radius: t.radius * 2.5 })),
-    ]);
+    this.shadowTargets.length = 0;
+    this.shadowTargets.push({ ...battle.playerFoot, radius: (battle.physicalHeight / 1.7) * 0.95 });
+    for (const t of battle.threats)
+      this.shadowTargets.push({ x: t.x, y: t.y, z: t.z, radius: t.radius * 2.5 });
+    this.shadowSystem.update(battle.world, battle.routeDistanceMeters, this.shadowTargets);
     const lod = this.updateThreats(battle, camera, time, lodOverride, overview);
     this.updateRewards(battle, time, overview);
     this.capsuleDamage.update(battle);

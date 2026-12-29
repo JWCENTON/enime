@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { WorldSpace } from '../world/world-space.ts';
 import type { Vec } from '../steering.ts';
-import { sampleContactShadow } from '../world/contact-shadow';
+import { projectContactShadow } from '../world/contact-shadow';
 
 interface ShadowCaster extends Vec {
   radius: number;
@@ -89,19 +89,20 @@ export class ShadowSystem {
 
   update(world: WorldSpace, distance: number, casters: readonly ShadowCaster[]) {
     const player = world.at(distance);
+    const point = { x: 0, y: 0, z: 0 };
     let count = 0;
     for (const caster of casters) {
       if (count >= this.capacity) break;
       const range = Math.hypot(caster.x - player.x, caster.z - player.z);
       if (range > 55) continue;
-      const sample = sampleContactShadow(world, caster, caster.radius);
+      const sample = projectContactShadow(world, caster, caster.radius);
       const alpha = Math.max(0, 1 - range / 55) * sample.opacity;
       for (let i = 0; i < GRID; i++)
         for (let j = 0; j < GRID; j++) {
-          const x = sample.position.x + (j / (GRID - 1) - 0.5) * sample.radius;
-          const z = sample.position.z + (i / (GRID - 1) - 0.5) * sample.radius * 0.8;
+          const x = sample.x + (j / (GRID - 1) - 0.5) * sample.radius;
+          const z = sample.z + (i / (GRID - 1) - 0.5) * sample.radius * 0.8;
           const y = world.surfaceHeight(x, z) + 0.045;
-          const p = world.toView(distance, { x, y, z }),
+          const p = world.toViewInto(distance, x, y, z, point),
             index = count * VERTICES + i * GRID + j;
           this.position.setXYZ(index, p.x, p.y, p.z);
           this.opacity.setX(index, alpha);

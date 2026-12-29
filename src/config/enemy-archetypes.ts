@@ -20,13 +20,8 @@ export const archetypes = {
   elite: { body: 'heavy', speed: 1.25, health: 1.3, impact: 1.3, prediction: 1.4, warning: 1.2 },
 } as const satisfies Record<string, EnemyDefinition>;
 export type Archetype = keyof typeof archetypes;
-export function droneProfile(
-  kind: keyof typeof droneProfiles,
-  archetype?: Archetype,
-  definition?: EnemyDefinition,
-) {
+function scaleProfile(kind: keyof typeof droneProfiles, variant: EnemyDefinition) {
   const base = droneProfiles[kind];
-  const variant = definition ?? (archetype ? archetypes[archetype] : archetypes.scout);
   return {
     ...base,
     approachSpeed: base.approachSpeed * variant.speed,
@@ -35,6 +30,24 @@ export function droneProfile(
     impact: base.impact * variant.impact,
     health: base.health * variant.health,
   };
+}
+type Profile = Readonly<ReturnType<typeof scaleProfile>>;
+const profileCache = {
+  scout: new Map<string, Profile>(),
+  heavy: new Map<string, Profile>(),
+  missile: new Map<string, Profile>(),
+};
+for (const kind of ['scout', 'heavy', 'missile'] as const) {
+  for (const [id, variant] of Object.entries(archetypes))
+    profileCache[kind].set(id, Object.freeze(scaleProfile(kind, variant)));
+}
+export function droneProfile(
+  kind: keyof typeof droneProfiles,
+  archetype?: Archetype,
+  definition?: EnemyDefinition,
+) {
+  if (definition) return scaleProfile(kind, definition);
+  return profileCache[kind].get(archetype ?? 'scout') ?? scaleProfile(kind, archetypes.scout);
 }
 export function waveArchetype(level: number, index: number, wave: number): Archetype {
   const unlocked: readonly [number, Archetype][] = [

@@ -73,9 +73,9 @@ export class DroneGrid<T extends SteeringThreat> {
 
       for (const a of items) {
         if (a.resolution || a.kind === 'missile') continue;
+        const index = order.get(a) ?? 0;
         for (const b of this.nearbyCached(a)) {
-          if ((order.get(b) ?? 0) <= (order.get(a) ?? 0) || b.resolution || b.kind === 'missile')
-            continue;
+          if ((order.get(b) ?? 0) <= index || b.resolution || b.kind === 'missile') continue;
           if (this.separatePair(a, b, dt)) changed = true;
         }
       }
@@ -87,8 +87,17 @@ export class DroneGrid<T extends SteeringThreat> {
     let dx = b.x - a.x,
       dy = b.y - a.y,
       dz = b.z - a.z;
-    let distance = Math.hypot(dx, dy, dz);
     const minimum = a.radius + b.radius;
+    const predictedX = dx + (b.vx - a.vx) * dt * 3;
+    const predictedY = dy + (b.vy - a.vy) * dt * 3;
+    const predictedZ = dz + (b.vz - a.vz) * dt * 3;
+    // A component exceeding the spherical bound cannot collide. Preserve hypot for every possible contact.
+    if (
+      Math.max(Math.abs(dx), Math.abs(dy), Math.abs(dz)) > minimum &&
+      Math.max(Math.abs(predictedX), Math.abs(predictedY), Math.abs(predictedZ)) > minimum + 0.15
+    )
+      return false;
+    let distance = Math.hypot(dx, dy, dz);
     if (distance < 0.00001) {
       dx = 1e-5;
       dy = 0;

@@ -22,14 +22,15 @@
     "test:performance": "node scripts/profile-v094.mjs",
     "test:cycles": "depcruise --validate .dependency-cruiser.cjs src",
     "test:complexity": "eslint src --rule complexity:warn",
-    "quality": "npm run typecheck && npm run test:domain && npm run lint && npm run format:check && npm run test:cycles && npm run test:unit && npm run test:integration && npm run test:regression && npm run test:architecture && npm run build",
+    "quality": "npm run typecheck && npm run test:domain && npm run lint && npm run format:check && npm run test:cycles && npm run test:unit && npm run test:integration && npm run test:regression && npm run test:architecture && npm run build && npm run test:production-boundary",
     "test:balance:legacy": "node scripts/balance.mjs",
     "benchmark": "node scripts/benchmark.mjs",
     "validate:routes": "node tools/geography/validate-routes.mjs --strict",
     "test:balance:v096": "node scripts/run-balance-v096.mjs 100 continuous",
     "test:regression": "node scripts/run-tests.mjs regression",
     "test:architecture": "node scripts/run-tests.mjs architecture && tsc -p tsconfig.architecture.json",
-    "test:domain": "tsc -p tsconfig.domain.json"
+    "test:domain": "tsc -p tsconfig.domain.json",
+    "test:production-boundary": "node scripts/check-production-bundle.mjs"
   },
   "keywords": [],
   "author": "",

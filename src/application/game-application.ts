@@ -70,7 +70,13 @@ export function startApplication() {
   const saveWarning = saves.warning;
   if (saves.saved) selected = saves.saved.pilot;
   let battle = createSimulation(selected, saves.saved);
-  const controls = new DeveloperControls();
+  const devControls = import.meta.env.DEV ? new DeveloperControls() : undefined;
+  const controls = devControls ?? {
+    previewArmor: 0,
+    lodOverride: -1,
+    showDiagnostics: false,
+    overview: false,
+  };
   const session = new GameSessionController();
   const character = new CharacterRenderer(scene, assets);
   const hud = new HUDController();
@@ -173,7 +179,7 @@ export function startApplication() {
     () => session.playing,
     (event) => {
       if (import.meta.env.DEV)
-        controls.handle(event, battle, () => {
+        devControls?.handle(event, battle, () => {
           worldManager.switch(battle.level);
           input.x = 0;
         });
@@ -201,7 +207,7 @@ export function startApplication() {
           session.start();
           intro = 0;
           if (hold) session.pause();
-          controls.setInvulnerable(immortal);
+          devControls?.setInvulnerable(immortal);
           el('selection').hidden = true;
         },
       })
@@ -243,7 +249,7 @@ export function startApplication() {
     cameraController.prepare(battle);
     const simulationStarted = performance.now();
     clock.advance(dt, captureRate, !session.paused, (seconds) => {
-      if (import.meta.env.DEV) controls.beforeStep(battle);
+      if (import.meta.env.DEV) devControls?.beforeStep(battle);
       battle.step(seconds, input.x, input.y, visible);
     });
     const simulationMs = performance.now() - simulationStarted;

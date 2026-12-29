@@ -1,9 +1,38 @@
-import type { Progression, ProgressionView } from '../progression.ts';
+import {
+  applyReward,
+  type Reward,
+  type Progression,
+  type ProgressionView,
+} from '../progression.ts';
+import type { CampaignRegistry } from '../campaign/campaign-registry.ts';
+import { StageOneBoosts } from './stage-one-boosts.ts';
 import { playerConfig } from '../config/combat.ts';
 import { stageHeight } from '../campaign.ts';
 /** The simulation owns the mutable equipment; the public view is cached until a reward or reset. */
 export class PlayerEquipment {
   private view?: ProgressionView;
+  readonly boosts = new StageOneBoosts();
+  get combat() {
+    return this.boosts.effective(this.value);
+  }
+  get effectiveRead(): ProgressionView {
+    const effective = this.combat;
+    return effective === this.value
+      ? this.read
+      : Object.freeze({ ...effective, unlockedAbilities: this.read.unlockedAbilities });
+  }
+  configure(equipment: Partial<Progression>) {
+    Object.assign(this.value, equipment);
+    this.changed();
+  }
+  apply(reward: Reward, level: number, registry: CampaignRegistry) {
+    const applied = applyReward(this.value, reward, level, registry);
+    if (applied) this.changed();
+    return applied;
+  }
+  firstClear() {
+    if (this.boosts.firstClear(this.value)) this.changed();
+  }
   value: Progression;
   constructor(value: Progression) {
     this.value = value;

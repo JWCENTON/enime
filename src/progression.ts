@@ -2,6 +2,9 @@ import { campaignRegistry, type CampaignRegistry } from './campaign/campaign-reg
 import { playerConfig, rewardConfig } from './config/combat.ts';
 import { stageHeight } from './campaign.ts';
 export type Reward =
+  | 'boost-shield'
+  | 'boost-rate'
+  | 'boost-double'
   | 'rate'
   | 'damage'
   | 'double'
@@ -55,6 +58,9 @@ const caps = [2, 2.5, 3, 4, 5, 7, 10, 15, 25, 40, 60, 100];
 export const heightLimit = (level: number, campaign: CampaignRegistry = campaignRegistry) =>
   campaign.isAuthored(level) ? 2 : (caps[Math.floor((Math.max(1, level) - 1) / 5)] ?? 200);
 export const rewardLabels: Record<Reward, string> = {
+  'boost-shield': 'OSŁONA',
+  'boost-rate': 'SZYBKOSTRZELNOŚĆ',
+  'boost-double': 'PODWÓJNY STRZAŁ',
   rate: 'SZYBKOSTRZELNOŚĆ',
   damage: 'SILNIEJSZE POCISKI',
   double: 'PODWÓJNY STRZAŁ',
@@ -133,6 +139,24 @@ const form = (stage: number, height: number): RewardDefinition => ({
   },
 });
 export const rewardRegistry = new RewardRegistry<Reward>({
+  'boost-shield': {
+    category: 'defense',
+    reserve: false,
+    available: (_p, l, campaign) => campaign.sector(l)?.routeId === 'krk-01',
+    apply: () => {},
+  },
+  'boost-rate': {
+    category: 'weapon',
+    reserve: false,
+    available: (_p, l, campaign) => campaign.sector(l)?.routeId === 'krk-01',
+    apply: () => {},
+  },
+  'boost-double': {
+    category: 'weapon',
+    reserve: false,
+    available: (_p, l, campaign) => campaign.sector(l)?.routeId === 'krk-01',
+    apply: () => {},
+  },
   rate: weapon(
     (p, l, campaign) =>
       p.fireRate * rewardConfig.rateMultiplier <=
@@ -217,6 +241,9 @@ export const firstPairs: readonly [Reward, Reward][] = [
 ];
 
 export const rewardDetails: Record<Reward, string> = {
+  'boost-shield': 'Blokuje 1 trafienie',
+  'boost-rate': '+30% przez 10 s',
+  'boost-double': '2 pociski przez 8 s',
   rate: '+25% strzałów/s',
   damage: '+20% obrażeń',
   double: '2 pociski naraz',

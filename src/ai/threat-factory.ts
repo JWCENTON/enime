@@ -25,6 +25,8 @@ interface SpawnContext {
   level: number;
   healthScale: number;
   population: number;
+  limit?: number;
+  oneHitScouts?: boolean;
   id: () => number;
 }
 export function createThreat(
@@ -37,7 +39,8 @@ export function createThreat(
   definition?: EnemyDefinition,
 ): Threat | undefined {
   if (
-    context.population >= (kind === 'scout' ? combatConfig.maxThreats - 4 : combatConfig.maxThreats)
+    context.population >=
+    (context.limit ?? (kind === 'scout' ? combatConfig.maxThreats - 4 : combatConfig.maxThreats))
   )
     return;
   const { world, routeDistance, player, forward } = context;
@@ -54,8 +57,10 @@ export function createThreat(
     direction = normalize(subtract(predicted, position));
   const hp =
     kind === 'scout'
-      ? scoutHealth(context.level) *
-        (definition?.health ?? (archetype ? archetypes[archetype].health : 1))
+      ? context.oneHitScouts
+        ? 10
+        : scoutHealth(context.level) *
+          (definition?.health ?? (archetype ? archetypes[archetype].health : 1))
       : droneProfile(kind, archetype, definition).health * context.healthScale;
   const threat: Threat = {
     ...position,

@@ -1,3 +1,4 @@
+import { isWawelSlice } from '../config/stage-one.ts';
 import { archetypes, campaignWaveArchetype } from '../config/enemy-archetypes.ts';
 import { SectorGuardianController } from './sector-guardian-controller.ts';
 import { BossController, type SpawnThreat } from './boss-controller.ts';
@@ -56,7 +57,7 @@ export class CampaignEncounterSystem {
     this.nextSpawn = 0;
     this.missile = this.heavy = this.boss = false;
     this.bossController.reset(level);
-    this.guardian.reset(level);
+    this.guardian.reset(level, isWawelSlice(this.sector));
   }
   // Scenario setup consumes historical schedule entries before timed measurement begins.
   primeScenario(time: number) {
@@ -75,7 +76,13 @@ export class CampaignEncounterSystem {
     switch (event.kind) {
       case 'wave':
         for (let i = 0; i < event.count; i++) {
-          const archetype = campaignWaveArchetype(this.level, i, Math.floor(event.at / 4));
+          const archetype = isWawelSlice(this.sector)
+            ? event.at > 55 && i === 0
+              ? 'sniper'
+              : event.at > 35 && i % 3 === 1
+                ? 'flanker'
+                : 'scout'
+            : campaignWaveArchetype(this.level, i, Math.floor(event.at / 4));
           spawn(
             archetypes[archetype].body,
             -combatConfig.spawnGap -

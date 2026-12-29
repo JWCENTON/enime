@@ -1,3 +1,4 @@
+import { isWawelSlice, stageOne } from './config/stage-one.ts';
 import { CombatCoordinator } from './systems/combat-coordinator.ts';
 import { PlayerVitality } from './systems/player-vitality.ts';
 import { RewardSystem } from './systems/reward-system.ts';
@@ -17,7 +18,7 @@ import { add } from './physics/vector.ts';
 
 import type { Sector } from './campaign/encounter-types.ts';
 import { campaignRegistry, type CampaignRegistry } from './campaign/campaign-registry.ts';
-import { applyReward, type Progression, type ProgressionView, type Reward } from './progression.ts';
+import { type ProgressionView } from './progression.ts';
 import { loadEntryProgression } from './persistence/entry-progression.ts';
 import { PlayerEquipment } from './systems/player-equipment.ts';
 
@@ -52,8 +53,11 @@ export class Ascension {
     return this.#vitality.lives;
   }
   #equipment: PlayerEquipment;
+  get temporaryBoosts() {
+    return this.#equipment.boosts.status;
+  }
   get progression(): ProgressionView {
-    return this.#equipment.read;
+    return this.#equipment.effectiveRead;
   }
   get hp(): number {
     return this.#vitality.hp;
@@ -178,25 +182,25 @@ export class Ascension {
     }
     this.#equipment = new PlayerEquipment(loadEntryProgression(saved));
     this.#startLevel();
-    this.restoreEntryVitality(saved);
+    this.#vitality.restoreEntry(saved, this.maxHp, this.#equipment.value.shieldLevel);
+    this.#checkpoints.capture(this.save());
     installDiagnostics?.({
       configureScenario: this.#configureScenario.bind(this),
-      applyScenarioReward: this.#applyScenarioReward.bind(this),
-      configureScenarioEquipment: this.#configureScenarioEquipment.bind(this),
+      applyScenarioReward: (reward) =>
+        this.#equipment.apply(reward, this.level, this.#runtime.registry),
+      configureScenarioEquipment: (equipment) => this.#equipment.configure(equipment),
       prepareScenarioTime: this.#prepareScenarioTime.bind(this),
       setEncounterSource: this.#runtime.overrideEncounters.bind(this.#runtime),
       resetAim: () => this.#combat.weapons.aim.reset(this.forward),
       startLevel: this.#startLevel.bind(this),
       spawnThreat: this.#spawnThreat.bind(this),
-      evolve: this.#evolve.bind(this),
+      evolve: (stage) => {
+        if (this.#equipment.evolve(stage, !!this.sector)) this.#transform = 2;
+      },
       collectReward: this.#collectReward.bind(this),
       random: this.#runtime.random.bind(this.#runtime),
     });
     this.restoreEntryOutcome(saved);
-  }
-  private restoreEntryVitality(saved?: Save | LegacySave) {
-    this.#vitality.restoreEntry(saved, this.maxHp, this.#equipment.value.shieldLevel);
-    this.#checkpoints.capture(this.save());
   }
   private restoreEntryOutcome(saved?: Save | LegacySave) {
     this.#ended = saved?.lost ?? false;
@@ -249,6 +253,7 @@ export class Ascension {
 
   #startLevel() {
     this.#runtime.begin(this.level);
+    this.#equipment.boosts.reset();
     this.#time = 0;
     this.#routeDistanceMetersValue = 0;
     this.#x = 0;
@@ -265,7 +270,11 @@ export class Ascension {
     this.#boltsValue = [];
     this.#bursts = [];
     this.#combat.weapons.reset(this.forward);
-    spawnInitialFormation(this.#spawnThreat.bind(this), () => this.#runtime.random());
+    spawnInitialFormation(
+      this.#spawnThreat.bind(this),
+      () => this.#runtime.random(),
+      isWawelSlice(this.sector) ? stageOne.initialScouts : undefined,
+    );
     this.#barriersValue = createSectorRewards(
       this.level,
       this.#equipment.value,
@@ -295,15 +304,14 @@ export class Ascension {
         level: this.level,
         healthScale: this.config.health,
         population: this.#threatsValue.length,
+        limit: isWawelSlice(this.sector) ? stageOne.maxThreats : undefined,
+        oneHitScouts: isWawelSlice(this.sector),
         id: () => this.#runtime.nextId(),
       },
       archetype,
     );
     if (threat) this.#threatsValue.push(threat);
     return threat;
-  }
-  #evolve(stage: number) {
-    if (this.#equipment.evolve(stage, !!this.sector)) this.#transform = 2;
   }
   #collectReward(b: Barrier) {
     const result = this.#rewards.collect(b, this.#equipment.value, this.level, {
@@ -312,6 +320,7 @@ export class Ascension {
     });
     if (!result) return false;
     this.#equipment.changed();
+    if (isWawelSlice(this.sector)) this.#equipment.boosts.activate(b.reward);
     this.#vitality.restore(result.hp, result.shield);
     this.#rewardNotice = b.reward;
     this.#transform = 2;
@@ -345,15 +354,6 @@ export class Ascension {
     if (position.time !== undefined) this.#time = position.time;
     if (position.x !== undefined) this.#x = position.x;
     if (position.y !== undefined) this.#y = position.y;
-  }
-  #applyScenarioReward(reward: Reward) {
-    const applied = applyReward(this.#equipment.value, reward, this.level, this.#runtime.registry);
-    if (applied) this.#equipment.changed();
-    return applied;
-  }
-  #configureScenarioEquipment(equipment: Partial<Progression>) {
-    Object.assign(this.#equipment.value, equipment);
-    this.#equipment.changed();
   }
   restart() {
     if (this.completed || this.ended) return false;
@@ -403,6 +403,7 @@ export class Ascension {
     this.#x = position.lane;
     this.#y = position.altitude;
     this.#time += dt;
+    this.#equipment.boosts.advance(this.#time);
     this.#totalTime += dt;
     this.#transform = Math.max(0, this.transform - dt);
     return previous;
@@ -428,7 +429,7 @@ export class Ascension {
       threats: this.#threatsValue,
       barriers: this.#barriersValue,
       bolts: this.#boltsValue,
-      progression: this.#equipment.value,
+      progression: this.#equipment.combat,
       effect: this.effect.bind(this),
       nextId: () => this.#runtime.nextId(),
     };
@@ -475,7 +476,7 @@ export class Ascension {
       {
         ...frame,
         height: this.physicalHeight,
-        damageScale: this.config.damage,
+        damageScale: isWawelSlice(this.sector) ? stageOne.impactScale : this.config.damage,
         destroyPart: (part) =>
           this.#runtime.encounters.destroyPart(part, this.#spawnThreat.bind(this)),
         onBossDefeated: () => {
@@ -484,7 +485,10 @@ export class Ascension {
           this.#transform = 2;
         },
         onKill: () => this.#killsValue++,
-        takeDamage: (impact) => this.#vitality.takeDamage(this.#equipment.value.armorLevel, impact),
+        takeDamage: (impact) =>
+          this.#equipment.boosts.blockImpact()
+            ? { health: 0, shield: impact }
+            : this.#vitality.takeDamage(this.#equipment.value.armorLevel, impact),
       },
       previous,
       previousPlayer,
@@ -498,7 +502,9 @@ export class Ascension {
       this.#vitality.consumeLife();
     } else if (
       this.#runtime.encounters.canFinish(this.routeDistanceMeters >= this.routeLengthMeters)
-    )
+    ) {
+      if (isWawelSlice(this.sector)) this.#equipment.firstClear();
       this.#completed = true;
+    }
   }
 }

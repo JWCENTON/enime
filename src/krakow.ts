@@ -10,7 +10,7 @@ const rows: readonly ChapterRow[] = [
   [
     'Bulwar Czerwieński',
     'Poranek nad Wisłą',
-    'Sygnał z Wawelu. Sprawdź lewy i prawy tor.',
+    'Oczyść Bulwar Czerwieński z dronów ISKRA.',
     'fan',
     'rate',
     'armor',

@@ -1,10 +1,10 @@
 import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import assert from 'node:assert/strict';
-import { combatConfig } from '../../src/config/combat.ts';
+import { stageOne } from '../../src/config/stage-one.ts';
 const b = scenarioSimulation('nova');
 assert.equal(b.pilot, 'nova');
 assert.equal(b.lives, 3);
-assert.equal(b.threats.length, combatConfig.initialScouts);
+assert.equal(b.threats.length, stageOne.initialScouts);
 assert.equal(b.stage, 1);
 b.step(1 / 60, 0);
 assert.equal(b.bolts.length, 1);

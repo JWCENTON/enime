@@ -11,6 +11,7 @@ export interface Threat extends FlightThreat {
   startGap: number;
   bossPart?: string;
   guardianStrafe?: number;
+  guardianPayloadReady?: boolean;
   payloadReleased?: boolean;
 }
 export interface Barrier {

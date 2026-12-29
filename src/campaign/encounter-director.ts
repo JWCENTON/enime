@@ -1,4 +1,5 @@
 import type { Boss, Event, Formation, Sector, Upgrade } from './encounter-types.ts';
+import { isWawelSlice } from '../config/stage-one.ts';
 import { combatConfig } from '../config/combat.ts';
 
 const parts: Record<Boss, readonly string[]> = {
@@ -17,7 +18,37 @@ const formations: readonly Formation[] = [
   'protective',
 ];
 
+function wawelSchedule(sector: Sector): Event[] {
+  const duration = sector.duration;
+  const offers: [Upgrade, Upgrade][] = [
+    ['boost-shield', 'boost-rate'],
+    ['boost-double', 'boost-shield'],
+    ['boost-rate', 'boost-double'],
+    ['boost-shield', 'boost-double'],
+  ];
+  const events: Event[] = offers.map((pair, i) => ({
+    at: [5, duration * 0.3, duration * 0.57, duration * 0.82][i],
+    kind: 'choice',
+    id: sector.routeId + '-' + i,
+    offers: pair,
+  }));
+  for (let at = 10, wave = 0; at < duration - 18; at += at < duration * 0.25 ? 9 : 7, wave++) {
+    const progress = at / duration;
+    events.push({
+      at,
+      kind: 'wave',
+      formation: formations[wave % formations.length],
+      count: progress < 0.25 ? 3 : progress < 0.65 ? 4 : 5,
+      spacing: 1.55,
+    });
+  }
+  return events.sort((a, b) => a.at - b.at);
+}
+
 export function encounterSchedule(sector: Sector): Event[] {
+  return isWawelSlice(sector) ? wawelSchedule(sector) : standardSchedule(sector);
+}
+function standardSchedule(sector: Sector): Event[] {
   const { level, duration } = sector;
   const pairs: [Upgrade, Upgrade][] = [
     [sector.left, level >= 2 ? 'repair' : sector.right],

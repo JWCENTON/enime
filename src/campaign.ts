@@ -9,11 +9,10 @@ export const regions = [
   'Jędrzejów',
   'Kielce',
   'Radom',
+  'Grójec',
+  'Piaseczno',
   'Warszawa',
-  'Wschodnia Polska',
-  'Białoruś',
-  'Smoleńsk',
-  'Moskwa',
 ] as const;
+export const plannedCampaignSectors = 100;
 export const regionForLevel = (level: number) =>
-  regions[Math.min(regions.length - 1, Math.floor((Math.max(1, level) - 1) / 5))];
+  regions[Math.min(regions.length - 1, Math.floor((Math.max(1, level) - 1) / 10))];

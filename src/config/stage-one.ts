@@ -1,0 +1,20 @@
+import type { Sector } from '../campaign/encounter-types.ts';
+
+export const stageOne = Object.freeze({
+  maxThreats: 12,
+  initialScouts: 6,
+  initialAttackSlots: 2,
+  lateAttackSlots: 3,
+  impactScale: 0.5,
+  guardianHealth: 130,
+  shieldReward: 'boost-shield',
+  rateReward: 'boost-rate',
+  doubleReward: 'boost-double',
+  rateMultiplier: 1.3,
+  rateSeconds: 10,
+  doubleSeconds: 8,
+  firstClearMultiplier: 1.05,
+  firstClearAbility: 'wawel-first-clear',
+} as const);
+
+export const isWawelSlice = (sector?: Sector) => sector?.routeId === 'krk-01';

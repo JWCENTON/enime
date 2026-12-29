@@ -134,7 +134,7 @@ for (const strategy of strategies)
         JSON.stringify({ strategy, seed, attempts, complete: b.level > 15, lives: b.lives }) + '\n',
       );
     } else {
-      for (let level = 1; level <= 15; level++) {
+      for (let level = 1; level <= (mode === 'stage-one' ? 1 : 15); level++) {
         const b = new Ascension(
           'nova',
           seed,

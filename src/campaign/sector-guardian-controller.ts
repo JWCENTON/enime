@@ -1,3 +1,4 @@
+import { stageOne } from '../config/stage-one.ts';
 import type { Archetype } from '../config/enemy-archetypes.ts';
 import type { SpawnThreat } from './boss-controller.ts';
 import type { Threat } from '../ascension-types.ts';
@@ -31,8 +32,18 @@ export class SectorGuardianController {
   private threat?: Threat;
   private defeated = false;
   private cooldown = 0;
-  reset(level: number) {
-    this.profile = profiles[level];
+  private wawel = false;
+  reset(level: number, wawel = false) {
+    this.wawel = wawel;
+    this.profile = wawel
+      ? {
+          name: 'ISKRA PANCERNA',
+          archetype: 'heavy',
+          hp: stageOne.guardianHealth,
+          strafe: 0.7,
+          interval: 8,
+        }
+      : profiles[level];
     this.threat = undefined;
     this.defeated = false;
     this.cooldown = 0;
@@ -54,9 +65,22 @@ export class SectorGuardianController {
       this.threat = threat;
       this.cooldown = this.profile.interval;
     }
+    if (this.wawel) {
+      this.advanceWawelAttack(dt);
+      return;
+    }
     if (this.threat.readable < 1.5 || (this.cooldown -= dt) > 0) return;
     this.cooldown = this.profile.interval;
     spawn('missile', -28, 0, 1.2);
+  }
+  private advanceWawelAttack(dt: number) {
+    const t = this.threat;
+    if (!t || !this.profile || t.readable < 1.5) return;
+    this.cooldown -= dt;
+    t.state = this.cooldown <= 1.2 ? 'ATTACK_TELEGRAPH' : 'TRACK';
+    if (this.cooldown > 0) return;
+    t.guardianPayloadReady = true;
+    this.cooldown = this.profile.interval;
   }
   destroy() {
     if (!this.threat || this.defeated) return false;

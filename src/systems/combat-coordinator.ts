@@ -1,3 +1,4 @@
+import { isWawelSlice, stageOne } from '../config/stage-one.ts';
 import { CombatResolutionSystem } from './combat-resolution-system.ts';
 import { CombatStats } from './combat-stats.ts';
 import { droneProfile } from '../config/enemy-archetypes.ts';
@@ -78,13 +79,17 @@ export class CombatCoordinator {
         routeDistance: frame.routeDistanceMeters,
         lane: frame.x,
         trackAfter: frame.sector?.trackAfter ?? 0.68,
-        activeLimit: frame.sector
-          ? Math.max(frame.chapterDifficulty.initialAttackSlots, frame.sector.activeLimit - 1) +
-            Math.floor(
-              (frame.chapterDifficulty.progressionAttackSlots * frame.routeDistanceMeters) /
-                frame.routeLengthMeters,
-            )
-          : 4 + Math.floor((4 * frame.routeDistanceMeters) / frame.routeLengthMeters),
+        activeLimit: isWawelSlice(frame.sector)
+          ? frame.routeDistanceMeters / frame.routeLengthMeters > 0.55
+            ? stageOne.lateAttackSlots
+            : stageOne.initialAttackSlots
+          : frame.sector
+            ? Math.max(frame.chapterDifficulty.initialAttackSlots, frame.sector.activeLimit - 1) +
+              Math.floor(
+                (frame.chapterDifficulty.progressionAttackSlots * frame.routeDistanceMeters) /
+                  frame.routeLengthMeters,
+              )
+            : 4 + Math.floor((4 * frame.routeDistanceMeters) / frame.routeLengthMeters),
         visible,
       },
       (point, size) => frame.effect(point, size),
@@ -93,9 +98,15 @@ export class CombatCoordinator {
   releaseDronePayloads(frame: CombatFrame) {
     dispatchDronePayloads(
       frame.threats,
-      { player: frame.playerCenter, forward: frame.forward, world: frame.world },
+      {
+        player: frame.playerCenter,
+        forward: frame.forward,
+        world: frame.world,
+        wawel: isWawelSlice(frame.sector),
+      },
       frame.nextId,
       (point, size) => frame.effect(point, size),
+      isWawelSlice(frame.sector) ? stageOne.maxThreats : undefined,
     );
   }
   get projectileResolutions() {

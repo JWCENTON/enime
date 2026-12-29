@@ -12,6 +12,8 @@ export const capsuleDurability = Object.freeze({
 });
 const advanced = new Set<Reward>(['triple', 'pierce', 'explosive', 'exo', 'mech', 'flight']);
 export function capsuleHealth(level: number, choiceIndex: number, reward: Reward): number {
+  if (level === 1 && reward.startsWith('boost-'))
+    return [20, 30, 30, 40][Math.min(3, Math.max(0, choiceIndex))];
   if (level === 1)
     return capsuleDurability.firstSectorHealth[Math.min(3, Math.max(0, choiceIndex))];
   const sector = Math.max(1, Math.min(1000, Math.floor(level)));

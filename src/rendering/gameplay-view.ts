@@ -4,6 +4,7 @@ import type { ProgressionView } from '../progression.ts';
 export type GameplayView = Readonly<
   Pick<
     Ascension,
+    | 'temporaryBoosts'
     | 'physicalHeight'
     | 'playerFoot'
     | 'playerCenter'

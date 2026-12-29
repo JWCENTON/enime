@@ -1,4 +1,7 @@
 export type Upgrade =
+  | 'boost-shield'
+  | 'boost-rate'
+  | 'boost-double'
   | 'rate'
   | 'damage'
   | 'armor'

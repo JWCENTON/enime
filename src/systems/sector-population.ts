@@ -35,8 +35,12 @@ export function createSectorRewards(
   }
   return barriers;
 }
-export function spawnInitialFormation(spawn: SpawnThreat, random: () => number) {
-  for (let i = 0; i < combatConfig.initialScouts; i++)
+export function spawnInitialFormation(
+  spawn: SpawnThreat,
+  random: () => number,
+  count: number = combatConfig.initialScouts,
+) {
+  for (let i = 0; i < count; i++)
     spawn(
       'scout',
       -22 - Math.floor(i / 6) * 3 - random() * 1.5,

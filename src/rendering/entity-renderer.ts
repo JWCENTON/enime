@@ -10,6 +10,7 @@ import { RewardModelCache } from './reward-model-cache';
 import { BatchRenderer, type RenderInstance } from './batch-renderer';
 import { ShadowSystem } from './shadow-system';
 import { droneRenderNames, droneRenderName } from './drone-render-config';
+import { WawelCapsuleRenderer } from './wawel-capsule-renderer';
 import { CapsuleDamageRenderer } from './capsule-damage-renderer';
 
 type Label = { sprite: THREE.Sprite; canvas: HTMLCanvasElement; hp: number };
@@ -33,6 +34,7 @@ export class EntityRenderer {
   private readonly visiblePoint = { x: 0, y: 0, z: 0 };
   private readonly batches: BatchRenderer;
   private readonly shadowSystem: ShadowSystem;
+  private readonly wawelCapsules: WawelCapsuleRenderer;
   private readonly capsuleDamage: CapsuleDamageRenderer;
   private readonly boss: BossRenderer;
   private readonly rewardOverlay: RewardOverlay;
@@ -65,6 +67,7 @@ export class EntityRenderer {
     this.batches = batches;
     this.shadowSystem = new ShadowSystem(scene);
     this.capsuleDamage = new CapsuleDamageRenderer(scene);
+    this.wawelCapsules = new WawelCapsuleRenderer(scene, assets);
     this.boss = new BossRenderer(scene, assets);
     this.rewardOverlay = new RewardOverlay(game);
     this.hitboxes = new THREE.InstancedMesh(
@@ -128,6 +131,7 @@ export class EntityRenderer {
     const lod = this.updateThreats(battle, camera, time, lodOverride, overview);
     this.updateRewards(battle, camera, time, overview);
     this.capsuleDamage.update(battle);
+    this.wawelCapsules.update(battle, time);
     this.updateLabels(battle, camera);
     this.updateWarnings(battle, camera);
     return lod;
@@ -153,7 +157,7 @@ export class EntityRenderer {
           ...battle.threats.map((t) => ({
             ...t,
             hull: projectileHull(t.kind, t.archetype),
-            angle: Math.atan2(t.vx, t.vz),
+            angle: t.headingYaw ?? Math.atan2(t.vx, t.vz),
           })),
           ...battle.barriers.map((t) => ({ ...t, hull: { x: 0.92, y: 1.13, z: 0.92 }, angle: 0 })),
         ]
@@ -202,7 +206,7 @@ export class EntityRenderer {
       z: t.z,
       scale,
       angle: Math.atan2(t.vx, t.vz),
-      bank: -t.vx * 0.12,
+      bank: t.laser || t.bossPart ? 0 : -t.vx * 0.12,
       animationPhase: (time * 0.001 + t.id * 0.137) % 1,
     };
   }
@@ -272,19 +276,6 @@ export class EntityRenderer {
       battle.world,
       battle.routeDistanceMeters,
     );
-    for (const [name, defense] of [
-      ['wawel-capsule', true],
-      ['wawel-capsule-weapon', false],
-    ] as const) {
-      this.batches.draw(
-        name,
-        (isWawelSlice(battle.sector) ? battle.barriers : [])
-          .filter((t) => !t.unlocked && (t.reward === 'boost-shield') === defense)
-          .map((t) => ({ x: t.x, y: t.y - 1.08, z: t.z, scale: 1 })),
-        battle.world,
-        battle.routeDistanceMeters,
-      );
-    }
   }
   private updateRewards(
     battle: GameplayView,
@@ -296,19 +287,21 @@ export class EntityRenderer {
     const active = new Set<number>(),
       cards = [];
     for (const t of battle.barriers) {
-      active.add(t.id);
-      let model = this.rewards.get(t.id);
-      if (!model) {
-        model = this.rewardCache.acquire(t.reward);
-        this.rewards.set(t.id, model);
-        this.scene.add(model);
-      }
+      if (!isWawelSlice(battle.sector)) active.add(t.id);
       const p = battle.world.toView(battle.routeDistanceMeters, t);
-      model.position.set(p.x, p.y + 0.12 + Math.sin(time * 0.003 + t.id) * 0.09, p.z);
-      model.rotation.y = isWawelSlice(battle.sector)
-        ? Math.sin(time * 0.002) * 0.45
-        : time * 0.0015;
-      model.scale.setScalar(t.unlocked ? 1.6 : 1.35);
+      if (!isWawelSlice(battle.sector)) {
+        let model = this.rewards.get(t.id);
+        if (!model) {
+          model = this.rewardCache.acquire(t.reward);
+          this.rewards.set(t.id, model);
+          this.scene.add(model);
+        }
+        model.position.set(p.x, p.y + 0.12 + Math.sin(time * 0.003 + t.id) * 0.09, p.z);
+        model.rotation.y = isWawelSlice(battle.sector)
+          ? Math.sin(time * 0.002) * 0.45
+          : time * 0.0015;
+        model.scale.setScalar(t.unlocked ? 1.6 : 1.35);
+      }
       const gap = t.distanceMeters - battle.routeDistanceMeters;
       this.projection.set(p.x, p.y + 1.15, p.z).project(camera);
       const labelY = isWawelSlice(battle.sector)
@@ -336,6 +329,12 @@ export class EntityRenderer {
         this.rewards.delete(id);
       }
     this.rewardOverlay.update(cards, !overview && !battle.ended && !battle.completed);
+  }
+  dispose() {
+    this.wawelCapsules.dispose();
+    for (const model of this.rewards.values()) model.removeFromParent();
+    this.rewards.clear();
+    this.rewardCache.dispose();
   }
   private makeLabel(): Label {
     const canvas = document.createElement('canvas');

@@ -11,6 +11,7 @@ export interface EnvironmentalEventDefinition {
   warmup: number;
   duration: number;
   landmark: Readonly<{ x: number; z: number; height: number }>;
+  emitterOffset?: Readonly<{ x: number; z: number }>;
   destination: Readonly<{ distance: number; lane: number; height: number }>;
   formation: readonly number[];
   radius: number;
@@ -57,7 +58,10 @@ export class EnvironmentalEventSystem {
       z: d.landmark.z,
       y: world.ground(d.landmark.x, d.landmark.z) + d.landmark.height,
     };
-    offsetToEmitter(origin, target);
+    if (d.emitterOffset) {
+      origin.x += d.emitterOffset.x;
+      origin.z += d.emitterOffset.z;
+    } else offsetToEmitter(origin, target);
     // Authoring guard: a configuration cannot affect an unrelated geographical world.
     if (distance(origin, target) > 30) return;
     if (!state.view && progress < d.triggerDistance) {

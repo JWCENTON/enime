@@ -6,6 +6,8 @@ import { installDeveloperScenarios } from '../diagnostics/developer-scenarios';
 import * as THREE from 'three';
 import { Ascension, type Pilot, type Save, type LegacySave, type Threat } from '../ascension';
 import { AssetManager } from '../rendering/asset-manager';
+import dragonIdle from '../../assets/environment/dragon-v0981/idle.png?url';
+import dragonFire from '../../assets/environment/dragon-v0981/fire.png?url';
 import { missionAssets } from './mission-assets';
 import { WorldManager } from '../rendering/world-manager';
 
@@ -40,16 +42,19 @@ export function startApplication() {
   let transitions: SectorTransitionCoordinator;
   let resizeObserver: ResizeObserver | undefined;
   const urls = import.meta.glob(
-    '../../assets/models/{iskra*,wawel-capsule*,wawel-icon-*,kai-v097,nova-v097,wawel-v098,smok-v0971,kai,nova,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,kai-armor-kit,nova-armor-kit,scout-drone,scout-drone-lod1,scout-drone-lod2,heavy-drone,heavy-drone-lod*,missile-lod*,drone-*-lod*,drone-flanker,drone-kamikaze,drone-hunter,drone-shield,drone-sniper,drone-carrier,drone-elite,missile,choice-capsule,wawel-castle,smok,sukiennice,mariacki,florian-gate,barbican,tram,townhouse,watcher,relay,gatekeeper,wawel-survey-v098,weapon-pistol,weapon-reinforced-pistol,weapon-dual-pistol,weapon-triple-pistol,weapon-smg,weapon-assault,weapon-railgun,weapon-minigun,weapon-plasma}.glb',
+    '../../assets/models/{iskra*,wawel-capsule*,wawel-icon-*,kai-v097,nova-v097,wawel-v0981,smok-v0971,kai,nova,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,kai-armor-kit,nova-armor-kit,scout-drone,scout-drone-lod1,scout-drone-lod2,heavy-drone,heavy-drone-lod*,missile-lod*,drone-*-lod*,drone-flanker,drone-kamikaze,drone-hunter,drone-shield,drone-sniper,drone-carrier,drone-elite,missile,choice-capsule,wawel-castle,smok,sukiennice,mariacki,florian-gate,barbican,tram,townhouse,watcher,relay,gatekeeper,wawel-survey-v098,weapon-pistol,weapon-reinforced-pistol,weapon-dual-pistol,weapon-triple-pistol,weapon-smg,weapon-assault,weapon-railgun,weapon-minigun,weapon-plasma}.glb',
     { eager: true, query: '?url', import: 'default' },
   ) as Record<string, string>;
   Object.assign(
     urls,
-    import.meta.glob('../../assets/models/bulwary-v098/*.glb', {
-      eager: true,
-      query: '?url',
-      import: 'default',
-    }),
+    import.meta.glob(
+      '../../assets/models/{bulwary-v098,capsules-v0981,wawel-modules-v0981}/*.glb',
+      {
+        eager: true,
+        query: '?url',
+        import: 'default',
+      },
+    ),
   );
   const assets = assetManager.models;
   const el = (id: string) => document.getElementById(id)!;
@@ -296,6 +301,10 @@ export function startApplication() {
     const renderingStarted = performance.now();
     transitions.update(battle);
     worldManager.current.update(battle.routeDistanceMeters);
+    if ('setDragonFire' in worldManager.current)
+      worldManager.current.setDragonFire(
+        battle.environmentEvents.some((event) => event.phase === 'ACTIVE'),
+      );
     cameraController.prepare(battle, session.paused ? 0 : dt);
     character.update(battle, controls.previewArmor, dt, session.paused);
     const occupancy = cameraController.fit(
@@ -362,6 +371,11 @@ export function startApplication() {
           }
         : undefined,
     );
+    if (level === 1)
+      await Promise.all([
+        assetManager.loadTexture('dragon-idle', dragonIdle),
+        assetManager.loadTexture('dragon-fire', dragonFire),
+      ]);
     if (batchRenderer) prepareBatches();
   }
   function prepareBatches() {
@@ -451,6 +465,7 @@ export function startApplication() {
     renderer?.setAnimationLoop(null);
     worldManager?.dispose();
     batchRenderer?.dispose();
+    entityRenderer?.dispose();
     effectsRenderer?.dispose();
     assetManager.dispose();
     renderer?.dispose();

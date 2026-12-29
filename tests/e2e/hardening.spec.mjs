@@ -66,13 +66,29 @@ test('checkpoint retry and reload preserve lives', async ({ page }) => {
 test('turn: launched projectile world velocity remains unchanged', async ({ page }) => {
   await scenario(page, 'turn');
   await page.waitForFunction(() => window.enimeSnapshot().bolts.length > 0);
-  const a = await page.evaluate(() => window.enimeSnapshot());
-  await page.waitForTimeout(500);
-  const b = await page.evaluate(() => window.enimeSnapshot());
-  expect(b.distance).toBeGreaterThan(a.distance);
-  expect(
-    b.bolts.some((t) => a.bolts.some((s) => s.vx === t.vx && s.vy === t.vy && s.vz === t.vz)),
-  ).toBeTruthy();
+  const evidence = await page.evaluate(async () => {
+    const start = window.enimeSnapshot().distance;
+    let previous = window.enimeSnapshot();
+    let retained = false;
+    for (let frame = 0; frame < 60; frame++) {
+      await new Promise(requestAnimationFrame);
+      const current = window.enimeSnapshot();
+      retained ||= current.bolts.some((t) =>
+        previous.bolts.some(
+          (s) =>
+            s.vx === t.vx &&
+            s.vy === t.vy &&
+            s.vz === t.vz &&
+            Math.hypot(s.x - t.x, s.z - t.z) > 0 &&
+            Math.hypot(s.x - t.x, s.z - t.z) < 5,
+        ),
+      );
+      previous = current;
+    }
+    return { progress: previous.distance - start, retained };
+  });
+  expect(evidence.progress).toBeGreaterThan(0);
+  expect(evidence.retained).toBeTruthy();
 });
 test('drone remains physically continuous during real turn', async ({ page }) => {
   await scenario(page, 'turn');
@@ -84,16 +100,14 @@ test('drone remains physically continuous during real turn', async ({ page }) =>
   expect(after).toBeTruthy();
   expect(Math.hypot(after.x - before.x, after.y - before.y, after.z - before.z)).toBeLessThan(8);
 });
-test('corrected outdoor route remains open before former cave and near cathedral', async ({
-  page,
-}) => {
-  // Old surveyed 337 m projects to 292.8 m after the approved loop removal.
-  await scenario(page, 'route', 292.8);
-  await page.waitForFunction(() => window.enime?.distance > 294.8);
+test('corrected promenade remains open near Dragon and the new paved finale', async ({ page }) => {
+  // The owner-authorized finale now ends on the open boulevard.
+  await scenario(page, 'route', 178);
+  await page.waitForFunction(() => window.enime?.distance > 180);
   expect(await page.evaluate(() => window.enimeSnapshot().playerBlocked)).toBe(false);
-  // The former 567 m detour is removed; verify the new approach to the same endpoint.
-  await page.evaluate(() => window.enimeTestScenario('route', 490));
-  await page.waitForFunction(() => window.enime?.distance > 498);
+  // Verify the newly authored paved endpoint rather than the removed facade loop.
+  await page.evaluate(() => window.enimeTestScenario('route', 218));
+  await page.waitForFunction(() => window.enime?.distance > 225);
   expect(await page.evaluate(() => window.enimeSnapshot().playerBlocked)).toBe(false);
 });
 test('normal completion gate transitions to sector two', async ({ page }) => {

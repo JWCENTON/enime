@@ -5,12 +5,12 @@ export function missionAssets(urls: Record<string, string>, level: number, pilot
   return Object.fromEntries(
     Object.entries(urls).filter(([path]) => {
       const name = path.split('/').pop()!.replace('.glb', '');
-      const boulevard = path.includes('/bulwary-v098/');
+      const boulevard = /\/(bulwary-v098|capsules-v0981|wawel-modules-v0981)\//.test(path);
       if (level === 1)
         return (
           boulevard ||
           name.startsWith('iskra') ||
-          name.startsWith('wawel-') ||
+          ['wawel-v0981', 'wawel-survey-v098'].includes(name) ||
           name === 'smok-v0971' ||
           name === `${pilot}-v097` ||
           name === `${pilot}-armor-kit` ||

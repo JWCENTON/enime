@@ -8,7 +8,7 @@ const dir = 'assets/world/krakow/';
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const argument = (flag) =>
   process.argv.includes(flag) ? process.argv[process.argv.indexOf(flag) + 1] : undefined;
-const wawel = read(argument('--wawel') ?? dir + 'wawel-playable-v098.json');
+const wawel = read(argument('--wawel') ?? dir + 'wawel-playable-v0981.json');
 const chapters = read(argument('--chapter') ?? dir + 'chapter-sectors.json');
 const sector = read(dir + 'sector.json');
 const validator = new RouteValidator();

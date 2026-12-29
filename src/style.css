@@ -677,3 +677,7 @@ button {
 .campaign-action:disabled {
   opacity: 0.5;
 }
+
+#game:has(.wawel-hud #boss-hud:not([hidden])) #radio {
+  top: 163px;
+}

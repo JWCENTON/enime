@@ -1,13 +1,14 @@
 import * as THREE from 'three';
-import playable from '../assets/world/krakow/wawel-playable-v098.json';
+import playable from '../assets/world/krakow/wawel-playable-v0981.json';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { buildWawelWalls } from './rendering/wawel-walls';
 import { BoulevardKit } from './rendering/boulevard-kit';
+import { DragonPresentation } from './rendering/dragon-presentation';
+import { Route } from './navigation';
 import { geographicWorld, WAWEL_ORIGIN } from './world/geography';
 import { applyWorldView, disposeOwnedWorld } from './rendering/world-view';
 import { createWawelSky } from './rendering/wawel-sky';
 import { treeShadows } from './rendering/wawel-tree-shadows';
-import { riverRailings } from './rendering/wawel-riverbank';
 import {
   applyCameraFoliageFade,
   buildFoliage,
@@ -35,7 +36,7 @@ export function createWawel(scene: THREE.Scene) {
     waterMat = material(0x267d91);
   const pavingMat = new THREE.MeshStandardMaterial({
     ...wawelSurface('concrete_pavement_02'),
-    color: 0xdedbd0,
+    color: 0xeeeeee,
     normalScale: new THREE.Vector2(0.55, 0.55),
     roughness: 0.9,
   });
@@ -47,7 +48,7 @@ export function createWawel(scene: THREE.Scene) {
     route = world.route;
   group.add(terrainMesh(originX, originZ));
   group.add(buildWawelWalls());
-  group.add(riverRailings(route));
+
   const river = riverMesh(originX, originZ);
   group.add(river.mesh);
   const sky = createWawelSky();
@@ -167,18 +168,19 @@ export function createWawel(scene: THREE.Scene) {
   const pathVertices: number[] = [],
     pathUv: number[] = [],
     pathIndices: number[] = [];
-  const rows = Math.ceil((route.length + 6) / 0.4),
+  const pavement = new Route(playable.promenadeProfile);
+  const rows = Math.ceil((pavement.length + 6) / 0.4),
     columns = 6;
   function buildPathVertices() {
     for (let i = 0; i <= rows; i++)
       for (let j = 0; j <= columns; j++) {
-        const distance = ((route.length + 6) * i) / rows - 6;
-        const p = route.world(
+        const distance = ((pavement.length + 6) * i) / rows - 6;
+        const p = pavement.world(
           distance,
           -playable.roadHalfWidth + (2 * playable.roadHalfWidth * j) / columns,
           0,
         );
-        pathVertices.push(p.x, groundHeight(p.x + originX, p.z + originZ) + 0.13, p.z);
+        pathVertices.push(p.x, groundHeight(p.x + originX, p.z + originZ) + playable.roadRise, p.z);
         pathUv.push(p.x * 0.5, p.z * 0.5);
         if (i < rows && j < columns) {
           const a = i * (columns + 1) + j,
@@ -209,6 +211,8 @@ export function createWawel(scene: THREE.Scene) {
   let trees = 0,
     branchCount = 0;
   let boulevardKit: BoulevardKit | undefined;
+  let dragonPresentation: DragonPresentation | undefined;
+  let dragonBurning = false;
   const streets: Parameters<typeof buildStreetProps>[0] = [];
   const routeSamples = Array.from({ length: Math.ceil(route.length / 5) + 1 }, (_, i) =>
     route.at(Math.min(route.length, i * 5)),
@@ -260,17 +264,14 @@ export function createWawel(scene: THREE.Scene) {
         y = groundHeight(p.x, p.z);
       const distance = Math.min(...routeSamples.map((q) => Math.hypot(x - q.x, z - q.z)));
       if (p.kind === 'tree') {
+        if (
+          playable.props.some(
+            (prop) => prop.kind === 'linden' && Math.hypot(prop.x - x, prop.z - z) < 0.1,
+          )
+        )
+          continue;
+        if (distance < 6 || Math.hypot(playable.dragon.x - x, playable.dragon.z - z) < 5) continue;
         addTree(p, x, y, z, distance);
-      } else if (
-        distance > 4.4 &&
-        distance < 55 &&
-        (p.kind === 'lamp' ||
-          p.kind === 'bench' ||
-          p.kind === 'waste_basket' ||
-          p.kind === 'bicycle_parking')
-      ) {
-        if (playable.props.some((prop) => Math.hypot(prop.x - x, prop.z - z) < 0.6)) continue;
-        streets.push({ kind: p.kind, x, y, z, angle: Math.sin(p.x * 3 + p.z) * Math.PI });
       }
     }
   }
@@ -309,6 +310,7 @@ export function createWawel(scene: THREE.Scene) {
       dragon?: THREE.Object3D,
       castle?: THREE.Object3D,
       assets?: ReadonlyMap<string, GLTF>,
+      textures?: ReadonlyMap<string, THREE.Texture>,
     ) {
       if (assets && !boulevardKit) {
         boulevardKit = new BoulevardKit(assets);
@@ -323,27 +325,37 @@ export function createWawel(scene: THREE.Scene) {
           pivot.z + translation.z + Math.sin(yaw) * pivot.x - Math.cos(yaw) * pivot.z,
         );
         group.add(castle);
-      }
-      group.add(model);
-      if (dragon) {
-        const p = pois.find((p) => p.name === 'Smok Wawelski');
-        if (p) {
-          dragon.position.set(
-            playable.dragon.x,
-            world.ground(playable.dragon.x, playable.dragon.z),
-            playable.dragon.z,
-          );
-          const target = world.at(playable.distanceMapping['255'], 6, 2.4);
-          dragon.rotation.y = Math.atan2(
-            target.x - dragon.position.x,
-            target.z - dragon.position.z,
-          );
-          group.add(dragon);
+        const spire = assets?.get('wawel-spire');
+        const tower = playable.buildings.find((b) => b.name === 'Wieża Zygmuntowska');
+        if (spire && tower) {
+          const x = tower.points.reduce((sum, p) => sum + p[0], 0) / tower.points.length - originX;
+          const z = tower.points.reduce((sum, p) => sum + p[1], 0) / tower.points.length - originZ;
+          const roof = spire.scene.clone(true);
+          roof.scale.setScalar(0.65);
+          roof.position.set(x, world.ground(x, z) + 27, z);
+          roof.traverse((node) => (node.userData.sharedAsset = true));
+          group.add(roof);
         }
       }
+      group.add(model);
+      const idle = textures?.get('dragon-idle'),
+        fire = textures?.get('dragon-fire');
+      if (idle && fire) {
+        dragonPresentation = new DragonPresentation(
+          idle,
+          fire,
+          dragon,
+          world.ground(playable.dragon.x, playable.dragon.z),
+        );
+        group.add(dragonPresentation.group);
+      }
+    },
+    setDragonFire(active: boolean) {
+      dragonBurning = active;
     },
     update(time: number) {
       const p = world.at(time);
+      dragonPresentation?.update(p, dragonBurning);
       sky.position.set(p.x, p.y + 5, p.z);
       river.material.uniforms.time.value = time / 2.2;
       applyWorldView(group, world, time);

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { StageOneBoosts } from '../../src/systems/stage-one-boosts.ts';
 import { initialProgression } from '../../src/progression.ts';
 import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
+import { iskraAnchor } from '../../src/config/iskra.ts';
 import { geographicWorld } from '../../src/world/geography.ts';
 
 const boosts = new StageOneBoosts();
@@ -54,7 +55,14 @@ function finishFirstSector(saved) {
   });
   diagnostics.prepareScenarioTime(b.config.length - 0.05);
   diagnostics.resetAim();
-  for (let i = 0; i < 900 && !b.completed && !b.ended; i++) b.step(1 / 30, 0);
+  for (let i = 0; i < 1500 && !b.completed && !b.ended; i++) {
+    const guardian = b.threats.find((t) => t.bossPart === 'guardian');
+    const eye = guardian && iskraAnchor(guardian, guardian.headingYaw ?? 0, true, 'Eye');
+    const lane = eye
+      ? b.x + (eye.x - b.playerCenter.x) * -b.forward.z + (eye.z - b.playerCenter.z) * b.forward.x
+      : 0;
+    b.step(1 / 30, lane);
+  }
   assert(b.completed, 'The actual guardian must be defeated by ordinary shots');
   return b;
 }

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
-import variant from '../../assets/world/krakow/wawel-playable-v098.json';
+import variant from '../../assets/world/krakow/wawel-playable-v0981.json';
 type Placement = (typeof variant.props)[number];
 const CHUNK_METERS = 24;
 const FAR_METERS = 36;
@@ -21,7 +21,7 @@ export class BoulevardKit {
   private addChunk(points: Placement[], assets: ReadonlyMap<string, GLTF>) {
     const kind = points[0].kind,
       high = assets.get(kind),
-      low = assets.get(kind + '-low');
+      low = assets.get(kind + '-low') ?? high;
     if (!high || !low) return;
     const center = points[0];
     const lod = new THREE.LOD();
@@ -40,6 +40,7 @@ export class BoulevardKit {
       points.forEach((p, i) => {
         dummy.position.set(p.x - center.x, p.y - center.y, p.z - center.z);
         dummy.rotation.y = p.angle;
+        dummy.scale.set(p.scaleX, p.scaleY, p.scaleZ);
         dummy.updateMatrix();
         dummy.matrix.multiply(node.matrixWorld);
         mesh.setMatrixAt(i, dummy.matrix);

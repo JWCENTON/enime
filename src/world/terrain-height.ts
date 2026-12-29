@@ -1,5 +1,6 @@
 import terrain from '../../assets/world/krakow/wawel-terrain.json' with { type: 'json' };
-import playable from '../../assets/world/krakow/wawel-playable-v098.json' with { type: 'json' };
+import baseline from '../../assets/world/krakow/wawel-playable-v098.json' with { type: 'json' };
+import playable from '../../assets/world/krakow/wawel-playable-v0981.json' with { type: 'json' };
 const convergence = ((19.9321 - 19) * Math.sin((50.05265 * Math.PI) / 180) * Math.PI) / 180;
 const c = Math.cos(convergence),
   s = Math.sin(convergence);
@@ -14,8 +15,53 @@ export function localToGrid(x: number, z: number) {
 export function groundHeight(x: number, z: number) {
   return sampleHeight(x, z, terrain.values);
 }
+export function baselinePlayableGroundHeight(x: number, z: number) {
+  return sampleHeight(x, z, baseline.terrainValues);
+}
+// Offline sampled longitudinal elevations, spatially indexed once, shared by gameplay and presentation.
+const cellSize = 12;
+const profileCells = new Map<string, number[]>();
+const profile = playable.promenadeProfile;
+const key = (x: number, z: number) => Math.floor(x / cellSize) + ':' + Math.floor(z / cellSize);
+for (let i = 1; i < profile.length; i++) {
+  const a = profile[i - 1],
+    b = profile[i];
+  for (
+    let x = Math.floor((Math.min(a.x, b.x) - 11) / cellSize);
+    x <= Math.floor((Math.max(a.x, b.x) + 11) / cellSize);
+    x++
+  )
+    for (
+      let z = Math.floor((Math.min(a.z, b.z) - 11) / cellSize);
+      z <= Math.floor((Math.max(a.z, b.z) + 11) / cellSize);
+      z++
+    ) {
+      const k = x + ':' + z,
+        list = profileCells.get(k) ?? [];
+      list.push(i);
+      profileCells.set(k, list);
+    }
+}
 export function playableGroundHeight(x: number, z: number) {
-  return sampleHeight(x, z, playable.terrainValues);
+  const terrain = sampleHeight(x, z, playable.terrainValues),
+    lx = x + 80.32,
+    lz = z + 54.55;
+  let nearest = Infinity,
+    height = terrain;
+  for (const i of profileCells.get(key(lx, lz)) ?? []) {
+    const a = profile[i - 1],
+      b = profile[i],
+      dx = b.x - a.x,
+      dz = b.z - a.z;
+    const t = Math.max(0, Math.min(1, ((lx - a.x) * dx + (lz - a.z) * dz) / (dx * dx + dz * dz)));
+    const distance = Math.hypot(lx - a.x - t * dx, lz - a.z - t * dz);
+    if (distance < nearest) {
+      nearest = distance;
+      height = a.y + (b.y - a.y) * t;
+    }
+  }
+  const blend = Math.max(0, Math.min(1, (11 - nearest) / 4));
+  return terrain + (height - terrain) * blend;
 }
 function sampleHeight(x: number, z: number, values: readonly number[]) {
   const p = localToGrid(x, z),

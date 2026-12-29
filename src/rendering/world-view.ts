@@ -20,7 +20,7 @@ export function disposeOwnedWorld(_scene: THREE.Scene, group: THREE.Group, defer
     for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
       materials.add(material);
       for (const value of Object.values(material))
-        if (value instanceof THREE.Texture) textures.add(value);
+        if (value instanceof THREE.Texture && !value.userData.sharedAsset) textures.add(value);
       const owned = material.userData.ownedTextures as THREE.Texture[] | undefined;
       owned?.forEach((texture) => textures.add(texture));
     }

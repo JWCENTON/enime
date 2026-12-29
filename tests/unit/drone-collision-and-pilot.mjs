@@ -16,6 +16,7 @@ assert.equal(scoutHealth(1), 10);
 assert.equal(scoutHealth(2), 15);
 assert.equal(scoutHealth(3), 20);
 const heavy = scenarioSimulation();
+scenario(heavy).spawnThreat('scout');
 scenario(heavy).spawnThreat('heavy');
 assert.equal(heavy.threats.at(-1).hp, 300);
 const a = heavy.threats[0],

@@ -48,8 +48,9 @@ export class WorldManager {
       this.current.attachLandmarks(
         castle,
         this.assets.clone('smok-v0971') ?? this.assets.clone('smok'),
-        this.assets.clone('wawel-v098'),
+        this.assets.clone('wawel-v0981'),
         this.assets.models,
+        this.assets.textures,
       );
   }
   prepare(level: number, renderer: THREE.WebGLRenderer, camera: THREE.Camera) {

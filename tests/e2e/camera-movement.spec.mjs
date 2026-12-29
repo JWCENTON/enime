@@ -28,7 +28,7 @@ test('technical graphics override remains available without player menu', async 
   await page.addInitScript(() => localStorage.setItem('enime-quality', 'ULTRA'));
   await page.goto('/');
   await expect(page.locator('#start')).toBeEnabled({ timeout: 60000 });
-  await page.evaluate(() => window.enimeTestScenario('route', 310));
+  await page.evaluate(() => window.enimeTestScenario('projectile-clearance'));
   await page.waitForFunction(() => window.enime?.qualityProfile);
   expect(await page.evaluate(() => window.enime.qualityProfile)).toBe('ULTRA');
   await page.waitForFunction(

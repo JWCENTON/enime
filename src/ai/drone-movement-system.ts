@@ -48,6 +48,7 @@ export class DroneMovementSystem {
         t.z += t.environmentFlight.z * dt;
         continue;
       }
+      if (this.holdLaser(t, frame, readable, dt)) continue;
       if (t.bossPart) {
         t.age += dt;
         t.readable = readable ? t.readable + dt : 0;
@@ -68,9 +69,22 @@ export class DroneMovementSystem {
       if (wasApproaching && t.state === 'TRACK') slots.reserve(t);
     }
     this.grid.separate(threats, dt);
-    for (const t of threats) this.resolveEnvironment(t, world, previous.get(t.id), dt, effect);
+    for (const t of threats)
+      this.resolveEnvironment(t, world, previous.get(t.id), dt, effect, frame.lockedCharge);
     this.grid.rebuild(threats);
     return previous;
+  }
+  private holdLaser(t: Threat, frame: DroneFrame, readable: boolean, dt: number) {
+    if (!frame.lockedCharge) return false;
+    if (t.laser?.phase !== 'WARNING') {
+      if (t.bossPart || readable)
+        t.headingYaw = Math.atan2(frame.player.x - t.x, frame.player.z - t.z);
+      return false;
+    }
+    t.age += dt;
+    t.readable = readable ? t.readable + dt : 0;
+    t.vx = t.vy = t.vz = 0;
+    return true;
   }
   private readable(t: Threat, frame: DroneFrame, ahead: number, gap: number) {
     return (
@@ -88,10 +102,15 @@ export class DroneMovementSystem {
     old: Vec | undefined,
     dt: number,
     effect: (point: Vec, size: number) => void,
+    swept = false,
   ) {
     if (t.resolution || t.bossPart) return;
     t.y = Math.max(t.y, world.surfaceHeight(t.x, t.z) + t.radius + 0.06);
-    if (!world.solid(t, t.radius)) return;
+    if (
+      !world.solid(t, t.radius) &&
+      (!swept || !old || world.sweepFootprints(old, t, t.radius) === Infinity)
+    )
+      return;
     if (old) {
       t.x = old.x;
       t.z = old.z;

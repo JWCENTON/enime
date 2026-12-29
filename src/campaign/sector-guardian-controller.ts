@@ -1,3 +1,4 @@
+import { EscortWaves } from '../physics/iskra-combat.ts';
 import { stageOne } from '../config/stage-one.ts';
 import type { Archetype } from '../config/enemy-archetypes.ts';
 import type { SpawnThreat } from './boss-controller.ts';
@@ -33,8 +34,12 @@ export class SectorGuardianController {
   private defeated = false;
   private cooldown = 0;
   private wawel = false;
+  private escorts = new EscortWaves();
+  private escortThreats: Threat[] = [];
   reset(level: number, wawel = false) {
     this.wawel = wawel;
+    this.escorts = new EscortWaves();
+    this.escortThreats = [];
     this.profile = wawel
       ? {
           name: 'ISKRA PANCERNA',
@@ -66,21 +71,25 @@ export class SectorGuardianController {
       this.cooldown = this.profile.interval;
     }
     if (this.wawel) {
-      this.advanceWawelAttack(dt);
+      this.advanceWawelEscort(spawn);
       return;
     }
     if (this.threat.readable < 1.5 || (this.cooldown -= dt) > 0) return;
     this.cooldown = this.profile.interval;
     spawn('missile', -28, 0, 1.2);
   }
-  private advanceWawelAttack(dt: number) {
+  private advanceWawelEscort(spawn: SpawnThreat) {
     const t = this.threat;
-    if (!t || !this.profile || t.readable < 1.5) return;
-    this.cooldown -= dt;
-    t.state = this.cooldown <= 1.2 ? 'ATTACK_TELEGRAPH' : 'TRACK';
-    if (this.cooldown > 0) return;
-    t.guardianPayloadReady = true;
-    this.cooldown = this.profile.interval;
+    if (!t || t.hp <= 0) return;
+    this.escortThreats = this.escortThreats.filter((escort) => escort.hp > 0 && !escort.resolution);
+    const count = this.escorts.update(t.hp / t.max, this.escortThreats.length, 2);
+    for (let i = 0; i < count; i++) {
+      const escort = spawn('scout', -38 - i * 4, i % 2 ? 3 : -3, 2, 'scout');
+      if (escort) {
+        escort.guardianEscort = true;
+        this.escortThreats.push(escort);
+      }
+    }
   }
   destroy() {
     if (!this.threat || this.defeated) return false;
@@ -102,6 +111,8 @@ export function moveGuardian(threat: Threat, world: WorldSpace, dt: number) {
         Math.sin(threat.age * 0.7) * (threat.guardianStrafe ?? 0.3),
     ),
   );
+  if (threat.bossPart === 'guardian' && threat.radius > 1.5)
+    target.y = world.surfaceHeight(target.x, target.z) + threat.radius + 0.15;
   const delta = subtract(target, threat);
   const speed = Math.min(3.2, distance(target, threat) * 1.5);
   let velocity = scale(normalize(delta), speed);

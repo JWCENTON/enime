@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { wawelSurface } from './rendering/wawel-surfaces';
 import riverArea from '../assets/world/krakow/wawel-river-area.json';
 import terrain from '../assets/world/krakow/wawel-terrain.json';
-import ortho from '../assets/world/krakow/wawel-ortho.png?url';
-import playable from '../assets/world/krakow/wawel-playable-v098.json';
+import ortho from '../assets/world/krakow/wawel-ortho-v0981.jpg?url';
+import playable from '../assets/world/krakow/wawel-playable-v0981.json';
 import {
   gridToLocal,
   playableGroundHeight as groundHeight,

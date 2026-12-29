@@ -47,3 +47,7 @@ Preserve accepted gameplay models, controls and XZ physics. Environment event de
 
 ## V0.9.8 playable geography policy
 Preserve original OSM/NMT data and provenance. The approved offline playable variant may artistically reposition coherent structures and straighten redundant loops for readable gameplay, with matching collision and rendering transforms. Keep metric scale and landmark order; validate candidate route and document divergences. Use pre-existing approved reference assets where available; production must not depend on references.
+
+## V0.9.8.1 approved Wawel direction
+
+The real geography remains the design foundation. Owner-approved artistic route shortening and landmark placement are allowed for gameplay and visibility. Preserve the source data, document the playable variant and validate its internal geometry. Wawel ISKRA variants use explicit visible laser warnings and shared eye/socket anchors. The armored guardian only accepts direct frontal eye damage. Keep the existing event system and use the exact approved Dragon and capsule assets. Production assets remain independent of references.

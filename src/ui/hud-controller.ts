@@ -42,8 +42,17 @@ export class HUDController {
       'level',
       'SEKTOR ' + battle.level + ' · ' + (battle.sector?.location ?? 'TRYB NIESKOŃCZONY'),
     );
-    this.text('radio', battle.sector?.radio ?? '');
-    this.hidden('radio', battle.time > 5);
+    const tutorial = isWawelSlice(battle.sector) && battle.time >= 12 && battle.time < 20;
+    const guardianTip = isWawelSlice(battle.sector) && !!battle.bossName;
+    this.text(
+      'radio',
+      guardianTip
+        ? 'Celuj w świecące oko'
+        : tutorial
+          ? 'Wybierz jedną nagrodę. Rozbij szkło i przejdź przez nagrodę.'
+          : (battle.sector?.radio ?? ''),
+    );
+    this.hidden('radio', battle.time > 5 && !tutorial && !guardianTip);
     this.text(
       'chapter-title',
       campaignRegistry.isChapterEnd(battle.level)

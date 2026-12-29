@@ -27,10 +27,11 @@ export class WorldSpace {
     footprints: readonly Footprint[] = [],
     roadHalfWidth = 0,
     roadRise = 0,
+    surfacePoints = route.points,
   ) {
     this.route = route;
     this.ground = ground;
-    this.roadSurface = new RoadSurfaceIndex(route.points, roadHalfWidth);
+    this.roadSurface = new RoadSurfaceIndex(surfacePoints, roadHalfWidth);
     this.roadRise = roadRise;
     for (const footprint of footprints) {
       for (let x = this.cell(footprint.minX); x <= this.cell(footprint.maxX); x++) {

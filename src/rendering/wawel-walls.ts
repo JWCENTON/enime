@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import playable from '../../assets/world/krakow/wawel-playable-v098.json';
+import playable from '../../assets/world/krakow/wawel-playable-v0981.json';
 import { wawelSurface } from './wawel-surfaces';
 /** The same offline wall data defines static rendering and collision footprints. */
 export function buildWawelWalls() {

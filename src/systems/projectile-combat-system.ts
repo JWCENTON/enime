@@ -1,3 +1,4 @@
+import { armoredGuardian, guardianEyeRadius, iskra, iskraAnchor } from '../config/iskra.ts';
 import { projectileHull } from '../config/projectile-hulls.ts';
 import { combatConfig } from '../config/combat.ts';
 import type { Threat, Barrier } from '../ascension.ts';
@@ -17,6 +18,7 @@ export interface ProjectileFrame {
   threats: Threat[];
   barriers: Barrier[];
   level: number;
+  wawel?: boolean;
   nearby: (point: Vec) => Threat[];
   effect: (point: Vec, size?: number) => void;
   obstacle?: (x: number, y: number, z: number, radius: number) => boolean;
@@ -35,17 +37,53 @@ export class ProjectileCombatSystem {
     if (!bolts.length) return bolts;
     const colliders: Collider[] = [];
     for (const t of frame.threats) {
+      const guarded = !!frame.wawel && armoredGuardian(t, frame.level);
+      const previous = frame.previous.get(t.id) ?? t;
+      const yaw = t.headingYaw ?? Math.atan2(t.vx || 0, t.vz || 0);
+      const alive = () =>
+        t.hp > 0 &&
+        !t.resolution &&
+        (!frame.wawel ||
+          t.kind === 'missile' ||
+          t.y - frame.world.surfaceHeight(t.x, t.z) < iskra.maxAltitude);
+      const clear = (point: Vec) => frame.world.sweepFootprints(point, t, 0.02, true) === Infinity;
+      if (guarded) {
+        const eye = iskraAnchor(t, yaw, true, 'Eye');
+        const oldEye = iskraAnchor(previous, yaw, true, 'Eye');
+        colliders.push({
+          id: t.id,
+          kind: 'DRONE_HIT',
+          planar: true,
+          stopOnHit: true,
+          position: eye,
+          previous: oldEye,
+          radius: { x: guardianEyeRadius, y: guardianEyeRadius, z: guardianEyeRadius },
+          alive,
+          acceptsImpact: (point) =>
+            clear(point) && (point.x - t.x) * Math.sin(yaw) + (point.z - t.z) * Math.cos(yaw) > 0,
+          hit: (power, point) => {
+            t.hp -= power;
+            frame.effect(point);
+          },
+        });
+      }
       colliders.push({
         id: t.id,
         kind: 'DRONE_HIT',
         planar: true,
         position: t,
-        previous: frame.previous.get(t.id) ?? t,
-        radius: projectileHull(t.kind, t.archetype),
-        yaw: Math.atan2(t.vx || 0, t.vz || 0),
-        alive: () => t.hp > 0 && !t.resolution,
-        acceptsImpact: (point) => frame.world.sweepFootprints(point, t, 0.02, true) === Infinity,
-        hit: (power, point, projectile) => this.hit(t, power, point, frame, projectile),
+        previous,
+        radius: guarded
+          ? { x: 1.805, y: 0.65, z: 1.04 }
+          : frame.wawel && t.kind === 'scout'
+            ? { x: 0.605, y: 0.32, z: 0.48 }
+            : projectileHull(t.kind, t.archetype),
+        yaw,
+        alive,
+        stopOnHit: guarded,
+        acceptsImpact: clear,
+        hit: (power, point, projectile) =>
+          guarded ? frame.effect(point) : this.hit(t, power, point, frame, projectile),
       });
     }
     for (const t of frame.barriers)
@@ -103,6 +141,9 @@ export class ProjectileCombatSystem {
             other !== t &&
             other.hp > 0 &&
             !other.resolution &&
+            (!frame.wawel || !armoredGuardian(other, frame.level)) &&
+            (!frame.wawel ||
+              other.y - frame.world.surfaceHeight(other.x, other.z) < iskra.maxAltitude) &&
             distance(other, t) <= 2.4 &&
             frame.world.lineClear(t, other),
         )
@@ -121,7 +162,10 @@ export class ProjectileCombatSystem {
           other.kind === 'scout' &&
           other.hp > 0 &&
           !other.resolution &&
-          distance(other, t) <= combatConfig.scoutSplashRadius,
+          distance(other, t) <= combatConfig.scoutSplashRadius &&
+          (!frame.wawel ||
+            (other.y - frame.world.surfaceHeight(other.x, other.z) < iskra.maxAltitude &&
+              frame.world.lineClear(t, other))),
       )
       .sort((a, b) => distance(a, t) - distance(b, t))[0];
     if (nearby) {

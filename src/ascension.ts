@@ -1,5 +1,5 @@
 import type { AimController } from './physics/aim-controller.ts';
-import { isWawelSlice, stageOne } from './config/stage-one.ts';
+import { isWawelSlice, stageOne, stageOneImpactScale } from './config/stage-one.ts';
 import { CombatCoordinator } from './systems/combat-coordinator.ts';
 import { PlayerVitality } from './systems/player-vitality.ts';
 import { RewardSystem } from './systems/reward-system.ts';
@@ -476,7 +476,9 @@ export class Ascension {
       {
         ...frame,
         height: this.physicalHeight,
-        damageScale: isWawelSlice(this.sector) ? stageOne.impactScale : this.config.damage,
+        damageScale: isWawelSlice(this.sector)
+          ? stageOneImpactScale(this.time)
+          : this.config.damage,
         destroyPart: (part) =>
           this.#runtime.encounters.destroyPart(part, this.#spawnThreat.bind(this)),
         onBossDefeated: () => {

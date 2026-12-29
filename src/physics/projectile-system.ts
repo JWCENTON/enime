@@ -33,6 +33,7 @@ export interface Collider {
   radius: Vec;
   yaw?: number;
   planar?: boolean;
+  stopOnHit?: boolean;
   alive(): boolean;
   acceptsImpact?(position: Vec): boolean;
   hit(damage: number, position: Vec, projectile: Projectile): void;
@@ -159,7 +160,7 @@ function resolveProjectileHits(
       : point;
     target.hit(projectile.power, visualPoint, projectile);
     event?.(target.kind ?? 'DRONE_HIT', visualPoint);
-    if ((projectile.penetration ?? 0) <= 0) {
+    if (target.stopOnHit || (projectile.penetration ?? 0) <= 0) {
       Object.assign(projectile, point);
       return false;
     }

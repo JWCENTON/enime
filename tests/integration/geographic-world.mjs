@@ -1,6 +1,6 @@
 import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import assert from 'node:assert/strict';
-import playable from '../../assets/world/krakow/wawel-playable-v098.json' with { type: 'json' };
+import playable from '../../assets/world/krakow/wawel-playable-v0981.json' with { type: 'json' };
 import fs from 'node:fs';
 import { Route } from '../../src/navigation.ts';
 import {
@@ -43,7 +43,7 @@ console.log(
 );
 
 const first = JSON.parse(
-  fs.readFileSync('assets/world/krakow/wawel-playable-v098.json', 'utf8'),
+  fs.readFileSync('assets/world/krakow/wawel-playable-v0981.json', 'utf8'),
 ).points;
 const chapters = JSON.parse(fs.readFileSync('assets/world/krakow/chapter-sectors.json', 'utf8'));
 for (let level = 1; level <= 15; level++) {

@@ -1,4 +1,6 @@
 import { isWawelSlice, stageOne } from '../config/stage-one.ts';
+import { exitFlight } from '../ai/drone-ai.ts';
+import { IskraLaserSystem } from './iskra-laser-system.ts';
 import { CombatResolutionSystem } from './combat-resolution-system.ts';
 import { CombatStats } from './combat-stats.ts';
 import { droneProfile } from '../config/enemy-archetypes.ts';
@@ -43,6 +45,7 @@ interface ContactFrame extends CombatFrame {
   takeDamage(impact: number): { health: number; shield: number };
 }
 export class CombatCoordinator {
+  private readonly lasers = new IskraLaserSystem();
   private readonly combatResolution = new CombatResolutionSystem();
   readonly stats = new CombatStats();
   private readonly resolutionCounts: Record<Resolution, number> = {
@@ -97,6 +100,7 @@ export class CombatCoordinator {
     );
   }
   releaseDronePayloads(frame: CombatFrame) {
+    if (isWawelSlice(frame.sector)) return;
     dispatchDronePayloads(
       frame.threats,
       {
@@ -139,6 +143,7 @@ export class CombatCoordinator {
       threats: frame.threats,
       barriers: frame.barriers,
       level: frame.level,
+      wawel: isWawelSlice(frame.sector),
       nearby: (p) => this.droneMovement.nearby(p),
       effect: (point, size) => frame.effect(point, size),
       obstacle,
@@ -148,6 +153,12 @@ export class CombatCoordinator {
     if (t.bossPart && frame.destroyPart(t.bossPart)) {
       frame.onBossDefeated();
     }
+    if (t.bossPart === 'guardian')
+      for (const escort of frame.threats)
+        if (escort.guardianEscort && escort.hp > 0) {
+          escort.laser = undefined;
+          exitFlight(escort, frame.forward);
+        }
     t.resolution = 'SHOT_DOWN';
     t.state = 'DESTROYED';
     frame.onKill();
@@ -155,7 +166,13 @@ export class CombatCoordinator {
     frame.effect(t, t.kind === 'scout' ? 0.8 : 2);
     if (t.kind === 'missile')
       for (const other of frame.threats)
-        if (other !== t && !other.resolution && distance(other, t) < 3) other.hp -= 35;
+        if (
+          other !== t &&
+          !other.resolution &&
+          distance(other, t) < 3 &&
+          !(frame.level === 1 && other.bossPart === 'guardian')
+        )
+          other.hp -= 35;
   }
 
   resolveContacts(
@@ -164,6 +181,12 @@ export class CombatCoordinator {
     previousPlayer: Vec,
     difficulty: number,
   ) {
+    if (isWawelSlice(frame.sector))
+      this.lasers.advance(frame, (t) => {
+        const damage = frame.takeDamage((t.bossPart ? 10 : 4) * difficulty);
+        this.stats.impact(t, damage.health, damage.shield);
+        frame.effect(frame.playerCenter, 0.6, true);
+      });
     return this.combatResolution.advance(
       frame.threats,
       {
@@ -172,6 +195,20 @@ export class CombatCoordinator {
         forward: frame.forward,
         height: frame.height,
         previous,
+        nearMiss: isWawelSlice(frame.sector)
+          ? (threat, point, factor) => {
+              frame.effect(point, 1, true);
+              if (frame.world.lineClear(point, frame.playerCenter)) {
+                const damage = frame.takeDamage(
+                  droneProfile(threat.kind, threat.archetype, threat.definition).impact *
+                    frame.damageScale *
+                    difficulty *
+                    factor,
+                );
+                this.stats.impact(threat, damage.health, damage.shield);
+              }
+            }
+          : undefined,
       },
       (t) => this.resolveDeath(frame, t),
       (t) => {

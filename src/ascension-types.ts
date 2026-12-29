@@ -11,6 +11,14 @@ export interface Threat extends FlightThreat {
   startGap: number;
   bossPart?: string;
   guardianStrafe?: number;
+  guardianEscort?: boolean;
+  headingYaw?: number;
+  laser?: Readonly<{
+    phase: 'WARNING' | 'PULSE';
+    origin: Readonly<{ x: number; y: number; z: number }>;
+    target: Readonly<{ x: number; y: number; z: number }>;
+    until: number;
+  }>;
   guardianPayloadReady?: boolean;
   payloadReleased?: boolean;
   environmentFlight?: Readonly<{ x: number; y: number; z: number }>;

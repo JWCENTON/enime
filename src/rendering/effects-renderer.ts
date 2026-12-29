@@ -1,3 +1,4 @@
+import { LaserRenderer } from './laser-renderer';
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
 import { EnvironmentalEffectsRenderer } from './environmental-effects-renderer.ts';
@@ -7,6 +8,7 @@ import { add, scale } from '../physics/vector.ts';
 import { projectileGeometry, projectileLift } from './projectile-presentation.ts';
 
 export class EffectsRenderer {
+  private readonly lasers: LaserRenderer;
   private readonly environmental: EnvironmentalEffectsRenderer;
   private lifted = 0;
   private maxLift = 0;
@@ -28,6 +30,7 @@ export class EffectsRenderer {
   private readonly debugPositions = new Float32Array(514 * 6);
   constructor(scene: THREE.Scene) {
     this.environmental = new EnvironmentalEffectsRenderer(scene);
+    this.lasers = new LaserRenderer(scene);
     const cube = new THREE.BoxGeometry(1, 1, 1),
       sphere = new THREE.IcosahedronGeometry(0.5, 1);
     const create = (
@@ -72,9 +75,11 @@ export class EffectsRenderer {
     this.updateProjectiles(battle, diagnostics);
     this.updateExplosions(battle);
     this.environmental.update(battle);
+    this.lasers.update(battle);
   }
   dispose() {
     this.environmental.dispose();
+    this.lasers.dispose();
   }
   private updateProjectiles(battle: GameplayView, diagnostics: boolean) {
     const project = (point: { x: number; y: number; z: number }) =>

@@ -1,0 +1,99 @@
+import type { Threat } from '../ascension-types.ts';
+import type { Vec } from '../steering.ts';
+import { iskra, iskraAnchor } from '../config/iskra.ts';
+import { LaserCycle } from '../physics/iskra-combat.ts';
+import { add, dot, scale, subtract } from '../physics/vector.ts';
+import type { WorldSpace } from '../world/world-space.ts';
+
+interface LaserFrame {
+  playerCenter: Vec;
+  forward: Vec;
+  world: WorldSpace;
+  routeDistanceMeters: number;
+  routeLengthMeters: number;
+  threats: Threat[];
+}
+interface Cycle {
+  cycle: LaserCycle;
+  side: boolean;
+  fired: boolean;
+}
+/** One lock, one pulse, and one damage decision, using the same physical socket as the model. */
+export class IskraLaserSystem {
+  private readonly cycles = new WeakMap<Threat, Cycle>();
+  advance(frame: LaserFrame, onHit: (threat: Threat) => void) {
+    let charging = frame.threats.find(
+      (t) => t.hp > 0 && !t.resolution && t.laser?.phase === 'WARNING',
+    );
+    for (const threat of frame.threats) {
+      if (threat.kind === 'missile' || threat.environmentFlight) continue;
+      if (charging && charging !== threat && !threat.laser) continue;
+      this.advanceThreat(threat, frame, onHit);
+      if (threat.laser?.phase === 'WARNING') charging = threat;
+    }
+  }
+  private eligible(t: Threat, frame: LaserFrame, state: Cycle) {
+    const ahead = dot(subtract(t, frame.playerCenter), frame.forward);
+    return (
+      t.hp > 0 &&
+      !t.resolution &&
+      t.state !== 'EXIT' &&
+      t.readable > 0.15 &&
+      ahead > 2 &&
+      ahead < 26 &&
+      t.y - frame.world.surfaceHeight(t.x, t.z) < iskra.maxAltitude &&
+      !t.environmentFlight &&
+      (!state.fired || t.bossPart === 'guardian')
+    );
+  }
+  private advanceThreat(t: Threat, frame: LaserFrame, onHit: (threat: Threat) => void) {
+    const guardian = t.bossPart === 'guardian';
+    const heavy = t.kind === 'heavy';
+    const warning = guardian ? iskra.guardianWarning : iskra.scoutWarning;
+    let state = this.cycles.get(t);
+    if (!state) {
+      state = { cycle: new LaserCycle(warning, iskra.cooldown), side: false, fired: false };
+      this.cycles.set(t, state);
+    }
+    if (t.laser?.phase === 'PULSE' && t.age < t.laser.until) return;
+    const clear = this.eligible(t, frame, state);
+    const yaw = t.headingYaw ?? Math.atan2(frame.playerCenter.x - t.x, frame.playerCenter.z - t.z);
+    const origin = iskraAnchor(
+      t,
+      yaw,
+      heavy,
+      heavy ? (state.side ? 'Laser_R' : 'Laser_L') : 'Laser_C',
+    );
+    const travel = Math.min(frame.routeLengthMeters - frame.routeDistanceMeters, 2.2 * warning);
+    const target = add(frame.playerCenter, scale(frame.forward, travel));
+    const pulse = state.cycle.tick(t.age, origin, target, clear, (_a, b) =>
+      frame.world.lineClear(origin, { ...b, y: frame.playerCenter.y }),
+    );
+    const locked = state.cycle.warningTarget;
+    t.laser = locked
+      ? {
+          phase: 'WARNING',
+          origin,
+          target: { ...locked, y: frame.playerCenter.y },
+          until: state.cycle.warningUntil ?? t.age,
+        }
+      : undefined;
+    if (!pulse) return;
+    const endpoint = { ...pulse.target, y: frame.playerCenter.y };
+    t.laser = { phase: 'PULSE', origin, target: endpoint, until: t.age + 0.12 };
+    state.side = !state.side;
+    state.fired = true;
+    if (
+      laserTouches(origin, endpoint, frame.playerCenter, 0.5) &&
+      frame.world.lineClear(origin, frame.playerCenter)
+    )
+      onHit(t);
+  }
+}
+export function laserTouches(a: Vec, b: Vec, p: Vec, radius: number) {
+  const dx = b.x - a.x,
+    dz = b.z - a.z;
+  const length = dx * dx + dz * dz;
+  const q = length ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / length)) : 0;
+  return Math.hypot(p.x - a.x - dx * q, p.z - a.z - dz * q) <= radius;
+}

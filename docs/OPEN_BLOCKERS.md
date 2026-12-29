@@ -51,3 +51,10 @@ V0.9.7.1: commercial visual acceptance remains with the owner. Real mapped landm
 
 ## V0.9.8
 Four named ZIPs were absent from the reference inventory. Exact approved pilot and map imagery was recoverable from supplied HTML; transparent Dragon frames and their manifest were not. The 3D statue and physical event remain active. Both source and playable strict geographical audits retain 14 pre-existing chapter-boundary gaps. The owner-approved first-sector variant passes internal route and collision validation. Physical mobile measurements and commercial environment-art acceptance remain open. The next release is outside scope.
+
+## V0.9.8.1 remaining checks
+
+- Strict geographic inter-sector continuity still reports fourteen gaps; the Wawel endpoint change is approved, but the boundary gap is not eliminated.
+- Physical-device mobile FPS and memory are unverified.
+- Legacy non-Wawel missile-capable archetypes still require laser conversion. Dedicated glass shards and a graded deactivation visual for the unchosen capsule are outstanding.
+- Visual acceptance remains with the owner. The supplied Wawel modules were compared; the mapped castle and animated river were retained and selected stone rail, vegetation and spire modules integrated.

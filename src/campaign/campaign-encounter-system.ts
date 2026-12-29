@@ -32,6 +32,8 @@ export class CampaignEncounterSystem {
   private sector?: Sector;
   private level = 1;
   private nextSpawn = 0;
+  private tutorialScout?: ReturnType<SpawnThreat>;
+  private tutorialCount = 0;
   private missile = false;
   private heavy = false;
   private boss = false;
@@ -55,6 +57,8 @@ export class CampaignEncounterSystem {
     this.sector = this.registry.sector(level);
     this.director = this.sector ? new EncounterDirector(this.sector) : undefined;
     this.nextSpawn = 0;
+    this.tutorialScout = undefined;
+    this.tutorialCount = 0;
     this.missile = this.heavy = this.boss = false;
     this.bossController.reset(level);
     this.guardian.reset(level, isWawelSlice(this.sector));
@@ -65,6 +69,7 @@ export class CampaignEncounterSystem {
   }
   advance(time: number, dt: number, difficulty: number, spawn: SpawnThreat, random: () => number) {
     if (this.director) {
+      if (isWawelSlice(this.sector) && time < 20) this.advanceTutorial(time, spawn);
       for (const event of this.director.advance(time)) this.event(event, spawn, random);
       this.bossController.advance(dt, spawn, random);
       this.guardian.advance(time, this.sector!.duration, dt, spawn);
@@ -72,15 +77,31 @@ export class CampaignEncounterSystem {
     }
     this.advanceFallback(time, dt, difficulty, spawn);
   }
+  private advanceTutorial(time: number, spawn: SpawnThreat) {
+    if (this.tutorialCount >= 2 || (this.tutorialCount === 1 && time < 4)) return;
+    if (
+      this.tutorialScout &&
+      this.tutorialScout.hp > 0 &&
+      !this.tutorialScout.resolution &&
+      this.tutorialScout.state !== 'EXIT'
+    )
+      return;
+    const scout = spawn('scout', -15, this.tutorialCount === 0 ? 0 : 1.6, 1.3, 'scout');
+    if (scout) {
+      this.tutorialScout = scout;
+      this.tutorialCount++;
+    }
+  }
   private archetypeForWave(at: number, index: number) {
     if (!isWawelSlice(this.sector))
       return campaignWaveArchetype(this.level, index, Math.floor(at / 4));
-    if (at > 55 && index === 0) return 'sniper';
+    if (at > 55 && index === 0) return 'scout';
     return at > 35 && index % 3 === 1 ? 'flanker' : 'scout';
   }
   private event(event: Event, spawn: SpawnThreat, random: () => number) {
     switch (event.kind) {
       case 'wave':
+        if (isWawelSlice(this.sector) && this.tutorialCount < 2 && event.at < 20) return;
         for (let i = 0; i < event.count; i++) {
           const archetype = this.archetypeForWave(event.at, i);
           spawn(

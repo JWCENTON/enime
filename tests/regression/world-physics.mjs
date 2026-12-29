@@ -146,6 +146,7 @@ for (let level = 1; level <= 15; level++)
 const b = scenarioSimulation('nova', 7, 'HARD', undefined, geographicWorld);
 const capsule = b.barriers[0],
   position = { x: capsule.x, y: capsule.y, z: capsule.z };
+scenario(b).spawnThreat('scout', -18, 0, 1.3);
 const initial = b.threats[0],
   first = { x: initial.x, y: initial.y, z: initial.z };
 b.step(1 / 60, -2);

@@ -27,18 +27,18 @@ function wawelSchedule(sector: Sector): Event[] {
     ['boost-shield', 'boost-double'],
   ];
   const events: Event[] = offers.map((pair, i) => ({
-    at: [5, duration * 0.3, duration * 0.57, duration * 0.82][i],
+    at: [25, duration * 0.44, duration * 0.65, duration * 0.83][i],
     kind: 'choice',
     id: sector.routeId + '-' + i,
     offers: pair,
   }));
-  for (let at = 10, wave = 0; at < duration - 18; at += at < duration * 0.25 ? 9 : 7, wave++) {
+  for (let at = 12, wave = 0; at < duration - 18; at += at < duration * 0.25 ? 9 : 7, wave++) {
     const progress = at / duration;
     events.push({
       at,
       kind: 'wave',
       formation: formations[wave % formations.length],
-      count: progress < 0.25 ? 3 : progress < 0.65 ? 4 : 5,
+      count: progress < 0.25 ? 2 : 3,
       spacing: 1.55,
     });
   }

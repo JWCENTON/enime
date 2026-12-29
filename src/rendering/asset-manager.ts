@@ -5,6 +5,8 @@ export class AssetManager {
   readonly models = new Map<string, GLTF>();
   private readonly loader = new GLTFLoader();
   private readonly pending = new Map<string, Promise<GLTF>>();
+  readonly textures = new Map<string, THREE.Texture>();
+  private readonly texturePending = new Map<string, Promise<void>>();
   private readonly images = new Map<string, HTMLImageElement>();
   preloadImage(url: string) {
     if (this.images.has(url)) return;
@@ -37,6 +39,22 @@ export class AssetManager {
       }),
     );
   }
+  async loadTexture(name: string, url: string) {
+    if (this.textures.has(name)) return;
+    let pending = this.texturePending.get(name);
+    if (!pending) {
+      pending = new THREE.TextureLoader()
+        .loadAsync(url)
+        .then((texture) => {
+          texture.colorSpace = THREE.SRGBColorSpace;
+          texture.userData.sharedAsset = true;
+          this.textures.set(name, texture);
+        })
+        .finally(() => this.texturePending.delete(name));
+      this.texturePending.set(name, pending);
+    }
+    await pending;
+  }
   clone(name: string) {
     const asset = this.models.get(name);
     if (!asset) return;
@@ -63,6 +81,8 @@ export class AssetManager {
     geometries.forEach((g) => g.dispose());
     textures.forEach((t) => t.dispose());
     materials.forEach((m) => m.dispose());
+    for (const texture of this.textures.values()) texture.dispose();
+    this.textures.clear();
     this.models.clear();
     this.images.clear();
   }

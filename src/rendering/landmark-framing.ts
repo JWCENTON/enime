@@ -1,6 +1,6 @@
 import type { GameplayView } from './gameplay-view.ts';
 import { WAWEL_ORIGIN } from '../world/geography.ts';
-import sector from '../../assets/world/krakow/wawel-playable-v098.json' with { type: 'json' };
+import sector from '../../assets/world/krakow/wawel-playable-v0981.json' with { type: 'json' };
 import pois from '../../assets/world/krakow/wawel-poi.json' with { type: 'json' };
 
 interface LandmarkCue {
@@ -35,11 +35,11 @@ const cues: readonly LandmarkCue[] = dragon
   ? [
       {
         level: 1,
-        start: sector.distanceMapping['210'],
-        end: sector.distanceMapping['252'],
+        start: 169,
+        end: 190,
         x: sector.dragon.x,
         z: sector.dragon.z,
-        height: 2,
+        height: 3,
       },
       ...castleCue,
     ]

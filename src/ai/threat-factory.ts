@@ -29,6 +29,10 @@ interface SpawnContext {
   oneHitScouts?: boolean;
   id: () => number;
 }
+function spawnRadius(kind: ThreatKind, wawel: boolean | undefined, fallback: number) {
+  if (!wawel || kind === 'missile') return fallback;
+  return kind === 'scout' ? 0.605 : 1.805;
+}
 export function createThreat(
   kind: ThreatKind,
   z: number,
@@ -49,7 +53,11 @@ export function createThreat(
   let position = world.offset(routeDistance + forecast, x, y, gap - forecast);
   if (dot(subtract(position, player), forward) < gap * 0.65)
     position = world.offset(routeDistance, x, y, gap);
-  const radius = droneProfile(kind, archetype, definition).radius;
+  const radius = spawnRadius(
+    kind,
+    context.oneHitScouts,
+    droneProfile(kind, archetype, definition).radius,
+  );
   position.y = Math.max(position.y, world.ground(position.x, position.z) + y);
   for (let n = 0; n < 12 && world.solid(position, radius); n++) position.y += 1.2;
   if (world.solid(position, radius)) return;

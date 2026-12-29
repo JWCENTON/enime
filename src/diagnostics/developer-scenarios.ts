@@ -21,6 +21,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     if (kind === 'boundary') {
       return prepareBoundary(battle, value);
     }
+    if (kind === 'projectile-clearance') return prepareClearance(battle);
     prepareBossScenario(battle, kind, value);
     if (kind === 'mixed') {
       diagnosticAccess(battle).configureScenario({ level: 14 });
@@ -31,18 +32,9 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     diagnosticAccess(battle).configureScenario({ threats: [] });
     diagnosticAccess(battle).configureScenario({ bolts: [] });
     switch (kind) {
-      case 'reward': {
-        prepareRewardSector(battle, value);
-        const original = battle.barriers.find((t) => t.reward === value);
-        if (!original) throw Error('Missing scenario reward');
-        const target = { ...original };
-        diagnosticAccess(battle).configureScenario({ distance: 60 });
-        target.distanceMeters = 70;
-        Object.assign(target, battle.world.at(70, target.lane, 1.08));
-        diagnosticAccess(battle).configureScenario({ barriers: [target] });
-        diagnosticAccess(battle).configureScenario({ x: target.lane });
+      case 'reward':
+        stageReward(battle, value);
         break;
-      }
       case 'turn':
         diagnosticAccess(battle).configureScenario({ distance: 31 });
         diagnosticAccess(battle).spawnThreat('scout', -35, 3, 3);
@@ -54,6 +46,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
         diagnosticAccess(battle).configureScenario({ barriers: [] });
         break;
       case 'finish':
+      case 'guardian':
       case 'boss':
       case 'boss-equipped': {
         const gap = kind.startsWith('boss') ? 5.1 : 0.1;
@@ -73,6 +66,27 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     }
     diagnosticAccess(battle).resetAim();
     return host.activate(battle, kind === 'route-hold', false);
+  }
+  function stageReward(battle: Ascension, value?: string | number) {
+    prepareRewardSector(battle, value);
+    const original = battle.barriers.find((t) => t.reward === value);
+    if (!original) throw Error('Missing scenario reward');
+    const target = { ...original };
+    diagnosticAccess(battle).configureScenario({ distance: 60 });
+    target.distanceMeters = 70;
+    Object.assign(target, battle.world.at(70, target.lane, 1.08));
+    diagnosticAccess(battle).configureScenario({ barriers: [target] });
+    diagnosticAccess(battle).configureScenario({ x: target.lane });
+  }
+  function prepareClearance(battle: Ascension) {
+    diagnosticAccess(battle).configureScenario({ threats: [] });
+    diagnosticAccess(battle).configureScenario({ distance: 60, barriers: [] });
+    const point = battle.world.offset(60, 0, -0.5, 8);
+    const forward = battle.world.forward(60);
+    diagnosticAccess(battle).configureScenario({
+      bolts: [{ ...point, power: 10, vx: forward.x * 30, vy: 0, vz: forward.z * 30 }],
+    });
+    return host.activate(battle, true, false);
   }
   function prepareRewardSector(battle: Ascension, value?: string | number) {
     if (battle.barriers.some((t) => t.reward === value)) return;

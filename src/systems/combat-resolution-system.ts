@@ -1,7 +1,7 @@
 import { combatConfig } from '../config/combat.ts';
 import type { Threat } from '../ascension.ts';
 import { exitFlight } from '../ai/drone-ai.ts';
-import { dot, subtract } from '../physics/vector.ts';
+import { add, distance, dot, scale, subtract } from '../physics/vector.ts';
 import { sweptContact, type Vec, type Resolution } from '../steering.ts';
 
 export interface ContactContext {
@@ -10,6 +10,7 @@ export interface ContactContext {
   forward: Vec;
   height: number;
   previous: ReadonlyMap<number, Vec>;
+  nearMiss?: (threat: Threat, point: Vec, factor: number) => void;
 }
 
 /** Resolve contacts and retire entities exactly once; damage and rewards are delegated. */
@@ -33,7 +34,7 @@ export class CombatResolutionSystem {
         threat.state !== 'EXIT' &&
         dot(subtract(threat, context.player), context.forward) < -0.7
       ) {
-        exitFlight(threat, context.forward);
+        if (!this.nearMiss(threat, context)) exitFlight(threat, context.forward);
       }
     }
     return threats.filter((threat) => {
@@ -42,10 +43,36 @@ export class CombatResolutionSystem {
       return false;
     });
   }
+  private nearMiss(threat: Threat, context: ContactContext) {
+    const old = context.previous.get(threat.id);
+    if (
+      !context.nearMiss ||
+      !old ||
+      threat.kind === 'missile' ||
+      threat.state !== 'INTERCEPT' ||
+      threat.laser ||
+      threat.readable < combatConfig.contactWarningSeconds ||
+      threat.telegraph <= 0 ||
+      threat.age - threat.telegraph < combatConfig.telegraphSeconds
+    )
+      return false;
+    const a = subtract(old, context.previousPlayer),
+      b = subtract(threat, context.player),
+      delta = subtract(b, a);
+    const fraction = Math.max(0, Math.min(1, -dot(a, delta) / Math.max(1e-8, dot(delta, delta))));
+    const nearest = distance(add(a, scale(delta, fraction)), { x: 0, y: 0, z: 0 });
+    if (nearest >= 2) return false;
+    const point = add(old, scale(subtract(threat, old), fraction));
+    threat.resolution = 'MISSED_ATTACK';
+    threat.state = 'EXPLODE';
+    context.nearMiss(threat, point, 0.4 * (1 - nearest / 2));
+    return true;
+  }
   private contacts(threat: Threat, context: ContactContext) {
     const old = context.previous.get(threat.id);
     if (
       !old ||
+      !!threat.laser ||
       threat.state !== 'INTERCEPT' ||
       threat.readable < combatConfig.contactWarningSeconds ||
       threat.telegraph <= 0 ||

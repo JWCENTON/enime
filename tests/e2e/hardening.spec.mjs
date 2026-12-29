@@ -32,7 +32,7 @@ test('reward selection: only selected shield can be collected', async ({ page })
   expect(await page.evaluate(() => window.enime.claimedCount)).toBe(1);
 });
 test('weapon changes: dual pistol acquired and rendered', async ({ page }) => {
-  await scenario(page, 'reward', 'double');
+  await scenario(page, 'reward', 'boost-double');
   await page.waitForFunction(
     () => window.enime?.weapon === 'weapon-dual-pistol',
     {},

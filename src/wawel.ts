@@ -1,10 +1,16 @@
 import * as THREE from 'three';
 import { geographicWorld, WAWEL_ORIGIN } from './world/geography';
 import { applyWorldView, disposeOwnedWorld } from './rendering/world-view';
+import { createWawelSky } from './rendering/wawel-sky';
+import { treeShadows } from './rendering/wawel-tree-shadows';
+import { riverRailings } from './rendering/wawel-riverbank';
+import { buildFoliage, type FoliagePlacement } from './rendering/wawel-foliage';
+import { wawelSurface } from './rendering/wawel-surfaces';
 import { surfaceTexture } from './surfaces';
 import { buildStreetProps } from './street-props';
 import { terrainMesh, groundHeight, riverMesh } from './wawel-terrain';
 import pois from '../assets/world/krakow/wawel-poi.json';
+import detailedBuildingIds from '../assets/world/krakow/wawel-v097-buildings.json';
 import landmarkNames from '../assets/world/krakow/wawel-landmarks.json';
 import sector from '../assets/world/krakow/sector.json';
 type Feature = { id: string; points: number[][]; name: string; height?: number; kind?: string };
@@ -18,9 +24,11 @@ export function createWawel(scene: THREE.Scene) {
   const masonry = material(0xd0b798),
     roof = material(0x803e35),
     stone = material(0x9d8c75),
-    green = material(0x527a52),
     waterMat = material(0x267d91);
-  const pavingMat = new THREE.MeshStandardMaterial({ ...surfaceTexture('stone'), roughness: 0.9 });
+  const pavingMat = new THREE.MeshStandardMaterial({
+    ...wawelSurface('concrete_pavement_02'),
+    roughness: 0.9,
+  });
   const grassMat = new THREE.MeshStandardMaterial({ ...surfaceTexture('grass'), roughness: 0.94 });
   grassMat.map!.repeat.set(110, 110);
   const group = new THREE.Group();
@@ -28,8 +36,11 @@ export function createWawel(scene: THREE.Scene) {
   const world = geographicWorld(1),
     route = world.route;
   group.add(terrainMesh(originX, originZ));
+  group.add(riverRailings(route));
   const river = riverMesh(originX, originZ);
   group.add(river.mesh);
+  const sky = createWawelSky();
+  group.add(sky);
   function polygon(feature: Feature, mat: THREE.Material, height = 0, y = 0) {
     const pts = feature.points.map(transform);
     if (pts.length < 3) return;
@@ -76,8 +87,10 @@ export function createWawel(scene: THREE.Scene) {
   }
   // Preserve mapped footprints. The play corridor follows the measured pedestrian route.
   const facadeDetails: { x: number; y: number; z: number; angle: number }[] = [];
+  const detailed = new Set(detailedBuildingIds);
   function addMappedBuildings() {
     for (const b of sector.buildings) {
+      if (detailed.has(b.id)) continue;
       const cx = b.points.reduce((a, p) => a + p[0], 0) / b.points.length - originX,
         cz = b.points.reduce((a, p) => a + p[1], 0) / b.points.length - originZ;
 
@@ -172,13 +185,12 @@ export function createWawel(scene: THREE.Scene) {
   pathGeometry.computeVertexNormals();
   pavingMat.side = THREE.DoubleSide;
   group.add(new THREE.Mesh(pathGeometry, pavingMat));
-  const treeGeo = new THREE.IcosahedronGeometry(0.5, 1),
-    trunks = new THREE.InstancedMesh(cylinder, material(0x5e4937), pois.length),
-    crowns = new THREE.InstancedMesh(treeGeo, green, pois.length * 5),
+  const foliage: FoliagePlacement[] = [];
+  const trunks = new THREE.InstancedMesh(cylinder, material(0x5e4937), pois.length),
     branches = new THREE.InstancedMesh(cylinder, material(0x65513c), pois.length * 3),
     dummy = new THREE.Object3D();
+  const treeShadowPoints: { x: number; z: number; height: number }[] = [];
   let trees = 0,
-    crownCount = 0,
     branchCount = 0;
   const streets: Parameters<typeof buildStreetProps>[0] = [];
   const routeSamples = Array.from({ length: Math.ceil(route.length / 5) + 1 }, (_, i) =>
@@ -188,7 +200,8 @@ export function createWawel(scene: THREE.Scene) {
     if (distance < 4.2 || distance > 125) return;
     const detail = distance < 55;
     const species = Math.floor(Math.abs(Math.sin(p.x * 12.7 + p.z * 4.3)) * 3),
-      h = 3.0 + Math.abs(Math.sin(p.x * 7 + p.z)) * 3;
+      h = 4.7 + Math.abs(Math.sin(p.x * 7 + p.z)) * 4;
+    treeShadowPoints.push({ x, z, height: h });
     dummy.position.set(x, y + h * 0.35, z);
     dummy.scale.set(0.18, h * 0.7, 0.18);
     dummy.updateMatrix();
@@ -215,11 +228,11 @@ export function createWawel(scene: THREE.Scene) {
         h * [0.38, 0.25, 0.3][species],
       );
       dummy.updateMatrix();
-      crowns.setMatrixAt(crownCount, dummy.matrix);
-      crowns.setColorAt(
-        crownCount++,
-        new THREE.Color().setHSL(0.24 + (k % 3) * 0.035, 0.39, 0.39 + (k % 2) * 0.07),
-      );
+      foliage.push({
+        matrix: dummy.matrix.clone(),
+        color: new THREE.Color().setHSL(0.24 + (k % 3) * 0.035, 0.22, 0.68 + (k % 2) * 0.1),
+        detail: distance < 28,
+      });
     }
     trees++;
   }
@@ -243,13 +256,17 @@ export function createWawel(scene: THREE.Scene) {
   }
   populateStreetScenery();
   trunks.count = trees;
-  crowns.count = crownCount;
   branches.count = branchCount;
   trunks.computeBoundingSphere();
-  crowns.computeBoundingSphere();
   branches.computeBoundingSphere();
-  group.add(trunks, branches, crowns, buildStreetProps(streets));
-  const carrier = object(boxGeo, material(0x293d54), 0, 23, -130, 15, 2.4, 6);
+  group.add(
+    trunks,
+    branches,
+    buildFoliage(foliage),
+    buildStreetProps(streets),
+    treeShadows(world, treeShadowPoints),
+  );
+
   return {
     group,
     cameraBlocked(x: number, y: number, z: number, r: number) {
@@ -267,7 +284,21 @@ export function createWawel(scene: THREE.Scene) {
       camera.lookAt(center);
       camera.updateMatrixWorld(true);
     },
-    attachLandmarks(model: THREE.Object3D, dragon?: THREE.Object3D) {
+    attachLandmarks(model: THREE.Object3D, dragon?: THREE.Object3D, castle?: THREE.Object3D) {
+      if (castle) {
+        const names = sector.buildings
+          .filter((b) => detailed.has(b.id) && b.name)
+          .map((b) => b.name.replaceAll(' ', '_'));
+        model.traverse((o) => {
+          if (
+            names.some(
+              (name) => o.name.startsWith(name) || o.name.replaceAll(' ', '_').startsWith(name),
+            )
+          )
+            o.visible = false;
+        });
+        group.add(castle);
+      }
       group.add(model);
       if (dragon) {
         const p = pois.find((p) => p.name === 'Smok Wawelski');
@@ -278,9 +309,10 @@ export function createWawel(scene: THREE.Scene) {
       }
     },
     update(time: number) {
+      const p = world.at(time);
+      sky.position.set(p.x, p.y + 5, p.z);
       river.material.uniforms.time.value = time / 2.2;
       applyWorldView(group, world, time);
-      carrier.position.x = Math.sin(time * 0.12) * 3;
     },
     dispose(deferred = false) {
       disposeOwnedWorld(scene, group, deferred);

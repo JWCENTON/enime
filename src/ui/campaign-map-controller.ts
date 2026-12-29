@@ -1,6 +1,7 @@
 import chapterData from '../../assets/world/krakow/chapter-sectors.json';
 import mapSource from '../../assets/world/krakow/sector.json';
 import firstRoute from '../../assets/world/krakow/wawel-route.json';
+import { plannedCampaignSectors } from '../campaign';
 import { campaignRegistry } from '../campaign/campaign-registry';
 import { localToGeographic } from '../world/geographic-coordinates';
 
@@ -53,15 +54,17 @@ export class CampaignMapController {
     c.fillStyle = '#b8e3f4';
     c.font = '12px sans-serif';
     c.fillText('↑ MIECHÓW / WARSZAWA', 110, 14);
-    this.list.textContent = campaignRegistry.chapter.sectors
-      .map(
-        (s) =>
-          (s.level < level ? '✓ ' : s.level === level ? '● ' : '○ ') +
-          s.level +
-          ' ' +
-          s.location +
-          (s.boss ? ' ◆' : ''),
-      )
-      .join('\n');
+    this.list.textContent =
+      `Kraków: ${campaignRegistry.lastLevel} grywalnych sektorów · plan: ${plannedCampaignSectors} w Polsce, finał Warszawa\n\n` +
+      campaignRegistry.chapter.sectors
+        .map(
+          (s) =>
+            (s.level < level ? '✓ ' : s.level === level ? '● ' : '○ ') +
+            s.level +
+            ' ' +
+            s.location +
+            (s.boss ? ' ◆' : ''),
+        )
+        .join('\n');
   }
 }

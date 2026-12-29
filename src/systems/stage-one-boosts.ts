@@ -7,9 +7,11 @@ export class StageOneBoosts {
   private doubleUntil = 0;
   private protection = false;
   private clock = 0;
+  private firstClearGranted = false;
   reset() {
     this.rateUntil = this.doubleUntil = this.clock = 0;
     this.protection = false;
+    this.firstClearGranted = false;
   }
   advance(time: number) {
     this.clock = time;
@@ -22,6 +24,7 @@ export class StageOneBoosts {
   get status() {
     return {
       shield: this.protection,
+      firstClearGranted: this.firstClearGranted,
       rateSeconds: Math.max(0, this.rateUntil - this.clock),
       doubleSeconds: Math.max(0, this.doubleUntil - this.clock),
     };
@@ -44,6 +47,7 @@ export class StageOneBoosts {
     if (base.unlockedAbilities.includes(stageOne.firstClearAbility)) return false;
     base.projectileDamage *= stageOne.firstClearMultiplier;
     base.unlockedAbilities.push(stageOne.firstClearAbility);
+    this.firstClearGranted = true;
     return true;
   }
 }

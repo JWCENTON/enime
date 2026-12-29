@@ -4,6 +4,9 @@ import { type Reward } from '../progression';
 import { rewardModel } from '../reward-display';
 
 const weaponRewards: Partial<Record<Reward, string>> = {
+  'boost-shield': 'wawel-icon-shield',
+  'boost-rate': 'wawel-icon-rate',
+  'boost-double': 'wawel-icon-double',
   rate: 'weapon-reinforced-pistol',
   damage: 'weapon-pistol',
   double: 'weapon-dual-pistol',

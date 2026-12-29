@@ -37,6 +37,8 @@ test('first sector cannot complete before physical guardian defeat', async ({ pa
   await ready(page);
   await page.evaluate(() => window.enimeTestScenario('finish'));
   await expect(page.locator('#boss-hud')).toBeVisible({ timeout: 25000 });
-  await expect(page.locator('#boss-name')).toHaveText('SENTINEL');
+  await expect(page.locator('#boss-name')).toHaveText('ISKRA PANCERNA');
   await expect(page.locator('#complete')).toBeVisible({ timeout: 40000 });
+  await expect(page.locator('#sector-reward')).toBeVisible();
+  await expect(page.locator('#sector-reward')).toContainText('+5% OBRAŻEŃ NA STAŁE');
 });

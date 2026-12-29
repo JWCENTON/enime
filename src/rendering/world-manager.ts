@@ -37,7 +37,12 @@ export class WorldManager {
   attachLandmarks() {
     if (!('attachLandmarks' in this.current)) return;
     const castle = this.assets.clone('wawel-survey');
-    if (castle) this.current.attachLandmarks(castle, this.assets.clone('smok'));
+    if (castle)
+      this.current.attachLandmarks(
+        castle,
+        this.assets.clone('smok-v097') ?? this.assets.clone('smok'),
+        this.assets.clone('wawel-v097'),
+      );
   }
   prepare(level: number, renderer: THREE.WebGLRenderer, camera: THREE.Camera) {
     if (

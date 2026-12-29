@@ -25,6 +25,7 @@ import { HUDController } from '../ui/hud-controller';
 import { bindSessionMenu } from '../ui/session-menu-controller';
 import { InputController } from '../input/input-controller';
 import '../style.css';
+import menuBackgroundUrl from '../../assets/menu/wawel-hangar-v097.png?url';
 
 export function startApplication() {
   const lifecycle = new AbortController();
@@ -58,10 +59,22 @@ export function startApplication() {
   const assetManager = new AssetManager();
   const worldManager = new WorldManager(scene, assetManager);
   const urls = import.meta.glob(
-    '../../assets/models/{kai,nova,kai-preview,nova-preview,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,kai-armor-kit,nova-armor-kit,scout-drone,scout-drone-lod1,scout-drone-lod2,heavy-drone,heavy-drone-lod*,missile-lod*,drone-*-lod*,drone-flanker,drone-kamikaze,drone-hunter,drone-shield,drone-sniper,drone-carrier,drone-elite,missile,choice-capsule,wawel-castle,smok,sukiennice,mariacki,florian-gate,barbican,tram,townhouse,watcher,relay,gatekeeper,wawel-survey,weapon-pistol,weapon-reinforced-pistol,weapon-dual-pistol,weapon-triple-pistol,weapon-smg,weapon-assault,weapon-railgun,weapon-minigun,weapon-plasma}.glb',
+    '../../assets/models/{iskra*,wawel-capsule*,wawel-icon-*,kai-v097*,nova-v097*,wawel-v097,smok-v097,kai,nova,kai-preview,nova-preview,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,kai-armor-kit,nova-armor-kit,scout-drone,scout-drone-lod1,scout-drone-lod2,heavy-drone,heavy-drone-lod*,missile-lod*,drone-*-lod*,drone-flanker,drone-kamikaze,drone-hunter,drone-shield,drone-sniper,drone-carrier,drone-elite,missile,choice-capsule,wawel-castle,smok,sukiennice,mariacki,florian-gate,barbican,tram,townhouse,watcher,relay,gatekeeper,wawel-survey,weapon-pistol,weapon-reinforced-pistol,weapon-dual-pistol,weapon-triple-pistol,weapon-smg,weapon-assault,weapon-railgun,weapon-minigun,weapon-plasma}.glb',
     { eager: true, query: '?url', import: 'default' },
   ) as Record<string, string>;
   const assets = assetManager.models;
+  const menuBackground = new THREE.TextureLoader().load(menuBackgroundUrl);
+  menuBackground.colorSpace = THREE.SRGBColorSpace;
+  const menuScene = new THREE.Scene();
+  menuScene.background = menuBackground;
+  menuScene.add(new THREE.HemisphereLight(0xdbebff, 0x354457, 1.35));
+  const menuKey = new THREE.DirectionalLight(0xffe6ce, 3.8);
+  menuKey.position.set(-2, 3, 5);
+  menuScene.add(menuKey);
+  const menuRim = new THREE.DirectionalLight(0x9cadff, 2.4);
+  menuRim.position.set(3, 3, -4);
+  menuScene.add(menuRim);
+  const menuCharacter = new CharacterRenderer(menuScene, assets);
   const el = (id: string) => document.getElementById(id)!;
   const onClick = (id: string, handler: () => void) =>
     el(id).addEventListener('click', handler, { signal: lifecycle.signal });
@@ -225,6 +238,7 @@ export function startApplication() {
       )
     : 1;
   function renderMenuOrIntro(dt: number) {
+    game.dataset.pilot = session.playing ? battle.pilot : selected;
     if (session.playing && !session.paused && intro > 0) {
       intro = Math.max(0, intro - dt);
       const k = 1 - intro / 4;
@@ -238,9 +252,9 @@ export function startApplication() {
     }
     if (!session.playing) {
       input.previewAngle += dt * 0.15;
-      character.preview(selected, battle, input.previewAngle, controls.previewArmor, dt);
+      menuCharacter.preview(selected, input.previewAngle, dt);
       cameraController.preview();
-      renderer.render(scene, camera);
+      renderer.render(menuScene, camera);
       return true;
     }
 
@@ -320,7 +334,12 @@ export function startApplication() {
     .load(urls)
     .then(() => {
       if (lifecycle.signal.aborted) return;
-      for (const name of [...droneRenderNames, 'choice-capsule']) {
+      for (const name of [
+        ...droneRenderNames,
+        'choice-capsule',
+        'wawel-capsule',
+        'wawel-capsule-weapon',
+      ]) {
         const asset = assets.get(name);
         if (asset) batchRenderer.add(name, asset, 420);
       }
@@ -345,6 +364,7 @@ export function startApplication() {
     worldManager.dispose();
     batchRenderer.dispose();
     assetManager.dispose();
+    menuBackground.dispose();
     renderer.dispose();
     renderer.domElement.remove();
   };

@@ -1,6 +1,8 @@
 import type { Threat } from '../ascension-types.ts';
 
 const baseNames = [
+  'iskra',
+  'iskra-armored',
   'scout-drone',
   'heavy-drone',
   'missile',
@@ -13,14 +15,18 @@ const baseNames = [
   'drone-elite',
 ];
 export const droneRenderNames = baseNames.flatMap((name) => [name, `${name}-lod1`, `${name}-lod2`]);
-export function droneRenderName(threat: Readonly<Threat>, detail: number) {
+export function droneRenderName(threat: Readonly<Threat>, detail: number, wawel = false) {
   const base =
-    threat.archetype && threat.archetype !== 'scout' && threat.archetype !== 'heavy'
-      ? 'drone-' + threat.archetype
-      : threat.kind === 'scout'
-        ? 'scout-drone'
-        : threat.kind === 'heavy'
-          ? 'heavy-drone'
-          : 'missile';
+    wawel && threat.kind !== 'missile'
+      ? threat.kind === 'heavy'
+        ? 'iskra-armored'
+        : 'iskra'
+      : threat.archetype && threat.archetype !== 'scout' && threat.archetype !== 'heavy'
+        ? 'drone-' + threat.archetype
+        : threat.kind === 'scout'
+          ? 'scout-drone'
+          : threat.kind === 'heavy'
+            ? 'heavy-drone'
+            : 'missile';
   return detail === 0 ? base : `${base}-lod${detail}`;
 }

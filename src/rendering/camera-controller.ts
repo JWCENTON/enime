@@ -1,3 +1,4 @@
+import { isWawelSlice } from '../config/stage-one.ts';
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
 import { landmarkFraming } from './landmark-framing.ts';
@@ -15,6 +16,12 @@ const COMBAT = Object.freeze({
   landmarkLift: 0.8,
   landmarkRetract: 2.4,
   landmarkYaw: THREE.MathUtils.degToRad(12),
+});
+const WAWEL_COMBAT = Object.freeze({
+  ...COMBAT,
+  height: 7.8,
+  distanceBehindPilot: 14,
+  pitch: THREE.MathUtils.degToRad(14),
 });
 type Blocked = (x: number, y: number, z: number, radius: number) => boolean;
 
@@ -45,10 +52,10 @@ export class CameraController {
   }
   preview() {
     this.reset();
-    this.camera.fov = COMBAT.fov;
+    this.camera.fov = 43;
     this.camera.updateProjectionMatrix();
-    this.camera.position.set(0, 3.8, 8.5);
-    this.camera.lookAt(0, 1.8, 0);
+    this.camera.position.set(0, 3.2, 7.8);
+    this.camera.lookAt(0, 1.85, 1.3);
     this.camera.updateMatrixWorld();
   }
   intro(progress: number) {
@@ -68,6 +75,7 @@ export class CameraController {
   prepare(battle: GameplayView, dt = 0) {
     const { world, routeDistanceMeters: distance } = battle;
     const size = battle.physicalHeight / 1.7;
+    const rig = isWawelSlice(battle.sector) ? WAWEL_COMBAT : COMBAT;
     const center = world.at(distance);
     const viewCenter = world.toView(distance, center);
     const foot = world.toView(distance, battle.playerFoot);
@@ -114,12 +122,12 @@ export class CameraController {
     const followX = foot.x * (0.6 + 0.4 * weight);
     this.nominalPosition.set(
       followX,
-      anchor + COMBAT.height * size + COMBAT.landmarkLift * weight,
-      viewCenter.z + COMBAT.distanceBehindPilot * size + COMBAT.landmarkRetract * weight,
+      anchor + rig.height * size + COMBAT.landmarkLift * weight,
+      viewCenter.z + rig.distanceBehindPilot * size + COMBAT.landmarkRetract * weight,
     );
     this.nominalTarget.set(
       this.nominalPosition.x + Math.sin(this.yaw) * COMBAT.lookDistance,
-      this.nominalPosition.y - Math.tan(COMBAT.pitch) * COMBAT.lookDistance,
+      this.nominalPosition.y - Math.tan(rig.pitch) * COMBAT.lookDistance,
       this.nominalPosition.z - Math.cos(this.yaw) * COMBAT.lookDistance,
     );
     this.pilotCenter.set(foot.x, foot.y + battle.physicalHeight * 0.5, foot.z);

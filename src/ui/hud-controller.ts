@@ -1,3 +1,4 @@
+import { isWawelSlice } from '../config/stage-one';
 import type { GameplayView } from '../rendering/gameplay-view.ts';
 import { stageNames } from './stage-labels.ts';
 import { campaignRegistry } from '../campaign/campaign-registry';
@@ -27,6 +28,7 @@ export class HUDController {
     if (node.style.width !== percent) node.style.width = percent;
   }
   update(battle: GameplayView, previewArmor: number) {
+    this.element('hud').classList.toggle('wawel-hud', isWawelSlice(battle.sector));
     const parts = battle.threats.filter((t) => t.bossPart);
     this.hidden('boss-hud', !parts.length);
     this.text('boss-name', battle.bossName.toUpperCase());
@@ -52,7 +54,24 @@ export class HUDController {
       'next',
       campaignRegistry.isChapterEnd(battle.level) ? 'Tryb nieskończony' : 'Następny sektor',
     );
-    this.text('stage', stageNames[Math.min(9, battle.stage - 1)]);
+    this.text('stage', battle.pilot.toUpperCase());
+    this.updateBoosts(battle);
+    this.updateStats(battle, previewArmor);
+  }
+  private updateBoosts(battle: GameplayView) {
+    const boost = battle.temporaryBoosts;
+    this.text(
+      'temporary-boosts',
+      [
+        boost.shield ? 'OSŁONA · 1 TRAFIENIE' : '',
+        boost.rateSeconds > 0 ? 'SZYBKOSTRZELNOŚĆ ' + Math.ceil(boost.rateSeconds) + ' s' : '',
+        boost.doubleSeconds > 0 ? 'PODWÓJNY STRZAŁ ' + Math.ceil(boost.doubleSeconds) + ' s' : '',
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    );
+  }
+  private updateStats(battle: GameplayView, previewArmor: number) {
     this.text(
       'energy',
       battle.progression.weaponType + ' · ' + battle.progression.projectileCount + '×',
@@ -79,7 +98,10 @@ export class HUDController {
     this.width('hp', (100 * battle.hp) / battle.maxHp);
     this.text('hearts', '♥'.repeat(battle.lives) + '♡'.repeat(3 - battle.lives));
     this.width('progress', (100 * battle.routeDistanceMeters) / battle.routeLengthMeters);
-    this.hidden('notice', battle.transform <= 0);
+    this.hidden(
+      'notice',
+      battle.transform <= 0 || (isWawelSlice(battle.sector) && battle.completed),
+    );
     this.text(
       'notice',
       battle.rewardNotice
@@ -91,6 +113,7 @@ export class HUDController {
     this.hidden('defeat', !battle.ended);
     this.text('retry', battle.lives ? 'Ponów sektor' : 'Nowa kampania');
     this.hidden('complete', !battle.completed);
+    this.hidden('sector-reward', !battle.temporaryBoosts.firstClearGranted);
     if (battle.completed) {
       const result = battle.objectives;
       this.text(

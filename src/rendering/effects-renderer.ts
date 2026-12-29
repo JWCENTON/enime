@@ -96,7 +96,9 @@ export class EffectsRenderer {
             ? 0xffc46a
             : (b.penetration ?? 0) > 0
               ? 0x93d8ff
-              : 0xb8ffff,
+              : battle.pilot === 'nova' && battle.level === 1
+                ? 0xc49fff
+                : 0xb8ffff,
       );
       this.bolt.setColorAt(i, this.boltColor);
       this.trail.setColorAt(i, this.boltColor);

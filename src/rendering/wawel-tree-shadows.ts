@@ -1,0 +1,46 @@
+import * as THREE from 'three';
+import type { WorldSpace } from '../world/world-space';
+
+interface TreeShadow {
+  x: number;
+  z: number;
+  height: number;
+}
+/** Baked soft foliage silhouettes projected onto the measured ground. */
+export function treeShadows(world: WorldSpace, trees: readonly TreeShadow[]) {
+  const pos: number[] = [],
+    uv: number[] = [],
+    idx: number[] = [];
+  const grid = 5;
+  for (const tree of trees) {
+    const base = pos.length / 3,
+      radius = tree.height * 0.38;
+    for (let i = 0; i < grid; i++)
+      for (let j = 0; j < grid; j++) {
+        const u = j / (grid - 1),
+          v = i / (grid - 1);
+        const x = tree.x + tree.height * 0.32 + (u - 0.5) * radius * 2.7;
+        const z = tree.z - tree.height * 0.3 + (v - 0.5) * radius * 2;
+        pos.push(x, world.surfaceHeight(x, z) + 0.035, z);
+        uv.push(u, v);
+        if (i < grid - 1 && j < grid - 1) {
+          const a = base + i * grid + j;
+          idx.push(a, a + grid, a + 1, a + 1, a + grid, a + grid + 1);
+        }
+      }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.setIndex(idx);
+  const material = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    vertexShader:
+      'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:
+      'varying vec2 v;void main(){float r=length((v-.5)*2.);float noise=.6+.4*sin(v.x*61.+sin(v.y*34.))*sin(v.y*50.);gl_FragColor=vec4(.04,.07,.07,.30*(1.-smoothstep(.15,1.,r))*noise);}',
+  });
+  return new THREE.Mesh(geo, material);
+}

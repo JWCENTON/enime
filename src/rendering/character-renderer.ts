@@ -1,3 +1,4 @@
+import { isWawelSlice } from '../config/stage-one';
 import { RouteOrientationController } from './route-orientation-controller';
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
@@ -51,19 +52,21 @@ export class CharacterRenderer {
       this.assets.get(name.startsWith('nova') ? 'nova-armor-kit' : 'kai-armor-kit'),
     );
   }
-  preview(pilot: string, battle: GameplayView, angle: number, armor: number, dt: number) {
-    this.select(pilot + '-preview', 'Idle');
+  preview(pilot: string, angle: number, dt: number) {
+    this.select(pilot + '-v097-preview', 'Idle');
     if (!this.player) return;
     this.player.position.set(0, 0, 1.3);
-    this.player.scale.setScalar(2.4);
+    this.player.scale.setScalar(1.95);
     this.player.rotation.y = angle;
     this.mixer?.update(dt);
-    this.armor.update(armor, 1, dt);
-    this.weapon.update(battle.progression, 1, this.assets, dt, false);
   }
   update(battle: GameplayView, previewArmor: number, dt: number, paused: boolean) {
     this.select(
-      battle.sector ? battle.pilot : pilotModel(battle.pilot, battle.stage),
+      isWawelSlice(battle.sector)
+        ? battle.pilot + '-v097'
+        : battle.sector
+          ? battle.pilot
+          : pilotModel(battle.pilot, battle.stage),
       'RunningFire',
     );
     if (!this.player) return;

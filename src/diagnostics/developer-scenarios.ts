@@ -34,6 +34,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     diagnosticAccess(battle).configureScenario({ bolts: [] });
     switch (kind) {
       case 'reward': {
+        prepareRewardSector(battle, value);
         const original = battle.barriers.find((t) => t.reward === value);
         if (!original) throw Error('Missing scenario reward');
         const target = { ...original };
@@ -73,6 +74,15 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     }
     diagnosticAccess(battle).resetAim();
     host.activate(battle, false, false);
+  }
+  function prepareRewardSector(battle: Ascension, value?: string | number) {
+    if (battle.barriers.some((t) => t.reward === value)) return;
+    for (let level = 2; level <= 15; level++) {
+      diagnosticAccess(battle).configureScenario({ level });
+      diagnosticAccess(battle).startLevel();
+      if (battle.barriers.some((t) => t.reward === value)) break;
+    }
+    diagnosticAccess(battle).configureScenario({ threats: [], bolts: [] });
   }
   function prepareBoundary(battle: Ascension, value?: string | number) {
     diagnosticAccess(battle).configureScenario({ level: Number(value) });
@@ -135,8 +145,9 @@ export function installDeveloperScenarios(host: ScenarioHost) {
         return;
       }
       const battle = create();
-      if (variant === 'dense') {
-        diagnosticAccess(battle).configureScenario({ level: 8 });
+      // Wawel has an authored limit of twelve. Higher sustained loads use an existing city sector.
+      if (variant === 'dense' || population > 12) {
+        diagnosticAccess(battle).configureScenario({ level: variant === 'dense' ? 8 : 2 });
         diagnosticAccess(battle).startLevel();
       }
       diagnosticAccess(battle).configureScenario({

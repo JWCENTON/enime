@@ -21,7 +21,10 @@ boosts.advance(12);
 assert.equal(boosts.effective(base), base);
 assert.equal(boosts.firstClear(base), true);
 assert.equal(base.projectileDamage, 10.5);
+assert.equal(boosts.status.firstClearGranted, true);
+boosts.reset();
 assert.equal(boosts.firstClear(base), false);
+assert.equal(boosts.status.firstClearGranted, false);
 assert.equal(base.projectileDamage, 10.5);
 const battle = scenarioSimulation('nova', 42, 'HARD', undefined, geographicWorld);
 assert.equal(battle.hp, 100);
@@ -38,4 +41,35 @@ for (let i = 0; i < 1200 && !battle.ended; i++) {
 }
 console.log(
   'PASS: ISKRA population, one-hit HP, temporary boost lifetimes, one-use shield and permanent first-clear idempotence',
+);
+
+function finishFirstSector(saved) {
+  const b = scenarioSimulation('nova', 42, 'HARD', saved, geographicWorld);
+  const diagnostics = scenario(b);
+  diagnostics.configureScenario({
+    distance: b.routeLengthMeters - 0.1,
+    threats: [],
+    barriers: [],
+    bolts: [],
+  });
+  diagnostics.prepareScenarioTime(b.config.length - 0.05);
+  diagnostics.resetAim();
+  for (let i = 0; i < 900 && !b.completed && !b.ended; i++) b.step(1 / 30, 0);
+  assert(b.completed, 'The actual guardian must be defeated by ordinary shots');
+  return b;
+}
+const clear = finishFirstSector();
+assert.equal(clear.damage, 10.5);
+assert.equal(clear.temporaryBoosts.firstClearGranted, true);
+const checkpoint = clear.persistent();
+assert.equal(checkpoint.level, 2);
+assert.equal(checkpoint.progression.projectileDamage, 10.5);
+const restored = scenarioSimulation('kai', 33, 'HARD', checkpoint, geographicWorld);
+assert.equal(restored.pilot, 'nova');
+assert.equal(restored.damage, 10.5);
+const replay = finishFirstSector({ ...checkpoint, level: 1 });
+assert.equal(replay.damage, 10.5);
+assert.equal(replay.temporaryBoosts.firstClearGranted, false);
+console.log(
+  'PASS: physical guardian defeat awards permanent bonus exactly once across reload and replay',
 );

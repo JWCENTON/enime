@@ -364,3 +364,184 @@ button {
     animation: none;
   }
 }
+/* V0.9.7 phone presentation */
+#game {
+  --accent: #70ecf3;
+}
+#game[data-pilot='nova'] {
+  --accent: #c19aff;
+}
+#selection {
+  background: linear-gradient(
+    180deg,
+    #071019e8 0%,
+    transparent 29%,
+    transparent 66%,
+    #06101aee 84%
+  );
+  padding: 28px 22px 34px;
+}
+.brand {
+  color: white;
+}
+.brand small {
+  color: #d5e0e9;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+.brand h1 {
+  font-size: clamp(54px, 16vw, 88px);
+  font-weight: 950;
+  font-style: italic;
+  letter-spacing: -5px;
+  margin: 8px 0 0;
+  text-shadow: 0 3px 15px #101e28;
+}
+.brand p {
+  margin: 5px 0 10px;
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 5px;
+  font-weight: 800;
+}
+.poland-flag {
+  margin: 12px auto;
+  width: 28px;
+  height: 18px;
+  border: 1px solid #fff9;
+  background: linear-gradient(white 50%, #d8274d 50%);
+}
+.pick {
+  margin-bottom: 8px;
+}
+.pick button {
+  background: #0b1528b8;
+  color: #e4edf4;
+  border: 1px solid #aebccd80;
+  border-radius: 3px;
+  font-style: italic;
+  font-size: 22px;
+}
+.pick button.selected {
+  background: #101f2de8;
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow:
+    inset 0 -3px var(--accent),
+    0 0 10px #000b;
+}
+#start {
+  color: #091320;
+  background: var(--accent);
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(5% 0, 100% 0, 100% 75%, 95% 100%, 0 100%, 0 25%);
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  padding: 16px;
+}
+#menu-map,
+#continue {
+  padding: 9px;
+  font-size: 13px;
+  border-radius: 3px;
+  background: #0b1724bc;
+  border-color: #748998;
+}
+#game:has(#selection:not([hidden])) #hud,
+#game:has(#selection:not([hidden])) #map {
+  visibility: hidden;
+}
+#hud {
+  border-radius: 3px;
+  padding: 7px 10px;
+  gap: 3px;
+  background: linear-gradient(115deg, #101d2eea, #142a39b8);
+  border: 1px solid #d5e0eb5c;
+}
+#hud strong {
+  font-style: italic;
+  font-size: 22px;
+  color: var(--accent);
+}
+#hud small {
+  font-size: 10px;
+  letter-spacing: 0.45px;
+}
+#hud .right small {
+  font-weight: 500;
+}
+#hearts {
+  font-size: 18px;
+}
+#hp-label,
+#distance-label {
+  font-weight: 600;
+}
+#temporary-boosts {
+  grid-column: span 2;
+  color: var(--accent) !important;
+  font-weight: 800;
+}
+#temporary-boosts:empty {
+  display: none;
+}
+#hud #upgrades {
+  font-size: 9px;
+}
+#radio {
+  top: 146px;
+}
+#map {
+  border-radius: 3px;
+  background: #162736a8;
+  border-color: #dbe5e688;
+}
+.pick button {
+  min-height: 46px;
+  padding: 10px;
+}
+.poland-flag {
+  position: absolute;
+  top: 28px;
+  left: 22px;
+  margin: 0;
+}
+#hud.wawel-hud #upgrades {
+  display: none;
+}
+#hud.wawel-hud {
+  top: max(6px, env(safe-area-inset-top));
+  left: 7px;
+  right: 7px;
+  padding: 6px 9px;
+  gap: 3px;
+  background: linear-gradient(112deg, #0d1728e9, #173a4cd3);
+}
+#hud.wawel-hud #hp-label,
+#hud.wawel-hud #distance-label {
+  font-size: 10px;
+}
+#game:has(.wawel-hud) #radio {
+  top: 123px;
+}
+.dragon-crest {
+  position: absolute;
+  top: 21px;
+  right: 22px;
+  width: 39px;
+  height: 39px;
+  filter: drop-shadow(0 1px 5px #000);
+}
+#sector-reward {
+  color: #80e7ed;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border: 1px solid #67e4e370;
+  background: #0b2836;
+  padding: 10px 14px;
+}
+#sector-reward strong {
+  color: #eaffff;
+  font-size: 16px;
+}

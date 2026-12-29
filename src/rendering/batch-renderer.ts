@@ -15,6 +15,12 @@ export interface RenderInstance extends Vec {
 export class BatchRenderer {
   private readonly meshes = new Map<string, THREE.InstancedMesh[]>();
   private readonly hoverFrames = new Map<string, readonly { height: number; bank: number }[]>();
+  private readonly rotors = new Map<
+    string,
+    { mesh: THREE.InstancedMesh; pivot: THREE.Vector3 }[]
+  >();
+  private readonly rotorLocal = new THREE.Matrix4();
+  private readonly rotorWorld = new THREE.Matrix4();
   private readonly dummy = new THREE.Object3D();
   private readonly scene: THREE.Scene;
   constructor(scene: THREE.Scene) {
@@ -23,19 +29,38 @@ export class BatchRenderer {
   add(name: string, asset: GLTF, capacity: number) {
     this.sampleHover(name, asset);
     asset.scene.updateMatrixWorld(true);
-    const groups = new Map<THREE.Material, THREE.BufferGeometry[]>();
+    const rotors: { mesh: THREE.InstancedMesh; pivot: THREE.Vector3 }[] = [];
+    const groups = new Map<
+      string,
+      { material: THREE.Material; geometries: THREE.BufferGeometry[] }
+    >();
     asset.scene.traverse((o) => {
       if (!(o instanceof THREE.Mesh) || Array.isArray(o.material)) return;
       const geometry = o.geometry.clone();
       geometry.applyMatrix4(o.matrixWorld);
+      if (o.name.startsWith('Rotor_')) {
+        const pivot = o.getWorldPosition(new THREE.Vector3());
+        geometry.translate(-pivot.x, -pivot.y, -pivot.z);
+        const mesh = new THREE.InstancedMesh(geometry, o.material, capacity);
+        mesh.count = 0;
+        mesh.frustumCulled = false;
+        mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        this.scene.add(mesh);
+        rotors.push({ mesh, pivot });
+        return;
+      }
       const normalized = geometry.index ? geometry.toNonIndexed() : geometry;
       if (normalized !== geometry) geometry.dispose();
-      const group = groups.get(o.material) ?? [];
-      group.push(normalized);
-      groups.set(o.material, group);
+      const key = o.material.uuid + Object.keys(normalized.attributes).sort().join(',');
+      const group = groups.get(key) ?? {
+        material: o.material,
+        geometries: [] as THREE.BufferGeometry[],
+      };
+      group.geometries.push(normalized);
+      groups.set(key, group);
     });
     const meshes: THREE.InstancedMesh[] = [];
-    for (const [material, geometries] of groups) {
+    for (const { material, geometries } of groups.values()) {
       const geometry = mergeGeometries(geometries, false);
       geometries.forEach((g) => g.dispose());
       if (!geometry) continue;
@@ -47,6 +72,7 @@ export class BatchRenderer {
       meshes.push(mesh);
     }
     this.meshes.set(name, meshes);
+    this.rotors.set(name, rotors);
   }
   private sampleHover(name: string, asset: GLTF) {
     const clip = asset.animations.find((a) => a.name === 'Hover');
@@ -68,7 +94,9 @@ export class BatchRenderer {
     const meshes = this.meshes.get(name);
     if (!meshes?.length) return;
     const count = Math.min(items.length, meshes[0].instanceMatrix.count);
+    const rotors = this.rotors.get(name) ?? [];
     for (const mesh of meshes) mesh.count = count;
+    for (const { mesh } of rotors) mesh.count = count;
     if (!count) return;
     const angle = world.route.viewAngle(distance);
     const animation = this.hoverFrames.get(name);
@@ -78,6 +106,16 @@ export class BatchRenderer {
       const frame = animation?.[Math.floor((item.animationPhase ?? 0) * 32) % 32];
       this.updateTransform(item, world.toView(distance, item), angle, frame);
       for (const mesh of meshes) mesh.setMatrixAt(i, this.dummy.matrix);
+      for (const { mesh, pivot } of rotors) {
+        this.rotorLocal.makeRotationY((item.animationPhase ?? 0) * Math.PI * 30).setPosition(pivot);
+        this.rotorWorld.multiplyMatrices(this.dummy.matrix, this.rotorLocal);
+        mesh.setMatrixAt(i, this.rotorWorld);
+      }
+    }
+    for (const { mesh } of rotors) {
+      mesh.instanceMatrix.clearUpdateRanges();
+      mesh.instanceMatrix.addUpdateRange(0, count * 16);
+      mesh.instanceMatrix.needsUpdate = true;
     }
     for (const mesh of meshes) {
       // Upload only the matrices that will actually be rendered.
@@ -104,6 +142,13 @@ export class BatchRenderer {
         mesh.geometry.dispose();
         mesh.dispose();
       }
+    for (const rotors of this.rotors.values())
+      for (const { mesh } of rotors) {
+        this.scene.remove(mesh);
+        mesh.geometry.dispose();
+        mesh.dispose();
+      }
+    this.rotors.clear();
     this.meshes.clear();
     this.hoverFrames.clear();
   }

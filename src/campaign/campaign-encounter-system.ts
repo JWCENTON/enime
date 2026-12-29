@@ -72,17 +72,17 @@ export class CampaignEncounterSystem {
     }
     this.advanceFallback(time, dt, difficulty, spawn);
   }
+  private archetypeForWave(at: number, index: number) {
+    if (!isWawelSlice(this.sector))
+      return campaignWaveArchetype(this.level, index, Math.floor(at / 4));
+    if (at > 55 && index === 0) return 'sniper';
+    return at > 35 && index % 3 === 1 ? 'flanker' : 'scout';
+  }
   private event(event: Event, spawn: SpawnThreat, random: () => number) {
     switch (event.kind) {
       case 'wave':
         for (let i = 0; i < event.count; i++) {
-          const archetype = isWawelSlice(this.sector)
-            ? event.at > 55 && i === 0
-              ? 'sniper'
-              : event.at > 35 && i % 3 === 1
-                ? 'flanker'
-                : 'scout'
-            : campaignWaveArchetype(this.level, i, Math.floor(event.at / 4));
+          const archetype = this.archetypeForWave(event.at, i);
           spawn(
             archetypes[archetype].body,
             -combatConfig.spawnGap -

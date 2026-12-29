@@ -1,3 +1,4 @@
+import { isWawelSlice } from '../config/stage-one';
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
@@ -122,7 +123,7 @@ export class EntityRenderer {
       this.shadowTargets.push({ x: t.x, y: t.y, z: t.z, radius: t.radius * 2.5 });
     this.shadowSystem.update(battle.world, battle.routeDistanceMeters, this.shadowTargets);
     const lod = this.updateThreats(battle, camera, time, lodOverride, overview);
-    this.updateRewards(battle, time, overview);
+    this.updateRewards(battle, camera, time, overview);
     this.capsuleDamage.update(battle);
     this.updateLabels(battle, camera);
     this.updateWarnings(battle, camera);
@@ -243,11 +244,9 @@ export class EntityRenderer {
       if (t.bossPart && t.bossPart !== 'guardian') continue;
       const detail = this.droneDetail(t.id, pixels, override);
       if (t.kind === 'scout') scoutCounts[detail]++;
-      const name = droneRenderName(t, detail);
+      const name = droneRenderName(t, detail, isWawelSlice(battle.sector));
       const instances = groups.get(name) ?? [];
-      instances.push(
-        this.instance(t, time, t.kind === 'scout' ? 0.72 : t.kind === 'missile' ? 1.5 : 1.55),
-      );
+      instances.push(this.instance(t, time, this.threatScale(t, isWawelSlice(battle.sector))));
       groups.set(name, instances);
     }
     for (const id of this.droneLod.keys()) if (!active.has(id)) this.droneLod.delete(id);
@@ -256,15 +255,41 @@ export class EntityRenderer {
     this.boss.update(battle, time);
     return scoutCounts;
   }
-  private updateRewards(battle: GameplayView, time: number, overview: boolean) {
+  private threatScale(t: Threat, wawel: boolean) {
+    if (t.kind === 'scout') return 0.72;
+    if (t.kind === 'missile') return 1.5;
+    return wawel ? 1.1 : 1.55;
+  }
+  private updateCapsules(battle: GameplayView) {
     this.batches.draw(
       'choice-capsule',
-      battle.barriers
+      (isWawelSlice(battle.sector) ? [] : battle.barriers)
         .filter((t) => !t.unlocked)
         .map((t) => ({ x: t.x, y: t.y - 1.08, z: t.z, scale: 1 })),
       battle.world,
       battle.routeDistanceMeters,
     );
+    for (const [name, defense] of [
+      ['wawel-capsule', true],
+      ['wawel-capsule-weapon', false],
+    ] as const) {
+      this.batches.draw(
+        name,
+        (isWawelSlice(battle.sector) ? battle.barriers : [])
+          .filter((t) => !t.unlocked && (t.reward === 'boost-shield') === defense)
+          .map((t) => ({ x: t.x, y: t.y - 1.08, z: t.z, scale: 1 })),
+        battle.world,
+        battle.routeDistanceMeters,
+      );
+    }
+  }
+  private updateRewards(
+    battle: GameplayView,
+    camera: THREE.Camera,
+    time: number,
+    overview: boolean,
+  ) {
+    this.updateCapsules(battle);
     const active = new Set<number>(),
       cards = [];
     for (const t of battle.barriers) {
@@ -277,9 +302,19 @@ export class EntityRenderer {
       }
       const p = battle.world.toView(battle.routeDistanceMeters, t);
       model.position.set(p.x, p.y + 0.12 + Math.sin(time * 0.003 + t.id) * 0.09, p.z);
-      model.rotation.y = time * 0.0015;
+      model.rotation.y = isWawelSlice(battle.sector)
+        ? Math.sin(time * 0.002) * 0.45
+        : time * 0.0015;
       model.scale.setScalar(t.unlocked ? 1.6 : 1.35);
       const gap = t.distanceMeters - battle.routeDistanceMeters;
+      this.projection.set(p.x, p.y + 1.15, p.z).project(camera);
+      const labelY = isWawelSlice(battle.sector)
+        ? THREE.MathUtils.clamp(
+            (1 - this.projection.y) * this.viewportHeight * 0.5,
+            this.viewportHeight * 0.31,
+            this.viewportHeight * 0.7,
+          )
+        : this.viewportHeight * 0.36;
       if (gap < 29 && gap > -2)
         cards.push({
           id: t.id,
@@ -288,7 +323,7 @@ export class EntityRenderer {
           max: t.max,
           unlocked: t.unlocked,
           x: this.viewportWidth * (t.lane < 0 ? 0.25 : 0.75),
-          y: this.viewportHeight * 0.36,
+          y: labelY,
           depth: gap,
         });
     }

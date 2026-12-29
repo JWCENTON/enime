@@ -9,7 +9,7 @@ interface Placement {
   z: number;
   angle: number;
 }
-export function buildStreetProps(points: Placement[]) {
+export function buildStreetProps(points: Placement[], historic = false) {
   const group = new THREE.Group(),
     metal = new THREE.MeshStandardMaterial({ color: 0x34434a, metalness: 0.65, roughness: 0.48 }),
     wood = new THREE.MeshStandardMaterial({ color: 0x76513a, roughness: 0.87 }),
@@ -68,6 +68,24 @@ export function buildStreetProps(points: Placement[]) {
       box(0, 0.84, 0, 0.65, 0.055, 0.055, metal),
     ],
   };
+  if (historic) {
+    definitions.bench = [
+      ...[-0.16, -0.05, 0.06, 0.17].map((z) => box(0, 0.47, z, 1.5, 0.065, 0.09, wood)),
+      ...[0.66, 0.77, 0.88].map((y) => box(0, y, 0.19, 1.5, 0.085, 0.055, wood)),
+      ...[-0.58, 0.58].flatMap((x) => [
+        box(x, 0.23, 0, 0.07, 0.45, 0.34, metal),
+        box(x, 0.67, 0.19, 0.055, 0.47, 0.055, metal),
+        box(x, 0.69, 0, 0.06, 0.05, 0.38, metal),
+      ]),
+    ];
+    definitions.lamp.push(
+      ...[-1, 1].flatMap((x) =>
+        [-1, 1].map((z) => box(x * 0.105, 3.2, z * 0.105, 0.025, 0.32, 0.025, metal)),
+      ),
+      cylinder(0, 0.39, 0, 0.12, 0.12, 0.08, metal),
+      cylinder(0, 2.88, 0, 0.08, 0.08, 0.09, metal),
+    );
+  }
   const dummy = new THREE.Object3D();
   for (const kind of Object.keys(definitions) as PropKind[]) {
     const instances = points.filter((p) => p.kind === kind);

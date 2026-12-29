@@ -3,9 +3,12 @@ import { CampaignEncounterSystem } from './campaign-encounter-system.ts';
 import { routeLengthMeters, TRAVEL_SPEED_METERS_PER_SECOND } from '../route-metrics.ts';
 import { levelConfig } from '../config/difficulty.ts';
 import { straightWorld, type WorldFactory, type WorldSpace } from '../world/world-space.ts';
+import { EnvironmentalEventSystem } from '../systems/environmental-event-system.ts';
+import { environmentalEvents } from '../config/environmental-events.ts';
 import type { SpawnThreat } from './boss-controller.ts';
 /** Owns sector world creation, deterministic random stream and encounter lifecycle. */
 export class SectorRuntime {
+  readonly environment = new EnvironmentalEventSystem();
   readonly encounters: CampaignEncounterSystem;
   readonly registry: CampaignRegistry;
   private readonly factory: WorldFactory;
@@ -48,6 +51,7 @@ export class SectorRuntime {
   }
   resetEncounters(level: number) {
     this.encounters.reset(level);
+    this.environment.reset(environmentalEvents[this.registry.sector(level)?.routeId ?? ''] ?? []);
   }
   nextId() {
     return ++this.nextIdValue;

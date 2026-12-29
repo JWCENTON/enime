@@ -65,11 +65,11 @@ export function terrainMesh(originX: number, originZ: number) {
         `
    vec4 photo=texture2D(map,vMapUv);
    vec2 detailUv=vMapUv*vec2(350.,275.);
-   float vegetation=smoothstep(-.05,.045,photo.g-max(photo.r,photo.b));
+   float vegetation=smoothstep(-.075,.025,photo.g-max(photo.r,photo.b));
    vec4 stone=texture2D(stoneDetail,detailUv);
-   vec4 grass=texture2D(grassDetail,detailUv)*vec4(.63,.91,.56,1.);
+   vec4 grass=texture2D(grassDetail,detailUv)*vec4(.55,.88,.48,1.);
    vec4 detail=mix(stone,grass,vegetation);
-   diffuseColor*=mix(detail,photo,smoothstep(65.,140.,length(vViewPosition)));
+   diffuseColor*=mix(detail,photo,smoothstep(110.,260.,length(vViewPosition)));
   `,
       );
   };
@@ -90,7 +90,7 @@ export function riverMesh(originX: number, originZ: number) {
     vertexShader:
       'varying vec3 p;varying vec3 viewPoint;void main(){p=position;vec4 view=modelViewMatrix*vec4(position,1.);viewPoint=view.xyz;gl_Position=projectionMatrix*view;}',
     fragmentShader:
-      'varying vec3 p;varying vec3 viewPoint;uniform float time;void main(){float a=sin(p.x*3.1+p.z*.7+time*1.1+sin(p.z*.18)*2.);float b=sin(p.z*2.7-p.x*.4-time*.8+sin(p.x*.31));float f=pow(max(0.,a*b),5.);float sheen=.5+.5*sin(p.z*.045+p.x*.018);vec3 c=mix(vec3(.10,.26,.30),vec3(.30,.49,.51),sheen);gl_FragColor=vec4(mix(c+f*.23,vec3(.71,.81,.82),smoothstep(65.,178.,length(viewPoint))),1.);}',
+      'varying vec3 p;varying vec3 viewPoint;uniform float time;void main(){float wave=sin(p.x*2.4+p.z*.8+time*1.3)+.55*sin(p.x*5.7-p.z*2.1-time*1.8)+.3*sin(p.z*8.2+p.x*.6+time*.6);float sheen=pow(max(0.,wave*.43+.13),3.);float distanceFade=smoothstep(10.,100.,length(viewPoint));vec3 c=mix(vec3(.12,.29,.30),vec3(.40,.58,.64),distanceFade);gl_FragColor=vec4(mix(c+sheen*vec3(.36,.29,.17),vec3(.71,.81,.82),smoothstep(100.,355.,length(viewPoint))),1.);}',
   });
   return { mesh: new THREE.Mesh(geo, material), material };
 }

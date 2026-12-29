@@ -33,6 +33,7 @@ export class WorldManager {
     private readonly assets: AssetManager,
   ) {
     this.current = createWawel(scene);
+    this.applyLighting(scene, 1);
   }
   attachLandmarks() {
     if (!('attachLandmarks' in this.current)) return;
@@ -40,8 +41,8 @@ export class WorldManager {
     if (castle)
       this.current.attachLandmarks(
         castle,
-        this.assets.clone('smok-v097') ?? this.assets.clone('smok'),
-        this.assets.clone('wawel-v097'),
+        this.assets.clone('smok-v0971') ?? this.assets.clone('smok'),
+        this.assets.clone('wawel-v0971'),
       );
   }
   prepare(level: number, renderer: THREE.WebGLRenderer, camera: THREE.Camera) {
@@ -56,6 +57,7 @@ export class WorldManager {
     const staging = new THREE.Scene();
     for (const light of this.scene.children.filter((c) => c instanceof THREE.Light))
       staging.add(light.clone());
+    this.applyLighting(staging, level);
     const job: PendingSector = {
       level,
       scene: staging,
@@ -185,6 +187,7 @@ export class WorldManager {
           : createChapterSector(this.scene, level, (name) => this.assets.clone(name));
     }
     this.level = level;
+    this.applyLighting(this.scene, level);
     if (level === 1 && cached?.level !== level) this.attachLandmarks();
     // Keep exactly one detached sector for restart/revisit and retire only the older,
     // GPU-idle scene. The just-rendered resources are never deleted during a swap.
@@ -195,6 +198,15 @@ export class WorldManager {
       setTimeout(() => this.retired.shift()?.(), 350);
     }
     this.transitionMs = performance.now() - start;
+  }
+  private applyLighting(scene: THREE.Scene, level: number) {
+    for (const light of scene.children) {
+      if (light instanceof THREE.HemisphereLight) light.intensity = level === 1 ? 0.86 : 1.05;
+      if (light instanceof THREE.DirectionalLight) {
+        light.color.set(level === 1 ? 0xffdfad : 0xffe6bc);
+        light.intensity = level === 1 ? 3.2 : 3.5;
+      }
+    }
   }
   dispose() {
     this.cancelPreparation();

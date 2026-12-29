@@ -40,7 +40,7 @@ export function treeShadows(world: WorldSpace, trees: readonly TreeShadow[]) {
     vertexShader:
       'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:
-      'varying vec2 v;void main(){float r=length((v-.5)*2.);float noise=.6+.4*sin(v.x*61.+sin(v.y*34.))*sin(v.y*50.);gl_FragColor=vec4(.04,.07,.07,.30*(1.-smoothstep(.15,1.,r))*noise);}',
+      'varying vec2 v;void main(){float r=length((v-.5)*2.);float noise=.6+.4*sin(v.x*61.+sin(v.y*34.))*sin(v.y*50.);gl_FragColor=vec4(.04,.07,.07,.46*(1.-smoothstep(.08,1.,r))*noise);}',
   });
   return new THREE.Mesh(geo, material);
 }

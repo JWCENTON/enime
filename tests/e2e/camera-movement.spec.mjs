@@ -11,9 +11,9 @@ test('stable rig during repeated lateral reversal and directional animation', as
     const side = key === 'ArrowLeft' ? 'left' : 'right';
     await page.waitForFunction((s) => window.enime?.gait?.[s] > 0.3, side, { timeout: 5000 });
     const metric = await page.evaluate(() => window.enime);
-    expect(metric.cameraTelemetry.fov).toBe(58);
-    expect(metric.occupancy).toBeGreaterThan(0.075);
-    expect(metric.occupancy).toBeLessThan(0.105);
+    expect(metric.cameraTelemetry.fov).toBe(52);
+    expect(metric.occupancy).toBeGreaterThan(0.1);
+    expect(metric.occupancy).toBeLessThan(0.12);
     expect(metric.cameraTelemetry.pilotX).toBeGreaterThan(0);
     expect(metric.cameraTelemetry.pilotX).toBeLessThan(1);
     expect(metric.aimTarget).toBeFalsy();

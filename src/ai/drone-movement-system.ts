@@ -34,7 +34,7 @@ export class DroneMovementSystem {
     const previous = new Map<number, Vec>();
     const slots = new AttackSlots(frame.activeLimit, threats);
     for (const t of threats) {
-      if (t.hp <= 0 || t.resolution) continue;
+      if (!this.isActive(t)) continue;
       previous.set(t.id, { x: t.x, y: t.y, z: t.z });
       const delta = subtract(t, player),
         ahead = dot(delta, forward),
@@ -43,6 +43,13 @@ export class DroneMovementSystem {
         ahead > 0 &&
         (visible ? visible(t) : gap < 50 && ahead > gap * 0.55) &&
         (gap > 20 || world.lineClear(player, t));
+      if (t.environmentFlight) {
+        t.age += dt;
+        t.x += t.environmentFlight.x * dt;
+        t.y += t.environmentFlight.y * dt;
+        t.z += t.environmentFlight.z * dt;
+        continue;
+      }
       if (t.bossPart) {
         t.age += dt;
         t.readable = readable ? t.readable + dt : 0;
@@ -65,6 +72,9 @@ export class DroneMovementSystem {
     for (const t of threats) this.resolveEnvironment(t, world, previous.get(t.id), dt, effect);
     this.grid.rebuild(threats);
     return previous;
+  }
+  private isActive(threat: Threat) {
+    return threat.hp > 0 && !threat.resolution;
   }
   private resolveEnvironment(
     t: Threat,

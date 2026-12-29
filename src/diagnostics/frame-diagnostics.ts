@@ -73,6 +73,7 @@ export function publishFrameDiagnostics(context: FrameDiagnosticContext) {
     physicalHeight: battle.physicalHeight,
     occupancy,
     cameraTelemetry,
+    environmentEvents: battle.environmentEvents,
     projectilePresentation,
     qualityProfile,
     weapon: character.weaponName,

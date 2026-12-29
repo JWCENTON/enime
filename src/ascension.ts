@@ -1,3 +1,4 @@
+import type { AimController } from './physics/aim-controller.ts';
 import { isWawelSlice, stageOne } from './config/stage-one.ts';
 import { CombatCoordinator } from './systems/combat-coordinator.ts';
 import { PlayerVitality } from './systems/player-vitality.ts';
@@ -147,13 +148,14 @@ export class Ascension {
   get bossCore() {
     return this.#runtime.encounters.bossCore;
   }
-  get aim(): Readonly<
-    Pick<import('./physics/aim-controller.ts').AimController, 'direction' | 'selectedTarget'>
-  > {
+  get aim(): Readonly<Pick<AimController, 'direction' | 'selectedTarget'>> {
     return this.#combat.weapons.aim;
   }
   get shotsFired() {
     return this.#combat.weapons.shotsFired;
+  }
+  get environmentEvents() {
+    return this.#runtime.environment.views;
   }
   get world() {
     return this.#runtime.world;
@@ -189,7 +191,10 @@ export class Ascension {
       applyScenarioReward: (reward) =>
         this.#equipment.apply(reward, this.level, this.#runtime.registry),
       configureScenarioEquipment: (equipment) => this.#equipment.configure(equipment),
-      prepareScenarioTime: this.#prepareScenarioTime.bind(this),
+      prepareScenarioTime: (time) => {
+        this.#time = time;
+        this.#runtime.encounters.primeScenario(time);
+      },
       setEncounterSource: this.#runtime.overrideEncounters.bind(this.#runtime),
       resetAim: () => this.#combat.weapons.aim.reset(this.forward),
       startLevel: this.#startLevel.bind(this),
@@ -200,6 +205,7 @@ export class Ascension {
       collectReward: this.#collectReward.bind(this),
       random: this.#runtime.random.bind(this.#runtime),
     });
+
     this.restoreEntryOutcome(saved);
   }
   private restoreEntryOutcome(saved?: Save | LegacySave) {
@@ -241,11 +247,8 @@ export class Ascension {
     return this.world.at(this.routeDistanceMeters, this.x, this.y);
   }
   get playerCenter(): Vec {
-    return add(this.playerFoot, {
-      x: 0,
-      y: this.physicalHeight * combatConfig.bodyCenterRatio,
-      z: 0,
-    });
+    const y = this.physicalHeight * combatConfig.bodyCenterRatio;
+    return add(this.playerFoot, { x: 0, y, z: 0 });
   }
   get forward(): Vec {
     return this.world.forward(this.routeDistanceMeters);
@@ -409,10 +412,6 @@ export class Ascension {
     return previous;
   }
 
-  #prepareScenarioTime(time: number) {
-    this.#time = time;
-    this.#runtime.encounters.primeScenario(time);
-  }
   private combatFrame() {
     return {
       playerCenter: this.playerCenter,
@@ -468,6 +467,7 @@ export class Ascension {
       this.difficulty === 'NORMAL' ? 0.78 : this.difficulty === 'NIGHTMARE' ? 1.25 : 1;
     this.#runtime.advance(this.time, dt, difficulty, this.#spawnThreat.bind(this));
     const frame = this.combatFrame();
+    this.#runtime.environment.advance(frame, dt, this.#spawnThreat.bind(this));
     const previous = this.#combat.advanceDrones(frame, dt, previousPlayer, difficulty, visible);
     this.#combat.releaseDronePayloads(frame);
     this.#combat.aimAndFire(frame, dt);

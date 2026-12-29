@@ -19,9 +19,13 @@ const COMBAT = Object.freeze({
 });
 const WAWEL_COMBAT = Object.freeze({
   ...COMBAT,
-  height: 7.8,
+  fov: 52,
+  height: 6.6,
+  landmarkFov: 1.5,
+  landmarkLift: 0.3,
+  landmarkRetract: 0.6,
   distanceBehindPilot: 14,
-  pitch: THREE.MathUtils.degToRad(14),
+  pitch: THREE.MathUtils.degToRad(9),
 });
 type Blocked = (x: number, y: number, z: number, radius: number) => boolean;
 
@@ -41,6 +45,11 @@ export class CameraController {
   private yaw = 0;
   private correctionReasons: string[] = [];
   private landmarkWeight = 0;
+
+  private readonly wawelFov?: number;
+  constructor(wawelFov?: number) {
+    this.wawelFov = wawelFov;
+  }
 
   resize(width: number, height: number) {
     this.camera.aspect = width / Math.max(1, height);
@@ -110,28 +119,42 @@ export class CameraController {
     if (Math.abs(center.y - this.anchorHeight) > 0.001)
       this.correctionReasons.push('terrain-follow');
     if (weight > 0) this.correctionReasons.push('landmark');
-    const fov = COMBAT.fov + COMBAT.landmarkFov * weight;
-    const far = Math.max(300, size * 90);
+    this.updateLens(rig, isWawelSlice(battle.sector), size, weight);
+    const anchor = this.anchorHeight - (center.y - viewCenter.y);
+    // During the landmark cue, follow the lane more closely to preserve the pilot's screen space.
+    const followX =
+      foot.x * (0.6 + 0.4 * weight) -
+      (isWawelSlice(battle.sector)
+        ? Math.sin(this.yaw) * rig.distanceBehindPilot * 0.55 * weight
+        : 0);
+    this.nominalPosition.set(
+      followX,
+      anchor + rig.height * size + rig.landmarkLift * weight,
+      viewCenter.z + rig.distanceBehindPilot * size + rig.landmarkRetract * weight,
+    );
+    this.nominalTarget.set(
+      this.nominalPosition.x + Math.sin(this.yaw) * COMBAT.lookDistance,
+      this.nominalPosition.y -
+        Math.tan(rig.pitch - THREE.MathUtils.degToRad((cue?.liftPitch ?? 0) * weight)) *
+          COMBAT.lookDistance,
+      this.nominalPosition.z - Math.cos(this.yaw) * COMBAT.lookDistance,
+    );
+    this.pilotCenter.set(foot.x, foot.y + battle.physicalHeight * 0.5, foot.z);
+    this.applyPose(this.clearance.offset);
+  }
+  private updateLens(
+    rig: { fov: number; landmarkFov: number },
+    wawel: boolean,
+    size: number,
+    weight: number,
+  ) {
+    const fov = (wawel ? (this.wawelFov ?? rig.fov) : rig.fov) + rig.landmarkFov * weight;
+    const far = Math.max(wawel ? 420 : 300, size * 90);
     if (this.camera.fov !== fov || this.camera.far !== far) {
       this.camera.fov = fov;
       this.camera.far = far;
       this.camera.updateProjectionMatrix();
     }
-    const anchor = this.anchorHeight - (center.y - viewCenter.y);
-    // During the landmark cue, follow the lane more closely to preserve the pilot's screen space.
-    const followX = foot.x * (0.6 + 0.4 * weight);
-    this.nominalPosition.set(
-      followX,
-      anchor + rig.height * size + COMBAT.landmarkLift * weight,
-      viewCenter.z + rig.distanceBehindPilot * size + COMBAT.landmarkRetract * weight,
-    );
-    this.nominalTarget.set(
-      this.nominalPosition.x + Math.sin(this.yaw) * COMBAT.lookDistance,
-      this.nominalPosition.y - Math.tan(rig.pitch) * COMBAT.lookDistance,
-      this.nominalPosition.z - Math.cos(this.yaw) * COMBAT.lookDistance,
-    );
-    this.pilotCenter.set(foot.x, foot.y + battle.physicalHeight * 0.5, foot.z);
-    this.applyPose(this.clearance.offset);
   }
   private applyPose(offset: number) {
     this.camera.position.copy(this.nominalPosition);

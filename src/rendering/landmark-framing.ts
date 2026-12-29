@@ -1,5 +1,6 @@
 import type { GameplayView } from './gameplay-view.ts';
 import { WAWEL_ORIGIN } from '../world/geography.ts';
+import sector from '../../assets/world/krakow/sector.json' with { type: 'json' };
 import pois from '../../assets/world/krakow/wawel-poi.json' with { type: 'json' };
 
 interface LandmarkCue {
@@ -9,8 +10,27 @@ interface LandmarkCue {
   x: number;
   z: number;
   height: number;
+  liftPitch?: number;
 }
 const dragon = pois.find((poi) => poi.name === 'Smok Wawelski');
+const cathedral = sector.buildings.find((b) => b.name === 'Wieża Zygmuntowska');
+const castleCue: LandmarkCue[] = cathedral
+  ? [
+      {
+        level: 1,
+        start: 492,
+        end: 570,
+        x:
+          cathedral.points.reduce((sum, p) => sum + p[0], 0) / cathedral.points.length -
+          WAWEL_ORIGIN.x,
+        z:
+          cathedral.points.reduce((sum, p) => sum + p[1], 0) / cathedral.points.length -
+          WAWEL_ORIGIN.z,
+        height: 28,
+        liftPitch: 7,
+      },
+    ]
+  : [];
 const cues: readonly LandmarkCue[] = dragon
   ? [
       {
@@ -21,8 +41,9 @@ const cues: readonly LandmarkCue[] = dragon
         z: dragon.z - WAWEL_ORIGIN.z,
         height: 2,
       },
+      ...castleCue,
     ]
-  : [];
+  : castleCue;
 
 /** A bounded presentation cue leaves route, weapons and simulation untouched. */
 export function landmarkFraming(battle: GameplayView) {
@@ -39,5 +60,5 @@ export function landmarkFraming(battle: GameplayView) {
     z: cue.z,
     y: battle.world.ground(cue.x, cue.z) + cue.height,
   });
-  return { point, weight };
+  return { point, weight, liftPitch: cue.liftPitch ?? 0 };
 }

@@ -13,6 +13,7 @@ export interface Threat extends FlightThreat {
   guardianStrafe?: number;
   guardianPayloadReady?: boolean;
   payloadReleased?: boolean;
+  environmentFlight?: Readonly<{ x: number; y: number; z: number }>;
 }
 export interface Barrier {
   id: number;

@@ -33,7 +33,13 @@ export function startApplication() {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x56b8dc);
   scene.fog = new THREE.Fog(0x56b8dc, 43, 105);
-  const cameraController = new CameraController();
+  const cameraController = new CameraController(
+    import.meta.env.DEV
+      ? [44, 48, 52, 58].find(
+          (fov) => fov === Number(new URLSearchParams(location.search).get('cameraFov')),
+        )
+      : undefined,
+  );
   const camera = cameraController.camera;
   const mapCamera = new THREE.OrthographicCamera(-350, 350, 275, -275, 0.1, 1000);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -59,7 +65,7 @@ export function startApplication() {
   const assetManager = new AssetManager();
   const worldManager = new WorldManager(scene, assetManager);
   const urls = import.meta.glob(
-    '../../assets/models/{iskra*,wawel-capsule*,wawel-icon-*,kai-v097*,nova-v097*,wawel-v097,smok-v097,kai,nova,kai-preview,nova-preview,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,kai-armor-kit,nova-armor-kit,scout-drone,scout-drone-lod1,scout-drone-lod2,heavy-drone,heavy-drone-lod*,missile-lod*,drone-*-lod*,drone-flanker,drone-kamikaze,drone-hunter,drone-shield,drone-sniper,drone-carrier,drone-elite,missile,choice-capsule,wawel-castle,smok,sukiennice,mariacki,florian-gate,barbican,tram,townhouse,watcher,relay,gatekeeper,wawel-survey,weapon-pistol,weapon-reinforced-pistol,weapon-dual-pistol,weapon-triple-pistol,weapon-smg,weapon-assault,weapon-railgun,weapon-minigun,weapon-plasma}.glb',
+    '../../assets/models/{iskra*,wawel-capsule*,wawel-icon-*,kai-v097*,nova-v097*,wawel-v0971,smok-v0971,kai,nova,kai-preview,nova-preview,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,kai-armor-kit,nova-armor-kit,scout-drone,scout-drone-lod1,scout-drone-lod2,heavy-drone,heavy-drone-lod*,missile-lod*,drone-*-lod*,drone-flanker,drone-kamikaze,drone-hunter,drone-shield,drone-sniper,drone-carrier,drone-elite,missile,choice-capsule,wawel-castle,smok,sukiennice,mariacki,florian-gate,barbican,tram,townhouse,watcher,relay,gatekeeper,wawel-survey,weapon-pistol,weapon-reinforced-pistol,weapon-dual-pistol,weapon-triple-pistol,weapon-smg,weapon-assault,weapon-railgun,weapon-minigun,weapon-plasma}.glb',
     { eager: true, query: '?url', import: 'default' },
   ) as Record<string, string>;
   const assets = assetManager.models;
@@ -363,6 +369,7 @@ export function startApplication() {
     renderer.setAnimationLoop(null);
     worldManager.dispose();
     batchRenderer.dispose();
+    effectsRenderer.dispose();
     assetManager.dispose();
     menuBackground.dispose();
     renderer.dispose();

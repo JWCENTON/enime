@@ -1,0 +1,161 @@
+[
+  {
+    "level": 1,
+    "length": 500.51529208042774,
+    "issues": []
+  },
+  {
+    "level": 2,
+    "length": 283.09441502700554,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 341.0022448759492,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 3,
+    "length": 194.06366646036412,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 191.86785770642456,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 4,
+    "length": 121.65990303295008,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 176.34593509910187,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 5,
+    "length": 252.5141192890867,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 124.24139722149282,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 6,
+    "length": 222.2803760325252,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 53.106934601975254,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 7,
+    "length": 498.86573170315387,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 108.87919759255801,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 8,
+    "length": 343.421481768635,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 256.3861822769482,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 9,
+    "length": 346.00147627654326,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 179.574659725761,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 10,
+    "length": 69.3257231535067,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 43.58127489997912,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 11,
+    "length": 201.40145074230733,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 19.933354820970536,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 12,
+    "length": 109.07349184402689,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 59.65297685104926,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 13,
+    "length": 218.65695914318712,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 527.5900957110815,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 14,
+    "length": 235.61178970709852,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 1211.8084983358785,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  },
+  {
+    "level": 15,
+    "length": 329.8621302573816,
+    "issues": [
+      {
+        "kind": "SECTOR_GAP",
+        "distance": 2465.857094536094,
+        "detail": "Endpoints differ by more than one metre"
+      }
+    ]
+  }
+]

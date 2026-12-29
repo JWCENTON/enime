@@ -1,0 +1,356 @@
+{
+  "readyMs": 2817,
+  "resolution": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "backend": "Chrome dev Vite cold browser context",
+  "resources": 250,
+  "encodedBytes": 3647352,
+  "transferBytes": 3722352,
+  "glb": [
+    {
+      "path": "/assets/models/barbican.glb",
+      "bytes": 379
+    },
+    {
+      "path": "/assets/models/choice-capsule.glb",
+      "bytes": 417
+    },
+    {
+      "path": "/assets/models/drone-carrier-lod1.glb",
+      "bytes": 445
+    },
+    {
+      "path": "/assets/models/drone-carrier-lod2.glb",
+      "bytes": 445
+    },
+    {
+      "path": "/assets/models/drone-carrier.glb",
+      "bytes": 412
+    },
+    {
+      "path": "/assets/models/drone-elite-lod1.glb",
+      "bytes": 435
+    },
+    {
+      "path": "/assets/models/drone-elite-lod2.glb",
+      "bytes": 435
+    },
+    {
+      "path": "/assets/models/drone-elite.glb",
+      "bytes": 406
+    },
+    {
+      "path": "/assets/models/drone-flanker-lod1.glb",
+      "bytes": 445
+    },
+    {
+      "path": "/assets/models/drone-flanker-lod2.glb",
+      "bytes": 445
+    },
+    {
+      "path": "/assets/models/drone-flanker.glb",
+      "bytes": 412
+    },
+    {
+      "path": "/assets/models/drone-hunter-lod1.glb",
+      "bytes": 440
+    },
+    {
+      "path": "/assets/models/drone-hunter-lod2.glb",
+      "bytes": 440
+    },
+    {
+      "path": "/assets/models/drone-hunter.glb",
+      "bytes": 407
+    },
+    {
+      "path": "/assets/models/drone-kamikaze-lod1.glb",
+      "bytes": 446
+    },
+    {
+      "path": "/assets/models/drone-kamikaze-lod2.glb",
+      "bytes": 446
+    },
+    {
+      "path": "/assets/models/drone-kamikaze.glb",
+      "bytes": 417
+    },
+    {
+      "path": "/assets/models/drone-shield-lod1.glb",
+      "bytes": 440
+    },
+    {
+      "path": "/assets/models/drone-shield-lod2.glb",
+      "bytes": 440
+    },
+    {
+      "path": "/assets/models/drone-shield.glb",
+      "bytes": 407
+    },
+    {
+      "path": "/assets/models/drone-sniper-lod1.glb",
+      "bytes": 440
+    },
+    {
+      "path": "/assets/models/drone-sniper-lod2.glb",
+      "bytes": 440
+    },
+    {
+      "path": "/assets/models/drone-sniper.glb",
+      "bytes": 407
+    },
+    {
+      "path": "/assets/models/florian-gate.glb",
+      "bytes": 407
+    },
+    {
+      "path": "/assets/models/gatekeeper.glb",
+      "bytes": 389
+    },
+    {
+      "path": "/assets/models/heavy-drone-lod1.glb",
+      "bytes": 435
+    },
+    {
+      "path": "/assets/models/heavy-drone-lod2.glb",
+      "bytes": 435
+    },
+    {
+      "path": "/assets/models/heavy-drone.glb",
+      "bytes": 406
+    },
+    {
+      "path": "/assets/models/iskra-armored-lod1.glb",
+      "bytes": 445
+    },
+    {
+      "path": "/assets/models/iskra-armored-lod2.glb",
+      "bytes": 445
+    },
+    {
+      "path": "/assets/models/iskra-armored.glb",
+      "bytes": 412
+    },
+    {
+      "path": "/assets/models/iskra-lod1.glb",
+      "bytes": 401
+    },
+    {
+      "path": "/assets/models/iskra-lod2.glb",
+      "bytes": 401
+    },
+    {
+      "path": "/assets/models/iskra.glb",
+      "bytes": 368
+    },
+    {
+      "path": "/assets/models/kai-armor-kit.glb",
+      "bytes": 424
+    },
+    {
+      "path": "/assets/models/kai-armor.glb",
+      "bytes": 396
+    },
+    {
+      "path": "/assets/models/kai-exo.glb",
+      "bytes": 390
+    },
+    {
+      "path": "/assets/models/kai-mech.glb",
+      "bytes": 395
+    },
+    {
+      "path": "/assets/models/kai-v097.glb",
+      "bytes": 395
+    },
+    {
+      "path": "/assets/models/kai.glb",
+      "bytes": 362
+    },
+    {
+      "path": "/assets/models/mariacki.glb",
+      "bytes": 379
+    },
+    {
+      "path": "/assets/models/missile-lod1.glb",
+      "bytes": 407
+    },
+    {
+      "path": "/assets/models/missile-lod2.glb",
+      "bytes": 407
+    },
+    {
+      "path": "/assets/models/missile.glb",
+      "bytes": 378
+    },
+    {
+      "path": "/assets/models/nova-armor-kit.glb",
+      "bytes": 429
+    },
+    {
+      "path": "/assets/models/nova-armor.glb",
+      "bytes": 401
+    },
+    {
+      "path": "/assets/models/nova-exo.glb",
+      "bytes": 395
+    },
+    {
+      "path": "/assets/models/nova-mech.glb",
+      "bytes": 396
+    },
+    {
+      "path": "/assets/models/nova-v097.glb",
+      "bytes": 396
+    },
+    {
+      "path": "/assets/models/nova.glb",
+      "bytes": 367
+    },
+    {
+      "path": "/assets/models/relay.glb",
+      "bytes": 368
+    },
+    {
+      "path": "/assets/models/scout-drone-lod1.glb",
+      "bytes": 435
+    },
+    {
+      "path": "/assets/models/scout-drone-lod2.glb",
+      "bytes": 435
+    },
+    {
+      "path": "/assets/models/scout-drone.glb",
+      "bytes": 406
+    },
+    {
+      "path": "/assets/models/smok-v0971.glb",
+      "bytes": 401
+    },
+    {
+      "path": "/assets/models/smok.glb",
+      "bytes": 367
+    },
+    {
+      "path": "/assets/models/sukiennice.glb",
+      "bytes": 389
+    },
+    {
+      "path": "/assets/models/townhouse.glb",
+      "bytes": 384
+    },
+    {
+      "path": "/assets/models/tram.glb",
+      "bytes": 367
+    },
+    {
+      "path": "/assets/models/watcher.glb",
+      "bytes": 378
+    },
+    {
+      "path": "/assets/models/wawel-capsule-weapon.glb",
+      "bytes": 451
+    },
+    {
+      "path": "/assets/models/wawel-capsule.glb",
+      "bytes": 412
+    },
+    {
+      "path": "/assets/models/wawel-castle.glb",
+      "bytes": 407
+    },
+    {
+      "path": "/assets/models/wawel-icon-double.glb",
+      "bytes": 440
+    },
+    {
+      "path": "/assets/models/wawel-icon-rate.glb",
+      "bytes": 434
+    },
+    {
+      "path": "/assets/models/wawel-icon-shield.glb",
+      "bytes": 440
+    },
+    {
+      "path": "/assets/models/wawel-survey-v098.glb",
+      "bytes": 440
+    },
+    {
+      "path": "/assets/models/wawel-v098.glb",
+      "bytes": 401
+    },
+    {
+      "path": "/assets/models/weapon-assault.glb",
+      "bytes": 417
+    },
+    {
+      "path": "/assets/models/weapon-dual-pistol.glb",
+      "bytes": 445
+    },
+    {
+      "path": "/assets/models/weapon-pistol.glb",
+      "bytes": 412
+    },
+    {
+      "path": "/assets/models/weapon-minigun.glb",
+      "bytes": 417
+    },
+    {
+      "path": "/assets/models/weapon-plasma.glb",
+      "bytes": 412
+    },
+    {
+      "path": "/assets/models/weapon-railgun.glb",
+      "bytes": 417
+    },
+    {
+      "path": "/assets/models/weapon-reinforced-pistol.glb",
+      "bytes": 467
+    },
+    {
+      "path": "/assets/models/weapon-smg.glb",
+      "bytes": 401
+    },
+    {
+      "path": "/assets/models/weapon-triple-pistol.glb",
+      "bytes": 451
+    },
+    {
+      "path": "/assets/models/bulwary-v098/bench-low.glb",
+      "bytes": 453
+    },
+    {
+      "path": "/assets/models/bulwary-v098/bench.glb",
+      "bytes": 425
+    },
+    {
+      "path": "/assets/models/bulwary-v098/bin-low.glb",
+      "bytes": 447
+    },
+    {
+      "path": "/assets/models/bulwary-v098/bin.glb",
+      "bytes": 419
+    },
+    {
+      "path": "/assets/models/bulwary-v098/lamp-low.glb",
+      "bytes": 452
+    },
+    {
+      "path": "/assets/models/bulwary-v098/lamp.glb",
+      "bytes": 424
+    },
+    {
+      "path": "/assets/models/bulwary-v098/rail-low.glb",
+      "bytes": 452
+    },
+    {
+      "path": "/assets/models/bulwary-v098/rail.glb",
+      "bytes": 424
+    }
+  ],
+  "heap": 132923331,
+  "menuImage": true
+}

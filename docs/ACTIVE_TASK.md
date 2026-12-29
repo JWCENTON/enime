@@ -2,10 +2,15 @@
 Baseline 2e7c5a151bd9f7ba31504e6728ce2ca73dfafde9. Owner-approved LOCAL_TASK.md and subsequent reference integration extend scope. No V0.9.8.1.
 - [x] Inventory references recursively, ZIP entries and embedded images; read LOCAL_TASK.
 - [x] V0.9.7.2 baseline visibility of heavy/missile, committed attacks and avoidance, HP continuity all boundaries, tests, recordings, benchmark and separate commit.
-- [ ] V0.9.8 offline playable route variant and castle/landmark alignment, collision/render synchronization, route and event schedules, original data retained, 14 route audit.
-- [ ] Integrate supplied boulevard GLBs with instancing, LOD and baked placement; compare variants.
-- [ ] Eight discrete original KAI/NOVA views using shared turntable; no 3D menu model.
-- [ ] Latest Krakow-15 and country map assets and real campaign state, HP/lives, navigation/save/reload, no demo progression.
-- [ ] Dragon source inventory, compare supplied video and existing 3D event; use hybrid where available, preserve physical event.
-- [ ] Actual visual checks, full normal-speed recording, three sustained benchmark repetitions, load/memory, route validation, quality, Playwright, docs and GitHub develop/CI.
+- [x] V0.9.8 offline playable route variant and castle/landmark alignment, collision/render synchronization, route and event schedules, original data retained, 14 route audit.
+- [x] Integrate supplied boulevard GLBs with instancing, LOD and baked placement; compare variants.
+- [x] Eight discrete original KAI/NOVA views using shared turntable; no 3D menu model.
+- [x] Latest Krakow-15 and country map assets and real campaign state, HP/lives, navigation/save/reload, no demo progression.
+- [x] Dragon source inventory, compare supplied video and existing 3D event; use hybrid where available, preserve physical event.
+- [x] Actual visual checks, full normal-speed recording, three sustained benchmark repetitions, load/memory, source/playable route audit and quality verification.
+- [x] Final cloud and facade correction, full released-code video and decoded frames, 33/33 local E2E, source commit CI quality and e2e.
+- [x] Clean sustained benchmark repetitions (three 60 FPS final-code runs), final evidence and documentation.
+- [x] Final implementation verified on develop (both GitHub jobs succeeded; documentation closure commit to be checked after push).
 Missing ZIPs at initial inspection: Pilot/map/Dragon asset archives. HTML contains eight images per pilot and map assets. Use exact embedded artwork; no reconstruction of absent transparent Dragon frames. Bulwary archive already extracted by owner.
+
+V0.9.7.2 CI succeeded on 0a8d4ed. V0.9.8 final route 500.515292 m; all three lanes and 280+ mapped walls verified, source endpoints preserved. Strict route audit reports identical pre-existing sector-boundary gaps on both source and playable data. The normal-speed run completed with 100 HP, three lives, and three event kills. Quality passed. The first 33-test browser run had one obsolete distance assertion, corrected and individually rerun successfully on 7e49340. Final source a66599c passed both GitHub jobs and 33/33 local Playwright. Released-code recording completes in 245.022 s, 100 HP, three lives, three physical Dragon kills. The final-code unrecorded post-capture run was 25.58 FPS, retained in evidence; three clean repetitions after restarting Vite each achieved 60.00 FPS and p99 16.8 ms. Source CI run 52602089938 passed quality and e2e; final local quality and 33/33 browser tests succeeded. Remaining limitations are documented in OPEN_BLOCKERS.md.

@@ -20,3 +20,5 @@ The V0.7 baseline is preserved in artifacts/baseline-v0.7. Original models are g
 See docs/ARCHITECTURE.md, docs/CURRENT_STATUS.md and docs/PERFORMANCE.md for architecture, verification and remaining limitations. See ROADMAP.md and docs/ACTIVE_TASK.md for outstanding production work; measured balance is in docs/BALANCE_REPORT.md.
 
 V0.9.7.1 Wawel reconstruction and camera/event development: see [technical notes](docs/V0971_WAWEL.md).
+
+V0.9.8 uses an offline, owner-authorized 500.515 m playable Wawel variant; the original surveyed 576.048 m route remains in the source dataset. The main menu uses exact eight-angle approved pilot images and the campaign map uses approved backgrounds and actual checkpoint progress. See [world and menu notes](docs/V098_WORLD_AND_MENU.md).

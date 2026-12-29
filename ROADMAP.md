@@ -30,9 +30,12 @@ Primary benchmark: Sky Force Reloaded. Improve tree models, shoreline geometry, 
 
 The approved art direction is captured in the three ENIME owner references. The campaign plan covers 100 sectors within Poland, culminating in Warsaw. Only the existing 15 Krakow sectors are playable; no additional cities were implemented in V0.9.7.
 
-## V0.9.7.2 — Owner-approved gameplay follow-up (planned)
+## V0.9.7.2 — Owner-approved gameplay follow-up (implemented)
 - No additional missile launchers.
 - Large drones and missiles must be observable early, with no sudden near-player arrivals.
 - Improve surviving drones' final committed charges while retaining deliberate dodge counterplay.
 - Preserve actual remaining HP on sector transitions; remove automatic full healing.
 - Retain the accepted V0.9.7.1 rendering, controls, projectile physics and architecture.
+
+## V0.9.8
+Authored playable Wawel environment, discrete owner-approved pilot turntable and real campaign-map integration. Geographic sources remain intact. Evidence and limits: docs/V098_WORLD_AND_MENU.md.

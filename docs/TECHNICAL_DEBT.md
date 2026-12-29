@@ -59,3 +59,6 @@ Presentation rules are isolated from the domain. The camera uses a constant phys
 
 ## V0.9.7.1
 Environment events are generic but the flyby currently supports a fixed world-space authored trajectory and a volume-shaped fire effect only. Future events may need additional effect strategies. Camera/foliage and distant landmark composition must continue to be reviewed in the actual game. The restart-sensitive performance variation and isolated long frame are documented in PERFORMANCE.md.
+
+## V0.9.8
+The offline playable route variant intentionally differs from the original survey. Both datasets and transformation provenance are maintained. The strict chapter audit continues to report pre-existing geographic boundary gaps; addressing these requires an authorized wider route revision. Wawel facade/skyline detailing, shoreline and foliage realism remain below the supplied illustrative reference. Supplied boulevard assets share cached GLB geometry and bounded instance chunks. Future production asset compression and mobile-device verification remain outstanding.

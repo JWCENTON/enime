@@ -289,3 +289,25 @@ Controlled 12-ISKRA sustain, Chrome ANGLE Intel UHD Graphics 620 D3D11, MEDIUM, 
 Raw records: artifacts/v0.9.7.1/performance and performance-retest. Summary: docs/evidence/v0.9.7.1/benchmark-summary.json.
 
 Final-source measurement after the camera-occlusion and enclosed-gable corrections: 3488 actual frame intervals over 60.0162 s, 58.12 FPS, p50/95/99 16.7/16.8/33.3 ms, max 350 ms, 1% low 16.93 FPS. Mean 11.98 physical enemies, 11.86 visible, 159.74 draw calls, 515587 triangles, 49 textures, JS heap 180.69 MB. Three frames above 100 ms. Raw sample path artifacts/v0.9.7.1/performance-final/BENCHMARK_012-MEDIUM.json. Same GPU, resolution, quality and 5 s warmup. This remains near the average 60 FPS target but has unresolved long-frame spikes.
+
+## V0.9.8 sustained portrait benchmark
+
+Hardware: Intel UHD 620, Chrome ANGLE D3D11, MEDIUM, 390x844, DPR 1. Each sustained run has 5 seconds warm-up and 60.0163 seconds of real elapsed animation-frame callbacks. Counts were 10–12 active and 9–12 visible, with mean 11.98 and 11.63 respectively. These measurements preceded the final purely visual sky correction.
+
+| Run | Frames | FPS | p50/p95/p99 ms | Max ms | Mean draws | Mean triangles | Heap MB |
+|---|---:|---:|---|---:|---:|---:|---:|
+| 1 | 3601 | 60.00 | 16.7/16.8/16.8 | 18.2 | 159.12 | 490205 | 145.01 |
+| 2 | 3601 | 60.00 | 16.7/16.8/16.8 | 21.8 | 159.57 | 490641 | 167.98 |
+| 3 | 3601 | 60.00 | 16.7/16.8/16.8 | 21.1 | 159.26 | 490357 | 149.82 |
+
+No sustained sample exceeded 33 ms. The separate staged transition scenario measured 900 callbacks in 15.0166 s, 59.93 FPS and maximum 33.3 ms. This scenario uses the actual transition but is not a continuous full-campaign benchmark. Textures fell from 49 in V0.9.7.2 to 32. The cold Vite browser context reached the enabled start button in 2.569 s, with 250 resource timing entries and 123.13 MB JS heap. Those resource timings include development module responses, not a production download-size estimate.
+
+Machine-readable summaries and paths to raw samples: [performance-summary.json](evidence/v0.9.8/performance-summary.json). The recording separately reached 14607 callbacks in 244.6652 s (59.70 callbacks/s); this is not a decoded unique-frame count. No physical phone GPU measurement was performed.
+
+Asset size on disk: exact menu/map v098 payload and inventory 6,771,090 bytes; eight boulevard LOD assets and manifest 272,899 bytes; Wawel-v098 GLB 8,027,156 bytes. The event window measured 121 frame callbacks over 2016.5 ms, p50/p95/p99 16.7/16.8/16.8 ms, max 17.8 ms; 176.57 mean draws and 429383 mean triangles.
+
+Final visual inspection resolved orphaned window meshes by exporting a cathedral-only legacy survey variant (936,864 bytes), and closing the reconstructed building volumes (8,090,088 bytes). The fourth sustained check, after the continuous cloud change and before the final legacy-subset fix, recorded 60.00 FPS, p50/p95/p99 16.7/16.8/16.9 ms, maximum 17.3 ms, 158.42 mean draws and 489160 mean triangles; raw file under artifacts/v0.9.8/performance-final.
+
+The final-code unrecorded hardware run, following the full recording, was slower (25.58 FPS, 1535 callbacks, 60.0162 s, p50/p95/p99 33.4/66.6/82.7 ms, max 333.2 ms). Active count and geometric workload were comparable (11.97 active, 491350 mean triangles, 159.57 mean draws). This result is retained; the workstation was also slower during the released video recording. A clean retest is required to distinguish machine-state effects from a persistent regression.
+
+After restarting the same Vite project server (no graphics or scenario changes), three final-code sustained repetitions each recorded 3601 callbacks over 60.0162–60.0163 s, 60.00 FPS, p50/p95/p99 16.7/16.8/16.8 ms, and max 17.5, 17.4 and 19.3 ms. No frame exceeded 33 ms. Mean triangles 491334–491656; mean draws 158.56–158.88; 32 textures; mean geometries 507.46–507.50; JS heap 141.86–163.47 MB. The final-code cold start reached the enabled start button in 2.817 s, 132.92 MB heap. The post-capture 25.58 FPS result remains recorded: recovery was observed after restart, but the precise machine-state cause was not isolated. The user-facing frame rate is therefore not guaranteed on all devices or long-running sessions.

@@ -1,0 +1,332 @@
+{
+  "entries": [
+    {
+      "file": "references/current.webp.png",
+      "bytes": 104539,
+      "sha256": "b43d94d2acc6d55650a475b4e90786bfa529f854bac2eead2e1143df935e13aa"
+    },
+    {
+      "file": "references/current1.webp.png",
+      "bytes": 456377,
+      "sha256": "10305f8a75ad9043da5bc991e6809e954b44683c2bf846ad269c893969a1daeb"
+    },
+    {
+      "file": "references/current2.webp.png",
+      "bytes": 220648,
+      "sha256": "a4b6a9ad9905d5c93c03647aeb3dcc95077b0864b2493657213b5198b88dbcfe"
+    },
+    {
+      "file": "references/ENIME-01-Menu-KAI-NOVA.png",
+      "bytes": 2385466,
+      "sha256": "7d4e0f2f64e548cdfd409caa72ace45119eadde5ca062990db2b0c5a86eec182"
+    },
+    {
+      "file": "references/ENIME-02-Rozgrywka-Wawel.png",
+      "bytes": 2869878,
+      "sha256": "7ae7ab1341d850ebe4aff869912b2482b7013a086c183c118e59fa89b5cb5b42"
+    },
+    {
+      "file": "references/ENIME-03-ISKRA-Wawel.png",
+      "bytes": 2127967,
+      "sha256": "dabddbfdd0a7ab13822098c1ff5c717439f637acdaf4744800893754a041ae12"
+    },
+    {
+      "file": "references/ENIME-04-Mapa-Polski-Krakow.png",
+      "bytes": 2691730,
+      "sha256": "bc83994e3cf34d9a2653442a6cfbd2de07c03b9fa04888c0c0af687b7e40acef"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/bench-low.glb",
+      "bytes": 17144,
+      "sha256": "f9a835ffdfa159cd8fdb36bf30c14e8fbdbdb53d677112956a82adc7de370a75"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/bench.glb",
+      "bytes": 42632,
+      "sha256": "0dc535913382ff740f8c0501532e55dfb1db15715ba9f8e66a603c2d21209206"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/bin-low.glb",
+      "bytes": 16304,
+      "sha256": "759238780bdf1a0b2a66e69ca19635fb8da25aa6cb8d986e6f26799032c69820"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/bin.glb",
+      "bytes": 45584,
+      "sha256": "562443896e700147547f5c55c75e9c05dd673b5ceb5e1cc24104534fd1f45cf9"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/build.py",
+      "bytes": 5793,
+      "sha256": "81955e1eb5b710b4ff1785d85d2141f33851c16730c601012301344ba6bbcaa5"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/lamp-low.glb",
+      "bytes": 19568,
+      "sha256": "5d596321832eb4089eb0ca3d72ceb61080e4d1a44a899011577190b8ea2e253d"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/lamp.glb",
+      "bytes": 54076,
+      "sha256": "cd99f0767df0132a55c4d817a7b692622d74c3baee968ecb4034cc0a45182d1b"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/LOCAL_TASK.md",
+      "bytes": 6523,
+      "sha256": "757974141ba30bde7615e9dce2a4ef1c30aee188183024ad19db957f08f094fd"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/manifest.json",
+      "bytes": 1039,
+      "sha256": "1d51ca5a021917660cfa865eccdda48d562cb139bafb3d17aade8bc180301745"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/preview.png",
+      "bytes": 1086545,
+      "sha256": "6cc4e70491325b405afc05e5e6c16ab63e86fc4cfaaad2f33f0ab3d6f1cd8a98"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/preview.py",
+      "bytes": 2018,
+      "sha256": "19e7ebed8a8d9c254f8d5630d94af6815170b35fc24a5297cc7b44501797e0b6"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/rail-low.glb",
+      "bytes": 26576,
+      "sha256": "ee9246f3eed7752f894b988abb55833ea9d7b01d925eb3dc69ed323089a1be83"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/rail.glb",
+      "bytes": 49976,
+      "sha256": "9576425e44b3614cb23b9ae8d8073e329233391ab6b7a73a741a531c4ccea4e9"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01/Bulwary/README.md",
+      "bytes": 998,
+      "sha256": "744ff37e3f6485b293c32bd82ef1354494acd2f56b3ca115bb58661796271756"
+    },
+    {
+      "file": "references/ENIME-Bulwary-01.zip",
+      "bytes": 1135649,
+      "sha256": "13861e8e09f384fb91ef4521b65f2207f8f6ce3a3b8ea8122526e3edf8b7ec9e"
+    },
+    {
+      "file": "references/ENIME-KAI-360-Crisp.html",
+      "bytes": 2446226,
+      "sha256": "a8534019e0493612fdf347b1201326362475914c39cec8783a2bf41a488380bb",
+      "embeddedImages": [
+        {
+          "index": 0,
+          "format": "png",
+          "bytes": 279066,
+          "sha256": "656b5294802f0ecfca4634f8800ec4e56a7cd7fc747dee6116a2506cf6e0296c"
+        },
+        {
+          "index": 1,
+          "format": "png",
+          "bytes": 245404,
+          "sha256": "12a00407de0a741b379b07f0b753957bef232ca01ecae25b2803bafb0fe0fa8d"
+        },
+        {
+          "index": 2,
+          "format": "png",
+          "bytes": 195841,
+          "sha256": "08d52568828f8bd68e93678c6118a06064e0504a1e2c7bac1fd41eed9435636f"
+        },
+        {
+          "index": 3,
+          "format": "png",
+          "bytes": 205208,
+          "sha256": "7e1800a7e672f496d18d866328c4751ebffa201077ec3d305f307211dd00208f"
+        },
+        {
+          "index": 4,
+          "format": "png",
+          "bytes": 248109,
+          "sha256": "9be5f2e0f60a97da78ec38ca08063b70ad2278d5bc77c4dc430fdeffd1dab6f4"
+        },
+        {
+          "index": 5,
+          "format": "png",
+          "bytes": 231975,
+          "sha256": "c59c9fdc27a28b5e4a8e59735fbf5fecbd86e29ef9bb86365476285feae083d2"
+        },
+        {
+          "index": 6,
+          "format": "png",
+          "bytes": 171505,
+          "sha256": "3445c488ad509a220d325a22b1328a3ffc7667d74677390a7f48afabac2ba1f2"
+        },
+        {
+          "index": 7,
+          "format": "png",
+          "bytes": 253918,
+          "sha256": "26c09d1a521e35c4867b283acfc270d90a466eb5aec7f1fe33be1650c708835d"
+        }
+      ]
+    },
+    {
+      "file": "references/ENIME-Krakow-15.html",
+      "bytes": 3356033,
+      "sha256": "40be3d2559fa75aa2b2c84a99cfad0fcfed9247de5a459e060bf28327fc150c1",
+      "embeddedImages": [
+        {
+          "index": 0,
+          "format": "webp",
+          "bytes": 694454,
+          "sha256": "ddb08c2763f8151937b93d0f2117cc502ccd1f650a36ec51756126a5f1a66bc7"
+        },
+        {
+          "index": 1,
+          "format": "webp",
+          "bytes": 10928,
+          "sha256": "ac6caf9b0f3deceed88f85ae98a207e9af43c8716c01bdf4ca6bea16c0238ec7"
+        },
+        {
+          "index": 2,
+          "format": "webp",
+          "bytes": 9062,
+          "sha256": "12eab00a6ace695271239cfb0e776dc44c0afc6449f5c1149fb2002844078453"
+        },
+        {
+          "index": 3,
+          "format": "webp",
+          "bytes": 328238,
+          "sha256": "c860194dbc3411aa113e0a87df032f89e181a2043e8013b57a6e46ad70529856"
+        },
+        {
+          "index": 4,
+          "format": "png",
+          "bytes": 21509,
+          "sha256": "9c46c7768ece2877f0f8d5df4b12530eca7c1fcbd53ad6ee29404416e36b8eaf"
+        },
+        {
+          "index": 5,
+          "format": "webp",
+          "bytes": 294812,
+          "sha256": "d5f66923f1d6f96b87708d622ba86965b5f30d3eb3e0cbd9047f52da4b10c2df"
+        },
+        {
+          "index": 6,
+          "format": "webp",
+          "bytes": 586278,
+          "sha256": "d027675d0e5e73cfde29e7ac6ff039554dc4e6086a77ab0269ea962b47c46401"
+        },
+        {
+          "index": 7,
+          "format": "webp",
+          "bytes": 560666,
+          "sha256": "33563661f6f2f209a4abceae230226a0856b6faa57a7b830e767f96a4cbcc2b5"
+        }
+      ]
+    },
+    {
+      "file": "references/ENIME-Mapa-Polska-Krakow.html",
+      "bytes": 896073,
+      "sha256": "b371f77452b8819e5f11f803db2418b37ea2bbd3830cd649d19936afc9692b8f",
+      "embeddedImages": [
+        {
+          "index": 0,
+          "format": "png",
+          "bytes": 21509,
+          "sha256": "9c46c7768ece2877f0f8d5df4b12530eca7c1fcbd53ad6ee29404416e36b8eaf"
+        },
+        {
+          "index": 1,
+          "format": "webp",
+          "bytes": 10928,
+          "sha256": "ac6caf9b0f3deceed88f85ae98a207e9af43c8716c01bdf4ca6bea16c0238ec7"
+        },
+        {
+          "index": 2,
+          "format": "webp",
+          "bytes": 9062,
+          "sha256": "12eab00a6ace695271239cfb0e776dc44c0afc6449f5c1149fb2002844078453"
+        },
+        {
+          "index": 3,
+          "format": "webp",
+          "bytes": 294812,
+          "sha256": "d5f66923f1d6f96b87708d622ba86965b5f30d3eb3e0cbd9047f52da4b10c2df"
+        },
+        {
+          "index": 4,
+          "format": "webp",
+          "bytes": 328238,
+          "sha256": "c860194dbc3411aa113e0a87df032f89e181a2043e8013b57a6e46ad70529856"
+        }
+      ]
+    },
+    {
+      "file": "references/ENIME-NOVA-360-Crisp.html",
+      "bytes": 3233280,
+      "sha256": "944656a3b21dbc11e516682f3b2e187f2401bf381407925d99a344489b723aa5",
+      "embeddedImages": [
+        {
+          "index": 0,
+          "format": "png",
+          "bytes": 320870,
+          "sha256": "06e531aa42638f1ded7213bccb1c5acb263ccfd96fa3291c9ef76afc339c727c"
+        },
+        {
+          "index": 1,
+          "format": "png",
+          "bytes": 311809,
+          "sha256": "789291f531683bd09b3598681786753032c62949da7a42fbd6619f6a1a07cde2"
+        },
+        {
+          "index": 2,
+          "format": "png",
+          "bytes": 291510,
+          "sha256": "5ccc9efbfc23cf57dea5e82a79d72a2537eb4393eb9ec015e1b9c24aa31f7718"
+        },
+        {
+          "index": 3,
+          "format": "png",
+          "bytes": 301351,
+          "sha256": "a37bfe862f8a4c4f2341f1197dda930e9e9b21d56c9c9edb2981d9514aaf0d0b"
+        },
+        {
+          "index": 4,
+          "format": "png",
+          "bytes": 303529,
+          "sha256": "25738778280eac9779011818bde21073ac0ed200b578899e2cd335cb974b3c17"
+        },
+        {
+          "index": 5,
+          "format": "png",
+          "bytes": 302755,
+          "sha256": "56795818450042428dbebb9ee3ade4c51a6dcd3adeb3d3ef9eef91660a595a17"
+        },
+        {
+          "index": 6,
+          "format": "png",
+          "bytes": 280187,
+          "sha256": "121eb3b4654741f9ef93ce300356536cf96adf5ec32f2ffd0a1ea5762ebb8304"
+        },
+        {
+          "index": 7,
+          "format": "png",
+          "bytes": 309306,
+          "sha256": "220be63bf6a99bf17f5ecac63eab707a110d25e088c1704e49094e9d0e6bd5cb"
+        }
+      ]
+    },
+    {
+      "file": "references/ENIME-Smok-Wawelski.mp4",
+      "bytes": 791012,
+      "sha256": "0074f37dc5bccadb82180c532d0c4beb697dfb79976b4a52e4a25fa7b0af93e7"
+    },
+    {
+      "file": "references/gameplay-reference.webp.png",
+      "bytes": 1612296,
+      "sha256": "97f043cad85ec4f64b39fe4ca168514d13150e5531e1efed661daab0e9cc4fd8"
+    }
+  ],
+  "missingArchives": [
+    "ENIME-KAI-NOVA-Crisp.zip",
+    "ENIME-Krakow-15-Assets.zip",
+    "ENIME-Mapa-Assets.zip",
+    "ENIME-Smok-Wawelski-Assets.zip"
+  ]
+}

@@ -62,3 +62,10 @@
 
 ## V0.9.7.1 — Wawel composition and Dragon event
 Refined geographically anchored architecture, foliage, promenade, warm sector lighting and Vistula surface. New camera comparisons and a configuration-driven once-per-attempt environmental flyby/fire event. See docs/V0971_WAWEL.md and artifacts/v0.9.7.1.
+
+## V0.9.7.2 — Wawel combat correction
+- Stage 1 retains the original route, measures HUD-aware visible warning and uses a locked late charge with deliberate dodge counterplay. Verified 37 HP persistence at all 14 boundaries.
+
+## V0.9.8 — Authored playable Wawel and owner-approved assets
+- Original geography retained as a surveyed reference; offline 500.52 m playable route, wider promenade, matching moved castle/wall collisions, authored terrain and event anchors.
+- Exact eight-view pilot turntable, illustrated country and four Krakow campaign maps with real progression, supplied boulevard kit and retained physical Dragon event.

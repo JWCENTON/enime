@@ -29,7 +29,7 @@ export function planRewardPairs(
     const reserved = { ...progression, unlockedAbilities: [...progression.unlockedAbilities] };
     for (const event of new EncounterDirector(sector).advance(sector.duration)) {
       if (event.kind !== 'choice') continue;
-      const pair = validPair(event.offers, (r) => canReward(reserved, r, level));
+      const pair = validPair(event.offers, (r) => canReward(reserved, r, level, registry));
       if (pair) {
         plan.push({
           offers: pair,
@@ -39,7 +39,7 @@ export function planRewardPairs(
         // Shield regeneration is a prerequisite-based reward: only entry equipment is
         // guaranteed. Reserve capped weapon upgrades without inventing new prerequisites.
         for (const reward of pair) {
-          if (reservesReward(reward)) applyReward(reserved, reward, level);
+          if (reservesReward(reward)) applyReward(reserved, reward, level, registry);
         }
       }
     }
@@ -47,10 +47,10 @@ export function planRewardPairs(
   }
   return firstPairs.map((offers, i) => {
     const pair = offers.map((r, j) =>
-      canReward(progression, r, level) ? r : j === 0 ? 'repair' : 'health',
+      canReward(progression, r, level, registry) ? r : j === 0 ? 'repair' : 'health',
     ) as Reward[];
-    if (i === 3 && canReward(progression, 'exo', level)) pair[0] = 'exo';
-    if (i === 4 && canReward(progression, 'mech', level)) pair[0] = 'mech';
+    if (i === 3 && canReward(progression, 'exo', level, registry)) pair[0] = 'exo';
+    if (i === 4 && canReward(progression, 'mech', level, registry)) pair[0] = 'mech';
     return {
       offers: pair,
       distanceMeters: 12.5 + i * 18,

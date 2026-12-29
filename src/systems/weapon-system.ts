@@ -1,6 +1,12 @@
 import { targetingMode } from '../config/targeting.ts';
 import { combatConfig } from '../config/combat.ts';
-import { muzzleLength, weaponMount } from '../config/weapons.ts';
+import {
+  selectWeapon,
+  standardFirePattern,
+  weaponDefinitions,
+  weaponMount,
+  type WeaponDefinition,
+} from '../config/weapons.ts';
 import { AimController } from '../physics/aim-controller.ts';
 import type { AimTarget } from '../physics/aim-controller.ts';
 import type { Projectile } from '../physics/projectile-system.ts';
@@ -12,6 +18,10 @@ export class WeaponSystem {
   readonly aim = new AimController();
   private cooldown = 0;
   private count = 0;
+  private readonly definitions: readonly WeaponDefinition[];
+  constructor(definitions: readonly WeaponDefinition[] = weaponDefinitions) {
+    this.definitions = definitions;
+  }
   get shotsFired() {
     return this.count;
   }
@@ -42,23 +52,25 @@ export class WeaponSystem {
     const right = normalize(rightOf(direction));
 
     const penetration = progression.unlockedAbilities.includes('pierce') ? 1 : 0;
-    return Array.from({ length: progression.projectileCount }, (_, i) => {
-      const offset = (i - (progression.projectileCount - 1) / 2) * weaponMount.spacing * size;
+    const weapon = selectWeapon(progression, level, this.definitions);
+    const pattern = (weapon.firePattern ?? standardFirePattern)(progression);
+    return Array.from({ length: pattern.count }, (_, i) => {
+      const offset = pattern.offset(i) * size;
       const origin = add(
         add(base, scale(right, offset)),
-        scale(direction, muzzleLength(progression, level) * size),
+        scale(direction, weapon.muzzleLength * size),
       );
-      const spread = progression.projectileCount >= 3 ? (i - 1) * 0.045 : 0;
+      const spread = pattern.spread(i);
       const velocity = scale(
         normalize(add(direction, scale(right, spread))),
-        combatConfig.projectileSpeed,
+        weapon.projectileSpeed ?? combatConfig.projectileSpeed,
       );
       return {
         ...origin,
         homingTarget: mode === 'HOMING' ? this.aim.selectedTarget : undefined,
         explosive: progression.unlockedAbilities.includes('explosive'),
         electric: progression.unlockedAbilities.includes('electricity'),
-        power: progression.projectileDamage,
+        power: progression.projectileDamage * (weapon.damageMultiplier ?? 1),
         vx: velocity.x,
         vy: velocity.y,
         vz: velocity.z,

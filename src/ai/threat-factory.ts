@@ -1,4 +1,9 @@
-import { archetypes, droneProfile, type Archetype } from '../config/enemy-archetypes.ts';
+import {
+  archetypes,
+  droneProfile,
+  type Archetype,
+  type EnemyDefinition,
+} from '../config/enemy-archetypes.ts';
 import { combatConfig } from '../config/combat.ts';
 import type { Threat, ThreatKind } from '../ascension.ts';
 import type { WorldSpace } from '../world/world-space.ts';
@@ -29,6 +34,7 @@ export function createThreat(
   y: number,
   context: SpawnContext,
   archetype?: Archetype,
+  definition?: EnemyDefinition,
 ): Threat | undefined {
   if (
     context.population >= (kind === 'scout' ? combatConfig.maxThreats - 4 : combatConfig.maxThreats)
@@ -40,7 +46,7 @@ export function createThreat(
   let position = world.offset(routeDistance + forecast, x, y, gap - forecast);
   if (dot(subtract(position, player), forward) < gap * 0.65)
     position = world.offset(routeDistance, x, y, gap);
-  const radius = droneProfile(kind, archetype).radius;
+  const radius = droneProfile(kind, archetype, definition).radius;
   position.y = Math.max(position.y, world.ground(position.x, position.z) + y);
   for (let n = 0; n < 12 && world.solid(position, radius); n++) position.y += 1.2;
   if (world.solid(position, radius)) return;
@@ -48,13 +54,15 @@ export function createThreat(
     direction = normalize(subtract(predicted, position));
   const hp =
     kind === 'scout'
-      ? scoutHealth(context.level) * (archetype ? archetypes[archetype].health : 1)
-      : droneProfile(kind, archetype).health * context.healthScale;
+      ? scoutHealth(context.level) *
+        (definition?.health ?? (archetype ? archetypes[archetype].health : 1))
+      : droneProfile(kind, archetype, definition).health * context.healthScale;
   return {
     ...position,
     id: context.id(),
     kind,
     archetype,
+    ...(definition ? { definition } : {}),
     vx: direction.x,
     vy: direction.y,
     vz: direction.z,

@@ -1,7 +1,7 @@
+import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { director, krakow } from '../../src/krakow.ts';
-import { Ascension } from '../../src/ascension.ts';
 import { heightLimit, initialProgression, canReward } from '../../src/progression.ts';
 import { Route } from '../../src/navigation.ts';
 const data = JSON.parse(fs.readFileSync('assets/world/krakow/chapter-sectors.json', 'utf8'));
@@ -29,7 +29,7 @@ for (let i = 1; i <= 15; i++) {
   } else assert(d.canFinish(true));
 }
 for (const level of [5, 10, 15]) {
-  const b = new Ascension('nova', 1, 'HARD', {
+  const b = scenarioSimulation('nova', 1, 'HARD', {
     version: 2,
     pilot: 'nova',
     level,
@@ -38,11 +38,11 @@ for (const level of [5, 10, 15]) {
     lost: false,
     seed: 1,
   });
-  b.time = b.config.length - 4.9;
+  scenario(b).configureScenario({ time: b.config.length - 4.9 });
   b.step(0.01, 0, 0, () => false);
   assert.equal(b.threats.filter((t) => t.bossPart).length, 2);
-  b.time = b.config.length;
-  b.routeDistanceMeters = b.routeLengthMeters;
+  scenario(b).configureScenario({ time: b.config.length });
+  scenario(b).configureScenario({ distance: b.routeLengthMeters });
   b.step(0.01, 0, 0, () => false);
   assert(!b.completed);
   for (const t of b.threats) if (t.bossPart) t.hp = 0;

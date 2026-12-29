@@ -1,7 +1,7 @@
+import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { Route } from '../../src/navigation.ts';
-import { Ascension } from '../../src/ascension.ts';
 import {
   routeLengthMeters,
   routeDurationSeconds,
@@ -16,7 +16,7 @@ for (let n = 1; n <= 15; n++) {
   );
   assert.equal(krakow[n - 1].duration, routeDurationSeconds(n));
 }
-const b = new Ascension();
+const b = scenarioSimulation();
 b.step(1, 0);
 assert(Math.abs(b.routeDistanceMeters - 2.2) < 1e-8);
 assert(Math.abs(b.routeLengthMeters - 576.0478617567526) < 0.001);
@@ -26,14 +26,14 @@ const p = initialProgression();
 applyReward(p, 'tactical', 1);
 assert.equal(p.physicalHeight, 1.7);
 for (const distance of [5, 10, 20, 30, 40, 50]) {
-  const game = new Ascension();
-  game.threats = [];
-  game.barriers = [];
-  game.spawnThreat('scout', -distance, 0, 1.0);
+  const game = scenarioSimulation();
+  scenario(game).configureScenario({ threats: [] });
+  scenario(game).configureScenario({ barriers: [] });
+  scenario(game).spawnThreat('scout', -distance, 0, 1.0);
   const target = game.threats.at(-1);
   target.z = 2.5 - distance;
   target.hp = 10;
-  game.bolts = [{ x: 0, y: 1, z: 2.5, power: 10, vz: -30 }];
+  scenario(game).configureScenario({ bolts: [{ x: 0, y: 1, z: 2.5, power: 10, vz: -30 }] });
   for (let i = 0; i < 120 && target.hp > 0; i++) game.step(1 / 60, 0, 0, () => true);
   assert(target.hp <= 0, 'distance ' + distance);
 }
@@ -48,11 +48,11 @@ for (let level = 1; level <= 15; level++) {
   const route = new Route(points.map(([x, z]) => ({ x, z })));
   assert(Math.abs(route.length - routeLengthMeters(level)) < 0.001);
 }
-const traversal = new Ascension();
-traversal.threats = [];
-traversal.barriers = [];
+const traversal = scenarioSimulation();
+scenario(traversal).configureScenario({ threats: [] });
+scenario(traversal).configureScenario({ barriers: [] });
 while (!traversal.completed) {
-  traversal.hp = traversal.maxHp;
+  scenario(traversal).configureScenario({ hp: traversal.maxHp });
   traversal.step(0.25, 0, 0, () => false);
   assert(traversal.time < routeDurationSeconds(1) + 60);
   const guardian = traversal.threats.find((t) => t.bossPart === 'guardian');
@@ -61,13 +61,13 @@ while (!traversal.completed) {
 assert.equal(traversal.routeDistanceMeters, traversal.routeLengthMeters);
 console.log('PASS: all measured lengths match source geometry; completion at physical endpoint');
 
-const obstructed = new Ascension();
-obstructed.threats = [];
-obstructed.barriers = [];
-obstructed.spawnThreat('scout', -20, 0, 1.0);
+const obstructed = scenarioSimulation();
+scenario(obstructed).configureScenario({ threats: [] });
+scenario(obstructed).configureScenario({ barriers: [] });
+scenario(obstructed).spawnThreat('scout', -20, 0, 1.0);
 const protectedTarget = obstructed.threats.at(-1);
 protectedTarget.hp = 10;
-obstructed.bolts = [{ x: 0, y: 1, z: 2.5, power: 10, vz: -30 }];
+scenario(obstructed).configureScenario({ bolts: [{ x: 0, y: 1, z: 2.5, power: 10, vz: -30 }] });
 for (let step = 0; step < 40; step++)
   obstructed.step(
     1 / 60,
@@ -79,7 +79,7 @@ for (let step = 0; step < 40; step++)
 assert.equal(protectedTarget.hp, 10);
 console.log('PASS: an intervening solid obstacle blocks the projectile');
 
-const legacyHuman = new Ascension('nova', 1, 'HARD', {
+const legacyHuman = scenarioSimulation('nova', 1, 'HARD', {
   version: 2,
   pilot: 'nova',
   level: 20,

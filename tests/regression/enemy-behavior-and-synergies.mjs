@@ -1,3 +1,4 @@
+import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import assert from 'node:assert/strict';
 import { capsuleHealth } from '../../src/config/reward-durability.ts';
 import { archetypes, waveArchetype, droneProfile } from '../../src/config/enemy-archetypes.ts';
@@ -123,7 +124,6 @@ console.log('PASS: independent scout/heavy attack budgets and bounded escort wav
 
 import { WeaponSystem } from '../../src/systems/weapon-system.ts';
 import { applyImpact } from '../../src/systems/damage-system.ts';
-import { Ascension } from '../../src/ascension.ts';
 const combo = initialProgression();
 const muzzle = { x: 0, y: 0, z: 0 },
   heading = { x: 0, y: 0, z: -1 };
@@ -140,10 +140,12 @@ assert(spread[0].vx < 0 && spread[2].vx > 0 && spread[1].vx === 0);
 const absorbed = applyImpact({ hp: 100, shield: 30 }, 2, 50);
 assert.equal(absorbed.shield, 0);
 assert.equal(absorbed.hp, 82);
-const regen = new Ascension();
-regen.progression.shieldLevel = 30;
-regen.progression.unlockedAbilities.push('regeneration');
-regen.shield = 10;
+const regen = scenarioSimulation();
+scenario(regen).configureScenarioEquipment({
+  shieldLevel: 30,
+  unlockedAbilities: [...regen.progression.unlockedAbilities, 'regeneration'],
+});
+scenario(regen).configureScenario({ shield: 10 });
 regen.step(0.1, 0);
 assert(Math.abs(regen.shield - 10.2) < 1e-8);
 console.log(

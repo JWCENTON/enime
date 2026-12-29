@@ -1,7 +1,15 @@
 import type { Progression } from '../progression.ts';
+export interface FirePattern {
+  readonly count: number;
+  offset(index: number): number;
+  spread(index: number): number;
+}
 export interface WeaponDefinition {
   readonly model: string;
   readonly muzzleLength: number;
+  readonly firePattern?: (progression: Progression) => FirePattern;
+  readonly projectileSpeed?: number;
+  readonly damageMultiplier?: number;
   readonly available: (
     p: Pick<Progression, 'projectileCount' | 'weaponLevel'>,
     level: number,
@@ -61,6 +69,13 @@ export const weaponSockets: Readonly<Record<string, number>> = Object.freeze(
   Object.fromEntries(weaponDefinitions.map((d) => [d.model, d.muzzleLength])),
 );
 export const weaponMount = Object.freeze({ height: 0.98, forward: 0.3, spacing: 0.09 });
+export function standardFirePattern(progression: Progression): FirePattern {
+  return {
+    count: progression.projectileCount,
+    offset: (index) => (index - (progression.projectileCount - 1) / 2) * weaponMount.spacing,
+    spread: (index) => (progression.projectileCount >= 3 ? (index - 1) * 0.045 : 0),
+  };
+}
 export function muzzleLength(
   p: Pick<Progression, 'projectileCount' | 'weaponLevel'>,
   level: number,

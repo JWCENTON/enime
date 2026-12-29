@@ -1,11 +1,12 @@
-import { diagnosticAccess, createDiagnosticSimulation } from '../diagnostics/simulation-access.ts';
+import { DeveloperControls } from '../diagnostics/developer-controls';
+import { publishFrameDiagnostics } from '../diagnostics/frame-diagnostics';
+import { SectorTransitionCoordinator } from './sector-transition-coordinator';
+import { createDiagnosticSimulation } from '../diagnostics/simulation-access.ts';
 import { installDeveloperScenarios } from '../diagnostics/developer-scenarios';
 import * as THREE from 'three';
 import { Ascension, type Pilot, type Save, type LegacySave, type Threat } from '../ascension';
 import { AssetManager } from '../rendering/asset-manager';
 import { WorldManager } from '../rendering/world-manager';
-
-import { campaignRegistry } from '../campaign/campaign-registry';
 
 import { geographicWorld } from '../world/geography';
 import { droneRenderNames } from '../rendering/drone-render-config';
@@ -68,18 +69,14 @@ export function startApplication() {
   const saves = new SaveCoordinator(localStorage);
   const saveWarning = saves.warning;
   if (saves.saved) selected = saves.saved.pilot;
-  let battle = createSimulation(selected, saves.saved),
-    invulnerable = false,
-    showDiagnostics = false;
+  let battle = createSimulation(selected, saves.saved);
+  const controls = new DeveloperControls();
   const session = new GameSessionController();
   const character = new CharacterRenderer(scene, assets);
   const hud = new HUDController();
   const clock = new SimulationClock();
   let loaded = false;
   let intro = 0;
-  let overview = false;
-  let previewArmor = 0;
-  let lodOverride = -1;
 
   const batchRenderer = new BatchRenderer(scene);
   const entityRenderer = new EntityRenderer(scene, game, batchRenderer, assets);
@@ -143,27 +140,13 @@ export function startApplication() {
       el('defeat').hidden = true;
     }
   });
-  let nextRequested = false;
-  function advanceSector() {
-    if (
-      battle.completed &&
-      battle.level < campaignRegistry.lastLevel &&
-      !worldManager.ready(battle.level + 1)
-    ) {
-      nextRequested = true;
-      worldManager.prepare(battle.level + 1, renderer, camera);
-      return;
-    }
-    nextRequested = false;
-    if (battle.next()) {
-      session.start();
-      worldManager.switch(battle.level);
-      input.x = battle.x;
-      input.y = battle.y;
-      persist();
-    }
-  }
-  onClick('next', advanceSector);
+  const transitions = new SectorTransitionCoordinator(worldManager, renderer, camera, (next) => {
+    session.start();
+    input.x = next.x;
+    input.y = next.y;
+    persist();
+  });
+  onClick('next', () => transitions.request(battle));
   onClick('skip-intro', () => {
     intro = 0;
     session.start();
@@ -185,52 +168,17 @@ export function startApplication() {
     quality,
     lifecycle.signal,
   );
-  function debugKey(e: KeyboardEvent) {
-    if (import.meta.env.DEV) {
-      if (e.key === 'F2') {
-        e.preventDefault();
-        previewArmor = (previewArmor + 1) % 11;
-      }
-      if (e.key === 'F5') {
-        e.preventDefault();
-        lodOverride = lodOverride === 2 ? -1 : lodOverride + 1;
-      }
-      if (e.key === 'F10') {
-        e.preventDefault();
-        overview = !overview;
-      }
-      if (e.key === 'F3') {
-        e.preventDefault();
-        showDiagnostics = !showDiagnostics;
-      }
-      if (e.key === 'F4') {
-        e.preventDefault();
-        battle.evolve(battle.stage + 1);
-      }
-      if (e.key === 'F8') {
-        e.preventDefault();
-        diagnosticAccess(battle).configureScenario({
-          level: (battle.level % campaignRegistry.lastLevel) + 1,
+  const input = new InputController(
+    game,
+    () => session.playing,
+    (event) => {
+      if (import.meta.env.DEV)
+        controls.handle(event, battle, () => {
+          worldManager.switch(battle.level);
+          input.x = 0;
         });
-        battle.startLevel();
-        worldManager.switch(battle.level);
-        input.x = 0;
-      }
-      if (e.key === 'F6') {
-        e.preventDefault();
-        battle.spawnThreat('heavy');
-      }
-      if (e.key === 'F7') {
-        e.preventDefault();
-        battle.spawnThreat('missile');
-      }
-      if (e.key === 'F9') {
-        e.preventDefault();
-        invulnerable = !invulnerable;
-      }
-    }
-  }
-  const input = new InputController(game, () => session.playing, debugKey);
+    },
+  );
   function resize() {
     cameraController.resize(game.clientWidth, game.clientHeight);
     renderer.setSize(game.clientWidth, game.clientHeight);
@@ -253,7 +201,7 @@ export function startApplication() {
           session.start();
           intro = 0;
           if (hold) session.pause();
-          invulnerable = immortal;
+          controls.setInvulnerable(immortal);
           el('selection').hidden = true;
         },
       })
@@ -279,7 +227,7 @@ export function startApplication() {
     }
     if (!session.playing) {
       input.previewAngle += dt * 0.15;
-      character.preview(selected, battle, input.previewAngle, previewArmor, dt);
+      character.preview(selected, battle, input.previewAngle, controls.previewArmor, dt);
       cameraController.preview();
       renderer.render(scene, camera);
       return true;
@@ -295,20 +243,15 @@ export function startApplication() {
     cameraController.prepare(battle);
     const simulationStarted = performance.now();
     clock.advance(dt, captureRate, !session.paused, (seconds) => {
-      if (invulnerable) diagnosticAccess(battle).configureScenario({ hp: battle.maxHp });
+      if (import.meta.env.DEV) controls.beforeStep(battle);
       battle.step(seconds, input.x, input.y, visible);
     });
     const simulationMs = performance.now() - simulationStarted;
     const renderingStarted = performance.now();
-    if (
-      battle.level < campaignRegistry.lastLevel &&
-      battle.routeDistanceMeters / battle.routeLengthMeters >= 0.7
-    )
-      worldManager.prepare(battle.level + 1, renderer, camera);
-    if (nextRequested && battle.completed && worldManager.ready(battle.level + 1)) advanceSector();
+    transitions.update(battle);
     worldManager.current.update(battle.routeDistanceMeters);
     cameraController.prepare(battle);
-    character.update(battle, previewArmor, dt, session.paused);
+    character.update(battle, controls.previewArmor, dt, session.paused);
     const occupancy = cameraController.fit(battle, character.player, (x, y, z, r) =>
       worldManager.current.cameraBlocked(x, y, z, r),
     );
@@ -316,15 +259,15 @@ export function startApplication() {
       battle,
       camera,
       time,
-      lodOverride,
-      showDiagnostics,
-      overview,
+      controls.lodOverride,
+      controls.showDiagnostics,
+      controls.overview,
     );
-    effectsRenderer.update(battle, showDiagnostics);
-    hud.update(battle, previewArmor);
+    effectsRenderer.update(battle, controls.showDiagnostics);
+    hud.update(battle, controls.previewArmor);
     session.synchronize(battle.ended, battle.completed, !!battle.bossName);
     saves.persistTransitions(battle, persist);
-    if (overview && 'overview' in worldManager.current) {
+    if (controls.overview && 'overview' in worldManager.current) {
       mapCamera.left = -350;
       mapCamera.right = 350;
       mapCamera.top = 350 / camera.aspect;
@@ -336,71 +279,37 @@ export function startApplication() {
       renderer.render(scene, mapCamera);
       scene.fog = fog;
     } else renderer.render(scene, camera);
-    if (import.meta.env.DEV) {
-      const timing = clock.percentiles();
-      const metrics = {
-        transitionMs: worldManager.transitionMs,
-        preparationMs: worldManager.preparationMs,
-        simulationMs,
-        renderingMs: performance.now() - renderingStarted,
-        geometries: renderer.info.memory.geometries,
-        textures: renderer.info.memory.textures,
-        shotTest: shotTestMetrics(),
-        projectileResolutions: battle.projectileResolutions,
-        sessionState: session.state,
-        claimedCount: battle.claimedPairs.size,
-        armor: Math.max(previewArmor, battle.progression.armorLevel),
-        armorParts: character.armorParts,
-        assemblyReady: character.ready,
-        lod: lodCounts,
-        distance: battle.routeDistanceMeters,
-        routeLength: battle.routeLengthMeters,
-        time: battle.time,
-        stage: battle.stage,
-        physicalHeight: battle.physicalHeight,
+    if (import.meta.env.DEV)
+      publishFrameDiagnostics({
+        battle,
+        renderer,
+        worldManager,
+        clock,
+        character,
+        entityRenderer,
+        session,
+        previewArmor: controls.previewArmor,
+        showDiagnostics: controls.showDiagnostics,
+        lodCounts,
         occupancy,
-        weapon: character.weaponName,
-        shots: battle.progression.projectileCount,
-        pilot: battle.pilot,
-        model: character.model,
-        city: worldManager.current.kind,
-        impacts: battle.resolutions.PLAYER_IMPACT,
-        missed: battle.resolutions.MISSED_ATTACK,
-        level: battle.level,
-        lives: battle.lives,
-        hp: battle.hp,
-        enemies: battle.threats.length,
-        visibleEnemies: entityRenderer.screenVisibleCount,
-        renderedScouts: lodCounts.reduce((a, b) => a + b, 0),
-        explosions: battle.bursts.filter((b) => (b.size ?? 0) >= 0.8).length,
-        missiles: battle.threats.filter((t) => t.kind === 'missile').length,
-        models: assets.size,
-        clip: character.clip,
-        drawCalls: renderer.info.render.calls,
-        triangles: renderer.info.render.triangles,
-        p50: timing.p50,
-        p95: timing.p95,
-        p99: timing.p99,
-        webgl: gpuName,
-        projectiles: battle.bolts.length,
-        aimTarget: battle.aim.selectedTarget,
-        worldPosition: battle.playerFoot,
-      };
-      Object.assign(window, { enime: metrics });
-      el('diagnostics').hidden = !showDiagnostics;
-      if (showDiagnostics)
-        el('diagnostics').textContent =
-          `${metrics.webgl}\n${metrics.distance.toFixed(1)} m | ${metrics.enemies} drones | ${metrics.projectiles} bolts\n${timing.p50.toFixed(1)}/${timing.p95.toFixed(1)}/${timing.p99.toFixed(1)} ms | ${metrics.drawCalls} calls`;
-    }
+        simulationMs,
+        renderingStarted,
+        shotTestMetrics,
+        assets,
+        gpuName,
+        panel: el('diagnostics'),
+      });
   }
   assetManager
     .load(urls)
     .then(() => {
+      if (lifecycle.signal.aborted) return;
       for (const name of [...droneRenderNames, 'choice-capsule']) {
         const asset = assets.get(name);
         if (asset) batchRenderer.add(name, asset, 420);
       }
       worldManager.attachLandmarks();
+      if (lifecycle.signal.aborted) return;
       loaded = true;
       el('start').removeAttribute('disabled');
       el('loading').hidden = !saveWarning;

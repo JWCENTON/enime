@@ -1,4 +1,4 @@
-import { campaignRegistry } from './campaign/campaign-registry.ts';
+import { campaignRegistry, type CampaignRegistry } from './campaign/campaign-registry.ts';
 import { playerConfig, rewardConfig } from './config/combat.ts';
 import { stageHeight } from './campaign.ts';
 export type Reward =
@@ -52,8 +52,8 @@ export const initialProgression = (): Progression => ({
   unlockedAbilities: [],
 });
 const caps = [2, 2.5, 3, 4, 5, 7, 10, 15, 25, 40, 60, 100];
-export const heightLimit = (level: number) =>
-  campaignRegistry.isAuthored(level) ? 2 : (caps[Math.floor((Math.max(1, level) - 1) / 5)] ?? 200);
+export const heightLimit = (level: number, campaign: CampaignRegistry = campaignRegistry) =>
+  campaign.isAuthored(level) ? 2 : (caps[Math.floor((Math.max(1, level) - 1) / 5)] ?? 200);
 export const rewardLabels: Record<Reward, string> = {
   rate: 'SZYBKOSTRZELNOŚĆ',
   damage: 'SILNIEJSZE POCISKI',
@@ -76,7 +76,7 @@ export type RewardCategory = 'weapon' | 'defense' | 'evolution' | 'technology';
 export interface RewardDefinition {
   category: RewardCategory;
   reserve: boolean;
-  available: (p: Progression, level: number) => boolean;
+  available: (p: Progression, level: number, campaign: CampaignRegistry) => boolean;
   apply: (p: Progression) => void;
 }
 export class RewardRegistry<K extends string> {
@@ -87,11 +87,11 @@ export class RewardRegistry<K extends string> {
   definition(id: K): RewardDefinition {
     return this.definitions[id];
   }
-  available(p: Progression, id: K, level: number) {
-    return this.definition(id).available(p, level);
+  available(p: Progression, id: K, level: number, campaign = campaignRegistry) {
+    return this.definition(id).available(p, level, campaign);
   }
-  apply(p: Progression, id: K, level: number) {
-    if (!this.available(p, id, level)) return false;
+  apply(p: Progression, id: K, level: number, campaign = campaignRegistry) {
+    if (!this.available(p, id, level, campaign)) return false;
     this.definition(id).apply(p);
     return true;
   }
@@ -125,26 +125,26 @@ const ability = (id: string) =>
 const form = (stage: number, height: number): RewardDefinition => ({
   category: 'evolution',
   reserve: false,
-  available: (p, l) => p.evolutionStage < stage && heightLimit(l) >= height,
+  available: (p, l, campaign) => p.evolutionStage < stage && heightLimit(l, campaign) >= height,
   apply: (p) => {
     p.evolutionStage = stage;
     p.physicalHeight =
       stage <= 2 ? playerConfig.humanHeight : Math.max(p.physicalHeight, stageHeight(stage));
   },
 });
-const registry = new RewardRegistry<Reward>({
+export const rewardRegistry = new RewardRegistry<Reward>({
   rate: weapon(
-    (p, l) =>
+    (p, l, campaign) =>
       p.fireRate * rewardConfig.rateMultiplier <=
-      (campaignRegistry.isAuthored(l) ? rewardConfig.chapterMaxRate : rewardConfig.maxRate),
+      (campaign.isAuthored(l) ? rewardConfig.chapterMaxRate : rewardConfig.maxRate),
     (p) => {
       p.fireRate *= rewardConfig.rateMultiplier;
     },
   ),
   damage: weapon(
-    (p, l) =>
+    (p, l, campaign) =>
       p.projectileDamage * rewardConfig.damageMultiplier <=
-      (campaignRegistry.isAuthored(l) ? rewardConfig.chapterMaxDamage : rewardConfig.maxDamage),
+      (campaign.isAuthored(l) ? rewardConfig.chapterMaxDamage : rewardConfig.maxDamage),
     (p) => {
       p.projectileDamage *= rewardConfig.damageMultiplier;
     },
@@ -190,19 +190,23 @@ const registry = new RewardRegistry<Reward>({
   flight: {
     category: 'technology',
     reserve: false,
-    available: (p, l) => !p.flightUnlocked && heightLimit(l) >= 18,
+    available: (p, l, campaign) => !p.flightUnlocked && heightLimit(l, campaign) >= 18,
     apply: (p) => {
       p.flightUnlocked = true;
       p.technologyLevel++;
     },
   },
 });
-export const category = (r: Reward) => registry.definition(r).category;
-export const reservesReward = (r: Reward) => registry.definition(r).reserve;
-export const canReward = (p: Progression, r: Reward, level: number) =>
-  registry.available(p, r, level);
-export const applyReward = (p: Progression, r: Reward, level: number) =>
-  registry.apply(p, r, level);
+export const category = (r: Reward) => rewardRegistry.definition(r).category;
+export const reservesReward = (r: Reward) => rewardRegistry.definition(r).reserve;
+export const canReward = (p: Progression, r: Reward, level: number, campaign = campaignRegistry) =>
+  rewardRegistry.available(p, r, level, campaign);
+export const applyReward = (
+  p: Progression,
+  r: Reward,
+  level: number,
+  campaign = campaignRegistry,
+) => rewardRegistry.apply(p, r, level, campaign);
 export const firstPairs: readonly [Reward, Reward][] = [
   ['rate', 'armor'],
   ['armor', 'double'],

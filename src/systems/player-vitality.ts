@@ -1,3 +1,4 @@
+import type { Save, LegacySave } from '../ascension-types.ts';
 import { applyImpact } from './damage-system.ts';
 /** Owns pilot vitality and campaign life accounting. */
 export class PlayerVitality {
@@ -12,6 +13,17 @@ export class PlayerVitality {
   }
   get lives() {
     return this.remainingLives;
+  }
+  restore(hp: number, shield: number) {
+    this.health = hp;
+    this.protection = shield;
+  }
+  restoreEntry(saved: Save | LegacySave | undefined, maxHp: number, maxShield: number) {
+    if (saved?.version === 2)
+      this.restore(
+        Math.min(maxHp, saved.hp ?? maxHp),
+        Math.min(maxShield, saved.shield ?? maxShield),
+      );
   }
   restoreHealth(value: number) {
     this.health = value;

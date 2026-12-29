@@ -38,7 +38,7 @@ export interface Collider {
   hit(damage: number, position: Vec, projectile: Projectile): void;
 }
 
-export function projectileVelocity(projectile: Projectile): Vec {
+export function projectileVelocity(projectile: Pick<Projectile, 'vx' | 'vy' | 'vz'>): Vec {
   return {
     x: projectile.vx ?? 0,
     y: projectile.vy ?? 0,

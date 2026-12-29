@@ -1,222 +1,163 @@
+import { CombatCoordinator } from './systems/combat-coordinator.ts';
 import { PlayerVitality } from './systems/player-vitality.ts';
 import { RewardSystem } from './systems/reward-system.ts';
 import { PlayerMovementSystem } from './systems/player-movement-system.ts';
-import { routeLengthMeters, TRAVEL_SPEED_METERS_PER_SECOND } from './route-metrics.ts';
-import { droneProfile, type Archetype } from './config/enemy-archetypes.ts';
-import { combatConfig, playerConfig } from './config/combat.ts';
-import { WeaponSystem } from './systems/weapon-system.ts';
-import { CombatStats } from './systems/combat-stats.ts';
-import { CombatResolutionSystem } from './systems/combat-resolution-system.ts';
-import { DroneMovementSystem } from './ai/drone-movement-system.ts';
+import { type Archetype } from './config/enemy-archetypes.ts';
+import { combatConfig } from './config/combat.ts';
 import { sectorObjectives } from './campaign/sector-objectives.ts';
-import { terrainSlopeDirection } from './physics/terrain-slope-sampler.ts';
-import { prepareAimTargets } from './physics/aim-targets.ts';
-import { CampaignEncounterSystem } from './campaign/campaign-encounter-system.ts';
+import { SectorRuntime } from './campaign/sector-runtime.ts';
 import { CheckpointService } from './persistence/checkpoint-service.ts';
 import { createSectorRewards, spawnInitialFormation } from './systems/sector-population.ts';
-import { WorldSpace, straightWorld, type WorldFactory } from './world/world-space.ts';
+import type { WorldFactory } from './world/world-space.ts';
 
-import { ProjectileCombatSystem } from './systems/projectile-combat-system.ts';
-import { dispatchDronePayloads } from './ai/drone-payload.ts';
 import { createThreat } from './ai/threat-factory.ts';
 export { scoutHealth } from './ai/threat-factory.ts';
 
-import { add, distance } from './physics/vector.ts';
+import { add } from './physics/vector.ts';
 
 import type { Sector } from './campaign/encounter-types.ts';
 import { campaignRegistry, type CampaignRegistry } from './campaign/campaign-registry.ts';
-import {
-  initialProgression,
-  applyReward,
-  type Progression,
-  type ProgressionView,
-  type Reward,
-} from './progression.ts';
+import { applyReward, type Progression, type ProgressionView, type Reward } from './progression.ts';
 import { loadEntryProgression } from './persistence/entry-progression.ts';
-import { stageHeight } from './campaign.ts';
+import { PlayerEquipment } from './systems/player-equipment.ts';
 
-import { type Vec, type Resolution } from './steering.ts';
-import { levelConfig, type Difficulty } from './config/difficulty.ts';
-export type {
-  Pilot,
-  ThreatKind,
-  Threat,
-  Barrier,
-  Bolt,
-  Energy,
-  Save,
-  LegacySave,
-} from './ascension-types.ts';
+import { type Vec } from './steering.ts';
+import { type Difficulty } from './config/difficulty.ts';
+export type * from './ascension-types.ts';
 import type {
   Pilot,
   ThreatKind,
   Threat,
   Barrier,
   Bolt,
-  Energy,
   Save,
   LegacySave,
+  SimulationDiagnostics,
+  ScenarioPosition,
+  Burst,
+  ThreatView,
+  ProjectileView,
 } from './ascension-types.ts';
-export const stageNames = [
-  'Pilot',
-  'Pancerz bojowy',
-  'Egzoszkielet',
-  'Lekki mech',
-  'Ciężki mech',
-  'Jet mech',
-  'Hover mech',
-  'Flying mech',
-  'Sky titan',
-  'Orbital mech',
-];
-export interface SimulationDiagnostics {
-  configureScenario(position: {
-    level?: number;
-    distance?: number;
-    hp?: number;
-    threats?: Threat[];
-    barriers?: Barrier[];
-    bolts?: Bolt[];
-  }): void;
-  applyScenarioReward(reward: Reward): boolean;
-  configureScenarioEquipment(equipment: Partial<Progression>): void;
-  prepareScenarioTime(time: number): void;
-  setEncounterSource(source: () => void): void;
-}
 export class Ascension {
-  readonly pilot: Pilot;
-  private levelValue = 1;
+  readonly #pilot: Pilot;
+  get pilot() {
+    return this.#pilot;
+  }
+  #levelValue = 1;
   get level(): number {
-    return this.levelValue;
+    return this.#levelValue;
   }
-  private set level(value: number) {
-    this.levelValue = value;
-  }
-  private readonly vitality = new PlayerVitality();
+  readonly #vitality = new PlayerVitality();
   get lives(): number {
-    return this.vitality.lives;
+    return this.#vitality.lives;
   }
-  private set lives(value: number) {
-    this.vitality.restoreLives(value);
-  }
-  private progressionValue = initialProgression();
+  #equipment: PlayerEquipment;
   get progression(): ProgressionView {
-    return this.progressionValue;
-  }
-  private set progression(value: Progression) {
-    this.progressionValue = value;
+    return this.#equipment.read;
   }
   get hp(): number {
-    return this.vitality.hp;
-  }
-  private set hp(value: number) {
-    this.vitality.restoreHealth(value);
+    return this.#vitality.hp;
   }
   get shield(): number {
-    return this.vitality.shield;
+    return this.#vitality.shield;
   }
-  private set shield(value: number) {
-    this.vitality.restoreShield(value);
-  }
-  private routeDistanceMetersValue = 0;
+  #routeDistanceMetersValue = 0;
   get routeDistanceMeters(): number {
-    return this.routeDistanceMetersValue;
+    return this.#routeDistanceMetersValue;
   }
-  private set routeDistanceMeters(value: number) {
-    this.routeDistanceMetersValue = value;
+  #time = 0;
+  get time() {
+    return this.#time;
   }
-  time = 0;
-  totalTime = 0;
-  private killsValue = 0;
+  #totalTime = 0;
+  get totalTime() {
+    return this.#totalTime;
+  }
+  #killsValue = 0;
   get kills(): number {
-    return this.killsValue;
+    return this.#killsValue;
   }
-  private set kills(value: number) {
-    this.killsValue = value;
+  #x = 0;
+  get x() {
+    return this.#x;
   }
-  x = 0;
-  y = 0;
-  ended = false;
-  completed = false;
-  transform = 0;
-  private threatsValue: Threat[] = [];
-  get threats(): readonly Readonly<Threat>[] {
-    return this.threatsValue;
+  #y = 0;
+  get y() {
+    return this.#y;
   }
-  private set threats(value: Threat[]) {
-    this.threatsValue = value;
+  #ended = false;
+  get ended() {
+    return this.#ended;
   }
-  private barriersValue: Barrier[] = [];
+  #completed = false;
+  get completed() {
+    return this.#completed;
+  }
+  #transform = 0;
+  get transform() {
+    return this.#transform;
+  }
+  #threatsValue: Threat[] = [];
+  get threats(): readonly ThreatView[] {
+    return this.#threatsValue;
+  }
+  #barriersValue: Barrier[] = [];
   get barriers(): readonly Readonly<Barrier>[] {
-    return this.barriersValue;
+    return this.#barriersValue;
   }
-  private set barriers(value: Barrier[]) {
-    this.barriersValue = value;
+  #boltsValue: Bolt[] = [];
+  get bolts(): readonly ProjectileView[] {
+    return this.#boltsValue;
   }
-  private boltsValue: Bolt[] = [];
-  get bolts(): readonly Readonly<Bolt>[] {
-    return this.boltsValue;
-  }
-  private set bolts(value: Bolt[]) {
-    this.boltsValue = value;
-  }
-  private orbsValue: Energy[] = [];
-  get orbs(): readonly Readonly<Energy>[] {
-    return this.orbsValue;
-  }
-  private set orbs(value: Energy[]) {
-    this.orbsValue = value;
-  }
-  private readonly rewards = new RewardSystem();
+  readonly #rewards: RewardSystem;
   get claimedPairs() {
-    return this.rewards.claimedPairs;
+    return this.#rewards.claimedPairs;
   }
-  rewardNotice = '';
-  bursts: { x: number; y: number; z: number; age: number; size?: number; impact?: boolean }[] = [];
-  resolutions: Record<Resolution, number> = {
-    SHOT_DOWN: 0,
-    PLAYER_IMPACT: 0,
-    MISSED_ATTACK: 0,
-    DISENGAGED: 0,
-    ENVIRONMENT_COLLISION: 0,
-  };
-  private readonly movement = new PlayerMovementSystem();
-  private readonly droneMovement = new DroneMovementSystem();
-  private readonly combatResolution = new CombatResolutionSystem();
-  private readonly combatStats = new CombatStats();
+  #rewardNotice = '';
+  get rewardNotice() {
+    return this.#rewardNotice;
+  }
+  #bursts: Burst[] = [];
+  get bursts(): readonly Readonly<Burst>[] {
+    return this.#bursts;
+  }
+  get resolutions() {
+    return this.#combat.resolutions;
+  }
+  readonly #movement = new PlayerMovementSystem();
   get combatStatistics() {
-    return this.combatStats.snapshot();
+    return this.#combat.stats.snapshot();
   }
-  private readonly encounters: CampaignEncounterSystem;
-  private readonly registry: CampaignRegistry;
-  private readonly checkpoints = new CheckpointService();
-  private readonly weapons = new WeaponSystem();
-  private readonly projectileCombat = new ProjectileCombatSystem();
+  readonly #runtime: SectorRuntime;
+  readonly #checkpoints: CheckpointService;
+  readonly #combat = new CombatCoordinator();
   get objectives() {
     return sectorObjectives(this.claimedPairs.size, this.hp, this.maxHp);
   }
   get bossName() {
-    return this.encounters.bossName;
+    return this.#runtime.encounters.bossName;
   }
   get bossParts() {
-    return this.encounters.bossParts;
+    return this.#runtime.encounters.bossParts;
   }
   get bossCore() {
-    return this.encounters.bossCore;
+    return this.#runtime.encounters.bossCore;
   }
-  get aim() {
-    return this.weapons.aim;
+  get aim(): Readonly<
+    Pick<import('./physics/aim-controller.ts').AimController, 'direction' | 'selectedTarget'>
+  > {
+    return this.#combat.weapons.aim;
   }
   get shotsFired() {
-    return this.weapons.shotsFired;
+    return this.#combat.weapons.shotsFired;
   }
-  private nextId = 0;
-  private seed: number;
-  private levelSeed = 0;
-  world!: WorldSpace;
-  private readonly worldFactory: WorldFactory;
-  private encounterSource?: () => void;
-  readonly difficulty: Difficulty;
+  get world() {
+    return this.#runtime.world;
+  }
+  readonly #difficulty: Difficulty;
+  get difficulty() {
+    return this.#difficulty;
+  }
   constructor(
     pilot: Pilot = 'kai',
     seed = 12345,
@@ -226,91 +167,71 @@ export class Ascension {
     registry: CampaignRegistry = campaignRegistry,
     installDiagnostics?: (access: SimulationDiagnostics) => void,
   ) {
-    this.registry = registry;
-    this.encounters = new CampaignEncounterSystem(registry);
-    this.worldFactory =
-      worldFactory ??
-      ((level) =>
-        straightWorld(
-          registry === campaignRegistry && registry.isAuthored(level)
-            ? routeLengthMeters(level)
-            : (registry.sector(level)?.duration ?? levelConfig(level).length) *
-                TRAVEL_SPEED_METERS_PER_SECOND,
-        ));
-    this.difficulty = difficulty;
-    this.pilot = saved?.pilot ?? pilot;
-    this.seed = saved?.seed ?? seed;
+    this.#runtime = new SectorRuntime(saved?.seed ?? seed, registry, worldFactory);
+    this.#rewards = new RewardSystem(registry);
+    this.#checkpoints = new CheckpointService(registry);
+    this.#difficulty = difficulty;
+    this.#pilot = saved?.pilot ?? pilot;
     if (saved) {
-      this.level = saved.level;
-      this.lives = saved.lives;
+      this.#levelValue = saved.level;
+      this.#vitality.restoreLives(saved.lives);
     }
-    this.progressionValue = loadEntryProgression(saved);
-    this.startLevel();
-    if (saved?.version === 2) {
-      this.hp = Math.min(this.maxHp, saved.hp ?? this.maxHp);
-      this.shield = Math.min(
-        this.progressionValue.shieldLevel,
-        saved.shield ?? this.progressionValue.shieldLevel,
-      );
-    }
-    this.checkpoints.capture(this.save());
+    this.#equipment = new PlayerEquipment(loadEntryProgression(saved));
+    this.#startLevel();
+    this.restoreEntryVitality(saved);
     installDiagnostics?.({
       configureScenario: this.#configureScenario.bind(this),
       applyScenarioReward: this.#applyScenarioReward.bind(this),
       configureScenarioEquipment: this.#configureScenarioEquipment.bind(this),
       prepareScenarioTime: this.#prepareScenarioTime.bind(this),
-      setEncounterSource: this.#setEncounterSource.bind(this),
+      setEncounterSource: this.#runtime.overrideEncounters.bind(this.#runtime),
+      resetAim: () => this.#combat.weapons.aim.reset(this.forward),
+      startLevel: this.#startLevel.bind(this),
+      spawnThreat: this.#spawnThreat.bind(this),
+      evolve: this.#evolve.bind(this),
+      collectReward: this.#collectReward.bind(this),
+      random: this.#runtime.random.bind(this.#runtime),
     });
-    this.ended = saved?.lost ?? false;
-    if (this.ended) this.hp = 0;
+    this.restoreEntryOutcome(saved);
+  }
+  private restoreEntryVitality(saved?: Save | LegacySave) {
+    this.#vitality.restoreEntry(saved, this.maxHp, this.#equipment.value.shieldLevel);
+    this.#checkpoints.capture(this.save());
+  }
+  private restoreEntryOutcome(saved?: Save | LegacySave) {
+    this.#ended = saved?.lost ?? false;
+    if (this.ended) this.#vitality.restoreHealth(0);
     if (saved?.version === 2 && saved.chapterCompleted) {
-      this.completed = true;
-      this.routeDistanceMeters = this.routeLengthMeters;
-      this.threatsValue = [];
-      this.barriersValue = [];
-      this.boltsValue = [];
+      this.#completed = true;
+      this.#routeDistanceMetersValue = this.routeLengthMeters;
+      this.#threatsValue = [];
+      this.#barriersValue = [];
+      this.#boltsValue = [];
     }
   }
   get stage() {
-    return this.progressionValue.evolutionStage;
+    return this.#equipment.value.evolutionStage;
   }
   get physicalHeight() {
-    return this.progressionValue.physicalHeight;
+    return this.#equipment.value.physicalHeight;
   }
   get damage() {
-    return this.progressionValue.projectileDamage;
-  }
-  private set damage(v: number) {
-    this.progressionValue.projectileDamage = v;
+    return this.#equipment.value.projectileDamage;
   }
   get maxHp() {
-    return this.progressionValue.maxHealth;
+    return this.#equipment.value.maxHealth;
   }
   get flying() {
-    return this.progressionValue.flightUnlocked;
+    return this.#equipment.value.flightUnlocked;
   }
   get routeLengthMeters() {
     return this.world.route.length;
   }
   get sector(): Sector | undefined {
-    return this.registry.sector(this.level);
+    return this.#runtime.registry.sector(this.level);
   }
   get config() {
-    const cfg = levelConfig(this.level);
-    return this.sector
-      ? {
-          ...cfg,
-          damage: this.registry.difficulty(this.level).damage,
-          health: this.registry.difficulty(this.level).health,
-          length: this.sector.duration,
-          speed: this.sector.speed,
-          boss: !!this.sector.boss,
-        }
-      : cfg;
-  }
-  random() {
-    this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0;
-    return this.seed / 4294967296;
+    return this.#runtime.config(this.level);
   }
   get playerFoot(): Vec {
     return this.world.at(this.routeDistanceMeters, this.x, this.y);
@@ -326,46 +247,39 @@ export class Ascension {
     return this.world.forward(this.routeDistanceMeters);
   }
 
-  startLevel() {
-    this.levelSeed = this.seed;
-    this.world = this.worldFactory(this.level);
-    this.time = 0;
-    this.routeDistanceMeters = 0;
-    this.x = 0;
-    this.y = 0;
-    this.encounters.reset(this.level);
-    this.combatStats.reset();
-    if (this.sector) {
-      this.progressionValue.physicalHeight = playerConfig.humanHeight;
-      this.progressionValue.evolutionStage = Math.min(2, this.progressionValue.evolutionStage);
-      this.progressionValue.flightUnlocked = false;
-    }
-    this.hp = this.maxHp;
-    this.shield = this.progressionValue.shieldLevel;
-    this.rewards.reset();
-    this.ended = false;
-    this.completed = false;
-    this.threatsValue = [];
-    this.barriersValue = [];
-    this.boltsValue = [];
-    this.orbsValue = [];
-    this.bursts = [];
-    this.weapons.reset(this.forward);
-    spawnInitialFormation(this.spawnThreat.bind(this), () => this.random());
-    this.barriersValue = createSectorRewards(
+  #startLevel() {
+    this.#runtime.begin(this.level);
+    this.#time = 0;
+    this.#routeDistanceMetersValue = 0;
+    this.#x = 0;
+    this.#y = 0;
+    this.#runtime.resetEncounters(this.level);
+    this.#combat.stats.reset();
+    if (this.sector) this.#equipment.restrictToHuman();
+    this.#vitality.restore(this.maxHp, this.#equipment.value.shieldLevel);
+    this.#rewards.reset();
+    this.#ended = false;
+    this.#completed = false;
+    this.#threatsValue = [];
+    this.#barriersValue = [];
+    this.#boltsValue = [];
+    this.#bursts = [];
+    this.#combat.weapons.reset(this.forward);
+    spawnInitialFormation(this.#spawnThreat.bind(this), () => this.#runtime.random());
+    this.#barriersValue = createSectorRewards(
       this.level,
-      this.progressionValue,
+      this.#equipment.value,
       this.world,
-      () => ++this.nextId,
-      this.registry,
+      () => this.#runtime.nextId(),
+      this.#runtime.registry,
     );
   }
 
-  spawnThreat(
+  #spawnThreat(
     kind: ThreatKind,
     z = -40,
-    x = (this.random() - 0.5) * 8,
-    y = 1 + this.random() * 2,
+    x = (this.#runtime.random() - 0.5) * 8,
+    y = 1 + this.#runtime.random() * 2,
     archetype?: Archetype,
   ) {
     const threat = createThreat(
@@ -380,31 +294,27 @@ export class Ascension {
         forward: this.forward,
         level: this.level,
         healthScale: this.config.health,
-        population: this.threatsValue.length,
-        id: () => ++this.nextId,
+        population: this.#threatsValue.length,
+        id: () => this.#runtime.nextId(),
       },
       archetype,
     );
-    if (threat) this.threatsValue.push(threat);
+    if (threat) this.#threatsValue.push(threat);
     return threat;
   }
-  evolve(stage: number) {
-    if (stage <= this.stage || (this.sector && stage > 2)) return;
-    this.progressionValue.evolutionStage = stage;
-    this.progressionValue.physicalHeight =
-      stage <= 2 ? playerConfig.humanHeight : stageHeight(stage);
-    this.transform = 2;
+  #evolve(stage: number) {
+    if (this.#equipment.evolve(stage, !!this.sector)) this.#transform = 2;
   }
-  collectReward(b: Barrier) {
-    const result = this.rewards.collect(b, this.progressionValue, this.level, {
+  #collectReward(b: Barrier) {
+    const result = this.#rewards.collect(b, this.#equipment.value, this.level, {
       hp: this.hp,
       shield: this.shield,
     });
     if (!result) return false;
-    this.hp = result.hp;
-    this.shield = result.shield;
-    this.rewardNotice = b.reward;
-    this.transform = 2;
+    this.#equipment.changed();
+    this.#vitality.restore(result.hp, result.shield);
+    this.#rewardNotice = b.reward;
+    this.#transform = 2;
     return true;
   }
   save(): Save {
@@ -415,53 +325,50 @@ export class Ascension {
       pilot: this.pilot,
       level: this.level,
       lives: this.lives,
-      progression: structuredClone(this.progressionValue),
+      progression: structuredClone(this.#equipment.value),
       lost: this.ended,
-      seed: this.levelSeed,
+      seed: this.#runtime.entrySeed,
     };
   }
   persistent(): Save {
-    return this.checkpoints.persistent(this.save(), this.completed, this.seed);
+    return this.#checkpoints.persistent(this.save(), this.completed, this.#runtime.randomState);
   }
-  heal(amount: number) {
-    this.vitality.heal(amount, this.maxHp);
-  }
-  #configureScenario(position: {
-    level?: number;
-    distance?: number;
-    hp?: number;
-    threats?: Threat[];
-    barriers?: Barrier[];
-    bolts?: Bolt[];
-  }) {
-    if (position.level !== undefined) this.level = position.level;
-    if (position.distance !== undefined) this.routeDistanceMeters = position.distance;
-    if (position.hp !== undefined) this.hp = position.hp;
-    if (position.threats) this.threats = position.threats;
-    if (position.barriers) this.barriers = position.barriers;
-    if (position.bolts) this.bolts = position.bolts;
+  #configureScenario(position: ScenarioPosition) {
+    if (position.level !== undefined) this.#levelValue = position.level;
+    if (position.distance !== undefined) this.#routeDistanceMetersValue = position.distance;
+    if (position.hp !== undefined) this.#vitality.restoreHealth(position.hp);
+    if (position.shield !== undefined) this.#vitality.restoreShield(position.shield);
+    if (position.threats) this.#threatsValue = position.threats;
+    if (position.barriers) this.#barriersValue = position.barriers;
+    if (position.bolts) this.#boltsValue = position.bolts;
+    if (position.completed !== undefined) this.#completed = position.completed;
+    if (position.time !== undefined) this.#time = position.time;
+    if (position.x !== undefined) this.#x = position.x;
+    if (position.y !== undefined) this.#y = position.y;
   }
   #applyScenarioReward(reward: Reward) {
-    return applyReward(this.progressionValue, reward, this.level);
+    const applied = applyReward(this.#equipment.value, reward, this.level, this.#runtime.registry);
+    if (applied) this.#equipment.changed();
+    return applied;
   }
   #configureScenarioEquipment(equipment: Partial<Progression>) {
-    Object.assign(this.progressionValue, equipment);
+    Object.assign(this.#equipment.value, equipment);
+    this.#equipment.changed();
   }
   restart() {
     if (this.completed || this.ended) return false;
-    this.vitality.consumeLife();
-    this.ended = true;
-    this.hp = 0;
+    this.#vitality.consumeLife();
+    this.#ended = true;
+    this.#vitality.restoreHealth(0);
     return this.retry();
   }
   retry() {
     if (!this.ended || !this.lives) return false;
-    const e = this.checkpoints.restore();
-    this.progressionValue = structuredClone(e.progression);
-    this.seed = e.seed;
-    this.startLevel();
-    this.hp = e.hp ?? this.maxHp;
-    this.shield = e.shield ?? this.progressionValue.shieldLevel;
+    const e = this.#checkpoints.restore();
+    this.#equipment.restore(structuredClone(e.progression));
+    this.#runtime.restoreSeed(e.seed);
+    this.#startLevel();
+    this.#vitality.restore(e.hp ?? this.maxHp, e.shield ?? this.#equipment.value.shieldLevel);
     return true;
   }
   next() {
@@ -470,21 +377,20 @@ export class Ascension {
       y = this.y,
       hp = this.hp,
       shield = this.shield;
-    this.level++;
+    this.#levelValue++;
     // Geographic sectors currently have separate surveyed origins; do not carry
     // old world coordinates into an unrelated local coordinate system.
-    this.startLevel();
-    this.x = x;
-    this.y = y;
-    this.hp = hp;
-    this.shield = shield;
-    this.checkpoints.capture(this.save());
+    this.#startLevel();
+    this.#x = x;
+    this.#y = y;
+    this.#vitality.restore(hp, shield);
+    this.#checkpoints.capture(this.save());
     return true;
   }
 
   private advancePlayer(dt: number, targetX: number, targetY: number) {
     const previous = this.playerCenter;
-    const position = this.movement.advance(
+    const position = this.#movement.advance(
       this.world,
       { distance: this.routeDistanceMeters, lane: this.x, altitude: this.y },
       dt,
@@ -493,158 +399,54 @@ export class Ascension {
       this.flying,
       this.physicalHeight,
     );
-    this.routeDistanceMeters = position.distance;
-    this.x = position.lane;
-    this.y = position.altitude;
-    this.time += dt;
-    this.totalTime += dt;
-    this.transform = Math.max(0, this.transform - dt);
+    this.#routeDistanceMetersValue = position.distance;
+    this.#x = position.lane;
+    this.#y = position.altitude;
+    this.#time += dt;
+    this.#totalTime += dt;
+    this.#transform = Math.max(0, this.transform - dt);
     return previous;
   }
 
   #prepareScenarioTime(time: number) {
-    this.time = time;
-    this.encounters.primeScenario(time);
+    this.#time = time;
+    this.#runtime.encounters.primeScenario(time);
   }
-  #setEncounterSource(source: () => void) {
-    this.encounterSource = source;
-  }
-  private advanceEncounter(dt: number, difficulty: number) {
-    if (this.encounterSource) {
-      this.encounterSource();
-      return;
-    }
-    this.encounters.advance(this.time, dt, difficulty, this.spawnThreat.bind(this), () =>
-      this.random(),
-    );
-  }
-  private advanceDrones(
-    dt: number,
-    previousPlayer: Vec,
-    difficulty: number,
-    visible?: (t: Threat) => boolean,
-  ) {
-    return this.droneMovement.advance(
-      this.threatsValue,
-      dt,
-      {
-        player: this.playerCenter,
-        previousPlayer,
-        forward: this.forward,
-        world: this.world,
-        speedScale: this.config.speed * difficulty,
-        routeDistance: this.routeDistanceMeters,
-        lane: this.x,
-        trackAfter: this.sector?.trackAfter ?? 0.68,
-        activeLimit: this.sector
-          ? Math.max(
-              this.registry.difficulty(this.level).initialAttackSlots,
-              this.sector.activeLimit - 1,
-            ) +
-            Math.floor(
-              (this.registry.difficulty(this.level).progressionAttackSlots *
-                this.routeDistanceMeters) /
-                this.routeLengthMeters,
-            )
-          : 4 + Math.floor((4 * this.routeDistanceMeters) / this.routeLengthMeters),
-        visible,
-      },
-      (point, size) => this.effect(point, size),
-    );
-  }
-  private releaseDronePayloads() {
-    dispatchDronePayloads(
-      this.threatsValue,
-      { player: this.playerCenter, forward: this.forward, world: this.world },
-      () => ++this.nextId,
-      (point, size) => this.effect(point, size),
-    );
+  private combatFrame() {
+    return {
+      playerCenter: this.playerCenter,
+      playerFoot: this.playerFoot,
+      forward: this.forward,
+      world: this.world,
+      config: this.config,
+      routeDistanceMeters: this.routeDistanceMeters,
+      routeLengthMeters: this.routeLengthMeters,
+      sector: this.sector,
+      x: this.x,
+      level: this.level,
+      chapterDifficulty: this.#runtime.registry.difficulty(this.level),
+      threats: this.#threatsValue,
+      barriers: this.#barriersValue,
+      bolts: this.#boltsValue,
+      progression: this.#equipment.value,
+      effect: this.effect.bind(this),
+      nextId: () => this.#runtime.nextId(),
+    };
   }
   get projectileResolutions() {
-    return { ...this.projectileCombat.resolutions };
-  }
-  private aimAndFire(dt: number) {
-    const targets = prepareAimTargets(
-      this.progressionValue,
-      this.x,
-      this.barriersValue,
-      this.threatsValue,
-    );
-    this.boltsValue.push(
-      ...this.weapons.fire(
-        dt,
-        this.playerFoot,
-        terrainSlopeDirection(this.world, this.routeDistanceMeters, this.x),
-        this.progressionValue,
-        this.level,
-        targets,
-      ),
-    );
-  }
-  private advanceShots(
-    dt: number,
-    previous: Map<number, Vec>,
-    obstacle?: (x: number, y: number, z: number, radius: number) => boolean,
-  ) {
-    this.boltsValue = this.projectileCombat.advance(this.boltsValue, dt, {
-      player: this.playerCenter,
-      world: this.world,
-      previous,
-      threats: this.threatsValue,
-      barriers: this.barriersValue,
-      level: this.level,
-      nearby: (p) => this.droneMovement.nearby(p),
-      effect: (point, size) => this.effect(point, size),
-      obstacle,
-    });
+    return this.#combat.projectileResolutions;
   }
   private effect(point: Vec, size?: number, impact = false) {
-    this.bursts.push({ x: point.x, y: point.y, z: point.z, age: 0, size, impact });
+    this.#bursts.push({ x: point.x, y: point.y, z: point.z, age: 0, size, impact });
   }
 
-  private resolveDeath(t: Threat) {
-    if (t.bossPart && this.encounters.destroyPart(t.bossPart, this.spawnThreat.bind(this))) {
-      this.heal(25);
-      this.rewardNotice = 'repair';
-      this.transform = 2;
-    }
-    t.resolution = 'SHOT_DOWN';
-    t.state = 'DESTROYED';
-    this.kills++;
-    this.combatStats.kill(t);
-    this.effect(t, t.kind === 'scout' ? 0.8 : 2);
-    if (t.kind === 'missile')
-      for (const other of this.threatsValue)
-        if (other !== t && !other.resolution && distance(other, t) < 3) other.hp -= 35;
-  }
-
-  private resolveContacts(previous: Map<number, Vec>, previousPlayer: Vec, difficulty: number) {
-    this.threatsValue = this.combatResolution.advance(
-      this.threatsValue,
-      {
-        player: this.playerCenter,
-        previousPlayer,
-        forward: this.forward,
-        height: this.physicalHeight,
-        previous,
-      },
-      (t) => this.resolveDeath(t),
-      (t) => {
-        const impact = droneProfile(t.kind, t.archetype).impact * this.config.damage * difficulty;
-        const damage = this.vitality.takeDamage(this.progressionValue.armorLevel, impact);
-        this.combatStats.impact(t, damage.health, damage.shield);
-        this.effect(t, t.kind === 'scout' ? 1 : 2.4, true);
-      },
-      this.resolutions,
-    );
-  }
   private collectNearbyRewards() {
-    this.barriersValue = this.rewards.nearby(
-      this.barriersValue,
+    this.#barriersValue = this.#rewards.nearby(
+      this.#barriersValue,
       this.x,
       this.routeDistanceMeters,
       (b) => {
-        if (this.collectReward(b)) this.effect(b, 1.2);
+        if (this.#collectReward(b)) this.effect(b, 1.2);
       },
     );
   }
@@ -656,24 +458,47 @@ export class Ascension {
     obstacle?: (x: number, y: number, z: number, radius: number) => boolean,
   ) {
     if (this.ended || this.completed || dt <= 0) return;
-    if (this.progressionValue.unlockedAbilities.includes('regeneration'))
-      this.shield = Math.min(this.progressionValue.shieldLevel, this.shield + 2 * dt);
+    if (this.#equipment.value.unlockedAbilities.includes('regeneration'))
+      this.#vitality.restoreShield(
+        Math.min(this.#equipment.value.shieldLevel, this.shield + 2 * dt),
+      );
     const previousPlayer = this.advancePlayer(dt, targetX, targetY);
     const difficulty =
       this.difficulty === 'NORMAL' ? 0.78 : this.difficulty === 'NIGHTMARE' ? 1.25 : 1;
-    this.advanceEncounter(dt, difficulty);
-    const previous = this.advanceDrones(dt, previousPlayer, difficulty, visible);
-    this.releaseDronePayloads();
-    this.aimAndFire(dt);
-    this.advanceShots(dt, previous, obstacle);
-    this.resolveContacts(previous, previousPlayer, difficulty);
+    this.#runtime.advance(this.time, dt, difficulty, this.#spawnThreat.bind(this));
+    const frame = this.combatFrame();
+    const previous = this.#combat.advanceDrones(frame, dt, previousPlayer, difficulty, visible);
+    this.#combat.releaseDronePayloads(frame);
+    this.#combat.aimAndFire(frame, dt);
+    this.#boltsValue = this.#combat.advanceShots(frame, dt, previous, obstacle);
+    this.#threatsValue = this.#combat.resolveContacts(
+      {
+        ...frame,
+        height: this.physicalHeight,
+        damageScale: this.config.damage,
+        destroyPart: (part) =>
+          this.#runtime.encounters.destroyPart(part, this.#spawnThreat.bind(this)),
+        onBossDefeated: () => {
+          this.#vitality.heal(25, this.maxHp);
+          this.#rewardNotice = 'repair';
+          this.#transform = 2;
+        },
+        onKill: () => this.#killsValue++,
+        takeDamage: (impact) => this.#vitality.takeDamage(this.#equipment.value.armorLevel, impact),
+      },
+      previous,
+      previousPlayer,
+      difficulty,
+    );
     this.collectNearbyRewards();
-    this.bursts = this.bursts.filter((b) => (b.age += dt) < combatConfig.deathEffectSeconds);
+    this.#bursts = this.#bursts.filter((b) => (b.age += dt) < combatConfig.deathEffectSeconds);
     if (this.hp <= 0) {
-      this.hp = 0;
-      this.ended = true;
-      this.vitality.consumeLife();
-    } else if (this.encounters.canFinish(this.routeDistanceMeters >= this.routeLengthMeters))
-      this.completed = true;
+      this.#vitality.restoreHealth(0);
+      this.#ended = true;
+      this.#vitality.consumeLife();
+    } else if (
+      this.#runtime.encounters.canFinish(this.routeDistanceMeters >= this.routeLengthMeters)
+    )
+      this.#completed = true;
   }
 }

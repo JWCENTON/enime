@@ -1,0 +1,175 @@
+import { CombatResolutionSystem } from './combat-resolution-system.ts';
+import { CombatStats } from './combat-stats.ts';
+import { droneProfile } from '../config/enemy-archetypes.ts';
+import { distance } from '../physics/vector.ts';
+import type { Resolution } from '../steering.ts';
+import type { Threat, Barrier, Bolt } from '../ascension-types.ts';
+import type { Progression } from '../progression.ts';
+import type { WorldSpace } from '../world/world-space.ts';
+import type { Vec } from '../steering.ts';
+import type { Sector } from '../campaign/encounter-types.ts';
+import { DroneMovementSystem } from '../ai/drone-movement-system.ts';
+import { ProjectileCombatSystem } from './projectile-combat-system.ts';
+import { WeaponSystem } from './weapon-system.ts';
+import { dispatchDronePayloads } from '../ai/drone-payload.ts';
+import { prepareAimTargets } from '../physics/aim-targets.ts';
+import { terrainSlopeDirection } from '../physics/terrain-slope-sampler.ts';
+export interface CombatFrame {
+  playerCenter: Vec;
+  playerFoot: Vec;
+  forward: Vec;
+  world: WorldSpace;
+  config: { speed: number };
+  routeDistanceMeters: number;
+  routeLengthMeters: number;
+  sector?: Sector;
+  x: number;
+  level: number;
+  chapterDifficulty: { initialAttackSlots: number; progressionAttackSlots: number };
+  threats: Threat[];
+  barriers: Barrier[];
+  bolts: Bolt[];
+  progression: Progression;
+  effect(point: Vec, size?: number, impact?: boolean): void;
+  nextId(): number;
+}
+interface ContactFrame extends CombatFrame {
+  height: number;
+  damageScale: number;
+  destroyPart(part: string): boolean;
+  onBossDefeated(): void;
+  onKill(): void;
+  takeDamage(impact: number): { health: number; shield: number };
+}
+export class CombatCoordinator {
+  private readonly combatResolution = new CombatResolutionSystem();
+  readonly stats = new CombatStats();
+  private readonly resolutionCounts: Record<Resolution, number> = {
+    SHOT_DOWN: 0,
+    PLAYER_IMPACT: 0,
+    MISSED_ATTACK: 0,
+    DISENGAGED: 0,
+    ENVIRONMENT_COLLISION: 0,
+  };
+
+  get resolutions(): Readonly<Record<Resolution, number>> {
+    return this.resolutionCounts;
+  }
+
+  readonly weapons = new WeaponSystem();
+  private readonly droneMovement = new DroneMovementSystem();
+  private readonly projectileCombat = new ProjectileCombatSystem();
+  advanceDrones(
+    frame: CombatFrame,
+    dt: number,
+    previousPlayer: Vec,
+    difficulty: number,
+    visible?: (t: Threat) => boolean,
+  ) {
+    return this.droneMovement.advance(
+      frame.threats,
+      dt,
+      {
+        player: frame.playerCenter,
+        previousPlayer,
+        forward: frame.forward,
+        world: frame.world,
+        speedScale: frame.config.speed * difficulty,
+        routeDistance: frame.routeDistanceMeters,
+        lane: frame.x,
+        trackAfter: frame.sector?.trackAfter ?? 0.68,
+        activeLimit: frame.sector
+          ? Math.max(frame.chapterDifficulty.initialAttackSlots, frame.sector.activeLimit - 1) +
+            Math.floor(
+              (frame.chapterDifficulty.progressionAttackSlots * frame.routeDistanceMeters) /
+                frame.routeLengthMeters,
+            )
+          : 4 + Math.floor((4 * frame.routeDistanceMeters) / frame.routeLengthMeters),
+        visible,
+      },
+      (point, size) => frame.effect(point, size),
+    );
+  }
+  releaseDronePayloads(frame: CombatFrame) {
+    dispatchDronePayloads(
+      frame.threats,
+      { player: frame.playerCenter, forward: frame.forward, world: frame.world },
+      frame.nextId,
+      (point, size) => frame.effect(point, size),
+    );
+  }
+  get projectileResolutions() {
+    return { ...this.projectileCombat.resolutions };
+  }
+  aimAndFire(frame: CombatFrame, dt: number) {
+    const targets = prepareAimTargets(frame.progression, frame.x, frame.barriers, frame.threats);
+    frame.bolts.push(
+      ...this.weapons.fire(
+        dt,
+        frame.playerFoot,
+        terrainSlopeDirection(frame.world, frame.routeDistanceMeters, frame.x),
+        frame.progression,
+        frame.level,
+        targets,
+      ),
+    );
+  }
+  advanceShots(
+    frame: CombatFrame,
+    dt: number,
+    previous: Map<number, Vec>,
+    obstacle?: (x: number, y: number, z: number, radius: number) => boolean,
+  ) {
+    return this.projectileCombat.advance(frame.bolts, dt, {
+      player: frame.playerCenter,
+      world: frame.world,
+      previous,
+      threats: frame.threats,
+      barriers: frame.barriers,
+      level: frame.level,
+      nearby: (p) => this.droneMovement.nearby(p),
+      effect: (point, size) => frame.effect(point, size),
+      obstacle,
+    });
+  }
+  private resolveDeath(frame: ContactFrame, t: Threat) {
+    if (t.bossPart && frame.destroyPart(t.bossPart)) {
+      frame.onBossDefeated();
+    }
+    t.resolution = 'SHOT_DOWN';
+    t.state = 'DESTROYED';
+    frame.onKill();
+    this.stats.kill(t);
+    frame.effect(t, t.kind === 'scout' ? 0.8 : 2);
+    if (t.kind === 'missile')
+      for (const other of frame.threats)
+        if (other !== t && !other.resolution && distance(other, t) < 3) other.hp -= 35;
+  }
+
+  resolveContacts(
+    frame: ContactFrame,
+    previous: Map<number, Vec>,
+    previousPlayer: Vec,
+    difficulty: number,
+  ) {
+    return this.combatResolution.advance(
+      frame.threats,
+      {
+        player: frame.playerCenter,
+        previousPlayer,
+        forward: frame.forward,
+        height: frame.height,
+        previous,
+      },
+      (t) => this.resolveDeath(frame, t),
+      (t) => {
+        const impact =
+          droneProfile(t.kind, t.archetype, t.definition).impact * frame.damageScale * difficulty;
+        const damage = frame.takeDamage(impact);
+        this.stats.impact(t, damage.health, damage.shield);
+        frame.effect(t, t.kind === 'scout' ? 1 : 2.4, true);
+      },
+      this.resolutionCounts,
+    );
+  }
+}

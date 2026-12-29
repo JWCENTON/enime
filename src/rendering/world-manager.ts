@@ -13,10 +13,16 @@ interface CachedSector {
   background: THREE.Scene['background'];
   fog: THREE.Scene['fog'];
 }
+interface PendingSector {
+  level: number;
+  scene: THREE.Scene;
+  world?: Chapter;
+  cancelled: boolean;
+}
 const yieldTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 export class WorldManager {
   private level = 1;
-  private pending?: { level: number; scene: THREE.Scene; world?: Chapter; cancelled: boolean };
+  private pending?: PendingSector;
   private readonly retired: (() => void)[] = [];
   private cached?: CachedSector;
   public transitionMs = 0;
@@ -45,11 +51,11 @@ export class WorldManager {
     const staging = new THREE.Scene();
     for (const light of this.scene.children.filter((c) => c instanceof THREE.Light))
       staging.add(light.clone());
-    const job = {
+    const job: PendingSector = {
       level,
       scene: staging,
       cancelled: false,
-      world: undefined as Chapter | undefined,
+      world: undefined,
     };
     this.pending = job;
     void this.prepareWorld(job, renderer, camera).catch((error) => {
@@ -82,29 +88,56 @@ export class WorldManager {
       return;
     }
     world.update(0);
-    // Compile while the outgoing sector remains active; warm uploads at the mobile render size.
+    // Compile while the outgoing sector remains active; warm uploads.
     const preview = camera.clone();
     await renderer.compileAsync(job.scene, preview);
     if (job.cancelled) {
       world.dispose();
       return;
     }
-    const buffer = renderer.getDrawingBufferSize(new THREE.Vector2());
-    const target = new THREE.WebGLRenderTarget(Math.min(buffer.x, 390), Math.min(buffer.y, 844));
-    const previous = renderer.getRenderTarget();
-    try {
-      renderer.setRenderTarget(target);
-      renderer.render(job.scene, preview);
-    } finally {
-      renderer.setRenderTarget(previous);
-      target.dispose();
-    }
+    await this.warmSectorUploads(job, renderer, preview);
+    if (!job.cancelled) await this.waitForUploads(job, renderer);
     if (job.cancelled) {
       world.dispose();
       return;
     }
     job.world = world;
     this.preparationMs = performance.now() - started;
+  }
+  private async warmSectorUploads(
+    job: NonNullable<WorldManager['pending']>,
+    renderer: THREE.WebGLRenderer,
+    camera: THREE.Camera,
+  ) {
+    const meshes: THREE.Mesh[] = [];
+    job.scene.traverse((object) => {
+      if (object instanceof THREE.Mesh && object.frustumCulled) meshes.push(object);
+    });
+    const target = new THREE.WebGLRenderTarget(1, 1);
+    const previous = renderer.getRenderTarget();
+    try {
+      for (const mesh of meshes) mesh.frustumCulled = false;
+      renderer.setRenderTarget(target);
+      renderer.render(job.scene, camera);
+    } finally {
+      for (const mesh of meshes) mesh.frustumCulled = true;
+      renderer.setRenderTarget(previous);
+      target.dispose();
+    }
+  }
+  private async waitForUploads(job: PendingSector, renderer: THREE.WebGLRenderer) {
+    // WebGL uploads execute asynchronously. Do not mark the scene ready until queued uploads finish.
+    const gl = renderer.getContext();
+    if (!(gl instanceof WebGL2RenderingContext)) return;
+    const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (!fence) return;
+    gl.flush();
+    try {
+      while (!job.cancelled && gl.clientWaitSync(fence, 0, 0) === gl.TIMEOUT_EXPIRED)
+        await yieldTask();
+    } finally {
+      gl.deleteSync(fence);
+    }
   }
   ready(level: number) {
     return this.cached?.level === level || (this.pending?.level === level && !!this.pending.world);

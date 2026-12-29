@@ -1,12 +1,12 @@
+import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import assert from 'node:assert/strict';
-import { Ascension } from '../../src/ascension.ts';
 import { sweptContact } from '../../src/steering.ts';
 const fresh = (kind) => {
-  const b = new Ascension();
-  b.threats = [];
-  b.barriers = [];
-  b.damage = 0;
-  b.spawnThreat(kind, -15, 2.5, 2);
+  const b = scenarioSimulation();
+  scenario(b).configureScenario({ threats: [] });
+  scenario(b).configureScenario({ barriers: [] });
+  scenario(b).configureScenarioEquipment({ projectileDamage: 0 });
+  scenario(b).spawnThreat(kind, -15, 2.5, 2);
   return b;
 };
 for (const kind of ['scout', 'heavy']) {

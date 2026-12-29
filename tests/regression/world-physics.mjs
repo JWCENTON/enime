@@ -1,5 +1,5 @@
+import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import assert from 'node:assert/strict';
-import { Ascension } from '../../src/ascension.ts';
 import { Route, footprint } from '../../src/navigation.ts';
 import { WorldSpace } from '../../src/world/world-space.ts';
 import { geographicWorld } from '../../src/world/geography.ts';
@@ -40,21 +40,21 @@ const routes = {
 for (const [name, points] of Object.entries(routes)) {
   for (const fps of [15, 30, 60, 120]) {
     const world = new WorldSpace(new Route(points));
-    const game = new Ascension('nova', 42, 'HARD', undefined, () => world);
-    game.routeDistanceMeters = 2;
-    game.threats = [];
-    game.barriers = [];
+    const game = scenarioSimulation('nova', 42, 'HARD', undefined, () => world);
+    scenario(game).configureScenario({ distance: 2 });
+    scenario(game).configureScenario({ threats: [] });
+    scenario(game).configureScenario({ barriers: [] });
     game.step(1 / fps, 0, 0, () => false);
     const bullet = game.bolts[0];
     const initial = { x: bullet.x, y: bullet.y, z: bullet.z },
       velocity = projectileVelocity(bullet);
     const firstView = world.toView(game.routeDistanceMeters, initial);
     const firstForward = game.forward;
-    game.threats = [];
-    game.barriers = [];
+    scenario(game).configureScenario({ threats: [] });
+    scenario(game).configureScenario({ barriers: [] });
     for (let i = 0; i < fps; i++) {
-      game.threats = [];
-      game.barriers = [];
+      scenario(game).configureScenario({ threats: [] });
+      scenario(game).configureScenario({ barriers: [] });
       game.step(1 / fps, i < fps / 2 ? -2 : 2, 0, () => false);
     }
     assert(game.bolts.includes(bullet), name + ' bullet survives turn');
@@ -143,7 +143,7 @@ console.log('PASS: earliest impact, piercing, actual footprint obstacle, moving 
 const geographic = geographicWorld(1);
 for (let level = 1; level <= 15; level++)
   assert(Math.abs(geographicWorld(level).route.length - routeLengthMeters(level)) < 0.001);
-const b = new Ascension('nova', 7, 'HARD', undefined, geographicWorld);
+const b = scenarioSimulation('nova', 7, 'HARD', undefined, geographicWorld);
 const capsule = b.barriers[0],
   position = { x: capsule.x, y: capsule.y, z: capsule.z };
 const initial = b.threats[0],
@@ -219,12 +219,12 @@ const storage = {
 };
 const service = new SaveGameService(storage);
 assert.equal(service.load().status, 'valid');
-const game = new Ascension('kai', 1, 'HARD', service.load().save, geographicWorld);
+const game = scenarioSimulation('kai', 1, 'HARD', service.load().save, geographicWorld);
 const formation = game.threats.map((t) => [t.x, t.y, t.z]);
-game.hp = 0;
+scenario(game).configureScenario({ hp: 0 });
 game.step(0.01, 0);
 service.store(game.persistent());
-const restored = new Ascension('kai', 1, 'HARD', service.load().save, geographicWorld);
+const restored = scenarioSimulation('kai', 1, 'HARD', service.load().save, geographicWorld);
 assert.equal(restored.lives, 2);
 assert.equal(restored.pilot, 'nova');
 assert(restored.retry());
@@ -232,7 +232,7 @@ assert.deepEqual(
   restored.threats.map((t) => [t.x, t.y, t.z]),
   formation,
 );
-restored.completed = true;
+scenario(restored).configureScenario({ completed: true });
 service.store(restored.persistent());
 assert.equal(service.load().save.level, 2);
 raw = '{broken';

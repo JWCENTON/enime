@@ -19,10 +19,10 @@ export function configureBenchmark(battle: Ascension, population: number, varian
       i < population && tries < population * 3;
       tries++
     ) {
-      const slot = Math.floor(battle.random() * 300);
+      const slot = Math.floor(diagnosticAccess(battle).random() * 300);
       const archetype = variant === 'mixed' ? waveArchetype(15, i, slot) : undefined;
       if (
-        battle.spawnThreat(
+        diagnosticAccess(battle).spawnThreat(
           variant === 'heavy'
             ? 'heavy'
             : archetype
@@ -32,7 +32,7 @@ export function configureBenchmark(battle: Ascension, population: number, varian
                 : 'scout',
           -18 - Math.floor(slot / 12) * 1.6,
           ((slot % 12) - 5.5) * 1.3,
-          1 + battle.random() * 4,
+          1 + diagnosticAccess(battle).random() * 4,
           archetype,
         )
       )

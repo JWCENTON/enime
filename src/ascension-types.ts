@@ -1,3 +1,4 @@
+import type { Archetype } from './config/enemy-archetypes.ts';
 import type { FlightThreat } from './ai/drone-ai.ts';
 import type { Projectile } from './physics/projectile-system.ts';
 import type { Progression, Reward } from './progression.ts';
@@ -26,6 +27,13 @@ export interface Barrier {
   unlocked: boolean;
 }
 export type Bolt = Projectile;
+export type ProjectileView = Readonly<Omit<Projectile, 'hitIds'>> & {
+  readonly hitIds?: readonly number[];
+};
+export type ThreatView = Readonly<Omit<Threat, 'target' | 'approachDirection'>> & {
+  readonly target: Readonly<Threat['target']>;
+  readonly approachDirection?: Readonly<NonNullable<Threat['approachDirection']>>;
+};
 export interface Energy {
   x: number;
   y: number;
@@ -54,4 +62,46 @@ export interface LegacySave {
   damage: number;
   lost: boolean;
   seed: number;
+}
+
+export interface ScenarioPosition {
+  level?: number;
+  distance?: number;
+  hp?: number;
+  threats?: Threat[];
+  barriers?: Barrier[];
+  bolts?: Bolt[];
+  shield?: number;
+  completed?: boolean;
+  time?: number;
+  x?: number;
+  y?: number;
+}
+export interface SimulationDiagnostics {
+  configureScenario(position: ScenarioPosition): void;
+  applyScenarioReward(reward: Reward): boolean;
+  configureScenarioEquipment(equipment: Partial<Progression>): void;
+  prepareScenarioTime(time: number): void;
+  setEncounterSource(source: () => void): void;
+  resetAim(): void;
+  startLevel(): void;
+  spawnThreat(
+    kind: ThreatKind,
+    z?: number,
+    x?: number,
+    y?: number,
+    archetype?: Archetype,
+  ): Threat | undefined;
+  evolve(stage: number): void;
+  collectReward(barrier: Barrier): boolean;
+  random(): number;
+}
+
+export interface Burst {
+  x: number;
+  y: number;
+  z: number;
+  age: number;
+  size?: number;
+  impact?: boolean;
 }

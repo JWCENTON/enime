@@ -1,8 +1,8 @@
+import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import assert from 'node:assert/strict';
 import { impactTime } from '../../src/projectiles.ts';
 import { AimController } from '../../src/physics/aim-controller.ts';
 import { scale } from '../../src/physics/vector.ts';
-import { Ascension } from '../../src/ascension.ts';
 for (const fps of [15, 30, 60, 120]) {
   const dt = 1 / fps;
   let start = { x: 0, y: 1, z: 0 },
@@ -39,19 +39,19 @@ assert.equal(
   ).y,
   0,
 );
-const b = new Ascension();
+const b = scenarioSimulation();
 assert(b.barriers.length >= 6);
 assert(b.barriers[0].z < -15);
 const t = b.barriers[0];
-b.threats = [];
-b.x = t.x;
-b.bolts = [{ x: t.x, y: 1, z: t.z + 1, power: t.hp }];
+scenario(b).configureScenario({ threats: [] });
+scenario(b).configureScenario({ x: t.x });
+scenario(b).configureScenario({ bolts: [{ x: t.x, y: 1, z: t.z + 1, power: t.hp }] });
 b.step(0.06, t.x);
 assert(t.hp <= 0);
 assert(t.unlocked);
-const p = new Ascension();
-p.completed = true;
-p.x = -2;
+const p = scenarioSimulation();
+scenario(p).configureScenario({ completed: true });
+scenario(p).configureScenario({ x: -2 });
 p.next();
 assert.equal(p.level, 2);
 console.log(

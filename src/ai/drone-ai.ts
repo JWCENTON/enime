@@ -1,4 +1,9 @@
-import { archetypes, droneProfile, type Archetype } from '../config/enemy-archetypes.ts';
+import {
+  archetypes,
+  droneProfile,
+  type Archetype,
+  type EnemyDefinition,
+} from '../config/enemy-archetypes.ts';
 import { combatConfig, flightConfig } from '../config/combat.ts';
 import type { SteeringThreat, Vec } from '../steering.ts';
 import {
@@ -14,6 +19,7 @@ import {
 
 export interface FlightThreat extends SteeringThreat {
   archetype?: Archetype;
+  definition?: EnemyDefinition;
   startGap: number;
   approachDirection?: Vec;
   exitAge?: number;
@@ -52,7 +58,7 @@ export function updateFlight(threat: FlightThreat, dt: number, context: FlightCo
 }
 function advanceApproach(threat: FlightThreat, dt: number, context: FlightContext, gap: number) {
   const { player, forward, trackAfter, mayTrack } = context;
-  const profile = droneProfile(threat.kind, threat.archetype);
+  const profile = droneProfile(threat.kind, threat.archetype, threat.definition);
   const preparing = threat.state === 'APPROACH' || threat.state === 'REPOSITION';
   const trigger =
     threat.kind === 'scout' ? threat.startGap * (1 - trackAfter) : flightConfig.heavyTrackRange;
@@ -77,9 +83,12 @@ function advanceApproach(threat: FlightThreat, dt: number, context: FlightContex
   }
   return false;
 }
-function advanceAttack(threat: FlightThreat, dt: number, context: FlightContext, gap: number) {
-  const { player, velocity, readable, speedScale } = context;
-  const profile = droneProfile(threat.kind, threat.archetype);
+function updateAttackTelegraph(
+  threat: FlightThreat,
+  gap: number,
+  readable: boolean,
+  warning: number,
+) {
   if (
     threat.state === 'TRACK' &&
     gap < flightConfig.telegraphRange &&
@@ -90,12 +99,16 @@ function advanceAttack(threat: FlightThreat, dt: number, context: FlightContext,
   }
   if (
     threat.state === 'ATTACK_TELEGRAPH' &&
-    threat.age - threat.telegraph >=
-      combatConfig.telegraphSeconds *
-        (threat.archetype ? archetypes[threat.archetype].warning : 1) &&
+    threat.age - threat.telegraph >= combatConfig.telegraphSeconds * warning &&
     readable
   )
     threat.state = 'INTERCEPT';
+}
+function advanceAttack(threat: FlightThreat, dt: number, context: FlightContext, gap: number) {
+  const { player, velocity, readable, speedScale } = context;
+  const profile = droneProfile(threat.kind, threat.archetype, threat.definition);
+  const behavior = threat.definition ?? archetypes[threat.archetype ?? 'scout'];
+  updateAttackTelegraph(threat, gap, readable, behavior.warning);
   const committed = threat.state === 'INTERCEPT';
   const predicted = add(
     player,
@@ -103,8 +116,7 @@ function advanceAttack(threat: FlightThreat, dt: number, context: FlightContext,
       velocity,
       committed
         ? flightConfig.commitPrediction
-        : flightConfig.trackPrediction *
-            (threat.archetype ? archetypes[threat.archetype].prediction : 1),
+        : flightConfig.trackPrediction * behavior.prediction,
     ),
   );
   if (!committed && threat.archetype === 'flanker') {

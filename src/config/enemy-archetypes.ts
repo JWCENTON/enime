@@ -1,5 +1,13 @@
 import { droneProfiles } from './combat.ts';
 
+export interface EnemyDefinition {
+  readonly body: 'scout' | 'heavy';
+  readonly speed: number;
+  readonly health: number;
+  readonly impact: number;
+  readonly prediction: number;
+  readonly warning: number;
+}
 export const archetypes = {
   scout: { body: 'scout', speed: 1, health: 1, impact: 1, prediction: 1, warning: 1 },
   flanker: { body: 'scout', speed: 1.15, health: 1, impact: 1, prediction: 1.2, warning: 1 },
@@ -10,11 +18,15 @@ export const archetypes = {
   sniper: { body: 'scout', speed: 0.65, health: 1.2, impact: 1.1, prediction: 1.4, warning: 1.5 },
   carrier: { body: 'heavy', speed: 0.65, health: 1.1, impact: 0.8, prediction: 0.7, warning: 1.4 },
   elite: { body: 'heavy', speed: 1.25, health: 1.3, impact: 1.3, prediction: 1.4, warning: 1.2 },
-} as const;
+} as const satisfies Record<string, EnemyDefinition>;
 export type Archetype = keyof typeof archetypes;
-export function droneProfile(kind: keyof typeof droneProfiles, archetype?: Archetype) {
+export function droneProfile(
+  kind: keyof typeof droneProfiles,
+  archetype?: Archetype,
+  definition?: EnemyDefinition,
+) {
   const base = droneProfiles[kind];
-  const variant = archetype ? archetypes[archetype] : archetypes.scout;
+  const variant = definition ?? (archetype ? archetypes[archetype] : archetypes.scout);
   return {
     ...base,
     approachSpeed: base.approachSpeed * variant.speed,

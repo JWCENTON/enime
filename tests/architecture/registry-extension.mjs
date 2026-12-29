@@ -1,3 +1,4 @@
+import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import assert from 'node:assert/strict';
 import { CampaignRegistry, campaignRegistry } from '../../src/campaign/campaign-registry.ts';
 import { RewardRegistry, initialProgression, canReward } from '../../src/progression.ts';
@@ -67,7 +68,7 @@ for (const [id, definition] of Object.entries(archetypes)) {
 
 import { Ascension } from '../../src/ascension.ts';
 const initial = new Ascension().save();
-const simulation = new Ascension(
+const simulation = scenarioSimulation(
   'kai',
   123,
   'HARD',
@@ -79,7 +80,7 @@ assert.equal(simulation.config.health, 3);
 assert.equal(simulation.config.damage, 2);
 assert.equal(simulation.sector, added);
 assert.equal(simulation.configureScenario, undefined);
-const heavy = simulation.spawnThreat('heavy', -30, 0, 3);
+const heavy = scenario(simulation).spawnThreat('heavy', -30, 0, 3);
 assert.equal(heavy.max, droneProfile('heavy').health * 3);
 simulation.step(1 / 60, 0);
 assert(simulation.time > 0);

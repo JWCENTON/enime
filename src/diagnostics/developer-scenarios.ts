@@ -19,44 +19,13 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     }
     const battle = create();
     if (kind === 'boundary') {
-      diagnosticAccess(battle).configureScenario({ level: Number(value) });
-      if (!Number.isInteger(battle.level) || battle.level < 1 || battle.level > 14)
-        throw new RangeError('Boundary');
-      battle.startLevel();
-      diagnosticAccess(battle).configureScenario({ distance: battle.routeLengthMeters });
-      battle.completed = true;
-      diagnosticAccess(battle).configureScenario({ threats: [] });
-      diagnosticAccess(battle).configureScenario({ barriers: [] });
-      host.activate(battle, false, false);
+      prepareBoundary(battle, value);
       return;
     }
-    if (kind === 'boss' || kind === 'boss-equipped') {
-      diagnosticAccess(battle).configureScenario({
-        level: [5, 10, 15].includes(Number(value)) ? Number(value) : 5,
-      });
-      if (kind === 'boss-equipped') {
-        const equipment: Reward[] = [
-          'rate',
-          'damage',
-          'double',
-          'armor',
-          'shield',
-          'rate',
-          'damage',
-          'armor',
-          'pierce',
-        ];
-        if (battle.level >= 10)
-          equipment.push('triple', 'explosive', 'rate', 'armor', 'shield', 'damage');
-        if (battle.level >= 15)
-          equipment.push('electricity', 'regeneration', 'rate', 'armor', 'damage');
-        for (const reward of equipment) diagnosticAccess(battle).applyScenarioReward(reward);
-      }
-      battle.startLevel();
-    }
+    prepareBossScenario(battle, kind, value);
     if (kind === 'mixed') {
       diagnosticAccess(battle).configureScenario({ level: 14 });
-      battle.startLevel();
+      diagnosticAccess(battle).startLevel();
       configureBenchmark(battle, 50, 'mixed');
       host.activate(battle, false, false);
       return;
@@ -72,12 +41,12 @@ export function installDeveloperScenarios(host: ScenarioHost) {
         target.distanceMeters = 70;
         Object.assign(target, battle.world.at(70, target.lane, 1.08));
         diagnosticAccess(battle).configureScenario({ barriers: [target] });
-        battle.x = target.lane;
+        diagnosticAccess(battle).configureScenario({ x: target.lane });
         break;
       }
       case 'turn':
         diagnosticAccess(battle).configureScenario({ distance: 31 });
-        battle.spawnThreat('scout', -35, 3, 3);
+        diagnosticAccess(battle).spawnThreat('scout', -35, 3, 3);
         diagnosticAccess(battle).configureScenario({ barriers: [] });
         break;
       case 'route':
@@ -102,8 +71,45 @@ export function installDeveloperScenarios(host: ScenarioHost) {
         break;
       }
     }
-    battle.aim.reset(battle.forward);
+    diagnosticAccess(battle).resetAim();
     host.activate(battle, false, false);
+  }
+  function prepareBoundary(battle: Ascension, value?: string | number) {
+    diagnosticAccess(battle).configureScenario({ level: Number(value) });
+    if (!Number.isInteger(battle.level) || battle.level < 1 || battle.level > 14)
+      throw new RangeError('Boundary');
+    diagnosticAccess(battle).startLevel();
+    diagnosticAccess(battle).configureScenario({ distance: battle.routeLengthMeters });
+    diagnosticAccess(battle).configureScenario({ completed: true });
+    diagnosticAccess(battle).configureScenario({ threats: [] });
+    diagnosticAccess(battle).configureScenario({ barriers: [] });
+    host.activate(battle, false, false);
+  }
+  function prepareBossScenario(battle: Ascension, kind: string, value?: string | number) {
+    if (kind === 'boss' || kind === 'boss-equipped') {
+      diagnosticAccess(battle).configureScenario({
+        level: [5, 10, 15].includes(Number(value)) ? Number(value) : 5,
+      });
+      if (kind === 'boss-equipped') {
+        const equipment: Reward[] = [
+          'rate',
+          'damage',
+          'double',
+          'armor',
+          'shield',
+          'rate',
+          'damage',
+          'armor',
+          'pierce',
+        ];
+        if (battle.level >= 10)
+          equipment.push('triple', 'explosive', 'rate', 'armor', 'shield', 'damage');
+        if (battle.level >= 15)
+          equipment.push('electricity', 'regeneration', 'rate', 'armor', 'damage');
+        for (const reward of equipment) diagnosticAccess(battle).applyScenarioReward(reward);
+      }
+      diagnosticAccess(battle).startLevel();
+    }
   }
   Object.assign(window, {
     enimeSnapshot: () => {
@@ -131,7 +137,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       const battle = create();
       if (variant === 'dense') {
         diagnosticAccess(battle).configureScenario({ level: 8 });
-        battle.startLevel();
+        diagnosticAccess(battle).startLevel();
       }
       diagnosticAccess(battle).configureScenario({
         distance: Math.min(60, battle.routeLengthMeters / 3),
@@ -144,13 +150,13 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       diagnosticAccess(battle).configureScenario({ distance: 60 });
       diagnosticAccess(battle).configureScenario({ threats: [] });
       diagnosticAccess(battle).configureScenario({ barriers: [] });
-      const target = battle.spawnThreat('scout', -distance, 0, 1.3);
+      const target = diagnosticAccess(battle).spawnThreat('scout', -distance, 0, 1.3);
       if (!target) throw Error('Unable to stage shot target');
       shotTestTarget = target;
       shotTestDistance = distance;
       Object.assign(target, battle.world.offset(battle.routeDistanceMeters, 0, 1.3, distance));
       target.startGap = distance;
-      battle.aim.reset(battle.forward);
+      diagnosticAccess(battle).resetAim();
       host.activate(battle, true, false);
       return target.id;
     },
@@ -163,7 +169,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
         [-2, 1.3],
         [2, 5],
       ]) {
-        const t = battle.spawnThreat('scout', -18, lane, height);
+        const t = diagnosticAccess(battle).spawnThreat('scout', -18, lane, height);
         if (t) Object.assign(t, battle.world.offset(distance, lane, height, 7));
       }
       host.activate(battle, true, false);

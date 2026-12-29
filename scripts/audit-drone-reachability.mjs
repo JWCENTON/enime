@@ -29,10 +29,10 @@ for (const slope of [-0.2, 0, 0.2])
           diagnostics = value;
         },
       );
-      b.threats = [];
-      b.barriers = [];
+      diagnostics.configureScenario({ threats: [] });
+      diagnostics.configureScenario({ barriers: [] });
       diagnostics.prepareScenarioTime(0.01);
-      const t = b.spawnThreat(
+      const t = diagnostics.spawnThreat(
         profile.body,
         -35,
         0,
@@ -42,7 +42,7 @@ for (const slope of [-0.2, 0, 0.2])
       const hp = t.hp;
       for (let i = 0; i < 1200 && !t.resolution && t.hp === hp; i++) {
         b.step(1 / 60, 0, 0, () => true);
-        b.threats = b.threats.filter((x) => x === t);
+        diagnostics.configureScenario({ threats: b.threats.filter((x) => x === t) });
       }
       results.push({
         slope,

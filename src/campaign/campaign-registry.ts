@@ -24,6 +24,10 @@ export class CampaignRegistry {
   private readonly sectors = new Map<number, Sector>();
   private readonly chapterByLevel = new Map<number, ChapterDefinition>();
   private readonly chapterEnds = new Set<number>();
+  private readonly difficultyByLevel = new Map<
+    number,
+    Readonly<ReturnType<CampaignRegistry['calculateDifficulty']>>
+  >();
   constructor(chapters: readonly ChapterDefinition[] = [krakowChapter]) {
     this.chapters = [...chapters];
     let next = 1;
@@ -33,6 +37,7 @@ export class CampaignRegistry {
         if (sector.level !== next++) throw new RangeError('Non-contiguous campaign sector');
         this.sectors.set(sector.level, sector);
         this.chapterByLevel.set(sector.level, chapter);
+        this.difficultyByLevel.set(sector.level, this.calculateDifficulty(sector.level));
       }
       this.chapterEnds.add(next - 1);
     }
@@ -47,6 +52,9 @@ export class CampaignRegistry {
     return this.sectors.get(level);
   }
   difficulty(level: number) {
+    return this.difficultyByLevel.get(level) ?? this.calculateDifficulty(level);
+  }
+  private calculateDifficulty(level: number) {
     const chapter = this.chapterByLevel.get(level);
     const policy = chapter?.difficulty ?? defaultDifficulty;
     const offset = Math.max(0, level - (chapter?.sectors[0].level ?? 1));

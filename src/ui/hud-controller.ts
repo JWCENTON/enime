@@ -1,5 +1,5 @@
 import type { GameplayView } from '../rendering/gameplay-view.ts';
-import { stageNames } from '../ascension.ts';
+import { stageNames } from './stage-labels.ts';
 import { campaignRegistry } from '../campaign/campaign-registry';
 import { rewardLabels, rewardDetails } from '../progression';
 

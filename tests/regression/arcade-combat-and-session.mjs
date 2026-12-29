@@ -1,3 +1,4 @@
+import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import assert from 'node:assert/strict';
 import { Route, footprint } from '../../src/navigation.ts';
 import { RouteValidator } from '../../src/world/route-validator.ts';
@@ -146,9 +147,8 @@ assert.equal(playerConfig.humanHeight, 1.7);
 console.log(
   'PASS: 15 route audits, slope and height at 4 frame rates, 32 capsule trials, modal state and 12 guardian gates',
 );
-import { Ascension } from '../../src/ascension.ts';
 import { decodeSave } from '../../src/persistence/save-game-service.ts';
-const last = new Ascension('nova', 123, 'HARD', {
+const last = scenarioSimulation('nova', 123, 'HARD', {
   version: 2,
   pilot: 'nova',
   level: 15,
@@ -157,12 +157,12 @@ const last = new Ascension('nova', 123, 'HARD', {
   lost: false,
   progression: initialProgression(),
 });
-last.completed = true;
+scenario(last).configureScenario({ completed: true });
 const checkpoint = last.persistent();
 assert.equal(checkpoint.level, 15);
 assert.equal(checkpoint.chapterCompleted, true);
 assert.equal(decodeSave(JSON.stringify(checkpoint)).status, 'valid');
-const restored = new Ascension('kai', 1, 'HARD', checkpoint);
+const restored = scenarioSimulation('kai', 1, 'HARD', checkpoint);
 assert(restored.completed);
 assert.equal(restored.pilot, 'nova');
 assert.equal(restored.lives, 2);

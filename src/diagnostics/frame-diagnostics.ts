@@ -1,0 +1,100 @@
+import type { WebGLRenderer } from 'three';
+import type { Ascension } from '../ascension';
+import type { WorldManager } from '../rendering/world-manager';
+import type { SimulationClock } from '../core/simulation-clock';
+import type { CharacterRenderer } from '../rendering/character-renderer';
+import type { EntityRenderer } from '../rendering/entity-renderer';
+import type { GameSessionController } from '../core/game-session-controller';
+interface FrameDiagnosticContext {
+  battle: Ascension;
+  renderer: WebGLRenderer;
+  worldManager: WorldManager;
+  clock: SimulationClock;
+  character: CharacterRenderer;
+  entityRenderer: EntityRenderer;
+  session: GameSessionController;
+  previewArmor: number;
+  showDiagnostics: boolean;
+  lodCounts: number[];
+  occupancy: number;
+  simulationMs: number;
+  renderingStarted: number;
+  shotTestMetrics: () => unknown;
+  assets: { size: number };
+  gpuName: string;
+  panel: HTMLElement;
+}
+export function publishFrameDiagnostics(context: FrameDiagnosticContext) {
+  const {
+    battle,
+    renderer,
+    worldManager,
+    clock,
+    character,
+    entityRenderer,
+    session,
+    previewArmor,
+    showDiagnostics,
+    lodCounts,
+    occupancy,
+    simulationMs,
+    renderingStarted,
+    shotTestMetrics,
+    assets,
+    gpuName,
+    panel,
+  } = context;
+  const timing = clock.percentiles();
+  const metrics = {
+    transitionMs: worldManager.transitionMs,
+    preparationMs: worldManager.preparationMs,
+    simulationMs,
+    renderingMs: performance.now() - renderingStarted,
+    geometries: renderer.info.memory.geometries,
+    textures: renderer.info.memory.textures,
+    shotTest: shotTestMetrics(),
+    projectileResolutions: battle.projectileResolutions,
+    sessionState: session.state,
+    claimedCount: battle.claimedPairs.size,
+    armor: Math.max(previewArmor, battle.progression.armorLevel),
+    armorParts: character.armorParts,
+    assemblyReady: character.ready,
+    lod: lodCounts,
+    distance: battle.routeDistanceMeters,
+    routeLength: battle.routeLengthMeters,
+    time: battle.time,
+    stage: battle.stage,
+    physicalHeight: battle.physicalHeight,
+    occupancy,
+    weapon: character.weaponName,
+    shots: battle.progression.projectileCount,
+    pilot: battle.pilot,
+    model: character.model,
+    city: worldManager.current.kind,
+    impacts: battle.resolutions.PLAYER_IMPACT,
+    missed: battle.resolutions.MISSED_ATTACK,
+    level: battle.level,
+    lives: battle.lives,
+    hp: battle.hp,
+    enemies: battle.threats.length,
+    visibleEnemies: entityRenderer.screenVisibleCount,
+    renderedScouts: lodCounts.reduce((a, b) => a + b, 0),
+    explosions: battle.bursts.filter((b) => (b.size ?? 0) >= 0.8).length,
+    missiles: battle.threats.filter((t) => t.kind === 'missile').length,
+    models: assets.size,
+    clip: character.clip,
+    drawCalls: renderer.info.render.calls,
+    triangles: renderer.info.render.triangles,
+    p50: timing.p50,
+    p95: timing.p95,
+    p99: timing.p99,
+    webgl: gpuName,
+    projectiles: battle.bolts.length,
+    aimTarget: battle.aim.selectedTarget,
+    worldPosition: battle.playerFoot,
+  };
+  Object.assign(window, { enime: metrics });
+  panel.hidden = !showDiagnostics;
+  if (showDiagnostics)
+    panel.textContent = `${metrics.webgl}\n${metrics.distance.toFixed(1)} m | ${metrics.enemies} drones | ${metrics.projectiles} bolts\n${timing.p50.toFixed(1)}/${timing.p95.toFixed(1)}/${timing.p99.toFixed(1)} ms | ${metrics.drawCalls} calls`;
+}

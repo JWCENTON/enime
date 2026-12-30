@@ -394,3 +394,7 @@ The sustained 12-drone Intel UHD 620 test reports 59.95 FPS, p50/p95/p99 16.7/16
 ## V0.9.8.9 final delivery
 
 After deferring next-sector preparation out of the guardian finale, final sustained load 60.00 FPS, 16.7/16.8/16.8/17.3 ms p50/p95/p99/max, zero frames above 33 ms. The real 390 finale had 77 frame samples and maximum 16.8 ms, compared with the earlier observed 750.1 ms preparation stall. Raw data and timing are in `V0989_RELEASE.md`.
+
+## V0.9.8.10
+
+Two post-record sustained 12-drone measurements: 59.83 and 59.22 FPS, p50/p95/p99 16.7/16.8/17.0 and 16.7/16.8/17.9 ms, maxima 83.1 and 116.6 ms. MEDIUM, Intel UHD 620 D3D11, 390×844 DPR 1, 5-second warm-up, 60.016 s each. Mean render geometry remains approximately 248k triangles and 106.6 calls. Sporadic long frames remain an open performance variance compared with the V0989 clean result; phone measurements remain unverified. Full raw sample paths and comparison in `V09810_RELEASE.md`.

@@ -21,3 +21,24 @@ Preparation moves to 171.1 m and telegraph to 186.1 m, preserving a 2.2-second w
 ## Verification
 
 The original full normal-speed KAI run completed in 130.573 wall-clock seconds (128.017 simulation seconds), 7,653 sampled frames, 100 HP, three lives, three selected rewards and a single permanent first-clear bonus. No invulnerability or HP refill. Replay preserved the next-sector checkpoint. The video and telemetry are `artifacts/v0.9.8.10/videos/wawel-v09810-final.webm` and `.json`; UI recording is `-ui.webm`. Decoded representative frames include tower clearance, Dragon fire and the guardian presentation. This run preceded the final LED color-grade adjustment; the final visual evidence and tests follow below.
+
+Final-source normal-speed KAI run with deliberate right-lane movement at 67 m: 131.239 s elapsed, 128.683 s simulation, 7,745 sampled rendering frames, 100 HP, three lives, three physical rewards and successful guardian defeat. The single-hit shield was consumed by legal combat; no HP injection or immortality. The first detailed screenshot `screenshots/wawel-v09810-final-red-kai-67m.png` shows KAI with the shield on the right, clear masonry and intact roof. Actual final video `videos/wawel-v09810-final-red.webm` and raw telemetry `.json` are under the release artifacts. Reviewed decoded scenes include 85.1 s (three lasers converging on Dragon), 87.1 s (fire), 115.93, 118.44, 121.57 and 127.55 s (five red weak points in live combat), and 129.1 s (existing defeat burst). The original capture's full UI and checkpoint replay evidence are also retained.
+
+`npm run quality` passed on final source: strict and DOM-free TypeScript, zero-warning ESLint, Prettier, architecture/dependency rules, unit, integration, regression, production build and production capability exclusion. Local E2E ran 52 scenarios; 51 passed on the first run, while the 5→6 boundary was interrupted during a development-server update. The exact failed command's Playwright log shows `page.click('#next')` timed out after 90 seconds because the visible result was no longer present. The same test independently passed in 10.2 s on stable source, establishing all 14 boundary scenarios passed. Raw logs: `quality-final-source.log`, `e2e.log`, `e2e-boundary-retry.log`.
+
+Two sustained 60-second measurements were run sequentially after full gameplay with Intel UHD 620 / ANGLE D3D11, MEDIUM, native 390×844, DPR 1 and 5-second warm-up. Real animation-frame elapsed timings:
+
+| Metric | V0989 baseline | V09810 run 1 | V09810 run 2 |
+|---|---:|---:|---:|
+| FPS | 60.00 | 59.83 | 59.22 |
+| Frames | 3601 | 3591 | 3554 |
+| p50/p95/p99 (ms) | 16.7/16.8/16.8 | 16.7/16.8/17.0 | 16.7/16.8/17.9 |
+| Maximum (ms) | 17.3 | 83.1 | 116.6 |
+| Frames >33/50/100 ms | 0/0/0 | 5/1/0 | 29/4/1 |
+| Mean active/visible drones | 11.98/11.15 | 11.98/11.17 | 11.98/11.16 |
+| Draw calls | 106.49 | 106.58 | 106.67 |
+| Triangles | 247821 | 247924 | 248025 |
+
+The mean throughput is near 60 FPS and the median/tail p99 remain close to the prior baseline, but sporadic long frames worsened. No claim of stable 60 FPS on physical phones. Raw distributions are in `benchmark-final/BENCHMARK_012-MEDIUM.json` and `benchmark-repeat/BENCHMARK_012-MEDIUM.json`. No quality settings were reduced. Owner visual acceptance remains pending.
+
+Implementation commit `2b11e2049b5355dbc16a9f6a30e15d442252f54d` was pushed to develop with exact matching remote SHA. GitHub Actions run 52852143194 passed Quality; E2E verification is tracked through the final delivery commit. No additional sector was implemented.

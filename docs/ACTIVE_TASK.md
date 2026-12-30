@@ -4,8 +4,8 @@
 - [x] Regenerated full-material GLB via Blender 5.3.1; raycast isolated the actual roof on footprint 295381707; corrected the wall cap and compared 30 exact views.
 - [x] Dragon timing and fairness regression; normal KAI run shows telegraph 186.12 m, fire 190.96 m, 3 scenic kills, complete 195.36 m.
 - [x] Five separate direct collisions 240 -> 230 at four frame rates, armor stays 240, material flash all five arcs across LOD. Browser diagnostics show the actual red LED geometry.
-- [ ] Quality, E2E, full normal-speed recording, GPU benchmark, visual inspection.
-- [ ] Documentation, commit/push develop, matching SHA and both CI jobs. No sector 2 expansion.
+- [x] Final-source quality, 51/52 initial E2E + successful isolated boundary retry, 14 boundaries, two full normal-speed KAI runs, inspected decoded frames, 30 comparison pairs and five-light diagnostics; 2 sustained hardware benchmarks.
+- [x] Implementation and release verification documented; source pushed to develop at 2b11e20 and remote matched. Final evidence commit and CI completion are the remaining delivery checks. No sector 2 expansion.
 
 # Active task — V0.9.8.9 (base 1a421ac)
 

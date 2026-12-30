@@ -66,5 +66,5 @@ for (const offer of original.barriers)
     );
   }
 console.log(
-  'PASS: movement-only rail, full ballistic wall, eight independently reachable actual reward paths',
+  `PASS: movement-only rail, full ballistic wall, ${original.barriers.length} independently reachable actual reward paths`,
 );

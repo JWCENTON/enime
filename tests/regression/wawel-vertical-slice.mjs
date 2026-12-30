@@ -28,6 +28,18 @@ boosts.reset();
 assert.equal(boosts.firstClear(base), false);
 assert.equal(boosts.status.firstClearGranted, false);
 assert.equal(base.projectileDamage, 10.5);
+for (const pilot of ['kai', 'nova']) {
+  for (const seed of [1, 42, 12345]) {
+    const idle = scenarioSimulation(pilot, seed, 'HARD', undefined, geographicWorld);
+    for (let i = 0; i < 181; i++) idle.step(1 / 60, 0);
+    assert.equal(idle.kills, 0);
+    assert.equal(idle.threats.length, 1);
+    assert.equal(idle.threats[0].hp, 10);
+    assert.equal(idle.threats[0].arrivalRemaining, 0);
+    assert(idle.world.toView(idle.routeDistanceMeters, idle.threats[0]).x < -1);
+  }
+}
+console.log('PASS: both stationary pilots must deliberately align with the first active ISKRA');
 const battle = scenarioSimulation('nova', 42, 'HARD', undefined, geographicWorld);
 assert.equal(battle.hp, 100);
 assert.equal(battle.lives, 3);

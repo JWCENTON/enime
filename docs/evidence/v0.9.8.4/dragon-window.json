@@ -1,0 +1,122 @@
+[
+  {
+    "name": "recorded--2.4-cold.json",
+    "frames": 1161,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "max": 33.29999999999927,
+    "over50": 0,
+    "claimed": 1,
+    "dragonKills": 3
+  },
+  {
+    "name": "recorded--2.4-warm.json",
+    "frames": 1161,
+    "p95": 16.799999999995634,
+    "p99": 16.80000000000291,
+    "max": 17.10000000000582,
+    "over50": 0,
+    "claimed": 1,
+    "dragonKills": 3
+  },
+  {
+    "name": "recorded-0-cold.json",
+    "frames": 1120,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "max": 17.299999999999272,
+    "over50": 0,
+    "claimed": 0,
+    "dragonKills": 3
+  },
+  {
+    "name": "recorded-0-warm.json",
+    "frames": 1120,
+    "p95": 16.80000000000291,
+    "p99": 16.80000000000291,
+    "max": 17.19999999999709,
+    "over50": 0,
+    "claimed": 0,
+    "dragonKills": 3
+  },
+  {
+    "name": "recorded-2.4-cold.json",
+    "frames": 1114,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000109,
+    "max": 33.399999999999636,
+    "over50": 0,
+    "claimed": 1,
+    "dragonKills": 3
+  },
+  {
+    "name": "recorded-2.4-warm.json",
+    "frames": 1116,
+    "p95": 16.80000000000291,
+    "p99": 16.80000000000291,
+    "max": 17.10000000000582,
+    "over50": 0,
+    "claimed": 1,
+    "dragonKills": 3
+  },
+  {
+    "name": "unrecorded--2.4-cold.json",
+    "frames": 616,
+    "p95": 50.10000000000218,
+    "p99": 83.20000000000073,
+    "max": 116.59999999999854,
+    "over50": 47,
+    "claimed": 1,
+    "dragonKills": 3
+  },
+  {
+    "name": "unrecorded--2.4-warm.json",
+    "frames": 814,
+    "p95": 49.900000000001455,
+    "p99": 66.69999999999709,
+    "max": 99.80000000000291,
+    "over50": 19,
+    "claimed": 1,
+    "dragonKills": 3
+  },
+  {
+    "name": "unrecorded-0-cold.json",
+    "frames": 1076,
+    "p95": 16.799999999999272,
+    "p99": 33.5,
+    "max": 133.29999999999927,
+    "over50": 6,
+    "claimed": 0,
+    "dragonKills": 3
+  },
+  {
+    "name": "unrecorded-0-warm.json",
+    "frames": 1120,
+    "p95": 16.80000000000291,
+    "p99": 17,
+    "max": 17.69999999999709,
+    "over50": 0,
+    "claimed": 0,
+    "dragonKills": 3
+  },
+  {
+    "name": "unrecorded-2.4-cold.json",
+    "frames": 798,
+    "p95": 33.5,
+    "p99": 50.100000000000364,
+    "max": 83.39999999999964,
+    "over50": 10,
+    "claimed": 1,
+    "dragonKills": 3
+  },
+  {
+    "name": "unrecorded-2.4-warm.json",
+    "frames": 598,
+    "p95": 50,
+    "p99": 66.69999999999709,
+    "max": 83.19999999999709,
+    "over50": 22,
+    "claimed": 1,
+    "dragonKills": 3
+  }
+]

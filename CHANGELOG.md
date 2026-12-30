@@ -90,3 +90,10 @@ Refined geographically anchored architecture, foliage, promenade, warm sector li
 - Unified checkpoint resume, clean menu overlay lifetime and critical startup CSS.
 - Shared capsule glow, open-mouth Dragon telegraph, narrower flame and aligned promenade rails.
 - Raw frame timing and deferred next-sector preparation at Wawel completion.
+
+## 0.9.8.4 — Golden Hour
+
+- Integrated named Wawel, promenade, vegetation, terrace and combat effects modules from six approved asset packs.
+- Added isolated completed-sector replay and persistent first-choice modal tutorial.
+- Shared scout arrival gate, separated guardian armor/eye feedback, one-hit shield HUD and reserved physical Dragon formation.
+- Added actual zero-metre loading frame, terrain-conforming court and reproducible verification scripts.

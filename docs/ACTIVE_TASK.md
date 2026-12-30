@@ -1,3 +1,16 @@
+# Active task — V0.9.8.4 Golden Hour
+
+Baseline 351cf89. All six packages and master specification read. Original reference artwork and baseline V0983 evidence retained.
+
+- [x] Combat arrival, Dragon three-kill regression, guardian impact categories, shield HUD and atlas effects implemented; tutorial browser test passed.
+- [x] Replay history and isolated session implemented; three real map returns and reload preserve the checkpoint; skeleton texture leak fixed and 77/77/77 textures verified.
+- [x] Golden Hour 01 sky/water/lamp assets and 02/03 named-module architecture integrated; actual 390px screenshots inspected; sky and skyline iterated.
+- [x] 04 named tree/shrub batches, 05 conforming rosace and terrace props, 06 atlas overlays integrated; final terrace floating plate corrected after screenshots.
+- [x] Actual 390/430 visual comparisons, 12 staged timing cases, three 60 s runs plus post-record run, load measurements, two full recordings and replay recording. Final-code quality and 3 session tests passed; all 14 transitions passed on the first implementation. Source commit 383a296 pushed; full local quality and 42/42 E2E passed. Final three sustained runs and post-record run all reached 60 FPS; final code loading retested; strict audit logged inherited gaps. Both source CI jobs passed on 383a296; final CSS-only follow-up 07a22dc built and recorded.
+- [x] Final artifact inspection and documentation closure: decoded full/replay recordings reviewed, shield acquisition/consumption recorded, actual sector 2-to-1 replay and campaign restore verified byte-identical. Source GitHub Quality and E2E passed; documentation closure follows the same develop workflow.
+
+Remaining acceptance gaps: intermittent long-frame regression outside clean runs, simplified architecture and reflections, physical-phone measurements, inherited 14 geography gaps, and owner visual approval. No V0.9.9. See V0984_RELEASE.md and OPEN_BLOCKERS.md.
+
 # Active task — V0.9.8.3
 
 Baseline 21b55cb, develop; authoritative ENIME-V0983-LOCAL.md read, original references 01–03 reviewed. No V0.9.9.
@@ -74,3 +87,8 @@ V0.9.8.2: local quality passed on first implementation; eight actual reward tria
 
 
 Final V0.9.8.2 source 59e33a2: quality, 36/36 local browser tests, all 14 transitions, two full recordings, four sustained benchmarks and GitHub Actions run 52651925614 both jobs passed. Final evidence is documented in V0982_RELEASE.md and docs/evidence/v0.9.8.2. Open quality deviations remain explicit in OPEN_BLOCKERS.md: exact animation-phase muzzle agreement, fine Wawel art details and lamp-specific baked glow, long frame spikes/transfer, GPU cache eviction, physical mobile measurement and prior geographical gaps. No V0.9.9.
+
+
+
+
+

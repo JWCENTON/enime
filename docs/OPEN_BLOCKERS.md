@@ -65,3 +65,7 @@ Open: strict geographical sector gaps, physical-phone measurements, intermittent
 
 ## V0.9.8.3
 Wawel active combat no longer prepares the next sector concurrently; completion may wait for the next scene. The owner recording was not available locally. Corrected actual and staged recordings show the former multi-hundred-ms late preparation stalls removed from active combat, but the 50 ms maximum is missed in some cold/recorded cases. The commercial art benchmark, physical phone checks, geographical boundary gaps and restart-sensitive performance remain open. See V0983_RELEASE.md.
+
+## V0.9.8.4
+
+The named owner video was unavailable. The authored Golden Hour scenery is still below the reference in distant architecture, reflections and terrain joins. Stairs were omitted from the sloped terrace to protect movement. Physical-phone verification and actual GPU memory bytes remain open. See V0984_RELEASE.md for measured performance and test deviations.

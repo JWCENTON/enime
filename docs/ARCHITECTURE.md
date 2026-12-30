@@ -107,3 +107,7 @@ World footprint metadata now distinguishes ballistic and movement collision. The
 ## V0.9.8.3 boundaries
 
 The shared ISKRA altitude predicate is owned by configuration and consumed by the physics, laser and rendering modules. The renderer uses instanced approach points without creating new threats. Wawel reward positions reside in stage-one configuration and receive entry-time geometric validation. SaveCoordinator owns the resumable predicate. EntityRenderer owns the lifetime of screen-space reward overlays. WorldManager reports preparation phase timings; SectorTransitionCoordinator defers Wawel preparation until the sector completion state. The offline glow texture is shared across category-specific sprite materials. Wawel promenade geometry and rail placements share one route and width profile.
+
+## V0.9.8.4
+
+ReplayHistory owns entry-history persistence; ReplaySession coordinates an isolated application session and returns to the saved campaign. RewardTutorial owns modal acknowledgement. The domain owns arrival timing, environmental membership and typed impact events; GoldenCombatEffects consumes readonly views and uses a bounded atlas pool. GoldenHourKit selects named GLB modules and chunks shared instances with hysteretic LOD; generated court geometry conforms to the existing terrain sampler. MissionAssets filters replaced scenery variants. Production remains independent of references.

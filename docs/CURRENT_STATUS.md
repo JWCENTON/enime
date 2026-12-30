@@ -76,3 +76,7 @@ Full actual Wawel recording passed, six portrait/desktop pilot checks passed, 36
 
 ## V0.9.8.3
 Source commit 3b9eab2 is on develop. Full quality passed, 37/37 browser tests and 2/2 additional touch/keyboard cases passed. All eight rewards accessible from both starting sides across eight firing phases. Corrected full Wawel run completed with 100 HP and three lives; the 12-case pre-Dragon matrix and four sustained benchmark logs are retained. The final visual iteration, final full recording, 194 decoded frame samples and source CI are verified; both GitHub jobs succeeded on 3b9eab2. See V0983_RELEASE.md.
+
+## V0.9.8.4
+
+The owner-approved Golden Hour modules are integrated into the existing first-sector scene. The active campaign checkpoint is separated from replay history and replay sessions. See V0984_RELEASE.md for measured evidence, remaining art and performance gaps, and Git verification.

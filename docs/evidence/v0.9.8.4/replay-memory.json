@@ -1,0 +1,20 @@
+[
+  {
+    "checkpoint": "{\"version\":2,\"hp\":100,\"shield\":0,\"pilot\":\"nova\",\"level\":2,\"lives\":3,\"progression\":{\"evolutionStage\":1,\"physicalHeight\":1.7,\"weaponType\":\"Pistolet energ.\",\"weaponLevel\":1,\"fireRate\":6,\"projectileDamage\":1050,\"projectileCount\":1,\"armorLevel\":0,\"maxHealth\":100,\"shieldLevel\":0,\"technologyLevel\":0,\"flightUnlocked\":false,\"unlockedAbilities\":[\"wawel-first-clear\"]},\"lost\":false,\"seed\":12345}",
+    "heap": 137365676,
+    "geometries": 514,
+    "textures": 77
+  },
+  {
+    "checkpoint": "{\"version\":2,\"hp\":100,\"shield\":0,\"pilot\":\"nova\",\"level\":2,\"lives\":3,\"progression\":{\"evolutionStage\":1,\"physicalHeight\":1.7,\"weaponType\":\"Pistolet energ.\",\"weaponLevel\":1,\"fireRate\":6,\"projectileDamage\":1050,\"projectileCount\":1,\"armorLevel\":0,\"maxHealth\":100,\"shieldLevel\":0,\"technologyLevel\":0,\"flightUnlocked\":false,\"unlockedAbilities\":[\"wawel-first-clear\"]},\"lost\":false,\"seed\":12345}",
+    "heap": 138553172,
+    "geometries": 514,
+    "textures": 77
+  },
+  {
+    "checkpoint": "{\"version\":2,\"hp\":100,\"shield\":0,\"pilot\":\"nova\",\"level\":2,\"lives\":3,\"progression\":{\"evolutionStage\":1,\"physicalHeight\":1.7,\"weaponType\":\"Pistolet energ.\",\"weaponLevel\":1,\"fireRate\":6,\"projectileDamage\":1050,\"projectileCount\":1,\"armorLevel\":0,\"maxHealth\":100,\"shieldLevel\":0,\"technologyLevel\":0,\"flightUnlocked\":false,\"unlockedAbilities\":[\"wawel-first-clear\"]},\"lost\":false,\"seed\":12345}",
+    "heap": 135678164,
+    "geometries": 514,
+    "textures": 77
+  }
+]

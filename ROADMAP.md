@@ -50,3 +50,7 @@ Wawel review implementation: fair ballistic line, reachable rewards, guardian ey
 
 ## V0.9.8.3
 The owner reference direction remains active. Prioritize residual facade, water, terrain-foundation and vegetation detail after the V0.9.8.3 verification. Preserve the approved Wawel mechanics, explicit 2.5D XZ collisions, data-driven events, checkpoint identity and the independent sector architecture.
+
+## V0.9.8.4 Golden Hour
+
+Selected six approved Golden Hour packages, revised Wawel presentation, isolated completed-sector replay, first reward tutorial, separated shield HUD and guardian damage feedback, reserved Dragon formation. Preserve approved mechanics and source geography. See docs/V0984_RELEASE.md for actual test and visual evidence. V0.9.9 remains outside the current scope.

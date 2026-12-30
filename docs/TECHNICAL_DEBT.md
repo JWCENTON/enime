@@ -65,3 +65,8 @@ The offline playable route variant intentionally differs from the original surve
 
 ## V0.9.8.3
 Keep the shared capsule/ISKRA presentation and collision contract. The observed performance instability may involve browser/graphics/scheduling state; isolate with hardware tracing instead of assuming a scope-based optimization. Deferred Wawel scene preparation prevents active-combat interference at the expense of completion-screen wait. Rendered terrain now samples the longitudinal profile, but fine terrain clipping and architectural detail remain a visual backlog.
+
+## V0.9.8.4
+
+Full architectural reconstruction and surveyed surface joins remain art debt. Shared named modules reduce repeated resources; safe cross-sector cache eviction and accurate GPU texture byte accounting are still open. The first reward modal additionally detects early long-range shield damage before opening, and pauses on the next fixed step. Existing geography boundary gaps remain unchanged.
+

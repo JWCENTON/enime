@@ -326,3 +326,17 @@ Four measured 60 s sustained 12-drone runs on Intel UHD 620: 58.47, 58.47, 23.08
 The corrected full recording achieved p95/p99 16.8/16.9 ms and 33.3 ms maximum in the reward-to-fire window. The staged 12-run matrix reports p95 16.8 ms, p99 16.8–16.9 ms and maxima 38.6–83.4 ms; cold activation has separate 1.2–3.1 s startup gaps. Sustained hardware repetitions: 29.75, 31.11, 41.47 and 59.92 FPS after restarting the Vite server. All raw data are retained and no graphics settings were lowered. The origin of the restart-sensitive slowdown is not established. See V0983_RELEASE.md.
 
 Final-code sustained repetitions 33.69 / 60.00 / 60.00 FPS, latter two after Vite restart. Clean 60 s runs each measured 3601 callbacks; max 17.3/17.4 ms, 0 intervals above 33 ms. Final full recorded critical window p95/p99 16.8/16.9 ms, max 17.3 ms, 194 decoded 100 ms video samples all differ consecutively. Complete recording p95/p99 33.3/63.6 ms and max 168.4 ms. Completion-screen transition first next-sector frame 1.49 s, max 566.6 ms. Production cold menu 3.542 MB, cumulative mission 20.987 MB. Exact results and artifact locations in V0983_RELEASE.md.
+
+## V0.9.8.4 Golden Hour
+
+Three consecutive 60 s runs before recording at MEDIUM, 390x844 DPR 1, Intel UHD 620 D3D11, 12 drones: 59.68, 59.70 and 59.82 FPS. p95/p99 16.8/16.8 ms on every run; maximums 165.3, 116.6 and 162.9 ms. Approximately 102 draws, 283.5k triangles, 127 geometries and 26 textures. Raw logs and subsequent capture/post-record results: V0984_RELEASE.md.
+
+Full normal-speed sector recording: 141.749 s, 100 HP, three lives, four rewards and three Dragon kills. p95/p99 16.8/17.2 ms; critical window 16.8/16.8 ms and 150 ms maximum. Post-record 24.44 FPS, p95/p99 83.4/100.1 ms, max 483.9 ms. The restart-sensitive performance problem remains open.
+
+Five of twelve staged critical windows exceeded 50 ms after the degraded post-record run; all six recorded staged windows remained at 17.1–33.4 ms maximum. Exactly three Dragon kills in all cases. Replay texture count regression 124/170/216 was traced to undestroyed cloned skeleton textures; explicit disposal yields 77/77/77 and constant 514 geometries. Cold menu readiness 649.7 ms, playable 5478.4 ms, cumulative 22.285 MB. See V0984_RELEASE.md.
+
+Final-code 152.425 s normal-speed recording: 9001 rAF samples, p50/p95/p99 16.7/16.8/16.9 ms, maximum 250 ms, 14 over 50 ms. Critical window 1116 frames, maximum 17.4 ms, no sample over 50 ms. Final recording confirms three actual Dragon kills, four rewards, 100 HP and three lives.
+
+Final-code post-record run: 60.00 FPS, 3601 frames/60.0163 s, p95/p99 16.8/16.8 ms, max 17.3 ms; prior degraded 24.44 FPS result retained. The final-code resource disposal fix prevents repeated pilot skeleton texture growth across replay sessions.
+
+Final three identical-profile 60 s runs after the final recording and subsequent evidence inspection, without Vite restart: 60.00 FPS each, 3601 frames each, p50/p95/p99 16.7/16.8/17.0 ms, maximum 17.8/17.4/17.4 ms, no frames over 33 ms. Final production cold menu ready 341.1 ms and playable 3482.4 ms, 22.285 MB cumulative. Earlier degraded runs remain in the release evidence.

@@ -1,0 +1,23 @@
+[
+  {
+    "time": 2.466666666666663,
+    "distance": 5.426666666666678,
+    "hp": 100,
+    "claimed": 0,
+    "boosts": ""
+  },
+  {
+    "time": 25.23333333333318,
+    "distance": 55.51333333333426,
+    "hp": 90.75,
+    "claimed": 1,
+    "boosts": "🛡 TARCZA ×1 · blokuje 1 trafienie"
+  },
+  {
+    "time": 25.4666666666665,
+    "distance": 56.02666666666762,
+    "hp": 90.75,
+    "claimed": 1,
+    "boosts": ""
+  }
+]

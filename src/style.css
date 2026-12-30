@@ -701,3 +701,19 @@ button {
   left: 10%;
   width: 80%;
 }
+
+#selection[data-mission-loading='true'] {
+  background: #101725 url('../assets/environment/golden-hour/start.webp') center / cover;
+}
+#selection[data-mission-loading='true'] .brand,
+#selection[data-mission-loading='true'] #pilot-turntable,
+#selection[data-mission-loading='true'] .pick {
+  visibility: hidden;
+}
+#temporary-boosts {
+  color: #79dfff;
+}
+#reward-tutorial {
+  z-index: 20;
+  background: #071320d9;
+}

@@ -1,4 +1,4 @@
-import type { AimController } from './physics/aim-controller.ts';
+import { campaignSnapshot } from './persistence/campaign-snapshot.ts';
 import { isWawelSlice, stageOne, stageOneImpactScale } from './config/stage-one.ts';
 import { CombatCoordinator } from './systems/combat-coordinator.ts';
 import { PlayerVitality } from './systems/player-vitality.ts';
@@ -11,18 +11,14 @@ import { SectorRuntime } from './campaign/sector-runtime.ts';
 import { CheckpointService } from './persistence/checkpoint-service.ts';
 import { createSectorRewards, spawnInitialFormation } from './systems/sector-population.ts';
 import type { WorldFactory } from './world/world-space.ts';
-
-import { createThreat } from './ai/threat-factory.ts';
+import { createThreat, activeThreatSpawner } from './ai/threat-factory.ts';
 export { scoutHealth } from './ai/threat-factory.ts';
-
 import { add } from './physics/vector.ts';
-
 import type { Sector } from './campaign/encounter-types.ts';
 import { campaignRegistry, type CampaignRegistry } from './campaign/campaign-registry.ts';
 import { type ProgressionView } from './progression.ts';
 import { loadEntryProgression } from './persistence/entry-progression.ts';
 import { PlayerEquipment } from './systems/player-equipment.ts';
-
 import { type Vec } from './steering.ts';
 import { type Difficulty } from './config/difficulty.ts';
 export type * from './ascension-types.ts';
@@ -37,6 +33,7 @@ import type {
   SimulationDiagnostics,
   ScenarioPosition,
   Burst,
+  CombatEffectKind,
   ThreatView,
   ProjectileView,
 } from './ascension-types.ts';
@@ -148,7 +145,7 @@ export class Ascension {
   get bossCore() {
     return this.#runtime.encounters.bossCore;
   }
-  get aim(): Readonly<Pick<AimController, 'direction' | 'selectedTarget'>> {
+  get aim(): Readonly<Pick<CombatCoordinator['weapons']['aim'], 'direction' | 'selectedTarget'>> {
     return this.#combat.weapons.aim;
   }
   get shotsFired() {
@@ -199,14 +196,13 @@ export class Ascension {
       resetAim: () => this.#combat.weapons.aim.reset(this.forward),
       lastProjectileBlocker: () => this.#combat.lastProjectileBlocker,
       startLevel: this.#startLevel.bind(this),
-      spawnThreat: this.#spawnThreat.bind(this),
+      spawnThreat: activeThreatSpawner(this.#spawnThreat.bind(this)),
       evolve: (stage) => {
         if (this.#equipment.evolve(stage, !!this.sector)) this.#transform = 2;
       },
       collectReward: this.#collectReward.bind(this),
       random: this.#runtime.random.bind(this.#runtime),
     });
-
     this.restoreEntryOutcome(saved);
   }
   private restoreEntryOutcome(saved?: Save | LegacySave) {
@@ -254,7 +250,6 @@ export class Ascension {
   get forward(): Vec {
     return this.world.forward(this.routeDistanceMeters);
   }
-
   #startLevel(entryHealth?: number) {
     this.#runtime.begin(this.level);
     this.#equipment.boosts.reset();
@@ -287,7 +282,6 @@ export class Ascension {
       this.hp,
     );
   }
-
   #spawnThreat(
     kind: ThreatKind,
     z = -40,
@@ -331,17 +325,7 @@ export class Ascension {
     return true;
   }
   save(): Save {
-    return {
-      version: 2,
-      hp: this.hp,
-      shield: this.shield,
-      pilot: this.pilot,
-      level: this.level,
-      lives: this.lives,
-      progression: structuredClone(this.#equipment.value),
-      lost: this.ended,
-      seed: this.#runtime.entrySeed,
-    };
+    return campaignSnapshot(this, this.#equipment.value, this.#runtime.entrySeed);
   }
   persistent(): Save {
     return this.#checkpoints.persistent(this.save(), this.completed, this.#runtime.randomState);
@@ -381,8 +365,6 @@ export class Ascension {
       hp = this.hp,
       shield = this.shield;
     this.#levelValue++;
-    // Geographic sectors currently have separate surveyed origins; do not carry
-    // old world coordinates into an unrelated local coordinate system.
     this.#startLevel(hp);
     this.#x = x;
     this.#y = y;
@@ -390,7 +372,6 @@ export class Ascension {
     this.#checkpoints.capture(this.save());
     return true;
   }
-
   private advancePlayer(dt: number, targetX: number, targetY: number) {
     const previous = this.playerCenter;
     const position = this.#movement.advance(
@@ -411,7 +392,6 @@ export class Ascension {
     this.#transform = Math.max(0, this.transform - dt);
     return previous;
   }
-
   private combatFrame() {
     return {
       playerCenter: this.playerCenter,
@@ -436,17 +416,24 @@ export class Ascension {
   get projectileResolutions() {
     return this.#combat.projectileResolutions;
   }
-  private effect(point: Vec, size?: number, impact = false) {
-    this.#bursts.push({ x: point.x, y: point.y, z: point.z, age: 0, size, impact });
+  private effect(point: Vec, size?: number, impact = false, kind?: CombatEffectKind) {
+    this.#bursts.push({
+      x: point.x,
+      y: point.y,
+      z: point.z,
+      age: 0,
+      size,
+      impact,
+      ...(kind ? { kind } : {}),
+    });
   }
-
   private collectNearbyRewards() {
     this.#barriersValue = this.#rewards.nearby(
       this.#barriersValue,
       this.x,
       this.routeDistanceMeters,
       (b) => {
-        if (this.#collectReward(b)) this.effect(b, 1.2);
+        if (this.#collectReward(b)) this.effect(b, 1.2, false, 'reward');
       },
     );
   }
@@ -489,7 +476,8 @@ export class Ascension {
         onKill: () => this.#killsValue++,
         takeDamage: (impact) =>
           this.#equipment.boosts.blockImpact()
-            ? { health: 0, shield: impact }
+            ? (this.effect(this.playerCenter, 0.1, false, 'shield-block'),
+              { health: 0, shield: impact })
             : this.#vitality.takeDamage(this.#equipment.value.armorLevel, impact),
       },
       previous,

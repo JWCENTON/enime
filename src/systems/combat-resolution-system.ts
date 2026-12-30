@@ -24,7 +24,7 @@ export class CombatResolutionSystem {
   ) {
     for (const threat of threats) {
       if (threat.hp <= 0 && !threat.resolution) onDeath(threat);
-      if (threat.resolution) continue;
+      if (threat.resolution || threat.environmentFlight || threat.arrivalRemaining) continue;
       if (this.contacts(threat, context)) {
         threat.state = 'EXPLODE';
         threat.resolution = 'PLAYER_IMPACT';

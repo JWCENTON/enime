@@ -45,3 +45,7 @@ EnimeStage1, Heroes and EnimeReview0982 packages were provided by the owner for 
 
 ## V0.9.8.3 asset addition
 - assets/textures/capsule-glow-v0983.json — original ENIME procedural 32×32 RGBA radial alpha texture, generated offline; shared/tinted at runtime. No external source or license obligation.
+
+## V0.9.8.4 Golden Hour
+
+Owner-provided GoldenHour01–06 packages, authorized for the ENIME game. Production selections: `assets/models/golden-hour/{golden-lamp,golden-lamp-low,wawel02,wawel03,green04,plac05}.glb`; `assets/environment/golden-hour/{sky.webp,wisla-normal.png,halo.png,pool.png,fx06.png,atlas.json,terrace-layout.json}`. The named module meshes and embedded material maps are used through shared instancing. `start.webp` is an offline capture of ENIME's actual zero-metre scene, without HUD. Workshop HTML, preview images and unused source variants remain in references. No new external artwork or external licensing assumption was introduced.

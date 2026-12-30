@@ -41,6 +41,10 @@ export class DroneMovementSystem {
         ahead = dot(delta, forward),
         gap = distance(t, player);
       const readable = this.readable(t, frame, ahead, gap);
+      if (t.arrivalRemaining && t.arrivalRemaining > 0) {
+        t.arrivalRemaining = Math.max(0, t.arrivalRemaining - dt);
+        continue;
+      }
       if (t.environmentFlight) {
         t.age += dt;
         t.x += t.environmentFlight.x * dt;
@@ -68,7 +72,12 @@ export class DroneMovementSystem {
       });
       if (wasApproaching && t.state === 'TRACK') slots.reserve(t);
     }
-    this.grid.separate(threats, dt);
+    this.grid.separate(
+      frame.lockedCharge
+        ? threats.filter((t) => !t.environmentFlight && !t.arrivalRemaining)
+        : threats,
+      dt,
+    );
     for (const t of threats)
       this.resolveEnvironment(t, world, previous.get(t.id), dt, effect, frame.lockedCharge);
     this.grid.rebuild(threats);
@@ -104,7 +113,7 @@ export class DroneMovementSystem {
     effect: (point: Vec, size: number) => void,
     swept = false,
   ) {
-    if (t.resolution || t.bossPart) return;
+    if (t.resolution || t.bossPart || t.environmentFlight || t.arrivalRemaining) return;
     t.y = Math.max(t.y, world.surfaceHeight(t.x, t.z) + t.radius + 0.06);
     if (
       !world.solid(t, t.radius) &&

@@ -69,6 +69,13 @@ export class InputController {
     this.x = clamp(this.x, -combatConfig.maxLane, combatConfig.maxLane);
     this.y = clamp(this.y, 0, 5);
   }
+  reset(lane: number) {
+    this.keys.clear();
+    this.drag = false;
+    this.keyDirection = 0;
+    this.x = lane;
+    this.y = 0;
+  }
   dispose() {
     this.abort.abort();
     this.keys.clear();

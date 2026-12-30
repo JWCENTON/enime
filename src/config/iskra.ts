@@ -13,8 +13,15 @@ export const iskra = Object.freeze({
   escorts: 2,
 });
 /** Shared altitude gate for combat and the visible approach representation. */
-export function iskraCombatActive(position: Vec, surfaceHeight: number) {
-  return position.y < surfaceHeight + iskra.maxAltitude;
+export const iskraArrivalSeconds = 0.75;
+export function iskraCombatActive(
+  position: Vec & { arrivalRemaining?: number },
+  surfaceHeight: number,
+) {
+  return (
+    !(position.arrivalRemaining && position.arrivalRemaining > 0) &&
+    position.y < surfaceHeight + iskra.maxAltitude
+  );
 }
 export const armoredGuardian = (threat: Pick<Threat, 'bossPart'>, level: number) =>
   level === 1 && threat.bossPart === 'guardian';

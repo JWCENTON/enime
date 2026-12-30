@@ -59,3 +59,7 @@ Movement-only props such as low promenade railings must not block ballistic XZ s
 ## V0.9.8.3 owner corrections
 
 Wawel ISKRA recognizability and direct/splash/laser eligibility share the same world-altitude predicate. High approach drones use distant point presentation. Reserve a visible reward decision window, including reaction, lateral movement, worst first-shot delay and projectile travel, without modifying ordinary weapon aim or capsule HP. Keep resume validity in one checkpoint policy and clear world overlays on exit. Do not prepare heavyweight next-sector resources during the Wawel reward-to-Dragon fight. Record raw rAF intervals independently of fixed-step simulation. Preserve the existing open-mouth Dragon image, physical fire event, and offline geometry provenance.
+
+## V0.9.8.4 Golden Hour
+
+Use named modules from the approved Golden Hour libraries, not their complete workshop scenes. Keep replay sessions isolated from campaign saves. Wawel arrival presentation and collision eligibility share an explicit timer; the reserved Dragon formation is excluded from all player combat resolution until the environmental event resolves it. Distinguish shield consumption, guardian armor contact and actual eye damage. Preserve the physical route, stable camera, accepted controls and offline asset provenance.

@@ -22,7 +22,7 @@ export const environmentalEvents: Readonly<
           },
           emitterOffset: dragonAnchor('mouth'),
           destination: { distance: 211, lane: 2.8, height: 2.4 },
-          formation: [-1.6, 0, 1.6],
+          formation: [-0.8, 0, 0.8],
           radius: 2.5,
         },
       ]

@@ -36,7 +36,7 @@ export class IllustratedCampaignMap {
   private readonly country = document.createElement('button');
   constructor(
     root: HTMLElement,
-    private readonly activateSector: () => void,
+    private readonly activateSector: (level: number, replay: boolean) => void,
     signal: AbortSignal,
     private readonly preload: (source: string) => void,
   ) {
@@ -63,7 +63,8 @@ export class IllustratedCampaignMap {
       'click',
       () => {
         if (this.view < 0) this.open(this.activePage());
-        else this.activateSector();
+        else if (this.selected)
+          this.activateSector(this.level(this.selected), this.status(this.selected) === 'done');
       },
       { signal },
     );
@@ -136,7 +137,8 @@ export class IllustratedCampaignMap {
       this.state.level - 1 + Number(this.state.completed),
     );
     this.info.textContent = `${p.name} · ${state === 'done' ? 'Oczyszczony' : state === 'locked' ? 'Zablokowany' : 'Aktywny'} · ${completed}/15 sektorów · HP ${Math.round(this.state.hp)}/${this.state.maxHp} · Życia ${this.state.lives}`;
-    this.action.disabled = state !== 'active';
-    this.action.textContent = this.view < 0 ? 'Zobacz Kraków' : 'Przejdź do sektora';
+    this.action.disabled = state === 'locked';
+    this.action.textContent =
+      this.view < 0 ? 'Zobacz Kraków' : state === 'done' ? 'Zagraj ponownie' : 'Kontynuuj';
   }
 }

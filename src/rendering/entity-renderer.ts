@@ -1,4 +1,4 @@
-import { iskraCombatActive } from '../config/iskra';
+import { iskraCombatActive, iskraArrivalSeconds } from '../config/iskra';
 import { isWawelSlice } from '../config/stage-one';
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
@@ -272,9 +272,9 @@ export class EntityRenderer {
       this.projection.set(p.x, p.y, p.z).project(camera);
       if (!overview && !this.projectedInside(1.4)) continue;
       if (!this.combatActive(battle, t)) {
-        this.dummy.position.set(p.x, p.y, p.z);
+        this.dummy.position.set(p.x, p.y + this.arrivalHeight(t), p.z);
         this.dummy.rotation.set(0, 0, 0);
-        this.dummy.scale.setScalar(1);
+        this.dummy.scale.set(1, 4, 1);
         this.dummy.updateMatrix();
         this.approachPoints.setMatrixAt(approachCount++, this.dummy.matrix);
         if (this.projectedInside(1)) this.screenCount++;
@@ -296,6 +296,9 @@ export class EntityRenderer {
     this.approachPoints.instanceMatrix.needsUpdate = true;
     this.boss.update(battle, time);
     return scoutCounts;
+  }
+  private arrivalHeight(t: Threat) {
+    return (12 * (t.arrivalRemaining ?? 0)) / iskraArrivalSeconds;
   }
   private threatScale(t: Threat, wawel: boolean) {
     if (t.kind === 'scout') return 0.72;

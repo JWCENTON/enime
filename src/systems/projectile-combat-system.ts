@@ -6,7 +6,7 @@ import {
 } from '../config/iskra.ts';
 import { projectileHull } from '../config/projectile-hulls.ts';
 import { combatConfig } from '../config/combat.ts';
-import type { Threat, Barrier } from '../ascension.ts';
+import type { Threat, Barrier, CombatEffectKind } from '../ascension.ts';
 import type { WorldSpace } from '../world/world-space.ts';
 import type { Vec } from '../steering.ts';
 import { distance } from '../physics/vector.ts';
@@ -25,7 +25,7 @@ export interface ProjectileFrame {
   level: number;
   wawel?: boolean;
   nearby: (point: Vec) => Threat[];
-  effect: (point: Vec, size?: number) => void;
+  effect: (point: Vec, size?: number, kind?: CombatEffectKind) => void;
   obstacle?: (x: number, y: number, z: number, radius: number) => boolean;
 }
 /** Construct current collision targets and resolve bounded splash damage. */
@@ -49,6 +49,7 @@ export class ProjectileCombatSystem {
       const alive = () =>
         t.hp > 0 &&
         !t.resolution &&
+        !t.environmentFlight &&
         (!frame.wawel ||
           t.kind === 'missile' ||
           iskraCombatActive(t, frame.world.surfaceHeight(t.x, t.z)));
@@ -74,7 +75,7 @@ export class ProjectileCombatSystem {
             clear(point) && (point.x - t.x) * Math.sin(yaw) + (point.z - t.z) * Math.cos(yaw) > 0,
           hit: (power, point) => {
             t.hp -= power;
-            frame.effect(point);
+            if (power > 0) frame.effect(point, 0.15, 'guardian-eye');
           },
         });
       }
@@ -94,7 +95,9 @@ export class ProjectileCombatSystem {
         stopOnHit: guarded,
         acceptsImpact: clear,
         hit: (power, point, projectile) =>
-          guarded ? frame.effect(point) : this.hit(t, power, point, frame, projectile),
+          guarded
+            ? frame.effect(point, 0.1, 'guardian-armor')
+            : this.hit(t, power, point, frame, projectile),
       });
     }
     for (const t of frame.barriers)
@@ -168,6 +171,7 @@ export class ProjectileCombatSystem {
             other !== t &&
             other.hp > 0 &&
             !other.resolution &&
+            !other.environmentFlight &&
             (!frame.wawel || !armoredGuardian(other, frame.level)) &&
             (!frame.wawel ||
               iskraCombatActive(other, frame.world.surfaceHeight(other.x, other.z))) &&
@@ -189,6 +193,7 @@ export class ProjectileCombatSystem {
           other.kind === 'scout' &&
           other.hp > 0 &&
           !other.resolution &&
+          !other.environmentFlight &&
           distance(other, t) <= combatConfig.scoutSplashRadius &&
           (!frame.wawel ||
             (iskraCombatActive(other, frame.world.surfaceHeight(other.x, other.z)) &&

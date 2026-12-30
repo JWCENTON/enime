@@ -21,6 +21,7 @@ export interface Threat extends FlightThreat {
   }>;
   guardianPayloadReady?: boolean;
   payloadReleased?: boolean;
+  arrivalRemaining?: number;
   environmentFlight?: Readonly<{ x: number; y: number; z: number }>;
 }
 export interface Barrier {
@@ -108,6 +109,7 @@ export interface SimulationDiagnostics {
   random(): number;
 }
 
+export type CombatEffectKind = 'guardian-eye' | 'guardian-armor' | 'shield-block' | 'reward';
 export interface Burst {
   x: number;
   y: number;
@@ -115,4 +117,5 @@ export interface Burst {
   age: number;
   size?: number;
   impact?: boolean;
+  kind?: CombatEffectKind;
 }

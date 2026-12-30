@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import normalImage from '../assets/environment/golden-hour/wisla-normal.png?url';
 import { wawelSurface } from './rendering/wawel-surfaces';
 import riverArea from '../assets/world/krakow/wawel-river-area.json';
 import terrain from '../assets/world/krakow/wawel-terrain.json';
@@ -87,10 +88,12 @@ export function riverMesh(originX: number, originZ: number) {
   const geo = new THREE.ShapeGeometry(shape);
   geo.rotateX(-Math.PI / 2);
   geo.translate(0, 0.27, 0);
+  const normalMap = new THREE.TextureLoader().load(normalImage);
+  normalMap.wrapS = normalMap.wrapT = THREE.RepeatWrapping;
   const material = new THREE.ShaderMaterial({
     side: THREE.DoubleSide,
     transparent: false,
-    uniforms: { time: { value: 0 } },
+    uniforms: { time: { value: 0 }, normalMap: { value: normalMap } },
     vertexShader: `
        varying vec3 p, viewPoint, worldPoint, axisX, axisZ;
        void main(){
@@ -101,7 +104,7 @@ export function riverMesh(originX: number, originZ: number) {
          gl_Position=projectionMatrix*view;
        }`,
     fragmentShader: `
-       varying vec3 p,viewPoint,worldPoint,axisX,axisZ;uniform float time;
+       varying vec3 p,viewPoint,worldPoint,axisX,axisZ;uniform float time; uniform sampler2D normalMap;
        void main(){
          float ripples=sin(p.x*.31+p.z*.17+time*.34);
          float a=p.x*1.35+p.z*.43+time*.7+ripples*.8;
@@ -109,7 +112,8 @@ export function riverMesh(originX: number, originZ: number) {
          float attenuation=1.-smoothstep(20.,95.,length(viewPoint));
          float sx=(cos(a)*.075+cos(b)*.035)*attenuation;
          float sz=(cos(a)*.035-cos(b)*.085)*attenuation;
-         vec3 normal=normalize(vec3(0.,1.,0.)+axisX*sx+axisZ*sz);
+         vec2 wave=(texture2D(normalMap,p.xz/8.+time*vec2(.008,.014)).rg-.5)*.55+(texture2D(normalMap,p.xz/15.+time*vec2(-.004,.009)).rg-.5)*.25;
+         vec3 normal=normalize(vec3(0.,1.,0.)+axisX*(sx+wave.x)+axisZ*(sz+wave.y));
          vec3 eye=normalize(cameraPosition-worldPoint);
          float fresnel=.035+.8*pow(1.-clamp(dot(eye,normal),0.,1.),3.);
          vec3 reflected=reflect(-eye,normal);
@@ -119,8 +123,9 @@ export function riverMesh(originX: number, originZ: number) {
          vec3 base=mix(vec3(.09,.23,.26),vec3(.16,.36,.38),current);
          float broad=sin(p.x*.22+p.z*.11+time*.4)*.025 + sin(a+b)*.026*attenuation;
          vec3 color=mix(base,sky,fresnel)+sun*vec3(.32,.23,.12)+broad;
-         gl_FragColor=vec4(mix(color,vec3(.71,.81,.82),smoothstep(100.,355.,length(viewPoint))),1.);
+         gl_FragColor=vec4(mix(color,vec3(.76,.72,.69),smoothstep(100.,355.,length(viewPoint))),1.);
        }`,
   });
+  material.userData.ownedTextures = [normalMap];
   return { mesh: new THREE.Mesh(geo, material), material };
 }

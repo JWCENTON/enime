@@ -220,10 +220,10 @@ export class WorldManager {
   }
   private applyLighting(scene: THREE.Scene, level: number) {
     for (const light of scene.children) {
-      if (light instanceof THREE.HemisphereLight) light.intensity = level === 1 ? 0.86 : 1.05;
+      if (light instanceof THREE.HemisphereLight) light.intensity = level === 1 ? 0.72 : 1.05;
       if (light instanceof THREE.DirectionalLight) {
-        light.color.set(level === 1 ? 0xffdfad : 0xffe6bc);
-        light.intensity = level === 1 ? 3.2 : 3.5;
+        light.color.set(level === 1 ? 0xffbd80 : 0xffe6bc);
+        light.intensity = level === 1 ? 2.8 : 3.5;
       }
     }
   }

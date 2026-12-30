@@ -15,8 +15,13 @@ import { geographicWorld } from '../world/geography';
 import { droneRenderNames } from '../rendering/drone-render-config';
 import { BatchRenderer } from '../rendering/batch-renderer';
 import { EntityRenderer } from '../rendering/entity-renderer';
+import { GoldenCombatEffects } from '../rendering/golden-combat-effects';
 import { EffectsRenderer } from '../rendering/effects-renderer';
 
+import { urls } from './asset-urls';
+import { RewardTutorial } from './reward-tutorial';
+import { ReplaySession } from './replay-session';
+import { ReplayHistory } from './replay-history';
 import { SaveCoordinator } from './save-coordinator';
 import { GameSessionController } from '../core/game-session-controller';
 import { SimulationClock } from '../core/simulation-clock';
@@ -39,30 +44,9 @@ export function startApplication() {
   let gpuName: string, quality: ReturnType<typeof selectQuality>;
   let worldManager: WorldManager, character: CharacterRenderer, batchRenderer: BatchRenderer;
   let entityRenderer: EntityRenderer, effectsRenderer: EffectsRenderer;
+  let goldenEffects: GoldenCombatEffects;
   let transitions: SectorTransitionCoordinator;
   let resizeObserver: ResizeObserver | undefined;
-  const urls = import.meta.glob(
-    '../../assets/models/{iskra*,wawel-capsule*,wawel-icon-*,kai-v097,nova-v097,kai-walk,nova-walk,wawel-v0981,smok-v0971,kai,nova,kai-armor,nova-armor,kai-exo,nova-exo,kai-mech,nova-mech,kai-armor-kit,nova-armor-kit,scout-drone,scout-drone-lod1,scout-drone-lod2,heavy-drone,heavy-drone-lod*,missile-lod*,drone-*-lod*,drone-flanker,drone-kamikaze,drone-hunter,drone-shield,drone-sniper,drone-carrier,drone-elite,missile,choice-capsule,wawel-castle,smok,sukiennice,mariacki,florian-gate,barbican,tram,townhouse,watcher,relay,gatekeeper,wawel-survey-v098,weapon-pistol,weapon-reinforced-pistol,weapon-dual-pistol,weapon-triple-pistol,weapon-smg,weapon-assault,weapon-railgun,weapon-minigun,weapon-plasma}.glb',
-    { eager: true, query: '?url', import: 'default' },
-  ) as Record<string, string>;
-  Object.assign(
-    urls,
-    import.meta.glob(
-      '../../assets/models/{bulwary-v098,capsules-v0981,wawel-modules-v0981}/*.glb',
-      {
-        eager: true,
-        query: '?url',
-        import: 'default',
-      },
-    ),
-  );
-  Object.assign(
-    urls,
-    import.meta.glob(
-      '../../assets/models/stage1-v0982/{brick-watchtower,flower-trough,maple,maple-low,poplar,poplar-low,river-launch}.glb',
-      { eager: true, query: '?url', import: 'default' },
-    ),
-  );
   const assets = assetManager.models;
   const el = (id: string) => document.getElementById(id)!;
   const onClick = (id: string, handler: () => void) =>
@@ -74,6 +58,7 @@ export function startApplication() {
       : new Ascension(pilot, 12345, 'HARD', saved, geographicWorld);
   let selected: Pilot = 'kai';
   const saves = new SaveCoordinator(localStorage);
+  const replayHistory = new ReplayHistory(localStorage);
   const saveWarning = saves.warning;
   if (saves.saved) selected = saves.saved.pilot;
   let battle: Ascension;
@@ -98,7 +83,11 @@ export function startApplication() {
 
   const campaignMap = new IllustratedCampaignMap(
     el('campaign-map-content'),
-    () => {
+    (level, replayChoice) => {
+      if (replayChoice) {
+        void replay.begin(level);
+        return;
+      }
       el('close-map').click();
       if (!session.playing) void begin(!!saves.resumable);
       else if (battle.completed) transitions.request(battle);
@@ -107,9 +96,11 @@ export function startApplication() {
     assetManager.preloadImage.bind(assetManager),
   );
   function persist() {
+    if (replay.active) return;
     try {
       const checkpoint = battle.persistent();
       saves.store(checkpoint);
+      replayHistory.capture(checkpoint);
       updateResume();
     } catch (error) {
       console.error('Save failed', error);
@@ -122,10 +113,27 @@ export function startApplication() {
     el('continue').hidden = !checkpoint;
     if (checkpoint) el('continue').textContent = 'Wznów · Sektor ' + checkpoint.level;
   }
+  const replay = new ReplaySession(
+    {
+      current: () => battle,
+      replace: (next) => {
+        battle = next;
+      },
+      saved: () => saves.saved,
+      prepare: (entry) => prepareRuntime(entry.level, entry.pilot, false),
+      create: (entry) => createSimulation(entry.pilot, entry),
+      world: () => worldManager,
+      input: () => input,
+    },
+    replayHistory,
+    session,
+    campaignMap,
+  );
   let starting = false;
   async function begin(resume: boolean) {
     if (starting || lifecycle.signal.aborted) return;
     starting = true;
+    el('selection').dataset.missionLoading = 'true';
     el('loading').hidden = false;
     el('loading').textContent = 'Przygotowanie misji 0%';
     try {
@@ -138,14 +146,14 @@ export function startApplication() {
         await prepareRuntime(level, pilot, true);
       }
       if (lifecycle.signal.aborted) return;
+      if (!resume) replayHistory.reset();
+      replay.active = false;
       battle = createSimulation(pilot, saved);
       worldManager.switch(battle.level);
-      if (resume) session.start();
-      else session.ready();
+      session.start();
       intro = resume ? 0 : 4;
-      el('skip-intro').hidden = resume;
-      input.x = 0;
-      input.y = 0;
+      el('skip-intro').hidden = resume || !import.meta.env.DEV;
+      input.reset(0);
 
       el('selection').hidden = true;
       persist();
@@ -154,6 +162,7 @@ export function startApplication() {
       console.error('Mission preparation failed', error);
       el('loading').textContent = 'Nie udało się przygotować misji. Spróbuj ponownie.';
     } finally {
+      delete el('selection').dataset.missionLoading;
       starting = false;
     }
   }
@@ -184,10 +193,13 @@ export function startApplication() {
   if (saveWarning) el('loading').textContent = saveWarning;
   updateResume();
   onClick('retry', () => {
+    if (replay.active) {
+      replay.finish();
+      return;
+    }
     if (battle.retry()) {
       session.start();
-      input.x = 0;
-      input.y = 0;
+      input.reset(0);
       persist();
     } else {
       session.menu();
@@ -195,10 +207,9 @@ export function startApplication() {
       el('defeat').hidden = true;
     }
   });
-  onClick('next', () => transitions.request(battle));
+  onClick('next', () => (replay.active ? replay.finish() : transitions.request(battle)));
   onClick('skip-intro', () => {
     intro = 0;
-    session.start();
     el('skip-intro').hidden = true;
   });
   bindSessionMenu(
@@ -231,7 +242,13 @@ export function startApplication() {
         session.synchronize(battle.ended, false, false);
         if (!battle.ended) session.start();
       },
-      exit: persist,
+      exit: () => {
+        if (replay.active) {
+          replay.finish();
+          return false;
+        }
+        return persist();
+      },
     },
     lifecycle.signal,
   );
@@ -282,30 +299,24 @@ export function startApplication() {
     : 1;
   function renderMenuOrIntro(dt: number) {
     game.dataset.pilot = session.playing ? battle.pilot : selected;
-    if (session.playing && !session.paused && intro > 0) {
+    if (intro > 0) {
       intro = Math.max(0, intro - dt);
-      const k = 1 - intro / 4;
-      cameraController.intro(k);
-      renderer.render(scene, camera);
-      if (!intro) {
-        session.start();
-        el('skip-intro').hidden = true;
-      }
-      return true;
+      if (!intro) el('skip-intro').hidden = true;
     }
     if (!session.playing) {
       entityRenderer.clearOverlays();
-      // Approved eight-view photography is rendered by the DOM turntable.
       return true;
     }
 
     return false;
   }
+  const tutorial = new RewardTutorial(session, input, () => battle, lifecycle.signal);
   function render(time: number) {
     const dt = clock.frame(time);
     if (!loaded) return;
     if (renderMenuOrIntro(dt)) return;
-    input.advance(dt, battle.x);
+    tutorial.check(replay.active);
+    if (!session.paused) input.advance(dt, battle.x);
     cameraController.prepare(battle);
     const simulationStarted = performance.now();
     clock.advance(dt, captureRate, !session.paused, (seconds) => {
@@ -330,16 +341,21 @@ export function startApplication() {
     const lodCounts = entityRenderer.update(
       battle,
       camera,
-      time,
+      battle.time * 1000,
       controls.lodOverride,
       controls.showDiagnostics,
       controls.overview,
-      !session.paused,
+      !session.paused || tutorial.pending,
     );
     effectsRenderer.update(battle, controls.showDiagnostics);
+    goldenEffects.update(battle, camera);
     hud.update(battle, controls.previewArmor);
     session.synchronize(battle.ended, battle.completed, !!battle.bossName);
-    saves.persistTransitions(battle, persist);
+    if (!replay.active) saves.persistTransitions(battle, persist);
+    else if (battle.ended || battle.completed) {
+      replay.finish();
+      return;
+    }
     if (controls.overview && 'overview' in worldManager.current) {
       mapCamera.left = -350;
       mapCamera.right = 350;
@@ -451,6 +467,7 @@ export function startApplication() {
     batchRenderer = new BatchRenderer(scene);
     entityRenderer = new EntityRenderer(scene, game, batchRenderer, assets);
     effectsRenderer = new EffectsRenderer(scene);
+    goldenEffects = new GoldenCombatEffects(scene);
     transitions = new SectorTransitionCoordinator(worldManager, renderer, camera, (next) => {
       session.start();
       input.x = next.x;
@@ -486,6 +503,7 @@ export function startApplication() {
     batchRenderer?.dispose();
     entityRenderer?.dispose();
     effectsRenderer?.dispose();
+    goldenEffects?.dispose();
     assetManager.dispose();
     renderer?.dispose();
     renderer?.domElement.remove();

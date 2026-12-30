@@ -2,7 +2,7 @@ import type { GameSessionController } from '../core/game-session-controller';
 interface MenuHost {
   drawMap(): void;
   restart(): void;
-  exit(): void;
+  exit(): void | boolean;
 }
 /** Bind modal, pause and settings controls to an explicit application lifecycle. */
 export function bindSessionMenu(
@@ -25,6 +25,7 @@ export function bindSessionMenu(
   onClick('close-map', () => {
     el('campaign-map').hidden = true;
     session.closeModal();
+    el('pause-menu').hidden = !session.paused;
   });
   onClick('pause', () => {
     if (session.paused) session.resume();
@@ -41,7 +42,7 @@ export function bindSessionMenu(
     el('pause-menu').hidden = true;
   });
   onClick('exit-game', () => {
-    host.exit();
+    if (host.exit() === false) return;
     session.menu();
     el('pause-menu').hidden = true;
     el('selection').hidden = false;

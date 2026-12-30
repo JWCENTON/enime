@@ -6,7 +6,7 @@ import { CombatStats } from './combat-stats.ts';
 import { droneProfile } from '../config/enemy-archetypes.ts';
 import { distance } from '../physics/vector.ts';
 import type { Resolution } from '../steering.ts';
-import type { Threat, Barrier, Bolt } from '../ascension-types.ts';
+import type { Threat, Barrier, Bolt, CombatEffectKind } from '../ascension-types.ts';
 import type { Progression } from '../progression.ts';
 import type { WorldSpace } from '../world/world-space.ts';
 import type { Vec } from '../steering.ts';
@@ -33,7 +33,7 @@ export interface CombatFrame {
   barriers: Barrier[];
   bolts: Bolt[];
   progression: Progression;
-  effect(point: Vec, size?: number, impact?: boolean): void;
+  effect(point: Vec, size?: number, impact?: boolean, kind?: CombatEffectKind): void;
   nextId(): number;
 }
 interface ContactFrame extends CombatFrame {
@@ -149,7 +149,7 @@ export class CombatCoordinator {
       level: frame.level,
       wawel: isWawelSlice(frame.sector),
       nearby: (p) => this.droneMovement.nearby(p),
-      effect: (point, size) => frame.effect(point, size),
+      effect: (point, size, kind) => frame.effect(point, size, false, kind),
       obstacle,
     });
   }
@@ -165,20 +165,27 @@ export class CombatCoordinator {
         }
     t.resolution = 'SHOT_DOWN';
     t.state = 'DESTROYED';
-    frame.onKill();
-    this.stats.kill(t);
+    if (!t.environmentFlight) {
+      frame.onKill();
+      this.stats.kill(t);
+    }
     frame.effect(t, t.kind === 'scout' ? 0.8 : 2);
+    this.missileSplash(frame, t);
+  }
+
+  private missileSplash(frame: ContactFrame, t: Threat) {
     if (t.kind === 'missile')
       for (const other of frame.threats)
         if (
           other !== t &&
           !other.resolution &&
+          !other.environmentFlight &&
+          !other.arrivalRemaining &&
           distance(other, t) < 3 &&
           !(frame.level === 1 && other.bossPart === 'guardian')
         )
           other.hp -= 35;
   }
-
   resolveContacts(
     frame: ContactFrame,
     previous: Map<number, Vec>,

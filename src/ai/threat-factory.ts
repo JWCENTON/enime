@@ -4,6 +4,7 @@ import {
   type Archetype,
   type EnemyDefinition,
 } from '../config/enemy-archetypes.ts';
+import { iskra, iskraArrivalSeconds } from '../config/iskra.ts';
 import { combatConfig } from '../config/combat.ts';
 import type { Threat, ThreatKind } from '../ascension.ts';
 import type { WorldSpace } from '../world/world-space.ts';
@@ -61,6 +62,7 @@ export function createThreat(
   position.y = Math.max(position.y, world.ground(position.x, position.z) + y);
   for (let n = 0; n < 12 && world.solid(position, radius); n++) position.y += 1.2;
   if (world.solid(position, radius)) return;
+  position = landingPosition(context, kind, position, radius);
   const predicted = world.at(routeDistance + gap * 0.42, 0, 1.3),
     direction = normalize(subtract(predicted, position));
   const hp =
@@ -89,6 +91,37 @@ export function createThreat(
     startGap: distance(position, player),
     approachDirection: direction,
   };
+  threat.arrivalRemaining = arrivalTime(context, kind);
   if (definition) threat.definition = definition;
   return threat;
+}
+
+function landingPosition(context: SpawnContext, kind: ThreatKind, position: Vec, radius: number) {
+  const { world } = context;
+  if (context.oneHitScouts && kind === 'scout') {
+    const landing = {
+      ...position,
+      y: Math.min(
+        position.y,
+        world.surfaceHeight(position.x, position.z) + iskra.maxAltitude - 0.15,
+      ),
+    };
+    if (!world.solid(landing, radius)) position = landing;
+  }
+  return position;
+}
+
+function arrivalTime(context: SpawnContext, kind: ThreatKind) {
+  return context.oneHitScouts && kind === 'scout' ? iskraArrivalSeconds : undefined;
+}
+
+/** Diagnostics that stage an already-present target bypass only its arrival presentation. */
+export function activeThreatSpawner(
+  spawn: import('../campaign/boss-controller.ts').SpawnThreat,
+): import('../campaign/boss-controller.ts').SpawnThreat {
+  return (...args) => {
+    const threat = spawn(...args);
+    if (threat) threat.arrivalRemaining = undefined;
+    return threat;
+  };
 }

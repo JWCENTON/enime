@@ -149,7 +149,8 @@ export class EffectsRenderer {
     this.debugLines.geometry.attributes.position.needsUpdate = true;
   }
   private updateExplosions(battle: GameplayView) {
-    const explosions = battle.bursts.filter((b) => b.size).slice(0, 256);
+    const ordinary = battle.bursts.filter((b) => !b.kind || b.kind === 'reward');
+    const explosions = ordinary.filter((b) => b.size).slice(0, 256);
     this.fire.count = this.flash.count = this.shock.count = explosions.length;
     this.smoke.count = explosions.length * 2;
     explosions.forEach((b, i) => {
@@ -180,9 +181,9 @@ export class EffectsRenderer {
         this.smoke.setMatrixAt(i * 2 + j, this.dummy.matrix);
       }
     });
-    this.spark.count = Math.min(1024, battle.bursts.length * 5);
+    this.spark.count = Math.min(1024, ordinary.length * 5);
     for (let i = 0; i < this.spark.count; i++) {
-      const b = battle.bursts[Math.floor(i / 5)],
+      const b = ordinary[Math.floor(i / 5)],
         p = battle.world.toView(battle.routeDistanceMeters, b),
         a = i * 2.4;
       this.dummy.position.set(

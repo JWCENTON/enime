@@ -19,7 +19,7 @@ for (const seed of [1, 2, 3]) {
   }
   assert.equal(eventIds.size, 3);
   assert.equal(battle.environmentEvents[0]?.phase, 'COMPLETE');
-  assert(battle.environmentEvents[0]?.kills >= 1 && battle.environmentEvents[0]?.kills <= 3);
+  assert.equal(battle.environmentEvents[0]?.kills, 3);
   assert(Math.abs(active - 2) < 0.08);
 }
 const system = new EnvironmentalEventSystem();

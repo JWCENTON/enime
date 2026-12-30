@@ -91,7 +91,7 @@ export class HUDController {
     this.text(
       'temporary-boosts',
       [
-        boost.shield ? 'OSŁONA · 1 TRAFIENIE' : '',
+        boost.shield ? '🛡 TARCZA ×1 · blokuje 1 trafienie' : '',
         boost.rateSeconds > 0 ? 'SZYBKOSTRZELNOŚĆ ' + Math.ceil(boost.rateSeconds) + ' s' : '',
         boost.doubleSeconds > 0 ? 'PODWÓJNY STRZAŁ ' + Math.ceil(boost.doubleSeconds) + ' s' : '',
       ]
@@ -112,12 +112,14 @@ export class HUDController {
         battle.damage.toFixed(1) +
         ' · ' +
         battle.progression.fireRate.toFixed(2) +
-        '/s · OSŁONA ' +
-        Math.ceil(battle.shield),
+        '/s',
     );
     this.text(
       'hp-label',
-      `ZDROWIE ${Math.ceil(battle.hp)}/${battle.maxHp} · OSŁONA ${Math.ceil(battle.shield)}/${battle.progression.shieldLevel}`,
+      `ZDROWIE ${Math.ceil(battle.hp)}/${battle.maxHp}` +
+        (battle.progression.shieldLevel > 0
+          ? ` · Bariera ${Math.ceil(battle.shield)}/${battle.progression.shieldLevel}`
+          : ''),
     );
     this.text(
       'distance-label',

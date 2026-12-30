@@ -3,6 +3,8 @@ import playable from '../assets/world/krakow/wawel-playable-v0981.json';
 import { wawelPavement, pavementHalfWidth, wawelProps } from './world/wawel-props';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { buildWawelWalls } from './rendering/wawel-walls';
+import { goldenLampGlows } from './rendering/golden-lamp-glows';
+import { GoldenHourKit, courtFootprint } from './rendering/golden-hour-kit';
 import { BoulevardKit } from './rendering/boulevard-kit';
 import { DragonPresentation } from './rendering/dragon-presentation';
 
@@ -29,7 +31,7 @@ const originX = WAWEL_ORIGIN.x,
 const transform = (p: number[]) => new THREE.Vector2(p[0] - originX, -(p[1] - originZ));
 export function createWawel(scene: THREE.Scene) {
   scene.background = new THREE.Color(0x8db5cb);
-  scene.fog = new THREE.Fog(0xb5cfd1, 100, 355);
+  scene.fog = new THREE.Fog(0xc3b9b0, 100, 355);
   const material = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.82 });
   const masonry = material(0xd0b798),
     roof = material(0x803e35),
@@ -51,7 +53,8 @@ export function createWawel(scene: THREE.Scene) {
   const world = geographicWorld(1),
     route = world.route;
   group.add(terrainMesh(originX, originZ));
-  group.add(buildWawelWalls());
+  const originalWalls = buildWawelWalls();
+  group.add(originalWalls);
 
   const river = riverMesh(originX, originZ);
   group.add(river.mesh);
@@ -179,6 +182,7 @@ export function createWawel(scene: THREE.Scene) {
     pathUv: number[] = [],
     pathIndices: number[] = [];
   const pavement = wawelPavement;
+  const inCourt = courtFootprint(world);
   const rows = Math.ceil((pavement.length + 6) / 0.4),
     columns = 6;
   function buildPathVertices() {
@@ -197,7 +201,7 @@ export function createWawel(scene: THREE.Scene) {
         );
         pathVertices.push(p.x, localHeight + playable.roadRise + 0.04, p.z);
         pathUv.push(p.x / 4.2, p.z / 4.2);
-        if (i < rows && j < columns) {
+        if (i < rows && j < columns && !inCourt(p)) {
           const a = i * (columns + 1) + j,
             b = a + columns + 1;
           pathIndices.push(a, b, a + 1, a + 1, b, b + 1);
@@ -228,6 +232,7 @@ export function createWawel(scene: THREE.Scene) {
   let trees = 0,
     branchCount = 0;
   let boulevardKit: BoulevardKit | undefined;
+  let goldenKit: GoldenHourKit | undefined;
   let dragonPresentation: DragonPresentation | undefined;
   let dragonBurning = false;
   const streets: Parameters<typeof buildStreetProps>[0] = [];
@@ -332,6 +337,11 @@ export function createWawel(scene: THREE.Scene) {
       if (assets && !boulevardKit) {
         boulevardKit = new BoulevardKit(assets);
         group.add(boulevardKit.group);
+        if (assets.has('wawel02')) {
+          goldenKit = new GoldenHourKit(assets, world);
+          group.add(goldenKit.group, goldenLampGlows(world));
+          originalWalls.visible = false;
+        }
       }
       if (castle) {
         const { pivot, translation, yaw } = playable.castle;
@@ -379,6 +389,7 @@ export function createWawel(scene: THREE.Scene) {
     },
     dispose(deferred = false) {
       boulevardKit?.dispose();
+      goldenKit?.dispose();
       disposeOwnedWorld(scene, group, deferred);
     },
   };

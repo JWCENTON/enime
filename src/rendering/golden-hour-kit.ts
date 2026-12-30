@@ -1,0 +1,261 @@
+import * as THREE from 'three';
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import type { WorldSpace } from '../world/world-space';
+import playable from '../../assets/world/krakow/wawel-playable-v0981.json';
+import layout from '../../assets/environment/golden-hour/terrace-layout.json';
+import { wawelProps } from '../world/wawel-props';
+
+type Placement = { x: number; y: number; z: number; yaw: number; scale: THREE.Vector3 };
+const unit = new THREE.Vector3(1, 1, 1);
+export function courtFootprint(world: WorldSpace) {
+  const center = world.at(world.route.length - 8);
+  const yaw = -world.route.frame(world.route.length - 8).angle;
+  const c = Math.cos(yaw),
+    s = Math.sin(yaw);
+  return (point: { x: number; z: number }) => {
+    const dx = point.x - center.x,
+      dz = point.z - center.z;
+    return Math.abs(c * dx - s * dz) < 8.7 && Math.abs(s * dx + c * dz) < 11.7;
+  };
+}
+/** Named module selection and shared static batches. The library scene is never attached. */
+export class GoldenHourKit {
+  readonly group = new THREE.Group();
+  private readonly batches: THREE.InstancedMesh[] = [];
+  private courtMesh?: THREE.Mesh;
+  constructor(
+    private readonly assets: ReadonlyMap<string, GLTF>,
+    private readonly world: WorldSpace,
+  ) {
+    this.walls();
+    this.panorama();
+    this.vegetation();
+    this.terrace();
+  }
+  private batch(
+    library: string,
+    name: string,
+    placements: Placement[],
+    host: THREE.Group = this.group,
+  ) {
+    const source = this.assets.get(library)?.scene.getObjectByName(name);
+    if (!source || !placements.length) return;
+    source.updateWorldMatrix(true, true);
+    source.traverse((node) => {
+      if (!(node instanceof THREE.Mesh)) return;
+      const mesh = new THREE.InstancedMesh(node.geometry, node.material, placements.length);
+      const dummy = new THREE.Object3D();
+      placements.forEach((p, i) => {
+        dummy.position.set(p.x, p.y, p.z);
+        dummy.rotation.set(0, p.yaw, 0);
+        dummy.scale.copy(p.scale);
+        dummy.updateMatrix();
+        dummy.matrix.multiply(node.matrixWorld);
+        mesh.setMatrixAt(i, dummy.matrix);
+      });
+      mesh.computeBoundingSphere();
+      mesh.userData.sharedAsset = true;
+      this.batches.push(mesh);
+      host.add(mesh);
+    });
+  }
+  private detailBatches(library: string, name: string, placements: Placement[]) {
+    const chunks = new Map<string, Placement[]>();
+    for (const p of placements) {
+      const key = Math.floor(p.x / 24) + ':' + Math.floor(p.z / 24);
+      const list = chunks.get(key) ?? [];
+      list.push(p);
+      chunks.set(key, list);
+    }
+    for (const points of chunks.values()) {
+      const center = points[0];
+      const lod = new THREE.LOD();
+      lod.position.set(center.x, center.y, center.z);
+      const local = points.map((p) => ({
+        ...p,
+        x: p.x - center.x,
+        y: p.y - center.y,
+        z: p.z - center.z,
+      }));
+      const high = new THREE.Group(),
+        low = new THREE.Group();
+      this.batch(library, name, local, high);
+      this.batch(library, name + 'Low', local, low);
+      lod.addLevel(high, 0);
+      lod.addLevel(low, 48, 0.15);
+      this.group.add(lod);
+    }
+  }
+  private walls() {
+    const positions: Placement[] = [];
+    for (const wall of playable.walls) {
+      if (wall.length < 1) continue;
+      const n = Math.max(1, Math.round(wall.length / 6));
+      for (let i = 0; i < n; i++) {
+        const along = wall.length * ((i + 0.5) / n - 0.5);
+        positions.push({
+          x: wall.x + Math.sin(wall.angle) * along,
+          y: wall.y,
+          z: wall.z + Math.cos(wall.angle) * along,
+          yaw: wall.angle + Math.PI / 2,
+          scale: new THREE.Vector3(wall.length / n / 6, wall.height / 5.155, 1),
+        });
+      }
+    }
+    this.detailBatches('wawel02', 'Wall6', positions);
+    const footings = positions
+      .filter((p) => p.y - this.world.ground(p.x, p.z) > 1)
+      .map((p) => ({
+        ...p,
+        y: p.y - 1.55 * p.scale.y,
+        scale: new THREE.Vector3(
+          p.scale.x,
+          Math.max(1, (p.y - this.world.ground(p.x, p.z)) / 4),
+          p.scale.z,
+        ),
+      }));
+    this.batch('wawel02', 'Footing6', footings);
+  }
+  private panorama() {
+    // Artistic skyline additions remain behind the existing defensive wall.
+    const sites = [
+      ['RoyalWing12', 40, 16],
+      ['RoyalWing12', 52, 16],
+      ['GoldenChapel', 65, 14],
+      ['ClockTower', 56, 20],
+      ['BellTower', 76, 19],
+    ] as const;
+    for (const [name, distance, lane] of sites) {
+      const p = this.world.at(distance, lane);
+      this.batch('wawel03', name, [
+        {
+          ...p,
+          y: this.world.ground(p.x, p.z),
+          yaw: -this.world.route.frame(distance).angle - Math.PI / 2,
+          scale: unit,
+        },
+      ]);
+    }
+  }
+  private vegetation() {
+    const trees = wawelProps.filter((p) => ['linden', 'maple', 'poplar'].includes(p.kind));
+    for (const kind of ['Linden', 'Chestnut']) {
+      this.detailBatches(
+        'green04',
+        kind,
+        trees
+          .filter((p) => (kind === 'Linden' ? p.kind === 'linden' : p.kind !== 'linden'))
+          .map((p) => ({
+            ...p,
+            yaw: p.angle,
+            scale: new THREE.Vector3(p.scaleX, p.scaleY, p.scaleZ),
+          })),
+      );
+    }
+    const plants: Placement[] = [];
+    for (let distance = 12; distance < 220; distance += 8) {
+      if (distance > 165 && distance < 195) continue;
+      const p = this.world.at(distance, 7.2);
+      plants.push({ ...p, yaw: distance * 0.81, scale: new THREE.Vector3(0.7, 0.7, 0.7) });
+    }
+    this.batch('green04', 'Shrub', plants);
+    this.batch(
+      'green04',
+      'Grass',
+      plants
+        .filter((_, i) => i % 2 === 0)
+        .map((p) => ({
+          ...p,
+          x: p.x + 0.65,
+          z: p.z + 0.5,
+          scale: new THREE.Vector3(0.65, 0.65, 0.65),
+        })),
+    );
+    this.batch(
+      'green04',
+      'Groundcover',
+      plants
+        .filter((_, i) => i % 3 === 0)
+        .map((p) => ({ ...p, scale: new THREE.Vector3(0.85, 0.85, 0.85) })),
+    );
+    this.batch(
+      'green04',
+      'Daisy',
+      plants.filter((_, i) => i % 4 === 0).map((p) => ({ ...p, x: p.x - 0.5, z: p.z - 0.5 })),
+    );
+  }
+  private terrace() {
+    const center = this.world.at(this.world.route.length - 8);
+    const yaw = -this.world.route.frame(this.world.route.length - 8).angle;
+    this.court(center, yaw);
+    for (const name of ['FlagPL', 'Planter', 'StoneRail3', 'Quay3']) {
+      const positions = layout
+        .filter((p) => p.mesh === name)
+        .map((p) => {
+          const [x, y, z] = p.xyz;
+          return {
+            x: center.x + Math.cos(yaw) * x + Math.sin(yaw) * z,
+            y:
+              this.world.ground(
+                center.x + Math.cos(yaw) * x + Math.sin(yaw) * z,
+                center.z - Math.sin(yaw) * x + Math.cos(yaw) * z,
+              ) + y,
+            z: center.z - Math.sin(yaw) * x + Math.cos(yaw) * z,
+            yaw: yaw + (p.yawDeg * Math.PI) / 180,
+            scale: unit,
+          };
+        });
+      this.batch('plac05', name, positions);
+      if (name === 'Planter')
+        this.batch(
+          'green04',
+          'Marigold',
+          positions.map((p) => ({ ...p, y: p.y + 0.65, scale: new THREE.Vector3(0.7, 0.7, 0.7) })),
+        );
+    }
+  }
+  private court(center: { x: number; y: number; z: number }, yaw: number) {
+    const source = this.assets.get('plac05')?.scene.getObjectByName('Court18x24');
+    if (!(source instanceof THREE.Mesh)) return;
+    const geometry = new THREE.PlaneGeometry(18, 24, 24, 32).rotateX(-Math.PI / 2);
+    const positions = geometry.attributes.position,
+      uv = geometry.attributes.uv;
+    const original = source.geometry.attributes.position,
+      sourceUv = source.geometry.attributes.uv;
+    source.geometry.computeBoundingBox();
+    const top = source.geometry.boundingBox!.max.y;
+    let u0 = 1,
+      v0 = 1,
+      u1 = 0,
+      v1 = 0;
+    for (let i = 0; i < original.count; i++)
+      if (original.getY(i) > top - 0.02) {
+        u0 = Math.min(u0, sourceUv.getX(i));
+        u1 = Math.max(u1, sourceUv.getX(i));
+        v0 = Math.min(v0, sourceUv.getY(i));
+        v1 = Math.max(v1, sourceUv.getY(i));
+      }
+    for (let i = 0; i < positions.count; i++) {
+      const x = positions.getX(i),
+        z = positions.getZ(i);
+      const wx = center.x + Math.cos(yaw) * x + Math.sin(yaw) * z,
+        wz = center.z - Math.sin(yaw) * x + Math.cos(yaw) * z;
+      positions.setXYZ(i, wx, this.world.surfaceHeight(wx, wz) + 0.065, wz);
+      uv.setXY(i, u0 + (u1 - u0) * uv.getX(i), v0 + (v1 - v0) * uv.getY(i));
+    }
+    geometry.computeVertexNormals();
+    const material = Array.isArray(source.material) ? source.material[0] : source.material;
+    const copy = material.clone();
+    const mesh = new THREE.Mesh(geometry, copy);
+    this.group.add(mesh);
+    this.courtMesh = mesh;
+  }
+  dispose() {
+    this.group.removeFromParent();
+    for (const mesh of this.batches) mesh.dispose();
+    if (this.courtMesh) {
+      this.courtMesh.geometry.dispose();
+      (this.courtMesh.material as THREE.Material).dispose();
+    }
+  }
+}

@@ -84,7 +84,7 @@ export class EnvironmentalEventSystem {
     if (view.elapsed >= d.warmup + d.duration) {
       view.phase = 'COMPLETE';
       for (const threat of frame.threats)
-        if (state.ids.includes(threat.id)) threat.environmentFlight = undefined;
+        if (state.ids.includes(threat.id) && threat.hp > 0) threat.environmentFlight = undefined;
     }
   }
   private applyDamage(state: EventState, frame: EventFrame, view: EnvironmentalEventView) {
@@ -117,6 +117,7 @@ export class EnvironmentalEventSystem {
         vy: velocity.y,
         vz: velocity.z,
         environmentFlight: velocity,
+        arrivalRemaining: undefined,
       });
       state.ids.push(threat.id);
     }

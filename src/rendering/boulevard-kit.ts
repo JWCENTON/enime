@@ -11,6 +11,7 @@ export class BoulevardKit {
   constructor(assets: ReadonlyMap<string, GLTF>) {
     const cells = new Map<string, Placement[]>();
     for (const p of wawelProps) {
+      if (assets.has('green04') && ['linden', 'maple', 'poplar'].includes(p.kind)) continue;
       const key = p.kind + ':' + Math.floor(p.distance / CHUNK_METERS);
       const list = cells.get(key) ?? [];
       list.push(p);
@@ -19,7 +20,8 @@ export class BoulevardKit {
     for (const list of cells.values()) this.addChunk(list, assets);
   }
   private addChunk(points: Placement[], assets: ReadonlyMap<string, GLTF>) {
-    const kind = points[0].kind,
+    const kind =
+        points[0].kind === 'lamp' && assets.has('golden-lamp') ? 'golden-lamp' : points[0].kind,
       high = assets.get(kind),
       low = assets.get(kind + '-low') ?? high;
     if (!high || !low) return;

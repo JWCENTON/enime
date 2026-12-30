@@ -1,0 +1,73 @@
+import type { Ascension } from '../ascension';
+import type { Save, LegacySave } from '../ascension-types';
+import type { GameSessionController } from '../core/game-session-controller';
+import type { IllustratedCampaignMap } from '../ui/illustrated-campaign-map';
+import type { InputController } from '../input/input-controller';
+import type { WorldManager } from '../rendering/world-manager';
+import type { ReplayHistory } from './replay-history';
+
+interface Host {
+  current(): Ascension;
+  replace(battle: Ascension): void;
+  saved(): Save | LegacySave | undefined;
+  prepare(entry: Save): Promise<void>;
+  create(entry: Save): Ascension;
+  world(): WorldManager;
+  input(): InputController;
+}
+export class ReplaySession {
+  active = false;
+  private returning?: Ascension;
+  private loading = false;
+  constructor(
+    private readonly host: Host,
+    private readonly history: ReplayHistory,
+    private readonly session: GameSessionController,
+    private readonly map: IllustratedCampaignMap,
+  ) {}
+  async begin(level: number) {
+    const active = this.host.saved();
+    if (!active || this.active || this.loading) return;
+    this.loading = true;
+    try {
+      this.returning = this.session.playing ? this.host.current() : undefined;
+      const entry = this.history.entry(level, active);
+      await this.host.prepare(entry);
+      this.active = true;
+      this.host.replace(this.host.create(entry));
+      this.host.world().switch(level);
+      this.host.input().reset(0);
+      this.session.start();
+      for (const id of ['campaign-map', 'selection', 'pause-menu'])
+        document.getElementById(id)!.hidden = true;
+    } finally {
+      this.loading = false;
+    }
+  }
+  finish() {
+    this.active = false;
+    if (this.returning) {
+      this.host.replace(this.returning);
+      this.host.world().switch(this.returning.level);
+      this.returning = undefined;
+      this.session.start();
+      this.session.pause();
+    } else {
+      this.session.menu();
+      document.getElementById('selection')!.hidden = false;
+    }
+    for (const id of ['complete', 'defeat', 'pause-menu'])
+      document.getElementById(id)!.hidden = true;
+    document.getElementById('campaign-map')!.hidden = false;
+    this.session.openModal();
+    const saved = this.host.saved();
+    if (saved)
+      this.map.draw({
+        level: saved.level,
+        hp: saved.version === 2 ? (saved.hp ?? 100) : 100,
+        maxHp: saved.version === 2 ? saved.progression.maxHealth : 100,
+        lives: saved.lives,
+        completed: false,
+      });
+  }
+}

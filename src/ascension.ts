@@ -197,6 +197,7 @@ export class Ascension {
       },
       setEncounterSource: this.#runtime.overrideEncounters.bind(this.#runtime),
       resetAim: () => this.#combat.weapons.aim.reset(this.forward),
+      lastProjectileBlocker: () => this.#combat.lastProjectileBlocker,
       startLevel: this.#startLevel.bind(this),
       spawnThreat: this.#spawnThreat.bind(this),
       evolve: (stage) => {
@@ -269,7 +270,6 @@ export class Ascension {
     this.#ended = false;
     this.#completed = false;
     this.#threatsValue = [];
-    this.#barriersValue = [];
     this.#boltsValue = [];
     this.#bursts = [];
     this.#combat.weapons.reset(this.forward);

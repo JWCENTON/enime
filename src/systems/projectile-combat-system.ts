@@ -109,8 +109,9 @@ export class ProjectileCombatSystem {
     const solid = (p: Vec, r: number) =>
       (!frame.wawel && frame.world.solidKind(p, r) === 'BUILDING_HIT') ||
       !!frame.obstacle?.(p.x, p.y, p.z, r);
-    return bolts.filter((b) =>
-      advanceProjectile(
+    return bolts.filter((b) => {
+      let blocker: typeof this.lastBlocker;
+      return advanceProjectile(
         b,
         dt,
         colliders,
@@ -118,7 +119,7 @@ export class ProjectileCombatSystem {
         (a, b, r) => {
           const hit = frame.world.footprintImpact(a, b, r, true);
           if (hit.blocker)
-            this.lastBlocker = {
+            blocker = {
               id: hit.blocker.id,
               kind: hit.blocker.kind,
               distance: distance(a, b) * hit.time,
@@ -127,11 +128,16 @@ export class ProjectileCombatSystem {
         },
         (reason, point) => {
           this.resolutions[reason]++;
+          if (reason === 'BUILDING_HIT')
+            this.lastBlocker = {
+              ...(blocker ?? { kind: 'custom obstacle' }),
+              distance: distance(frame.player, point),
+            };
           if (reason === 'TERRAIN_HIT' || reason === 'BUILDING_HIT') frame.effect(point);
         },
         () => 'BUILDING_HIT',
-      ),
-    );
+      );
+    });
   }
   private hit(
     t: Threat,

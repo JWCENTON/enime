@@ -114,6 +114,9 @@ export class CombatCoordinator {
       isWawelSlice(frame.sector) ? stageOne.maxThreats : undefined,
     );
   }
+  get lastProjectileBlocker() {
+    return this.projectileCombat.lastBlocker;
+  }
   get projectileResolutions() {
     return { ...this.projectileCombat.resolutions };
   }

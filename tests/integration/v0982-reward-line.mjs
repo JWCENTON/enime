@@ -79,3 +79,40 @@ assert(partial.barriers.some((b) => b.reward === 'repair'));
 console.log(
   'PASS: full-health repair replaced before visibility, partial-health save retains legitimate repair',
 );
+import { ProjectileCombatSystem } from '../../src/systems/projectile-combat-system.ts';
+const system = new ProjectileCombatSystem();
+const frame = {
+  player: a,
+  world: solid,
+  previous: new Map(),
+  threats: [],
+  barriers: [],
+  level: 1,
+  wawel: true,
+  nearby: () => [],
+  effect: () => {},
+};
+const projectile = { ...a, power: 10, vx: 0, vy: 0, vz: -30, remainingRange: 65 };
+assert.equal(system.advance([projectile], 0.3, frame).length, 0);
+assert.equal(system.lastBlocker.id, 'wall');
+assert(system.lastBlocker.distance > 3.9);
+const early = {
+  id: 1,
+  pair: 1,
+  kind: 'capsule',
+  reward: 'boost-rate',
+  hp: 10,
+  max: 10,
+  x: 0,
+  y: 1,
+  z: -2,
+  unlocked: false,
+};
+const second = new ProjectileCombatSystem();
+second.advance([{ ...a, power: 10, vx: 0, vy: 0, vz: -30, remainingRange: 65 }], 0.3, {
+  ...frame,
+  barriers: [early],
+});
+assert.equal(early.hp, 0);
+assert.equal(second.lastBlocker, undefined);
+console.log('PASS: actual first collision reports the wall only when it stopped the projectile');

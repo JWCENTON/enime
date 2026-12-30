@@ -458,13 +458,15 @@ export function startApplication() {
     loaded = true;
     renderer.setAnimationLoop(render);
   }
-  requestAnimationFrame(() =>
-    setTimeout(() => {
-      if (lifecycle.signal.aborted) return;
-      void loadMission(1, selected).catch((error) =>
-        console.warn('Mission preload will retry on start', error),
-      );
-    }, 0),
+  void pilotTurntable.ready.then(() =>
+    requestAnimationFrame(() =>
+      setTimeout(() => {
+        if (lifecycle.signal.aborted) return;
+        void loadMission(1, selected).catch((error) =>
+          console.warn('Mission preload will retry on start', error),
+        );
+      }, 0),
+    ),
   );
   return () => {
     lifecycle.abort();

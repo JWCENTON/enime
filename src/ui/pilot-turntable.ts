@@ -14,6 +14,7 @@ export class PilotTurntable {
   private pilot: Pilot;
   private pointer?: { id: number; x: number; index: number };
   private readonly image: HTMLImageElement;
+  readonly ready: Promise<void>;
   constructor(
     private readonly root: HTMLElement,
     pilot: Pilot,
@@ -24,6 +25,40 @@ export class PilotTurntable {
     this.image = document.createElement('img');
     this.image.draggable = false;
     this.image.className = 'pilot-frame';
+    this.image.fetchPriority = 'high';
+    const retry = document.createElement('button');
+    retry.textContent = 'Ponów zdjęcie pilota';
+    retry.className = 'portrait-retry';
+    retry.hidden = true;
+    root.append(retry);
+    this.ready = new Promise((resolve) => {
+      this.image.addEventListener(
+        'load',
+        () => {
+          root.dataset.portraitReady = 'true';
+          retry.hidden = true;
+          resolve();
+        },
+        { signal },
+      );
+      this.image.addEventListener(
+        'error',
+        () => {
+          root.dataset.portraitReady = 'true';
+          retry.hidden = false;
+          resolve();
+        },
+        { signal },
+      );
+    });
+    retry.addEventListener(
+      'click',
+      () => {
+        this.image.removeAttribute('src');
+        this.show();
+      },
+      { signal },
+    );
     const left = document.createElement('button'),
       right = document.createElement('button');
     left.textContent = '‹';

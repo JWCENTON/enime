@@ -145,6 +145,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
         bolts: battle.bolts.map((b) => ({ ...b })),
         threats: battle.threats.map((t) => ({ ...t })),
         playerBlocked: battle.world.solid(battle.playerCenter, 0.45),
+        projectileBlocker: diagnosticAccess(battle).lastProjectileBlocker(),
       };
     },
     enimeTestScenario: testScenario,

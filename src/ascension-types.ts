@@ -94,6 +94,7 @@ export interface SimulationDiagnostics {
   prepareScenarioTime(time: number): void;
   setEncounterSource(source: () => void): void;
   resetAim(): void;
+  lastProjectileBlocker(): Readonly<{ id?: string; kind?: string; distance: number }> | undefined;
   startLevel(): void;
   spawnThreat(
     kind: ThreatKind,

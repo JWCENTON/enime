@@ -689,3 +689,11 @@ button {
 #pilot-turntable .pilot-frame {
   mask-image: linear-gradient(to bottom, #000 85%, transparent 100%);
 }
+
+.portrait-retry {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+}

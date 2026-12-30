@@ -24,14 +24,16 @@ export class PilotShieldPresentation {
   );
   constructor(scene: THREE.Scene) {
     scene.add(this.shell, this.ring);
-    this.shell.scale.set(1.02, 1.15, 1.15);
+    // Let the lower hemisphere meet the ground ring at a useful radius, so the
+    // forward and lateral extremes of a stride remain inside the visible field.
+    this.shell.scale.set(1.08, 1.2, 1.28);
   }
   update(battle: GameplayView) {
     const active = battle.level === 1 && battle.temporaryBoosts.shield;
     this.shell.visible = this.ring.visible = active;
     if (!active) return;
     const foot = battle.world.toView(battle.routeDistanceMeters, battle.playerFoot);
-    this.shell.position.set(foot.x, foot.y + 1.16, foot.z);
+    this.shell.position.set(foot.x, foot.y + 1.0, foot.z);
     this.ring.position.set(foot.x, foot.y + 0.035, foot.z);
   }
   dispose() {

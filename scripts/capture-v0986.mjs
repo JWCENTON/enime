@@ -32,8 +32,8 @@ try {
   await p.waitForTimeout(500);
   await p.screenshot({ path: `${dir}/capsule.png` });
   await p.evaluate(() => window.enimeTestScenario('guardian'));
-  await p.waitForFunction(() => document.querySelector('#boss-name').textContent.includes('ISKRA'));
-  await p.waitForTimeout(5000);
+  await p.locator('#boss-hud').waitFor({ state: 'visible' });
+  await p.waitForFunction(() => window.enime?.guardianHp > 0);
   await p.screenshot({ path: `${dir}/guardian.png` });
 } finally {
   await b.close();

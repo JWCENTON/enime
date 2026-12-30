@@ -20,7 +20,7 @@ export class SimulationClock {
     }
     return Math.min(0.15, raw);
   }
-  advance(dt: number, rate: number, enabled: boolean, step: (seconds: number) => void) {
+  advance(dt: number, rate: number, enabled: boolean, step: (seconds: number) => void | false) {
     this.steps = 0;
     if (!enabled) {
       this.accumulator = 0;
@@ -28,8 +28,12 @@ export class SimulationClock {
     }
     this.accumulator += dt * rate;
     while (this.accumulator >= this.stepSeconds) {
-      step(this.stepSeconds);
+      const keepGoing = step(this.stepSeconds);
       this.steps++;
+      if (keepGoing === false) {
+        this.accumulator = 0;
+        break;
+      }
       this.accumulator -= this.stepSeconds;
     }
   }

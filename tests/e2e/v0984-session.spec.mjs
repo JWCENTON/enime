@@ -29,6 +29,8 @@ test('completed sector replay leaves the active checkpoint byte-identical', asyn
     );
   }
   console.log('Replay memory', JSON.stringify(memory));
+  expect(memory[2].textures).toBe(memory[0].textures);
+  expect(memory[2].geometries).toBe(memory[0].geometries);
   await page.reload();
   await page.click('#continue');
   await page.waitForFunction(() => window.enime?.level === 2);
@@ -45,4 +47,23 @@ test('first choice tutorial freezes simulation and persists acknowledgement', as
   await expect(page.locator('#reward-tutorial')).toBeHidden();
   await page.waitForFunction((t) => window.enime.time > t, time);
   expect(await page.evaluate(() => localStorage.getItem('enime-reward-tutorial-v1'))).toBe('yes');
+});
+
+test('early aligned shots pause the tutorial before either shield opens', async ({ page }) => {
+  await page.goto('/');
+  await page.click('#start');
+  await page.click('#skip-intro');
+  await page.waitForFunction(() => window.enime?.time > 0.1);
+  await page.mouse.move(195, 700);
+  await page.mouse.down();
+  await page.mouse.move(86, 700);
+  await page.mouse.up();
+  await expect(page.locator('#reward-tutorial')).toBeVisible({ timeout: 30000 });
+  const state = await page.evaluate(() => window.enimeSnapshot());
+  expect(state.distance).toBeLessThan(28);
+  expect(state.barriers.slice(0, 2).every((barrier) => barrier.hp > 0)).toBe(true);
+  await expect(page.locator('#tutorial-choices')).toContainText('LEWA');
+  await expect(page.locator('#tutorial-choices')).toContainText('PRAWA');
+  await page.click('#tutorial-ok');
+  await expect(page.locator('#reward-tutorial')).toBeHidden();
 });

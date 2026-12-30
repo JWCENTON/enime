@@ -1,9 +1,11 @@
 import type { GameplayView } from '../rendering/gameplay-view';
 import type { GameSessionController } from '../core/game-session-controller';
 import type { InputController } from '../input/input-controller';
+import { rewardLabels, rewardDetails } from '../progression';
 
 export class RewardTutorial {
   pending = false;
+  private acknowledged = localStorage.getItem('enime-reward-tutorial-v1') === 'yes';
   constructor(
     private readonly session: GameSessionController,
     private readonly input: InputController,
@@ -27,6 +29,7 @@ export class RewardTutorial {
   private acknowledge() {
     if (!this.pending) return;
     this.pending = false;
+    this.acknowledged = true;
     localStorage.setItem('enime-reward-tutorial-v1', 'yes');
     document.getElementById('reward-tutorial')!.hidden = true;
     this.session.closeModal();
@@ -34,22 +37,20 @@ export class RewardTutorial {
   }
   check(replay: boolean) {
     const battle = this.current();
-    if (
-      replay ||
-      this.pending ||
-      this.session.paused ||
-      battle.level !== 1 ||
-      localStorage.getItem('enime-reward-tutorial-v1')
-    )
+    if (replay || this.pending || this.session.paused || battle.level !== 1 || this.acknowledged)
       return;
     const first = battle.barriers[0];
-    if (
-      !first ||
-      battle.routeDistanceMeters < first.distanceMeters - 29 ||
-      battle.routeDistanceMeters > first.distanceMeters - 17 ||
-      battle.claimedPairs.size
-    )
-      return;
+    if (!first || battle.claimedPairs.size) return;
+    const offers = battle.barriers.filter((barrier) => barrier.pair === first.pair);
+    // Long straight shots can reach the pair before its usual label window.
+    const underFire = offers.some((offer) => offer.hp < offer.max);
+    if (!underFire && battle.routeDistanceMeters < first.distanceMeters - 29) return;
+    document.getElementById('tutorial-choices')!.textContent = offers
+      .map(
+        (offer) =>
+          `${offer.lane < 0 ? 'LEWA' : 'PRAWA'} · ${rewardLabels[offer.reward]} ${rewardDetails[offer.reward]}`,
+      )
+      .join('  |  ');
     this.pending = true;
     this.session.openModal();
     this.input.reset(battle.x);

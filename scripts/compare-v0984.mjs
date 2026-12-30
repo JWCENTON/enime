@@ -1,13 +1,16 @@
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
-const directory = 'artifacts/v0.9.8.4/comparisons';
+const width = Number(process.env.ENIME_CAPTURE_WIDTH ?? 390);
+const height = Number(process.env.ENIME_CAPTURE_HEIGHT ?? 844);
+const suffix = width === 390 ? '' : '-' + width;
+const directory = 'artifacts/v0.9.8.4/comparisons' + suffix;
 fs.mkdirSync(directory, { recursive: true });
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,
 });
 const page = await browser.newPage({
-  viewport: { width: 1170, height: 876 },
+  viewport: { width: width * 3, height: height + 32 },
   deviceScaleFactor: 1,
 });
 for (const [name, reference, shot] of [
@@ -18,12 +21,12 @@ for (const [name, reference, shot] of [
 ]) {
   const paths = [
     'references/' + reference,
-    'artifacts/v0.9.8.3/screenshots/' + shot,
-    'artifacts/v0.9.8.4/screenshots/' + shot,
+    'artifacts/v0.9.8.3/screenshots' + suffix + '/' + shot,
+    'artifacts/v0.9.8.4/screenshots' + suffix + '/' + shot,
   ];
   const images = paths.map((p) => 'data:image/png;base64,' + fs.readFileSync(p).toString('base64'));
   await page.setContent(
-    '<style>body{margin:0;display:flex;background:#111;color:#fff;font:14px sans-serif}figure{margin:0;width:390px}figcaption{text-align:center;height:32px;line-height:32px}img{width:390px;height:844px;object-fit:contain}</style>' +
+    `<style>body{margin:0;display:flex;background:#111;color:#fff;font:14px sans-serif}figure{margin:0;width:${width}px}figcaption{text-align:center;height:32px;line-height:32px}img{width:${width}px;height:${height}px;object-fit:contain}</style>` +
       images
         .map(
           (url, i) =>

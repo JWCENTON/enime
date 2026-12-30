@@ -303,25 +303,22 @@ export function startApplication() {
       intro = Math.max(0, intro - dt);
       if (!intro) el('skip-intro').hidden = true;
     }
-    if (!session.playing) {
-      entityRenderer.clearOverlays();
-      return true;
-    }
-
-    return false;
+    if (!session.playing) entityRenderer.clearOverlays();
+    return !session.playing;
   }
   const tutorial = new RewardTutorial(session, input, () => battle, lifecycle.signal);
   function render(time: number) {
     const dt = clock.frame(time);
     if (!loaded) return;
     if (renderMenuOrIntro(dt)) return;
-    tutorial.check(replay.active);
     if (!session.paused) input.advance(dt, battle.x);
     cameraController.prepare(battle);
     const simulationStarted = performance.now();
     clock.advance(dt, captureRate, !session.paused, (seconds) => {
       if (import.meta.env.DEV) devControls?.beforeStep(battle);
       battle.step(seconds, input.x, input.y, visible);
+      tutorial.check(replay.active);
+      return tutorial.pending ? false : undefined;
     });
     const simulationMs = performance.now() - simulationStarted;
     const renderingStarted = performance.now();

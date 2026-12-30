@@ -34,6 +34,13 @@ export class CharacterRenderer {
       this.scene.remove(this.player);
       this.mixer?.stopAllAction();
       this.mixer?.uncacheRoot(this.player);
+      // SkeletonUtils creates independent bone textures for each animated clone.
+      // Shared asset geometry and materials remain owned by AssetManager.
+      const skeletons = new Set<THREE.Skeleton>();
+      this.player.traverse((node) => {
+        if (node instanceof THREE.SkinnedMesh) skeletons.add(node.skeleton);
+      });
+      for (const skeleton of skeletons) skeleton.dispose();
     }
     this.orientation.reset();
     this.player = clone(asset.scene);

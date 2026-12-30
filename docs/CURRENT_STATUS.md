@@ -86,3 +86,7 @@ The owner-approved Golden Hour modules are integrated into the existing first-se
 ## V0.9.8.5
 
 Shared production intro, isolated replay with explicit campaign return, three achievable reward pairs, scenic laser-to-Dragon response, extended finale and selected Golden Hour architecture improvements are implemented. The live Wawel scene still differs materially from the supplied image. No V0.9.9 work is included. See V0985_RELEASE.md for release evidence.
+
+## V0.9.8.7
+
+See V0987_RELEASE.md for actual Wawel geometry, gameplay, performance and verification evidence. Current implementation retains the V0986 accepted Crisp menu, save schema, ordinary weapon and reward parameters, and all other sectors.

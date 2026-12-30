@@ -1,3 +1,10 @@
+# Active task — V0.9.8.7 (base 38c8e27)
+
+- [x] Verify applied patch: advance the encounter by 5.5 m at 2.2 m/s. Camera lane checks, 15/30/60/120 FPS, pause, restart and three scenic kills passed.
+- [x] Verify applied patch: stop railing and collisions before the court. Terminal post centre clearance 0.507 m. Use fuller foliage behind the arena and separate masonry treatment for tower foundations.
+- [x] Inspect tower with/without generated plinth and normals; source GLB reconstructed in Blender 5.3.1. Regression detects 976 original overlapping same-facing brick/limestone triangle pairs and zero after. Filter foliage penetrating mapped footprints, offline river mask corrects terrain intrusion. Capture 390/430 and all four Dragon lanes. Local quality passed; source pushed.
+- [x] Complete normal-speed recording with sector 2 transition and checkpoint-preserving replay; inspected ordinary drones do not obscure the event; comparable 12-drone benchmark 60 FPS; local Quality and Playwright 49/49, including 14 boundaries. Evidence and documentation complete; final develop CI verification follows the release commit.
+
 # Active task — V0.9.8.6
 
 Baseline 3e6f90eb7375877a04e988a77c40fb077730ed24. Read owner ENIME-V0986-LOCAL.md, AGENTS and current architecture. Existing source portraits are cropped at thighs; owner video absent (only Dragon and FX videos locally). Baseline first scout active 0.75 s, warning 0.917 s, pulse 2.117 s (1.367 s after active, headless visible predicate).

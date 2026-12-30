@@ -378,3 +378,7 @@ After restarting the development server and correcting the landmark cue, the sam
 | Final 3 | 3601 | 60.00 | 16.7/16.8/16.8 | 17.8 | 0 |
 
 Each measured 60.016–60.017 s after the five-second warmup. Final runs averaged 11.98 drones, 11.35–11.39 visible, 106.62–106.87 draws and 317239–317831 triangles. JS heap 75.23–98.67 MB, texture resources 34. These measurements precede the final shield envelope dimensional follow-up, which changes only an existing mesh's scale/position. All original degraded runs are retained in the evidence. The final full recording p95/p99 was 16.8/16.8 ms, with a 283.4 ms frame at 55.37 m near the initial reward tutorial. See `V0986_RELEASE.md`.
+
+## V0.9.8.7
+
+Post-record 12-drone benchmark: Intel UHD 620 / ANGLE D3D11, MEDIUM, 390×844, DPR 1, 5-second warm-up. 3601 frames / 60.0166 s, 60.00 FPS, p50/p95/p99 16.7/16.9/17.0 ms, maximum 17.9 ms, zero above 33 ms. Mean 11.98 drones, 11.05 visible, 104.00 draws, 248191 triangles, 35 texture resources, 76.13 MB heap. V0986 comparable final benchmark 59.98 FPS and 317152 triangles (21.7% fewer in V0987). Actual full-game tower, Dragon and arena frame times and triangle counts are compared in V0987_RELEASE.md. Physical-phone evidence remains open.

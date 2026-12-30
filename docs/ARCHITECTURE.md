@@ -119,3 +119,7 @@ SectorIntro is an application/presentation lifecycle component shared between ne
 ## V0.9.8.6
 
 StageOneBoosts owns the pending and active temporary effect lifecycle. The final reward activation policy is selected in sector population planning. PlayerEquipment supplies the pure guardian readiness predicate with the simulation's existing world geometry and previous visibility state. HUD reads the equipment snapshot. PilotShieldPresentation owns its geometry and materials, while CharacterLocomotionController blends the existing animation tracks. The menu retains the shared PilotTurntable and applies a CSS-only fade to the unchanged Crisp views. World texture preparation runs offline. No new dependency crosses the domain boundary.
+
+## V0.9.8.7
+
+The shared court definition owns terminal dimensions and route-relative projection. The authored prop planner and rendering court use that same coordinate frame. The existing EnvironmentalEventSystem owns the earlier Dragon timing; reward label visibility consumes the actual event phase. Masonry UV and material preparation are isolated in tower-foundation, while a development-only visual inspection mode exposes normals and generated-plinth visibility without changing domain physics. The original Blender source regenerates the revised asset offline; a geodata-derived static river mask is loaded as part of the existing terrain material. Foliage placement consults existing physical footprints during scene construction only.

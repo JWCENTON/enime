@@ -77,3 +77,7 @@ The exact owner recording at 13:47 (3:41) was not located by filename. The prior
 ## V0.9.8.6
 
 The named owner recording could not be inspected locally. Recreated normal-speed recordings confirm both reward timers, the event kills and changes in shield/arm presentation. Exact source flicker remains unresolved. Sustained hardware measurements were degraded in the initial four runs; after restarting Vite the subsequent five runs recovered to 60 FPS. The intermittent degraded state and the isolated first-reward long frame remain open. Physical-phone evidence, simplified walls and distant shore, inherited geography gaps and owner visual approval remain open.
+
+## V0.9.8.7
+
+The owner 17:08 video was unavailable locally. Recreated captures and source analysis identify and correct the overlapping exterior masonry, plant penetration and terrain-grid shoreline teeth. The normal-speed video verifies the earlier event and court approach, but the original reference art still exceeds the live scene's detail. Physical-phone verification and the isolated first-reward long frame remain open. No new geographical regions were introduced.

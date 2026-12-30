@@ -62,3 +62,7 @@ Selected six approved Golden Hour packages, revised Wawel presentation, isolated
 ## V0.9.8.5
 
 Implemented the shared entry presentation, campaign-authoritative replay return, three physical reward pairs, Dragon scenic attack and extended court. Continue resolving explicit art fidelity, performance and geographic acceptance gaps documented in `docs/V0985_RELEASE.md`. V0.9.9 is outside this release.
+
+## V0.9.8.7
+
+Wawel source masonry correction, shoreline/vegetation cleanup, earlier Dragon encounter and unobstructed guardian court entry. Existing menu, equipment and campaign remain in scope. Verification and outstanding production art work are recorded in docs/V0987_RELEASE.md. V0.9.9 remains outside this release.

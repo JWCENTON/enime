@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.8.7 — Wawel masonry and approach polish
+
+- Advance the Dragon event and camera cue by 5.5 m; keep three scenic kills and existing combat rules.
+- End promenade railing before the guardian court and improve selected distant foliage.
+- Regenerate the tower masonry GLB without overlapping exterior wall surfaces, filter penetrating plants, and use an offline river mask.
+- Preserve the approved menu and gameplay; see `docs/V0987_RELEASE.md`.
+
 ## 0.9.8.6 — Wawel guardian rewards and presentation
 
 - Final timed capsule rewards activate only when the guardian eye is accessible; earlier offers remain immediate.

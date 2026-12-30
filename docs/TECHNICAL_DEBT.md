@@ -79,3 +79,7 @@ The visible castle profile and long defensive wall still require art refinement 
 
 Offline UV reconstruction and reuse of the boat assets improve visible surfaces. The castle roof seam, simplified long wall, limited foliage variety and distant shore remain visual debt. Sustained load tests showed higher simulation and rendering times under the recorded workstation conditions; a controlled performance investigation and physical-device verification remain necessary.
 
+
+## V0.9.8.7
+
+The overlapping exterior masonry and visible vegetation penetration were corrected. The distinct dark tower corner is normal-based architectural shading. Remaining environmental debt includes detailed distant architecture, static vegetation selection outside the terminal corridor, water reflections and finer terrain joins. The river mask adds one texture resource with no measured GPU byte count. The first reward can still produce an isolated long browser frame; no timing regression was seen around the earlier scenic event or arena.

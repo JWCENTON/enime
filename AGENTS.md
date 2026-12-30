@@ -71,3 +71,7 @@ Sector entry presentation is shared by new missions and Wawel replay. It gates f
 ## V0.9.8.6 owner menu correction
 
 Use the exact original V0.9.8.5 Crisp pilot images for all eight angles per pilot. The accepted mid-thigh framing uses a shared CSS alpha gradient over the bottom 24% of the image element. Do not modify the source images, generate replacement models or render a 3D menu scene. The final guardian reward activation policy lives in the simulation and its countdown starts only once the visible guardian has a reachable frontal shot lane.
+
+## V0.9.8.7 Wawel polish
+
+Keep the final court dimensions and terminal route frame shared by geometry and promenade collisions. The earlier Wawel Dragon event is configured at 190.5 m, with physical damage owned by the existing environment event. Preserve original geographic inputs and the offline river mask provenance. Masonry bands must use non-overlapping exterior surfaces. Decorative foliage must not intersect mapped structures; retain bounded scene detail and the accepted Crisp menu.

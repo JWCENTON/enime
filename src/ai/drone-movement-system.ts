@@ -32,11 +32,11 @@ export class DroneMovementSystem {
   ) {
     const { player, previousPlayer, forward, world } = frame;
     const velocity = scale(subtract(player, previousPlayer), 1 / dt);
-    const previous = new Map<number, Vec>();
+    const previous = new Map<number, Vec & { headingYaw?: number }>();
     const slots = new AttackSlots(frame.activeLimit, threats);
     for (const t of threats) {
       if (!this.isActive(t)) continue;
-      previous.set(t.id, { x: t.x, y: t.y, z: t.z });
+      previous.set(t.id, { x: t.x, y: t.y, z: t.z, headingYaw: t.headingYaw });
       const delta = subtract(t, player),
         ahead = dot(delta, forward),
         gap = distance(t, player);

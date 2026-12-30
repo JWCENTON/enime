@@ -69,6 +69,8 @@ export const weaponSockets: Readonly<Record<string, number>> = Object.freeze(
   Object.fromEntries(weaponDefinitions.map((d) => [d.model, d.muzzleLength])),
 );
 export const weaponMount = Object.freeze({ height: 0.98, forward: 0.3, spacing: 0.09 });
+/** Measured from the owner-supplied WalkFire grip/socket over five phases of both pilots. */
+export const walkingWeaponMount = Object.freeze({ height: 1.375, forward: 0.6656, lateral: 0.214 });
 export function standardFirePattern(progression: Progression): FirePattern {
   return {
     count: progression.projectileCount,

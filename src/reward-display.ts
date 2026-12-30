@@ -112,7 +112,7 @@ export class RewardOverlay {
         this.nodes.set(item.id, entry);
       }
       const node = entry.root,
-        value = item.unlocked ? 'ZBIERZ' : 'SZKŁO ' + Math.ceil(item.hp) + ' HP';
+        value = item.unlocked ? 'OTWARTA' : 'SZKŁO ' + Math.ceil(item.hp) + ' HP';
       if (entry.previous !== value) {
         entry.hp.textContent = value;
         entry.previous = value;

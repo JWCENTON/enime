@@ -54,7 +54,7 @@ battle.barriers = [];
 renderer.update(battle, 1100);
 const inactive = scene.children.find((node) => node instanceof THREE.Group);
 assert(inactive);
-assert.equal(inactive.children[0].children[0].material.color.getHex(), 0x263542);
+assert.equal(inactive.children[0].material.color.getHex(), 0x263542);
 battle.time = 1.8;
 renderer.update(battle, 1800);
 assert.equal(debris.count, 0);

@@ -20,6 +20,7 @@ export function planRewardPairs(
   level: number,
   progression: Progression,
   registry: CampaignRegistry = campaignRegistry,
+  entryHealth?: number,
 ): RewardPairPlan[] {
   const sector = registry.sector(level);
   if (sector) {
@@ -29,7 +30,12 @@ export function planRewardPairs(
     const reserved = { ...progression, unlockedAbilities: [...progression.unlockedAbilities] };
     for (const event of new EncounterDirector(sector).advance(sector.duration)) {
       if (event.kind !== 'choice') continue;
-      const pair = validPair(event.offers, (r) => canReward(reserved, r, level, registry));
+      const pair = validPair(
+        event.offers,
+        (r) =>
+          (r !== 'repair' || entryHealth === undefined || entryHealth < progression.maxHealth) &&
+          canReward(reserved, r, level, registry),
+      );
       if (pair) {
         plan.push({
           offers: pair,

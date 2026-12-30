@@ -25,6 +25,7 @@ export interface ProjectileFrame {
 }
 /** Construct current collision targets and resolve bounded splash damage. */
 export class ProjectileCombatSystem {
+  lastBlocker?: Readonly<{ id?: string; kind?: string; distance: number }>;
   readonly resolutions: Record<ProjectileResolution, number> = {
     DRONE_HIT: 0,
     CAPSULE_HIT: 0,
@@ -46,10 +47,15 @@ export class ProjectileCombatSystem {
         (!frame.wawel ||
           t.kind === 'missile' ||
           t.y - frame.world.surfaceHeight(t.x, t.z) < iskra.maxAltitude);
-      const clear = (point: Vec) => frame.world.sweepFootprints(point, t, 0.02, true) === Infinity;
+      const clear = (point: Vec) => frame.world.ballisticClear(point, t);
       if (guarded) {
         const eye = iskraAnchor(t, yaw, true, 'Eye');
-        const oldEye = iskraAnchor(previous, yaw, true, 'Eye');
+        const oldEye = iskraAnchor(
+          previous,
+          (previous as Vec & { headingYaw?: number }).headingYaw ?? yaw,
+          true,
+          'Eye',
+        );
         colliders.push({
           id: t.id,
           kind: 'DRONE_HIT',
@@ -101,14 +107,24 @@ export class ProjectileCombatSystem {
         },
       });
     const solid = (p: Vec, r: number) =>
-      frame.world.solidKind(p, r) === 'BUILDING_HIT' || !!frame.obstacle?.(p.x, p.y, p.z, r);
+      (!frame.wawel && frame.world.solidKind(p, r) === 'BUILDING_HIT') ||
+      !!frame.obstacle?.(p.x, p.y, p.z, r);
     return bolts.filter((b) =>
       advanceProjectile(
         b,
         dt,
         colliders,
         solid,
-        (a, b, r) => frame.world.sweepFootprints(a, b, r, true),
+        (a, b, r) => {
+          const hit = frame.world.footprintImpact(a, b, r, true);
+          if (hit.blocker)
+            this.lastBlocker = {
+              id: hit.blocker.id,
+              kind: hit.blocker.kind,
+              distance: distance(a, b) * hit.time,
+            };
+          return hit.time;
+        },
         (reason, point) => {
           this.resolutions[reason]++;
           if (reason === 'TERRAIN_HIT' || reason === 'BUILDING_HIT') frame.effect(point);

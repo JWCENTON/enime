@@ -75,3 +75,10 @@ Refined geographically anchored architecture, foliage, promenade, warm sector li
 - Lazy mission preparation and instant pilot/map interaction.
 - Authored 227.978 m Wawel promenade, shared stone rail and terrain profile, owner-supplied ISKRA laser behavior and weak-point guardian, escort waves, original Dragon alpha presentation and capsule parts.
 - Resized PBR maps and contextual imagery, updated castle asset, deterministic regression coverage and real-time first-sector verification.
+
+## V0.9.8.2
+
+- Separate ballistic and movement obstacle eligibility, expose blocker diagnostics, verify eight reachable reward choices, replace ineffective full-health repair before visibility.
+- Spherical reward protection, safe label strip and Dragon clearance; textured laser warnings, pulse and fade, independent guardian heading, elevated scout approach.
+- Owner-supplied WalkFire models, right-hand weapon attachment and measured shared muzzle, compact startup and portrait gradient.
+- Selected Stage1 scenery, final tower and continuous paved approach, extend stone rail along the finale.

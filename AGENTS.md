@@ -51,3 +51,7 @@ Preserve original OSM/NMT data and provenance. The approved offline playable var
 ## V0.9.8.1 approved Wawel direction
 
 The real geography remains the design foundation. Owner-approved artistic route shortening and landmark placement are allowed for gameplay and visibility. Preserve the source data, document the playable variant and validate its internal geometry. Wawel ISKRA variants use explicit visible laser warnings and shared eye/socket anchors. The armored guardian only accepts direct frontal eye damage. Keep the existing event system and use the exact approved Dragon and capsule assets. Production assets remain independent of references.
+
+## V0.9.8.2 owner corrections
+
+Movement-only props such as low promenade railings must not block ballistic XZ shots. Use the shared footprint eligibility and earliest collision rule, retain physical player/drone obstacles, and preserve the original launch vector. Plan reward offers at sector entry using known checkpoint HP; verify both options with ordinary weapon and legal steering. For the Wawel pilot, use the authored WalkFire grip and position-derived gait. Guardian rendering and collision must share the authoritative heading independent from velocity. Maintain readable, locked laser warnings and one damage decision, with no Wawel missile payload. Production art uses the owner-approved assets and preserves source geography.

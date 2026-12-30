@@ -24,6 +24,15 @@ interface Capsule {
 }
 /** Modules share the authored origin and borrowed GLB resources. */
 export class WawelCapsuleRenderer {
+  private readonly bubbleGeometry = new THREE.SphereGeometry(0.92, 24, 16).translate(0, 1.08, 0);
+  private readonly bubbleMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0x9beaff,
+    transparent: true,
+    opacity: 0.23,
+    depthWrite: false,
+    roughness: 0.18,
+    metalness: 0.1,
+  });
   private readonly models = new Map<number, Capsule>();
   private readonly glassMaterials = new Map<THREE.Material, THREE.Material>();
   private readonly fractures: CapsuleFractures;
@@ -43,8 +52,7 @@ export class WawelCapsuleRenderer {
   }
   private create(barrier: Readonly<Barrier>) {
     const group = new THREE.Group(),
-      shell = this.part('shell'),
-      glass = this.part('glass'),
+      glass = new THREE.Mesh(this.bubbleGeometry, this.bubbleMaterial),
       icon = this.part(icons[barrier.reward] ?? 'shield');
     const cracks = [1, 2, 3].map((n) => this.part('crack-' + n));
     glass.traverse((node) => {
@@ -62,7 +70,7 @@ export class WawelCapsuleRenderer {
         node.material = material;
       }
     });
-    group.add(shell, glass, icon, ...cracks);
+    group.add(glass, icon, ...cracks);
     this.scene.add(group);
     return { group, glass, cracks, icon, barrier, opened: barrier.unlocked };
   }
@@ -135,6 +143,8 @@ export class WawelCapsuleRenderer {
   }
   dispose() {
     this.fractures.dispose();
+    this.bubbleGeometry.dispose();
+    this.bubbleMaterial.dispose();
     this.inactiveMaterial.dispose();
     for (const model of this.models.values()) model.group.removeFromParent();
     this.models.clear();

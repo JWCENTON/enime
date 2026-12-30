@@ -1,3 +1,15 @@
+# Active task — V0.9.8.2
+
+Baseline develop 9d1a75e. Read authoritative EnimeReview0982/LOCAL_TASK.md and Stage1/Heroes LOCAL_TASK.md. No V0.9.9.
+
+- [x] Ballistic vs movement footprints, blocker diagnostics, reachable reward pairs and useful health rewards.
+- [x] Capsule bubble, safe labels, pause and Dragon separation.
+- [x] Drone descent, guardian orientation/eye and laser effects, event frame timings.
+- [x] Fast startup, valid resume, intro and menu framing.
+- [x] Compare Stage1 and Heroes assets, walk and muzzle agreement, terrain and finale art.
+- [ ] Quality, regression, browser, 14 transitions, full video, three benchmarks, documentation and Git/CI.
+
+## Prior release record
 # Active task — V0.9.8.1
 
 Baseline a1356e72e04d19a1d32f7a0149858617976f74f4, develop. Authoritative `references/ENIME-V0981-LOCAL.md` was located and read in full. Preserve earlier accepted behavior except explicitly approved changes. No new cities.
@@ -41,3 +53,7 @@ Open release deviations (not marked completed):
 - [ ] Meet the additional 15 MB transfer budget and eliminate long frame spikes; verify actual mobile hardware.
 - [ ] Implement safe cross-sector cache eviction and measure GPU texture bytes.
 - [ ] Commercial visual acceptance and additional architectural detail remain open.
+
+
+V0.9.8.2: local quality passed on first implementation; eight actual reward trials succeeded; full recording and inspected decoded frames succeeded. Final browser/benchmark and Git verification pending. See V0982_RELEASE.md for deviations.
+

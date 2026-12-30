@@ -205,7 +205,7 @@ export class EntityRenderer {
       y: t.y + 0.06 * Math.sin(time * 0.006 + t.id),
       z: t.z,
       scale,
-      angle: Math.atan2(t.vx, t.vz),
+      angle: t.headingYaw ?? Math.atan2(t.vx, t.vz),
       bank: t.laser || t.bossPart ? 0 : -t.vx * 0.12,
       animationPhase: (time * 0.001 + t.id * 0.137) % 1,
     };
@@ -277,6 +277,21 @@ export class EntityRenderer {
       battle.routeDistanceMeters,
     );
   }
+  private rewardCardVisible(
+    battle: GameplayView,
+    gap: number,
+    pair: number,
+    nearest: number | undefined,
+  ) {
+    return gap < 29 && gap > -2 && !this.landmarkOcclusion(battle) && pair === nearest;
+  }
+  private landmarkOcclusion(battle: GameplayView) {
+    return (
+      isWawelSlice(battle.sector) &&
+      battle.routeDistanceMeters > 166 &&
+      battle.routeDistanceMeters < 193
+    );
+  }
   private updateRewards(
     battle: GameplayView,
     camera: THREE.Camera,
@@ -286,6 +301,11 @@ export class EntityRenderer {
     this.updateCapsules(battle);
     const active = new Set<number>(),
       cards = [];
+    const nearest = battle.barriers.find(
+      (t) =>
+        t.distanceMeters >= battle.routeDistanceMeters - 2 &&
+        t.distanceMeters < battle.routeDistanceMeters + 29,
+    )?.pair;
     for (const t of battle.barriers) {
       if (!isWawelSlice(battle.sector)) active.add(t.id);
       const p = battle.world.toView(battle.routeDistanceMeters, t);
@@ -307,11 +327,11 @@ export class EntityRenderer {
       const labelY = isWawelSlice(battle.sector)
         ? THREE.MathUtils.clamp(
             (1 - this.projection.y) * this.viewportHeight * 0.5,
-            this.viewportHeight * 0.31,
-            this.viewportHeight * 0.7,
+            this.viewportHeight * 0.33,
+            this.viewportHeight * 0.35,
           )
         : this.viewportHeight * 0.36;
-      if (gap < 29 && gap > -2)
+      if (this.rewardCardVisible(battle, gap, t.pair, nearest))
         cards.push({
           id: t.id,
           reward: t.reward,
@@ -350,7 +370,8 @@ export class EntityRenderer {
   private updateLabels(battle: GameplayView, camera: THREE.Camera) {
     const active = new Set<number>();
     for (const t of battle.threats) {
-      if (t.kind === 'scout' || !this.visible(battle, t, camera)) continue;
+      if (t.kind === 'scout' || t.bossPart === 'guardian' || !this.visible(battle, t, camera))
+        continue;
       active.add(t.id);
       let label = this.labels.get(t.id);
       if (!label) {

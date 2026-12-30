@@ -681,3 +681,11 @@ button {
 #game:has(.wawel-hud #boss-hud:not([hidden])) #radio {
   top: 163px;
 }
+
+#game:has(#skip-intro:not([hidden])) #hud,
+#game:has(#pause-menu:not([hidden])) .reward-card {
+  visibility: hidden;
+}
+#pilot-turntable .pilot-frame {
+  mask-image: linear-gradient(to bottom, #000 85%, transparent 100%);
+}

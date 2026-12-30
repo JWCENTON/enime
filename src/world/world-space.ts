@@ -111,7 +111,11 @@ export class WorldSpace {
     return terrain;
   }
   sweepFootprints(a: Vec, b: Vec, radius: number, planar = false): number {
+    return this.footprintImpact(a, b, radius, planar).time;
+  }
+  footprintImpact(a: Vec, b: Vec, radius: number, ballistic = false) {
     let first = Infinity;
+    let blocker: Footprint | undefined;
     const visited = new Set<Footprint>();
     for (
       let x = this.cell(Math.min(a.x, b.x) - radius);
@@ -128,11 +132,19 @@ export class WorldSpace {
         for (const footprint of entries) {
           if (visited.has(footprint)) continue;
           visited.add(footprint);
-          first = Math.min(first, sweptFootprint(a, b, radius, footprint, this.ground, planar));
+          if (ballistic && footprint.ballistic === false) continue;
+          const time = sweptFootprint(a, b, radius, footprint, this.ground, ballistic);
+          if (time < first) {
+            first = time;
+            blocker = footprint;
+          }
         }
       }
     }
-    return first;
+    return { time: first, blocker };
+  }
+  ballisticClear(a: Vec, b: Vec) {
+    return this.footprintImpact(a, b, 0.02, true).time === Infinity;
   }
   lineClear(a: Vec, b: Vec): boolean {
     const dx = b.x - a.x,

@@ -39,7 +39,9 @@ export class CharacterRenderer {
     this.player = clone(asset.scene);
     this.scene.add(this.player);
     this.mixer = new THREE.AnimationMixer(this.player);
-    this.activeClip = 'RunningFire';
+    this.activeClip = asset.animations.some((c) => c.name === 'WalkFire')
+      ? 'WalkFire'
+      : 'RunningFire';
     this.locomotion.attach(this.mixer, asset.animations);
     this.modelName = name;
     this.weapon.attach(this.player);
@@ -51,7 +53,7 @@ export class CharacterRenderer {
   update(battle: GameplayView, previewArmor: number, dt: number, paused: boolean) {
     this.select(
       isWawelSlice(battle.sector)
-        ? battle.pilot + '-v097'
+        ? battle.pilot + '-walk'
         : battle.sector
           ? battle.pilot
           : pilotModel(battle.pilot, battle.stage),

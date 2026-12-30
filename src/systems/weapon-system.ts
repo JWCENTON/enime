@@ -5,6 +5,7 @@ import {
   standardFirePattern,
   weaponDefinitions,
   weaponMount,
+  walkingWeaponMount,
   type WeaponDefinition,
 } from '../config/weapons.ts';
 import { AimController } from '../physics/aim-controller.ts';
@@ -37,11 +38,16 @@ export class WeaponSystem {
     progression: Progression,
     level: number,
     targets: readonly AimTarget[],
+    walking = false,
   ): Projectile[] {
     const size = progression.physicalHeight / 1.7;
+    const mount = walking ? walkingWeaponMount : { ...weaponMount, lateral: 0 };
     const base = add(
-      add(foot, { x: 0, y: weaponMount.height * size, z: 0 }),
-      scale(forward, weaponMount.forward * size),
+      add(
+        add(foot, { x: 0, y: mount.height * size, z: 0 }),
+        scale(rightOf(forward), mount.lateral * size),
+      ),
+      scale(forward, mount.forward * size),
     );
     const mode = targetingMode(progression);
     const direction = this.aim.update(base, forward, targets, dt, mode);

@@ -51,5 +51,5 @@ for (const level of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]) {
   }
 }
 const digest = createHash('sha256').update(JSON.stringify(snapshots)).digest('hex');
-assert.equal(digest, '78b7ec17d492fd54bb835bd94d1e046da76415ceffcacc337c2a0a369f9e4bba');
-console.log('PASS: identical isolated simulation across sectors 2–16 against 7fc361c');
+assert.equal(digest, '78049847b942bbcb3128899b9d106e95f6ed15f6e65410eebe79cc0035574703');
+console.log('PASS: V0.9.8.2 isolated sectors 2–16, full-health reward substitution baseline');

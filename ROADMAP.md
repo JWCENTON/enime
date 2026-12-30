@@ -43,3 +43,7 @@ Authored playable Wawel environment, discrete owner-approved pilot turntable and
 ## V0.9.8.1
 
 Integrated owner-provided ISKRA and armored ISKRA models, visible laser attacks, direct eye weak point and threshold escorts, revised Wawel introduction and authored promenade, capsule modules and anchored Dragon artwork. Local quality and full real-time completion passed. Remaining measured performance, visual and cross-sector laser gaps are recorded in [V0981_RELEASE.md](docs/V0981_RELEASE.md) and [OPEN_BLOCKERS.md](docs/OPEN_BLOCKERS.md).
+
+## V0.9.8.2
+
+Wawel review implementation: fair ballistic line, reachable rewards, guardian eye and laser presentation, natural pilot gait, latest Stage1 decor, and intro/menu startup. Verification and deviations are documented in `docs/V0982_RELEASE.md`.

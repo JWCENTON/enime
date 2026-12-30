@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import playable from '../assets/world/krakow/wawel-playable-v0981.json';
+import oldRoute from '../assets/world/krakow/wawel-playable-v098.json';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { buildWawelWalls } from './rendering/wawel-walls';
 import { BoulevardKit } from './rendering/boulevard-kit';
@@ -36,7 +37,7 @@ export function createWawel(scene: THREE.Scene) {
     waterMat = material(0x267d91);
   const pavingMat = new THREE.MeshStandardMaterial({
     ...wawelSurface('concrete_pavement_02'),
-    color: 0xeeeeee,
+    color: 0xd5dfe5,
     normalScale: new THREE.Vector2(0.55, 0.55),
     roughness: 0.9,
   });
@@ -168,20 +169,29 @@ export function createWawel(scene: THREE.Scene) {
   const pathVertices: number[] = [],
     pathUv: number[] = [],
     pathIndices: number[] = [];
-  const pavement = new Route(playable.promenadeProfile);
+  const sourceRoute = new Route(
+    oldRoute.points.map((p) => ({ x: p[0] - originX, z: p[1] - originZ })),
+  );
+  const continuation = Array.from({ length: 24 }, (_, i) => sourceRoute.at(253.5 + i * 1.5));
+  const pavement = new Route([...playable.promenadeProfile, ...continuation]);
   const rows = Math.ceil((pavement.length + 6) / 0.4),
     columns = 6;
   function buildPathVertices() {
     for (let i = 0; i <= rows; i++)
       for (let j = 0; j <= columns; j++) {
         const distance = ((pavement.length + 6) * i) / rows - 6;
-        const p = pavement.world(
-          distance,
-          -playable.roadHalfWidth + (2 * playable.roadHalfWidth * j) / columns,
-          0,
-        );
-        pathVertices.push(p.x, groundHeight(p.x + originX, p.z + originZ) + playable.roadRise, p.z);
-        pathUv.push(p.x * 0.5, p.z * 0.5);
+        const width =
+          playable.roadHalfWidth +
+          Math.max(0, 1 - Math.abs(distance - 228) / 14) * 0.8 -
+          Math.min(1.7, Math.max(0, (distance - 244) / 16));
+        const p = pavement.world(distance, -width + (2 * width * j) / columns, 0);
+        const center = pavement.at(distance);
+        const localHeight =
+          distance > 250
+            ? groundHeight(center.x + originX, center.z + originZ) + 0.4
+            : groundHeight(p.x + originX, p.z + originZ);
+        pathVertices.push(p.x, localHeight + playable.roadRise + 0.04, p.z);
+        pathUv.push(p.x / 4.2, p.z / 4.2);
         if (i < rows && j < columns) {
           const a = i * (columns + 1) + j,
             b = a + columns + 1;

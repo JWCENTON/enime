@@ -46,6 +46,14 @@ export class IskraLaserSystem {
       (!state.fired || t.bossPart === 'guardian')
     );
   }
+  private finishPulse(t: Threat) {
+    if (t.laser?.phase === 'PULSE') {
+      if (t.age < t.laser.until) return true;
+      t.laser = { ...t.laser, phase: 'FADE', until: t.age + 0.16 };
+      return true;
+    }
+    return t.laser?.phase === 'FADE' && t.age < t.laser.until;
+  }
   private advanceThreat(t: Threat, frame: LaserFrame, onHit: (threat: Threat) => void) {
     const guardian = t.bossPart === 'guardian';
     const heavy = t.kind === 'heavy';
@@ -55,7 +63,7 @@ export class IskraLaserSystem {
       state = { cycle: new LaserCycle(warning, iskra.cooldown), side: false, fired: false };
       this.cycles.set(t, state);
     }
-    if (t.laser?.phase === 'PULSE' && t.age < t.laser.until) return;
+    if (this.finishPulse(t)) return;
     const clear = this.eligible(t, frame, state);
     const yaw = t.headingYaw ?? Math.atan2(frame.playerCenter.x - t.x, frame.playerCenter.z - t.z);
     const origin = iskraAnchor(
@@ -80,7 +88,7 @@ export class IskraLaserSystem {
       : undefined;
     if (!pulse) return;
     const endpoint = { ...pulse.target, y: frame.playerCenter.y };
-    t.laser = { phase: 'PULSE', origin, target: endpoint, until: t.age + 0.12 };
+    t.laser = { phase: 'PULSE', origin, target: endpoint, until: t.age + 0.16 };
     state.side = !state.side;
     state.fired = true;
     if (

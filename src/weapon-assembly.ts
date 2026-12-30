@@ -25,10 +25,16 @@ export class WeaponAssemblySystem {
     if (name !== this.name) {
       const asset = assets.get(name);
       if (!asset) return;
-      if (this.model) this.player.remove(this.model);
+      if (this.model) this.model.removeFromParent();
       this.model = asset.scene.clone(true);
       this.model.position.set(0, weaponMount.height, weaponMount.forward);
-      this.player.add(this.model);
+      const grip = this.player.getObjectByName('Grip_R');
+      if (grip) {
+        this.model.rotation.x = Math.PI / 2;
+        const local = this.model.getObjectByName('Grip')?.position.clone() ?? new THREE.Vector3();
+        this.model.position.copy(local.applyQuaternion(this.model.quaternion).negate());
+        grip.add(this.model);
+      } else this.player.add(this.model);
       this.sockets = [];
       this.model.traverse((o) => {
         if (o.name.startsWith('muzzle-')) this.sockets.push(o);
@@ -38,14 +44,15 @@ export class WeaponAssemblySystem {
     }
     if (fire) this.recoil = 0.07;
     this.recoil = Math.max(0, this.recoil - dt * 0.3);
-    if (this.model) this.model.position.z = weaponMount.forward - this.recoil;
+    if (this.model && this.model.parent === this.player)
+      this.model.position.z = weaponMount.forward - this.recoil;
     if (this.sockets[0]) {
       this.sockets[0].add(this.flash);
       this.flash.visible = this.recoil > 0.045;
     }
   }
   aim(direction: { x: number; y: number; z: number }, rootYaw = Math.PI) {
-    if (!this.model) return;
+    if (!this.model || this.model.parent !== this.player) return;
     const yaw = Math.atan2(
       Math.sin(Math.atan2(direction.x, direction.z) - rootYaw),
       Math.cos(Math.atan2(direction.x, direction.z) - rootYaw),

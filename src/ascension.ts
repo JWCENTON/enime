@@ -183,7 +183,7 @@ export class Ascension {
       this.#vitality.restoreLives(saved.lives);
     }
     this.#equipment = new PlayerEquipment(loadEntryProgression(saved));
-    this.#startLevel();
+    this.#startLevel(saved?.version === 2 ? saved.hp : undefined);
     this.#vitality.restoreEntry(saved, this.maxHp, this.#equipment.value.shieldLevel);
     this.#checkpoints.capture(this.save());
     installDiagnostics?.({
@@ -254,7 +254,7 @@ export class Ascension {
     return this.world.forward(this.routeDistanceMeters);
   }
 
-  #startLevel() {
+  #startLevel(entryHealth?: number) {
     this.#runtime.begin(this.level);
     this.#equipment.boosts.reset();
     this.#time = 0;
@@ -264,7 +264,7 @@ export class Ascension {
     this.#runtime.resetEncounters(this.level);
     this.#combat.stats.reset();
     if (this.sector) this.#equipment.restrictToHuman();
-    this.#vitality.restore(this.maxHp, this.#equipment.value.shieldLevel);
+    this.#vitality.restore(entryHealth ?? this.maxHp, this.#equipment.value.shieldLevel);
     this.#rewards.reset();
     this.#ended = false;
     this.#completed = false;
@@ -284,6 +284,7 @@ export class Ascension {
       this.world,
       () => this.#runtime.nextId(),
       this.#runtime.registry,
+      this.hp,
     );
   }
 
@@ -362,7 +363,6 @@ export class Ascension {
     if (this.completed || this.ended) return false;
     this.#vitality.consumeLife();
     this.#ended = true;
-    this.#vitality.restoreHealth(0);
     return this.retry();
   }
   retry() {
@@ -370,7 +370,7 @@ export class Ascension {
     const e = this.#checkpoints.restore();
     this.#equipment.restore(structuredClone(e.progression));
     this.#runtime.restoreSeed(e.seed);
-    this.#startLevel();
+    this.#startLevel(e.hp);
     this.#vitality.restore(e.hp ?? this.maxHp, e.shield ?? this.#equipment.value.shieldLevel);
     return true;
   }
@@ -383,7 +383,7 @@ export class Ascension {
     this.#levelValue++;
     // Geographic sectors currently have separate surveyed origins; do not carry
     // old world coordinates into an unrelated local coordinate system.
-    this.#startLevel();
+    this.#startLevel(hp);
     this.#x = x;
     this.#y = y;
     this.#vitality.restore(hp, shield);

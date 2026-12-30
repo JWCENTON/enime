@@ -42,17 +42,7 @@ export class HUDController {
       'level',
       'SEKTOR ' + battle.level + ' · ' + (battle.sector?.location ?? 'TRYB NIESKOŃCZONY'),
     );
-    const tutorial = isWawelSlice(battle.sector) && battle.time >= 12 && battle.time < 20;
-    const guardianTip = isWawelSlice(battle.sector) && !!battle.bossName;
-    this.text(
-      'radio',
-      guardianTip
-        ? 'Celuj w świecące oko'
-        : tutorial
-          ? 'Wybierz jedną nagrodę. Rozbij szkło i przejdź przez nagrodę.'
-          : (battle.sector?.radio ?? ''),
-    );
-    this.hidden('radio', battle.time > 5 && !tutorial && !guardianTip);
+    this.updateRadio(battle);
     this.text(
       'chapter-title',
       campaignRegistry.isChapterEnd(battle.level)
@@ -66,6 +56,35 @@ export class HUDController {
     this.text('stage', battle.pilot.toUpperCase());
     this.updateBoosts(battle);
     this.updateStats(battle, previewArmor);
+  }
+  private updateRadio(battle: GameplayView) {
+    const tutorial = isWawelSlice(battle.sector) && battle.time >= 12 && battle.time < 20;
+    const openPairs = battle.barriers.filter(
+      (b) =>
+        b.unlocked &&
+        battle.barriers.some(
+          (other) =>
+            other.id !== b.id &&
+            other.pair === b.pair &&
+            other.unlocked &&
+            Math.abs(other.distanceMeters - battle.routeDistanceMeters) < 18,
+        ),
+    );
+    const choiceTip = openPairs.length > 0;
+    const guardianTip =
+      isWawelSlice(battle.sector) &&
+      battle.threats.some((t) => t.bossPart === 'guardian' && t.hp === t.max);
+    this.text(
+      'radio',
+      guardianTip
+        ? 'Celuj w świecące oko'
+        : choiceTip
+          ? 'Wybierz jedną'
+          : tutorial
+            ? 'Wybierz jedną nagrodę. Rozbij szkło i przejdź przez nagrodę.'
+            : (battle.sector?.radio ?? ''),
+    );
+    this.hidden('radio', battle.time > 5 && !tutorial && !guardianTip && !choiceTip);
   }
   private updateBoosts(battle: GameplayView) {
     const boost = battle.temporaryBoosts;

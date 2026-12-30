@@ -57,6 +57,9 @@ export class CharacterLocomotionController {
   private idle?: THREE.AnimationAction;
   private upper?: THREE.AnimationAction;
   private hit?: THREE.AnimationAction;
+  private recoil?: THREE.AnimationAction;
+  private previousShots = 0;
+  private recoilTime = 0;
   private previous?: MovementSample;
   private lean = 0;
   private strafe = 0;
@@ -64,9 +67,12 @@ export class CharacterLocomotionController {
   private readonly rootBase = new THREE.Quaternion();
   private hitTime = 0;
   private sampleElapsed = 0;
+  private strideMeters = 0;
+  private walking = false;
   private gait = { strafe: 0, forward: 0, left: 0, right: 0, idle: 1 };
   attach(mixer: THREE.AnimationMixer, clips: readonly THREE.AnimationClip[]) {
-    const run = clips.find((c) => c.name === 'Run'),
+    const walk = clips.find((c) => c.name === 'WalkFire');
+    const run = walk ?? clips.find((c) => c.name === 'Run'),
       idle = clips.find((c) => c.name === 'Idle'),
       shoot = clips.find((c) => c.name === 'Shoot'),
       hit = clips.find((c) => c.name === 'Hit');
@@ -79,9 +85,18 @@ export class CharacterLocomotionController {
       ? mixer.clipAction(directionalRun(run, 'StrideRight', -STRAFE_ANGLE)).play()
       : undefined;
     this.idle = idle ? mixer.clipAction(subset(idle, 'Standing', true)).play() : undefined;
-    this.upper = shoot ? mixer.clipAction(subset(shoot, 'Firing', false)).play() : undefined;
+    const upperPose = walk ?? shoot;
+    this.upper = upperPose
+      ? mixer.clipAction(subset(upperPose, 'Firing', false)).play()
+      : undefined;
     this.hit = hit ? mixer.clipAction(subset(hit, 'Damage', false)) : undefined;
     this.hit?.setLoop(THREE.LoopOnce, 1);
+    this.recoil = walk && shoot ? mixer.clipAction(subset(shoot, 'WalkRecoil', false)) : undefined;
+    this.recoil?.setLoop(THREE.LoopOnce, 1);
+    this.previousShots = 0;
+    this.recoilTime = 0;
+    this.walking = !!walk;
+    this.strideMeters = 0;
     this.previous = undefined;
     this.root = undefined;
     this.strafe = 0;
@@ -124,6 +139,7 @@ export class CharacterLocomotionController {
     const rate =
       Math.min(1.7, speed / 2.2) * (1 - Math.min(0.15, battle.progression.armorLevel * 0.015));
     this.applyWeights(this.gait.forward, this.gait.left, this.gait.right, this.gait.idle, rate);
+    this.advanceWalkPhase(movement);
     if (current.hp < previous.hp && this.hit) {
       this.hit.reset().play();
       this.hitTime = this.hit.getClip().duration;
@@ -131,10 +147,31 @@ export class CharacterLocomotionController {
     this.hitTime = Math.max(0, this.hitTime - sampleTime);
     const impact = Math.min(1, this.hitTime * 5);
     this.hit?.setEffectiveWeight(impact);
-    this.upper?.setEffectiveWeight(1 - impact);
+    this.updateUpperBody(battle.shotsFired, sampleTime, impact);
     this.lean +=
       (THREE.MathUtils.clamp(-lateral * 0.025, -0.16, 0.16) - this.lean) *
       (1 - Math.exp(-sampleTime * 12));
+  }
+  private updateUpperBody(shots: number, dt: number, impact: number) {
+    if (this.recoil && shots > this.previousShots) {
+      this.recoil.reset().play();
+      this.recoilTime = this.recoil.getClip().duration;
+    }
+    this.previousShots = shots;
+    this.recoilTime = Math.max(0, this.recoilTime - dt);
+    const recoil = Math.min(1, this.recoilTime * 8) * (1 - impact);
+    this.recoil?.setEffectiveWeight(recoil);
+    this.upper?.setEffectiveWeight(Math.max(0, 1 - impact - recoil));
+  }
+  private advanceWalkPhase(movement: number) {
+    if (this.walking) {
+      this.strideMeters = (this.strideMeters + movement) % 1.56;
+      for (const action of [this.run, this.left, this.right, this.upper])
+        if (action) {
+          action.timeScale = 0;
+          action.time = (this.strideMeters / 1.56) * action.getClip().duration;
+        }
+    }
   }
   private applyWeights(forward: number, left: number, right: number, idle: number, rate: number) {
     for (const [action, weight] of [

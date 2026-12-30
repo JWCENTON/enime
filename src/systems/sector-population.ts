@@ -3,6 +3,7 @@ import { combatConfig } from '../config/combat.ts';
 import type { WorldSpace } from '../world/world-space.ts';
 import type { Barrier } from '../ascension-types.ts';
 import type { Progression } from '../progression.ts';
+import { reachablePairDistance } from './reward-reachability.ts';
 import { planRewardPairs } from './reward-planner.ts';
 import type { SpawnThreat } from '../campaign/boss-controller.ts';
 /** Build a sector's reward objects using the authoritative schedule and stable IDs. */
@@ -12,13 +13,18 @@ export function createSectorRewards(
   world: WorldSpace,
   nextId: () => number,
   registry: CampaignRegistry = campaignRegistry,
+  entryHealth?: number,
 ): Barrier[] {
   const barriers: Barrier[] = [];
-  for (const plan of planRewardPairs(level, progression, registry)) {
+  for (const plan of planRewardPairs(level, progression, registry, entryHealth)) {
+    const distanceMeters =
+      level === 1
+        ? reachablePairDistance(world, plan.distanceMeters, plan.health)
+        : plan.distanceMeters;
     const pair = nextId();
     for (let i = 0; i < plan.offers.length; i++) {
       const lane = i ? combatConfig.capsuleLane : -combatConfig.capsuleLane;
-      const position = world.at(plan.distanceMeters, lane, combatConfig.capsuleHeight);
+      const position = world.at(distanceMeters, lane, combatConfig.capsuleHeight);
       const hp = plan.health[i];
       barriers.push({
         ...position,
@@ -26,7 +32,7 @@ export function createSectorRewards(
         pair,
         reward: plan.offers[i],
         lane,
-        distanceMeters: plan.distanceMeters,
+        distanceMeters,
         hp,
         max: hp,
         unlocked: false,

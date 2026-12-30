@@ -84,7 +84,7 @@ export class SectorGuardianController {
     this.escortThreats = this.escortThreats.filter((escort) => escort.hp > 0 && !escort.resolution);
     const count = this.escorts.update(t.hp / t.max, this.escortThreats.length, 2);
     for (let i = 0; i < count; i++) {
-      const escort = spawn('scout', -38 - i * 4, i % 2 ? 3 : -3, 2, 'scout');
+      const escort = spawn('scout', -38 - i * 4, i % 2 ? 3 : -3, 5, 'scout');
       if (escort) {
         escort.guardianEscort = true;
         this.escortThreats.push(escort);
@@ -104,7 +104,7 @@ export function moveGuardian(threat: Threat, world: WorldSpace, dt: number) {
   const forward = terrainSlopeDirection(world, distanceMeters, 0);
   const side = rightOf(forward);
   const target = add(
-    add(player, scale(forward, 10)),
+    add(player, scale(forward, threat.radius > 1.5 ? 12 + 3 * Math.sin(threat.age * 0.5) : 10)),
     scale(
       side,
       (threat.bossPart?.endsWith('L') ? -2 : threat.bossPart?.endsWith('R') ? 2 : 0) +

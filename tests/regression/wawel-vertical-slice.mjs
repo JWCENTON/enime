@@ -3,6 +3,7 @@ import { StageOneBoosts } from '../../src/systems/stage-one-boosts.ts';
 import { initialProgression } from '../../src/progression.ts';
 import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import { iskraAnchor } from '../../src/config/iskra.ts';
+import { walkingWeaponMount } from '../../src/config/weapons.ts';
 import { geographicWorld } from '../../src/world/geography.ts';
 
 const boosts = new StageOneBoosts();
@@ -59,7 +60,10 @@ function finishFirstSector(saved) {
     const guardian = b.threats.find((t) => t.bossPart === 'guardian');
     const eye = guardian && iskraAnchor(guardian, guardian.headingYaw ?? 0, true, 'Eye');
     const lane = eye
-      ? b.x + (eye.x - b.playerCenter.x) * -b.forward.z + (eye.z - b.playerCenter.z) * b.forward.x
+      ? b.x -
+        walkingWeaponMount.lateral +
+        (eye.x - b.playerCenter.x) * -b.forward.z +
+        (eye.z - b.playerCenter.z) * b.forward.x
       : 0;
     b.step(1 / 30, lane);
   }

@@ -70,14 +70,14 @@ export class CameraController {
   intro(progress: number) {
     this.reset();
     this.camera.position.set(
-      -80 * (1 - progress),
-      85 * (1 - progress) + 16,
-      45 * (1 - progress) + 13,
+      -16 * (1 - progress),
+      23 * (1 - progress) + 16,
+      23 * (1 - progress) + 13,
     );
     this.camera.lookAt(
-      -48 * (1 - progress),
+      10 * (1 - progress),
       8 * (1 - progress),
-      -95 * (1 - progress) - 8 * progress,
+      -32 * (1 - progress) - 8 * progress,
     );
     this.camera.updateMatrixWorld();
   }

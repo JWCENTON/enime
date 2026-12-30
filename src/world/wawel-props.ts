@@ -1,0 +1,81 @@
+import { Route } from '../navigation.ts';
+import type { Point } from '../navigation.ts';
+import playable from '../../assets/world/krakow/wawel-playable-v0981.json' with { type: 'json' };
+import original from '../../assets/world/krakow/wawel-playable-v098.json' with { type: 'json' };
+import { playableGroundHeight } from './terrain-height.ts';
+const origin = { x: -80.32, z: -54.55 };
+const route = new Route(playable.points.map(([x, z]) => ({ x: x - origin.x, z: z - origin.z })));
+export type WawelProp = (typeof playable.props)[number];
+function lane(p: WawelProp) {
+  const f = route.frame(p.distance);
+  return (p.x - f.x) * Math.cos(f.angle) + (p.z - f.z) * Math.sin(f.angle);
+}
+function onGround(kind: string, distance: number, lateral: number, scale = 1): WawelProp {
+  const p: Point = route.world(distance, lateral, 0);
+  return {
+    kind,
+    x: p.x,
+    z: p.z,
+    y: playableGroundHeight(p.x + origin.x, p.z + origin.z) + 0.02,
+    distance,
+    angle: -route.frame(distance).angle,
+    scaleX: scale,
+    scaleY: scale,
+    scaleZ: scale,
+  };
+}
+const retained = playable.props.filter((p) => p.kind !== 'bench' || lane(p) > 0);
+const trees = retained.map((p) =>
+  p.kind === 'linden'
+    ? { ...p, kind: p.distance % 3 < 1 ? 'linden' : p.distance % 3 < 2 ? 'maple' : 'poplar' }
+    : p,
+);
+const planters = trees
+  .filter((p) => p.kind === 'bench' && p.distance < 150)
+  .map((p) => onGround('flower-trough', p.distance + 3.4, 6.6, 0.82));
+const originalRoute = new Route(
+  original.points.map(([x, z]) => ({ x: x - origin.x, z: z - origin.z })),
+);
+const towerPoint = originalRoute.world(268, 10.5, 0);
+const tower = {
+  ...onGround('brick-watchtower', 268, 10.5, 1.08),
+  ...towerPoint,
+  y: playableGroundHeight(towerPoint.x + origin.x, towerPoint.z + origin.z) + 0.02,
+};
+const finalRails: WawelProp[] = [];
+const lastPost = trees.filter((p) => p.kind === 'wisla-post').at(-1);
+if (lastPost) {
+  let previous: WawelProp = lastPost;
+  for (let distance = previous.distance + 2.83; distance < 258; distance += 2.83) {
+    const p = originalRoute.world(distance, -5.25, 0);
+    const post: WawelProp = {
+      ...previous,
+      ...p,
+      distance,
+      y: playableGroundHeight(p.x + origin.x, p.z + origin.z) + 0.02,
+    };
+    const dx = post.x - previous.x,
+      dz = post.z - previous.z,
+      len = Math.hypot(dx, dz);
+    const x = (post.x + previous.x) / 2,
+      z = (post.z + previous.z) / 2;
+    finalRails.push(post, {
+      ...post,
+      kind: 'wisla-balustrade-240',
+      x,
+      z,
+      y: playableGroundHeight(x + origin.x, z + origin.z) + 0.02,
+      angle: Math.atan2(-dz, dx),
+      scaleX: (len - 0.54) / 2.4,
+    });
+    previous = post;
+  }
+}
+const boat = onGround('river-launch', 86, -24, 0.85);
+export const wawelProps: readonly WawelProp[] = Object.freeze([
+  ...trees,
+  ...planters,
+  ...finalRails,
+  tower,
+  { ...boat, y: 0.27 },
+]);

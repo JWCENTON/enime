@@ -1,6 +1,9 @@
 export type Point = { x: number; z: number };
 export interface Footprint {
   points: Point[];
+  id?: string;
+  ballistic?: boolean;
+  kind?: string;
   height: number;
   minX: number;
   maxX: number;

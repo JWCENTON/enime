@@ -27,7 +27,7 @@ function wawelSchedule(sector: Sector): Event[] {
     ['boost-shield', 'boost-double'],
   ];
   const events: Event[] = offers.map((pair, i) => ({
-    at: [25, duration * 0.44, duration * 0.65, duration * 0.83][i],
+    at: [25, duration * 0.44, duration * 0.59, duration * 0.67][i],
     kind: 'choice',
     id: sector.routeId + '-' + i,
     offers: pair,

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
-import variant from '../../assets/world/krakow/wawel-playable-v0981.json';
-type Placement = (typeof variant.props)[number];
+import { wawelProps, type WawelProp } from '../world/wawel-props';
+type Placement = WawelProp;
 const CHUNK_METERS = 24;
 const FAR_METERS = 36;
 /** Static world-space instancing with one LOD decision per kind and route chunk. */
@@ -10,7 +10,7 @@ export class BoulevardKit {
   private readonly instances: THREE.InstancedMesh[] = [];
   constructor(assets: ReadonlyMap<string, GLTF>) {
     const cells = new Map<string, Placement[]>();
-    for (const p of variant.props) {
+    for (const p of wawelProps) {
       const key = p.kind + ':' + Math.floor(p.distance / CHUNK_METERS);
       const list = cells.get(key) ?? [];
       list.push(p);

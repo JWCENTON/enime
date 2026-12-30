@@ -38,3 +38,7 @@ Original Blender reconstruction refinements: tools/blender/generate_v0971_wawel.
 ## V0.9.8.1 owner-supplied modules
 
 The owner supplied the ISKRA, armored ISKRA, Wawel and Vistula visual modules, Dragon PNG states and capsule part kit in the project reference packages. Production copies are under `assets/models`, `assets/environment/dragon-v0981`, and the corresponding repeatable source/manifest folders are under `tools/blender`. The assets are intended for ENIME use under the owner's authorization; no third-party marketplace licenses are inferred. Existing CC0 PBR maps and licensed geographic context imagery have been resized into `assets/textures/v0981` and `assets/world/krakow/wawel-ortho-v0981.jpg`; the original source attribution above applies to these derivatives.
+
+## V0.9.8.2 owner-provided assets
+
+EnimeStage1, Heroes and EnimeReview0982 packages were provided by the owner for the ENIME game. Used production files are under `assets/models/stage1-v0982`, `assets/models/*-walk.glb`, `assets/textures/stage1-v0982` and `assets/menu/wawel-start-v0982.webp`. Original source scripts and manifest are versioned in `tools/blender/stage1-v0982` and `tools/blender/heroes-v0982`. The owner's authorization covers ENIME production use. No new external asset library was used. The reference HTML and sample renderer are excluded from the build.

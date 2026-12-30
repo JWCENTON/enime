@@ -127,6 +127,7 @@ export class CombatCoordinator {
         frame.progression,
         frame.level,
         targets,
+        isWawelSlice(frame.sector),
       ),
     );
   }

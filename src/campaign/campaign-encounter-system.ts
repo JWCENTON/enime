@@ -86,7 +86,7 @@ export class CampaignEncounterSystem {
       this.tutorialScout.state !== 'EXIT'
     )
       return;
-    const scout = spawn('scout', -15, this.tutorialCount === 0 ? 0 : 1.6, 1.3, 'scout');
+    const scout = spawn('scout', -25, this.tutorialCount === 0 ? 0 : 1.6, 4.5, 'scout');
     if (scout) {
       this.tutorialScout = scout;
       this.tutorialCount++;
@@ -116,7 +116,7 @@ export class CampaignEncounterSystem {
             lane(event.formation, i) +
               ((i % 5) - 2) * event.spacing +
               (i >= 5 ? (i % 2 ? 3 : -3) : 0),
-            1 + random() * 3,
+            (isWawelSlice(this.sector) ? 4.2 : 1) + random() * 3,
             archetype,
           );
         }

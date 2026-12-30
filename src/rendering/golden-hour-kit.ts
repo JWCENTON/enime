@@ -8,8 +8,8 @@ import { wawelProps } from '../world/wawel-props';
 type Placement = { x: number; y: number; z: number; yaw: number; scale: THREE.Vector3 };
 const unit = new THREE.Vector3(1, 1, 1);
 export function courtFootprint(world: WorldSpace) {
-  const center = world.at(world.route.length - 8);
-  const yaw = -world.route.frame(world.route.length - 8).angle;
+  const center = world.offset(world.route.length, 0, 0, 8);
+  const yaw = -world.route.frame(world.route.length).angle;
   const c = Math.cos(yaw),
     s = Math.sin(yaw);
   return (point: { x: number; z: number }) => {
@@ -115,6 +115,20 @@ export class GoldenHourKit {
         ),
       }));
     this.batch('wawel02', 'Footing6', footings);
+    this.batch(
+      'wawel02',
+      'Buttress',
+      positions.filter((p, i) => i % 3 === 0 && p.scale.x > 0.75),
+    );
+    const tower = wawelProps.find((p) => p.kind === 'brick-watchtower');
+    if (tower)
+      this.detailBatches('wawel02', 'GateTower', [
+        {
+          ...tower,
+          yaw: tower.angle,
+          scale: new THREE.Vector3(1.18, 1.08, 1.18),
+        },
+      ]);
   }
   private panorama() {
     // Artistic skyline additions remain behind the existing defensive wall.
@@ -127,7 +141,7 @@ export class GoldenHourKit {
     ] as const;
     for (const [name, distance, lane] of sites) {
       const p = this.world.at(distance, lane);
-      this.batch('wawel03', name, [
+      this.detailBatches('wawel03', name, [
         {
           ...p,
           y: this.world.ground(p.x, p.z),
@@ -153,12 +167,23 @@ export class GoldenHourKit {
       );
     }
     const plants: Placement[] = [];
-    for (let distance = 12; distance < 220; distance += 8) {
-      if (distance > 165 && distance < 195) continue;
-      const p = this.world.at(distance, 7.2);
+    for (let distance = 12; distance < 250; distance += 5.5) {
+      if (distance > 202 && distance < 226) continue;
+      const p = this.world.at(distance, 7.2 + 1.8 * Math.sin(distance * 0.9));
+      p.y = this.world.ground(p.x, p.z);
       plants.push({ ...p, yaw: distance * 0.81, scale: new THREE.Vector3(0.7, 0.7, 0.7) });
     }
     this.batch('green04', 'Shrub', plants);
+    this.batch(
+      'green04',
+      'Shrub',
+      Array.from({ length: 8 }, (_, i) => {
+        const d = 166 + i * 4.5;
+        const p = this.world.at(d, 10 + Math.sin(i * 2.7) * 1.5);
+        p.y = this.world.ground(p.x, p.z);
+        return { ...p, yaw: i * 1.6, scale: new THREE.Vector3(1.6, 1.3, 1.6) };
+      }),
+    );
     this.batch(
       'green04',
       'Grass',
@@ -185,8 +210,8 @@ export class GoldenHourKit {
     );
   }
   private terrace() {
-    const center = this.world.at(this.world.route.length - 8);
-    const yaw = -this.world.route.frame(this.world.route.length - 8).angle;
+    const center = this.world.offset(this.world.route.length, 0, 0, 8);
+    const yaw = -this.world.route.frame(this.world.route.length).angle;
     this.court(center, yaw);
     for (const name of ['FlagPL', 'Planter', 'StoneRail3', 'Quay3']) {
       const positions = layout
@@ -240,7 +265,7 @@ export class GoldenHourKit {
         z = positions.getZ(i);
       const wx = center.x + Math.cos(yaw) * x + Math.sin(yaw) * z,
         wz = center.z - Math.sin(yaw) * x + Math.cos(yaw) * z;
-      positions.setXYZ(i, wx, this.world.surfaceHeight(wx, wz) + 0.065, wz);
+      positions.setXYZ(i, wx, this.world.ground(wx, wz) + 0.345, wz);
       uv.setXY(i, u0 + (u1 - u0) * uv.getX(i), v0 + (v1 - v0) * uv.getY(i));
     }
     geometry.computeVertexNormals();

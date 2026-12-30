@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import atlas from '../../assets/environment/golden-hour/atlas.json';
 import textureUrl from '../../assets/environment/golden-hour/fx06.png?url';
 import type { GameplayView } from './gameplay-view';
-type Frame = keyof typeof atlas.frames;
+type Frame = keyof typeof atlas.frames | 'eye';
 
 /** Bounded atlas quads, driven exclusively by simulation state. */
 export class GoldenCombatEffects {
@@ -11,11 +11,11 @@ export class GoldenCombatEffects {
   private readonly pose = new THREE.Object3D();
   constructor(private readonly scene: THREE.Scene) {
     this.texture.colorSpace = THREE.SRGBColorSpace;
-    for (const frame of ['shield', 'block', 'gain', 'spark', 'shard', 'fall'] as const)
+    for (const frame of ['shield', 'block', 'gain', 'spark', 'eye', 'fall'] as const)
       this.add(frame);
   }
   private add(frame: Frame) {
-    const [x, y, w, h] = atlas.frames[frame];
+    const [x, y, w, h] = atlas.frames[frame === 'eye' ? 'spark' : frame];
     const geometry = new THREE.PlaneGeometry(1, 1);
     const uv = geometry.attributes.uv;
     for (let i = 0; i < uv.count; i++)
@@ -24,6 +24,7 @@ export class GoldenCombatEffects {
       geometry,
       new THREE.MeshBasicMaterial({
         map: this.texture,
+        color: frame === 'eye' ? 0xff2828 : 0xffffff,
         transparent: true,
         opacity: 0.8,
         depthWrite: false,
@@ -49,11 +50,11 @@ export class GoldenCombatEffects {
       this.pose.updateMatrix();
       mesh.setMatrixAt(mesh.count++, this.pose.matrix);
     };
-    if (battle.temporaryBoosts.shield) put('shield', battle.playerCenter, 2.1);
+    if (battle.temporaryBoosts.shield) put('shield', battle.playerCenter, 2.45);
     for (const burst of battle.bursts) {
       if (burst.kind === 'shield-block') put('block', burst, 2.4);
-      if (burst.kind === 'guardian-eye') put('shard', burst, 0.9);
-      if (burst.kind === 'guardian-armor') put('spark', burst, 0.4);
+      if (burst.kind === 'guardian-eye' && burst.age < 0.1) put('eye', burst, 0.44);
+      if (burst.kind === 'guardian-armor' && burst.age < 0.08) put('spark', burst, 0.32);
       if (burst.kind === 'reward') put('gain', battle.playerCenter, 1.8);
     }
     for (const t of battle.threats)

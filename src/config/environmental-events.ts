@@ -11,9 +11,10 @@ export const environmentalEvents: Readonly<
     ? [
         {
           id: 'wawel-dragon-fire',
-          prepareDistance: playable.distanceMapping['196'],
-          triggerDistance: playable.distanceMapping['219'],
-          warmup: 1.1,
+          prepareDistance: 191,
+          triggerDistance: 206,
+          warmup: 2.2,
+          salvoSeconds: 0.85,
           duration: 2,
           landmark: {
             x: playable.dragon.x,

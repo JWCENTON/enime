@@ -49,3 +49,7 @@ EnimeStage1, Heroes and EnimeReview0982 packages were provided by the owner for 
 ## V0.9.8.4 Golden Hour
 
 Owner-provided GoldenHour01–06 packages, authorized for the ENIME game. Production selections: `assets/models/golden-hour/{golden-lamp,golden-lamp-low,wawel02,wawel03,green04,plac05}.glb`; `assets/environment/golden-hour/{sky.webp,wisla-normal.png,halo.png,pool.png,fx06.png,atlas.json,terrace-layout.json}`. The named module meshes and embedded material maps are used through shared instancing. `start.webp` is an offline capture of ENIME's actual zero-metre scene, without HUD. Workshop HTML, preview images and unused source variants remain in references. No new external artwork or external licensing assumption was introduced.
+
+## V0.9.8.5
+
+The owner-approved GoldenHour01 `runtime/intro.webp` and GoldenHour04 `runtime/canopy-mask.png` are copied unchanged under `assets/environment/golden-hour`. They are original owner-authorized ENIME assets; used only inside the product. Existing Wawel02/03/04 model libraries and CC0 surface textures are reused, with no external additions. The authored route extension uses the existing sampled promenade coordinates in `wawel-playable-v0981.json`, preserving original OSM/GUGiK provenance.

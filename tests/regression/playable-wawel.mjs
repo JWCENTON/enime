@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import finalRoute from '../../assets/world/krakow/wawel-route-v0985.json' with { type: 'json' };
 import variant from '../../assets/world/krakow/wawel-playable-v0981.json' with { type: 'json' };
 import baselineVariant from '../../assets/world/krakow/wawel-playable-v098.json' with { type: 'json' };
 import survey from '../../assets/world/krakow/wawel-route.json' with { type: 'json' };
@@ -11,7 +12,7 @@ const original = new Route(survey.points.map(([x, z]) => ({ x, z })));
 const world = geographicWorld(1);
 assert(Math.abs(original.length - 576.0478617567526) < 0.001);
 assert(world.route.length < original.length);
-assert(Math.abs(world.route.length - variant.length) < 1e-9);
+assert(Math.abs(world.route.length - finalRoute.length) < 1e-9);
 assert(
   Math.hypot(...variant.points[0].map((value, index) => value - survey.points[0][index])) < 1e-9,
 );

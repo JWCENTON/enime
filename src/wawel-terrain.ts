@@ -70,7 +70,7 @@ export function terrainMesh(originX: number, originZ: number) {
         `
    vec4 photo=texture2D(map,vMapUv);
    vec2 detailUv=vMapUv*vec2(350.,275.);
-   float vegetation=smoothstep(-.075,.025,photo.g-max(photo.r,photo.b));
+   float vegetation=smoothstep(-.14,.025,photo.g-max(photo.r,photo.b));
    vec4 stone=texture2D(stoneDetail,detailUv);
    vec4 grass=texture2D(grassDetail,detailUv)*vec4(.55,.88,.48,1.);
    vec4 detail=mix(stone,grass,vegetation);

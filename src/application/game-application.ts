@@ -19,6 +19,7 @@ import { GoldenCombatEffects } from '../rendering/golden-combat-effects';
 import { EffectsRenderer } from '../rendering/effects-renderer';
 
 import { urls } from './asset-urls';
+import { SectorIntro } from './sector-intro';
 import { RewardTutorial } from './reward-tutorial';
 import { ReplaySession } from './replay-session';
 import { ReplayHistory } from './replay-history';
@@ -79,13 +80,17 @@ export function startApplication() {
   const hud = new HUDController();
   const clock = new SimulationClock();
   let loaded = false;
-  let intro = 0;
+  const intro = new SectorIntro(session, lifecycle.signal);
 
   const campaignMap = new IllustratedCampaignMap(
     el('campaign-map-content'),
     (level, replayChoice) => {
       if (replayChoice) {
         void replay.begin(level);
+        return;
+      }
+      if (replay.active) {
+        if (!replay.returnToCampaign()) void begin(true);
         return;
       }
       el('close-map').click();
@@ -124,6 +129,9 @@ export function startApplication() {
       create: (entry) => createSimulation(entry.pilot, entry),
       world: () => worldManager,
       input: () => input,
+      intro: () => intro.begin(),
+      ready: () => intro.ready(),
+      cancelIntro: () => intro.cancel(),
     },
     replayHistory,
     session,
@@ -133,6 +141,7 @@ export function startApplication() {
   async function begin(resume: boolean) {
     if (starting || lifecycle.signal.aborted) return;
     starting = true;
+    if (!resume) intro.begin();
     el('selection').dataset.missionLoading = 'true';
     el('loading').hidden = false;
     el('loading').textContent = 'Przygotowanie misji 0%';
@@ -151,14 +160,14 @@ export function startApplication() {
       battle = createSimulation(pilot, saved);
       worldManager.switch(battle.level);
       session.start();
-      intro = resume ? 0 : 4;
-      el('skip-intro').hidden = resume || !import.meta.env.DEV;
+      intro.ready();
       input.reset(0);
 
       el('selection').hidden = true;
       persist();
       el('loading').hidden = true;
     } catch (error) {
+      intro.cancel();
       console.error('Mission preparation failed', error);
       el('loading').textContent = 'Nie udało się przygotować misji. Spróbuj ponownie.';
     } finally {
@@ -208,27 +217,28 @@ export function startApplication() {
     }
   });
   onClick('next', () => (replay.active ? replay.finish() : transitions.request(battle)));
-  onClick('skip-intro', () => {
-    intro = 0;
-    el('skip-intro').hidden = true;
-  });
+
   bindSessionMenu(
     session,
     {
       drawMap: () => {
-        if (battle) {
+        const active = replay.active ? replay.campaignBattle : session.playing ? battle : undefined;
+        const replayLevel = replay.active ? battle.level : undefined;
+        if (active) {
           campaignMap.draw({
-            level: battle.level,
-            hp: battle.hp,
-            maxHp: battle.maxHp,
-            lives: battle.lives,
-            completed: battle.completed,
+            replayLevel,
+            level: active.level,
+            hp: active.hp,
+            maxHp: active.maxHp,
+            lives: active.lives,
+            completed: active.completed,
           });
           return;
         }
         const saved = saves.saved;
         const modern = saved?.version === 2 ? saved : undefined;
         campaignMap.draw({
+          replayLevel,
           level: saved?.level ?? 1,
           hp: modern?.hp ?? 100,
           maxHp: modern?.progression.maxHealth ?? 100,
@@ -284,7 +294,7 @@ export function startApplication() {
           input.x = battle.x;
           input.y = battle.y;
           session.start();
-          intro = 0;
+          intro.cancel();
           if (hold) session.pause();
           devControls?.setInvulnerable(immortal);
           el('selection').hidden = true;
@@ -297,20 +307,12 @@ export function startApplication() {
         Math.min(12, Number(new URLSearchParams(location.search).get('captureRate')) || 1),
       )
     : 1;
-  function renderMenuOrIntro(dt: number) {
-    game.dataset.pilot = session.playing ? battle.pilot : selected;
-    if (intro > 0) {
-      intro = Math.max(0, intro - dt);
-      if (!intro) el('skip-intro').hidden = true;
-    }
-    if (!session.playing) entityRenderer.clearOverlays();
-    return !session.playing;
-  }
   const tutorial = new RewardTutorial(session, input, () => battle, lifecycle.signal);
   function render(time: number) {
     const dt = clock.frame(time);
     if (!loaded) return;
-    if (renderMenuOrIntro(dt)) return;
+    game.dataset.pilot = session.playing ? battle.pilot : selected;
+    if (!session.playing) return entityRenderer.clearOverlays();
     if (!session.paused) input.advance(dt, battle.x);
     cameraController.prepare(battle);
     const simulationStarted = performance.now();
@@ -326,7 +328,9 @@ export function startApplication() {
     worldManager.current.update(battle.routeDistanceMeters);
     if ('setDragonFire' in worldManager.current)
       worldManager.current.setDragonFire(
-        battle.environmentEvents.some((event) => event.phase !== 'COMPLETE'),
+        battle.environmentEvents.some(
+          (event) => event.phase !== 'COMPLETE' && event.elapsed >= (event.salvoSeconds ?? 0),
+        ),
       );
     cameraController.prepare(battle, session.paused ? 0 : dt);
     character.update(battle, controls.previewArmor, dt, session.paused);
@@ -346,13 +350,9 @@ export function startApplication() {
     );
     effectsRenderer.update(battle, controls.showDiagnostics);
     goldenEffects.update(battle, camera);
-    hud.update(battle, controls.previewArmor);
+    hud.update(battle, controls.previewArmor, replay.active);
     session.synchronize(battle.ended, battle.completed, !!battle.bossName);
     if (!replay.active) saves.persistTransitions(battle, persist);
-    else if (battle.ended || battle.completed) {
-      replay.finish();
-      return;
-    }
     if (controls.overview && 'overview' in worldManager.current) {
       mapCamera.left = -350;
       mapCamera.right = 350;
@@ -365,6 +365,7 @@ export function startApplication() {
       renderer.render(scene, mapCamera);
       scene.fog = fog;
     } else renderer.render(scene, camera);
+    intro.update(() => input.reset(battle.x));
     if (import.meta.env.DEV)
       publishFrameDiagnostics({
         battle,

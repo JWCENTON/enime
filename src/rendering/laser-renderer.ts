@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { GameplayView } from './gameplay-view';
 import beamUrl from '../../assets/textures/stage1-v0982/beam.webp?url';
 import flareUrl from '../../assets/textures/stage1-v0982/flare.webp?url';
+import { iskraAnchor } from '../config/iskra';
 
 /** Shared, depth-tested presentation of the authoritative locked laser segment. */
 export class LaserRenderer {
@@ -93,8 +94,30 @@ export class LaserRenderer {
         this.glow(this.endpoint.set(b.x, b.y, b.z), 0.5 * fade);
       }
     }
+    this.scenicSalvo(battle);
     for (const mesh of [this.warning, this.pulse, this.core, this.glows])
       mesh.instanceMatrix.needsUpdate = true;
+  }
+  private scenicSalvo(battle: GameplayView) {
+    const event = battle.environmentEvents.find(
+      (e) => e.phase === 'TELEGRAPH' && e.elapsed < (e.salvoSeconds ?? 0),
+    );
+    if (!event) return;
+    const b = battle.world.toView(battle.routeDistanceMeters, event.origin);
+    for (const drone of battle.threats) {
+      if (!drone.environmentFlight || drone.hp <= 0) continue;
+      const yaw = Math.atan2(event.origin.x - drone.x, event.origin.z - drone.z);
+      const origin = iskraAnchor(drone, yaw, false, 'Laser_C');
+      const a = battle.world.toView(battle.routeDistanceMeters, origin);
+      this.from.set(a.x, a.y, a.z);
+      this.direction.set(b.x - a.x, b.y - a.y, b.z - a.z);
+      const length = this.direction.length();
+      if (length < 0.01) continue;
+      this.direction.normalize();
+      this.segment(this.pulse, this.from, this.direction, length, 0.28);
+      this.segment(this.core, this.from, this.direction, length, 0.065);
+      this.glow(this.from, 0.4);
+    }
   }
   dispose() {
     for (const mesh of [this.warning, this.pulse, this.core, this.glows]) {

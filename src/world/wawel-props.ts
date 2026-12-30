@@ -42,11 +42,11 @@ export const wawelPavement = new Route([
 ]);
 export const pavementHalfWidth = (distance: number) =>
   playable.roadHalfWidth +
-  Math.max(0, 1 - Math.abs(distance - 228) / 14) * 0.8 -
-  Math.min(1.7, Math.max(0, (distance - 244) / 16));
-const towerPoint = originalRoute.world(268, 10.5, 0);
+  Math.max(0, 1 - Math.abs(distance - 260) / 14) * 0.8 -
+  Math.min(1.7, Math.max(0, (distance - 272) / 16));
+const towerPoint = originalRoute.world(277, 10.5, 0);
 const tower = {
-  ...onGround('brick-watchtower', 268, 10.5, 1.08),
+  ...onGround('brick-watchtower', 277, 10.5, 1.08),
   ...towerPoint,
   y: playableGroundHeight(towerPoint.x + origin.x, towerPoint.z + origin.z) + 0.02,
 };
@@ -85,9 +85,11 @@ if (lastPost) {
   }
 }
 const boat = onGround('river-launch', 86, -24, 0.85);
+const riverLamps = Array.from({ length: 12 }, (_, i) => onGround('lamp', 8 + i * 16.5, -4.95));
 export const wawelProps: readonly WawelProp[] = Object.freeze([
   ...trees.filter((p) => p.kind !== 'wisla-post' && p.kind !== 'wisla-balustrade-240'),
   ...planters,
+  ...riverLamps,
   ...finalRails,
   tower,
   { ...boat, y: 0.27 },

@@ -27,7 +27,7 @@ export class HUDController {
       percent = Math.max(0, Math.min(100, value)).toFixed(2) + '%';
     if (node.style.width !== percent) node.style.width = percent;
   }
-  update(battle: GameplayView, previewArmor: number) {
+  update(battle: GameplayView, previewArmor: number, replay = false) {
     this.element('hud').classList.toggle('wawel-hud', isWawelSlice(battle.sector));
     const parts = battle.threats.filter((t) => t.bossPart);
     this.hidden('boss-hud', !parts.length);
@@ -51,7 +51,11 @@ export class HUDController {
     );
     this.text(
       'next',
-      campaignRegistry.isChapterEnd(battle.level) ? 'Tryb nieskończony' : 'Następny sektor',
+      replay
+        ? 'Wróć do kampanii'
+        : campaignRegistry.isChapterEnd(battle.level)
+          ? 'Tryb nieskończony'
+          : 'Następny sektor',
     );
     this.text('stage', battle.pilot.toUpperCase());
     this.updateBoosts(battle);
@@ -144,6 +148,13 @@ export class HUDController {
     this.text('retry', battle.lives ? 'Ponów sektor' : 'Nowa kampania');
     this.hidden('complete', !battle.completed);
     this.hidden('sector-reward', !battle.temporaryBoosts.firstClearGranted);
+    if (battle.temporaryBoosts.firstClearGranted) {
+      const after = battle.progression.projectileDamage;
+      this.text(
+        'sector-reward',
+        `Obrażenia pocisku +5% na stałe · ${(after / 1.05).toFixed(2)} → ${after.toFixed(2)}`,
+      );
+    }
     if (battle.completed) {
       const result = battle.objectives;
       this.text(

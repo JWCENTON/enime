@@ -29,7 +29,10 @@ export function goldenLampGlows(world: WorldSpace) {
     dummy.scale.set(1.3, 1.3, 1);
     dummy.updateMatrix();
     halos.setMatrixAt(i, dummy.matrix);
-    const ground = world.at(p.distance, 3.8);
+    const center = world.at(p.distance),
+      direction = world.forward(p.distance);
+    const side = Math.sign((p.x - center.x) * -direction.z + (p.z - center.z) * direction.x);
+    const ground = world.at(p.distance, 3.8 * side);
     dummy.position.set(ground.x, ground.y + 0.065, ground.z);
     dummy.rotation.set(-Math.PI / 2, 0, world.route.frame(p.distance).angle);
     dummy.scale.set(1.6, 2.6, 1);

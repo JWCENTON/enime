@@ -10,6 +10,26 @@ const subset = (clip: THREE.AnimationClip, name: string, lower: boolean) =>
     clip.tracks.filter((t) => lowerBody(t) === lower).map((t) => t.clone()),
   );
 const STRAFE_ANGLE = THREE.MathUtils.degToRad(38);
+function firingWalk(clip: THREE.AnimationClip) {
+  const pose = subset(clip, 'Firing', false);
+  const rotation = new THREE.Quaternion(),
+    swing = new THREE.Quaternion();
+  const axis = new THREE.Vector3(1, 0, 0);
+  for (const track of pose.tracks) {
+    if (!/(upperL|lowerL)\.quaternion$/i.test(track.name)) continue;
+    for (let i = 0; i < track.times.length; i++) {
+      const phase = (track.times[i] / pose.duration) * Math.PI * 2;
+      const amplitude = /upperL/i.test(track.name) ? 0.16 : 0.09;
+      swing.setFromAxisAngle(axis, Math.sin(phase) * amplitude);
+      rotation
+        .fromArray(track.values, i * 4)
+        .multiply(swing)
+        .normalize()
+        .toArray(track.values, i * 4);
+    }
+  }
+  return pose;
+}
 /** Reorient the original authored stride, retaining its knee and ankle articulation. */
 export function directionalRun(clip: THREE.AnimationClip, name: string, yaw: number) {
   const result = subset(clip, name, true);
@@ -87,7 +107,7 @@ export class CharacterLocomotionController {
     this.idle = idle ? mixer.clipAction(subset(idle, 'Standing', true)).play() : undefined;
     const upperPose = walk ?? shoot;
     this.upper = upperPose
-      ? mixer.clipAction(subset(upperPose, 'Firing', false)).play()
+      ? mixer.clipAction(walk ? firingWalk(upperPose) : subset(upperPose, 'Firing', false)).play()
       : undefined;
     this.hit = hit ? mixer.clipAction(subset(hit, 'Damage', false)) : undefined;
     this.hit?.setLoop(THREE.LoopOnce, 1);

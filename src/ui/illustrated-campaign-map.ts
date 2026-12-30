@@ -15,6 +15,7 @@ type MapPoint = {
   boss?: string | null;
 };
 interface CampaignMapState {
+  replayLevel?: number;
   level: number;
   hp: number;
   maxHp: number;
@@ -104,9 +105,12 @@ export class IllustratedCampaignMap {
     this.preload(asset(map.image));
     this.board.style.backgroundImage = `url("${asset(map.image)}")`;
     this.header.textContent =
-      view < 0 ? 'Polska · Kampania' : 'Kraków · ' + layout.sections[view].area;
+      (view < 0 ? 'Polska · Kampania' : 'Kraków · ' + layout.sections[view].area) +
+      (this.state.replayLevel ? ` · Powtórka · sektor ${this.state.replayLevel}` : '');
     this.pageLabel.textContent =
-      view < 0 ? '15 dostępnych sektorów' : `${view + 1} / ${layout.sections.length}`;
+      view < 0
+        ? `${Math.min(this.activeLevel(), campaignRegistry.lastLevel)}/${campaignRegistry.lastLevel} odblokowanych sektorów`
+        : `${view + 1} / ${layout.sections.length}`;
     this.previous.disabled = view <= 0;
     this.next.disabled = view < 0 || view === layout.sections.length - 1;
     this.country.disabled = view < 0;
@@ -137,8 +141,14 @@ export class IllustratedCampaignMap {
       this.state.level - 1 + Number(this.state.completed),
     );
     this.info.textContent = `${p.name} · ${state === 'done' ? 'Oczyszczony' : state === 'locked' ? 'Zablokowany' : 'Aktywny'} · ${completed}/15 sektorów · HP ${Math.round(this.state.hp)}/${this.state.maxHp} · Życia ${this.state.lives}`;
-    this.action.disabled = state === 'locked';
+    this.action.disabled = state === 'locked' || (state === 'done' && !!this.state.replayLevel);
     this.action.textContent =
-      this.view < 0 ? 'Zobacz Kraków' : state === 'done' ? 'Zagraj ponownie' : 'Kontynuuj';
+      this.view < 0
+        ? 'Zobacz Kraków'
+        : state === 'done'
+          ? 'Zagraj ponownie'
+          : this.state.replayLevel && state === 'active'
+            ? `Wróć do sektora ${this.activeLevel()} · ${p.name}`
+            : 'Kontynuuj';
   }
 }

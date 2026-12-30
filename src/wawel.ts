@@ -33,9 +33,18 @@ export function createWawel(scene: THREE.Scene) {
   scene.background = new THREE.Color(0x8db5cb);
   scene.fog = new THREE.Fog(0xc3b9b0, 100, 355);
   const material = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.82 });
-  const masonry = material(0xd0b798),
+  const facadeSurface = wawelSurface('concrete_pavement_02');
+  const masonry = new THREE.MeshStandardMaterial({
+      ...facadeSurface,
+      color: 0xd9c8b3,
+      roughness: 0.92,
+    }),
     roof = material(0x803e35),
-    stone = material(0x9d8c75),
+    stone = new THREE.MeshStandardMaterial({
+      ...wawelSurface('brick_wall_006'),
+      color: 0xc3a891,
+      roughness: 0.92,
+    }),
     waterMat = material(0x267d91);
   const pavingMat = new THREE.MeshStandardMaterial({
     ...wawelSurface('concrete_pavement_02'),
@@ -163,7 +172,7 @@ export function createWawel(scene: THREE.Scene) {
   }
   addMappedBuildings();
   const facadeWindows = new THREE.InstancedMesh(boxGeo, material(0x324855), facadeDetails.length),
-    facadeFrames = new THREE.InstancedMesh(boxGeo, material(0xa38d76), facadeDetails.length),
+    facadeFrames = new THREE.InstancedMesh(boxGeo, material(0xc3ac90), facadeDetails.length * 4),
     windowDummy = new THREE.Object3D();
   facadeDetails.forEach((v, i) => {
     windowDummy.position.set(v.x, v.y, v.z);
@@ -171,10 +180,21 @@ export function createWawel(scene: THREE.Scene) {
     windowDummy.scale.set(0.12, 1.35, 0.85);
     windowDummy.updateMatrix();
     facadeWindows.setMatrixAt(i, windowDummy.matrix);
-    windowDummy.scale.set(0.16, 0.12, 1.04);
-    windowDummy.position.y -= 0.72;
-    windowDummy.updateMatrix();
-    facadeFrames.setMatrixAt(i, windowDummy.matrix);
+    for (const [j, y, side] of [
+      [0, -0.72, 0],
+      [1, 0.72, 0],
+      [2, 0, -0.49],
+      [3, 0, 0.49],
+    ]) {
+      windowDummy.position.set(
+        v.x + Math.sin(v.angle) * side,
+        v.y + y,
+        v.z + Math.cos(v.angle) * side,
+      );
+      windowDummy.scale.set(0.22, side ? 1.5 : 0.14, side ? 0.11 : 1.08);
+      windowDummy.updateMatrix();
+      facadeFrames.setMatrixAt(i * 4 + j, windowDummy.matrix);
+    }
   });
   group.add(facadeWindows, facadeFrames);
 
@@ -191,15 +211,8 @@ export function createWawel(scene: THREE.Scene) {
         const distance = ((pavement.length + 6) * i) / rows - 6;
         const width = pavementHalfWidth(distance);
         const p = pavement.world(distance, -width + (2 * width * j) / columns, 0);
-        const center = pavement.at(distance);
         const terrainY = groundHeight(p.x + originX, p.z + originZ);
-        const continuationBlend = THREE.MathUtils.smoothstep(distance, 244, 258);
-        const localHeight = THREE.MathUtils.lerp(
-          terrainY,
-          groundHeight(center.x + originX, center.z + originZ) + 0.4,
-          continuationBlend,
-        );
-        pathVertices.push(p.x, localHeight + playable.roadRise + 0.04, p.z);
+        pathVertices.push(p.x, terrainY + playable.roadRise + 0.04, p.z);
         pathUv.push(p.x / 4.2, p.z / 4.2);
         if (i < rows && j < columns && !inCourt(p)) {
           const a = i * (columns + 1) + j,
@@ -344,6 +357,9 @@ export function createWawel(scene: THREE.Scene) {
         }
       }
       if (castle) {
+        castle.traverse((node) => {
+          if (node instanceof THREE.Mesh && node.name === 'Stone cornice') node.material = masonry;
+        });
         const { pivot, translation, yaw } = playable.castle;
         castle.rotation.y = yaw;
         castle.position.set(

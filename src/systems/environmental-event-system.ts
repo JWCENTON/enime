@@ -9,6 +9,7 @@ export interface EnvironmentalEventDefinition {
   prepareDistance: number;
   triggerDistance: number;
   warmup: number;
+  salvoSeconds?: number;
   duration: number;
   landmark: Readonly<{ x: number; z: number; height: number }>;
   emitterOffset?: Readonly<{ x: number; z: number }>;
@@ -21,6 +22,7 @@ export interface EnvironmentalEventView {
   phase: 'TELEGRAPH' | 'ACTIVE' | 'COMPLETE';
   elapsed: number;
   duration: number;
+  salvoSeconds?: number;
   origin: Readonly<Vec>;
   target: Readonly<Vec>;
   kills: number;
@@ -73,11 +75,13 @@ export class EnvironmentalEventSystem {
       phase: 'TELEGRAPH',
       elapsed: 0,
       duration: d.duration,
+      salvoSeconds: d.salvoSeconds,
       origin,
       target,
       kills: 0,
     });
     view.elapsed += dt;
+    this.orientSalvo(state, frame, view);
     if (view.elapsed < d.warmup) return;
     view.phase = 'ACTIVE';
     this.applyDamage(state, frame, view);
@@ -86,6 +90,12 @@ export class EnvironmentalEventSystem {
       for (const threat of frame.threats)
         if (state.ids.includes(threat.id) && threat.hp > 0) threat.environmentFlight = undefined;
     }
+  }
+  private orientSalvo(state: EventState, frame: EventFrame, view: EnvironmentalEventView) {
+    if (view.elapsed >= (state.definition.salvoSeconds ?? 0)) return;
+    for (const threat of frame.threats)
+      if (state.ids.includes(threat.id))
+        threat.headingYaw = Math.atan2(view.origin.x - threat.x, view.origin.z - threat.z);
   }
   private applyDamage(state: EventState, frame: EventFrame, view: EnvironmentalEventView) {
     const { origin, target } = view;

@@ -22,6 +22,22 @@ export function baselinePlayableGroundHeight(x: number, z: number) {
 const cellSize = 12;
 const profileCells = new Map<string, number[]>();
 const profile = playable.promenadeProfile;
+const finale = profile.at(-1)!;
+const beforeFinale = profile.at(-2)!;
+const finaleLength = Math.hypot(finale.x - beforeFinale.x, finale.z - beforeFinale.z);
+const finaleDirection = {
+  x: (finale.x - beforeFinale.x) / finaleLength,
+  z: (finale.z - beforeFinale.z) / finaleLength,
+};
+/** Authored terrace foundation at the existing end of the promenade profile. */
+function terraceBlend(x: number, z: number) {
+  const dx = x - finale.x,
+    dz = z - finale.z;
+  const along = dx * finaleDirection.x + dz * finaleDirection.z;
+  const across = Math.abs(dx * finaleDirection.z - dz * finaleDirection.x);
+  const outside = Math.max(across - 9, -5 - along, along - 21, 0);
+  return Math.max(0, 1 - outside / 4);
+}
 const key = (x: number, z: number) => Math.floor(x / cellSize) + ':' + Math.floor(z / cellSize);
 for (let i = 1; i < profile.length; i++) {
   const a = profile[i - 1],
@@ -61,7 +77,8 @@ export function playableGroundHeight(x: number, z: number) {
     }
   }
   const blend = Math.max(0, Math.min(1, (11 - nearest) / 4));
-  return terrain + (height - terrain) * blend;
+  const natural = terrain + (height - terrain) * blend;
+  return natural + (finale.y - natural) * terraceBlend(lx, lz);
 }
 function sampleHeight(x: number, z: number, values: readonly number[]) {
   const p = localToGrid(x, z),

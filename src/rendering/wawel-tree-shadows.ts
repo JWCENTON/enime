@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { WorldSpace } from '../world/world-space';
+import canopy from '../../assets/environment/golden-hour/canopy-mask.png?url';
 
 interface TreeShadow {
   x: number;
@@ -33,14 +34,17 @@ export function treeShadows(world: WorldSpace, trees: readonly TreeShadow[]) {
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geo.setIndex(idx);
+  const mask = new THREE.TextureLoader().load(canopy);
   const material = new THREE.ShaderMaterial({
+    uniforms: { mask: { value: mask } },
     transparent: true,
     depthWrite: false,
     side: THREE.DoubleSide,
     vertexShader:
       'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:
-      'varying vec2 v;void main(){float r=length((v-.5)*2.);float noise=.6+.4*sin(v.x*61.+sin(v.y*34.))*sin(v.y*50.);gl_FragColor=vec4(.04,.07,.07,.46*(1.-smoothstep(.08,1.,r))*noise);}',
+      'uniform sampler2D mask;varying vec2 v;void main(){float alpha=texture2D(mask,v).r;gl_FragColor=vec4(.04,.07,.07,.38*alpha);}',
   });
+  material.userData.ownedTextures = [mask];
   return new THREE.Mesh(geo, material);
 }

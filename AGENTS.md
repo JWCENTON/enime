@@ -63,3 +63,7 @@ Wawel ISKRA recognizability and direct/splash/laser eligibility share the same w
 ## V0.9.8.4 Golden Hour
 
 Use named modules from the approved Golden Hour libraries, not their complete workshop scenes. Keep replay sessions isolated from campaign saves. Wawel arrival presentation and collision eligibility share an explicit timer; the reserved Dragon formation is excluded from all player combat resolution until the environmental event resolves it. Distinguish shield consumption, guardian armor contact and actual eye damage. Preserve the physical route, stable camera, accepted controls and offline asset provenance.
+
+## V0.9.8.5 sector entry and replay
+
+Sector entry presentation is shared by new missions and Wawel replay. It gates fixed-step simulation until both the scene and the skippable presentation are ready. Active campaign map state comes from the suspended campaign or saved checkpoint, never the historic battle. The authored Wawel route extension uses the already sampled promenade profile, keeps source geography and has a validated open terrace foundation. Scenic drone laser effects cannot damage the pilot. Preserve original art and independent XZ combat.

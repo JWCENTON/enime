@@ -3,6 +3,7 @@ import { Route, footprint } from '../navigation.ts';
 import { WorldSpace, straightWorld } from './world-space.ts';
 import { playableGroundHeight } from './terrain-height.ts';
 import wawel from '../../assets/world/krakow/wawel-playable-v0981.json' with { type: 'json' };
+import finalRoute from '../../assets/world/krakow/wawel-route-v0985.json' with { type: 'json' };
 import chapters from '../../assets/world/krakow/chapter-sectors.json' with { type: 'json' };
 import { TRAVEL_SPEED_METERS_PER_SECOND } from '../route-metrics.ts';
 import { levelConfig } from '../config/difficulty.ts';
@@ -45,7 +46,7 @@ export function geographicWorld(level: number): WorldSpace {
   if (level === 1) {
     const point = (p: number[]) => ({ x: p[0] - WAWEL_ORIGIN.x, z: p[1] - WAWEL_ORIGIN.z });
     return new WorldSpace(
-      new Route(wawel.points.map(point)),
+      new Route(finalRoute.points.map(point)),
       (x, z) => playableGroundHeight(x + WAWEL_ORIGIN.x, z + WAWEL_ORIGIN.z),
       [
         ...wawel.buildings.map((b) => ({

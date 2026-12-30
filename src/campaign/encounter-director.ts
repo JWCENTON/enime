@@ -22,12 +22,11 @@ function wawelSchedule(sector: Sector): Event[] {
   const duration = sector.duration;
   const offers: [Upgrade, Upgrade][] = [
     ['boost-shield', 'boost-rate'],
-    ['boost-double', 'boost-shield'],
     ['boost-rate', 'boost-double'],
-    ['boost-shield', 'boost-double'],
+    ['boost-double', 'boost-rate'],
   ];
   const events: Event[] = offers.map((pair, i) => ({
-    at: [25, duration * 0.44, duration * 0.59, duration * 0.67][i],
+    at: [25, duration * 0.48, duration * 0.9][i],
     kind: 'choice',
     id: sector.routeId + '-' + i,
     offers: pair,

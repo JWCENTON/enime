@@ -1,0 +1,28 @@
+import { test, expect } from '@playwright/test';
+test('replay map retains active campaign and returns to it', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => typeof window.enimeTestScenario === 'function');
+  await page.evaluate(() => window.enimeTestScenario('finish'));
+  await page.locator('#complete').waitFor();
+  await page.click('#next');
+  await page.waitForFunction(() => window.enime?.level === 2);
+  const checkpoint = await page.evaluate(() => localStorage.getItem('enime-mech-v1'));
+  await page.click('#pause');
+  await page.click('#pause-map');
+  await page.click('.campaign-action');
+  await page.locator('.campaign-pin.done').first().click();
+  await page.click('.campaign-action');
+  await page.waitForFunction(() => window.enime?.level === 1);
+  if (await page.locator('#skip-intro').isVisible()) await page.click('#skip-intro');
+  await page.click('#pause');
+  await page.click('#pause-map');
+  await page.click('.campaign-action');
+  await page.screenshot({ path: 'artifacts/v0.9.8.5/replay-map.png' });
+  await expect(page.locator('.campaign-pin.active')).toHaveText('02');
+  await expect(page.locator('.campaign-action')).toContainText('Wróć do sektora 2');
+  await page.click('.campaign-action');
+  await page.waitForFunction(() => window.enime?.level === 2);
+  const time = await page.evaluate(() => window.enime.time);
+  await page.waitForFunction((t) => window.enime.time > t, time);
+  expect(await page.evaluate(() => localStorage.getItem('enime-mech-v1'))).toBe(checkpoint);
+});

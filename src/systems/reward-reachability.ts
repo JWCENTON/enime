@@ -41,7 +41,7 @@ export function reachablePairDistance(
   preferred: number,
   health: readonly number[],
 ) {
-  const max = Math.min(world.route.length - 12, 160);
+  const max = world.route.length - 12;
   const min = Math.max(28, preferred - 10);
   let best: number | undefined;
   for (let distance = min; distance <= Math.min(max, preferred + 10); distance += 0.5) {

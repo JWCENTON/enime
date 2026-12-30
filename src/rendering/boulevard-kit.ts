@@ -11,6 +11,7 @@ export class BoulevardKit {
   constructor(assets: ReadonlyMap<string, GLTF>) {
     const cells = new Map<string, Placement[]>();
     for (const p of wawelProps) {
+      if (assets.has('wawel02') && p.kind === 'brick-watchtower') continue;
       if (assets.has('green04') && ['linden', 'maple', 'poplar'].includes(p.kind)) continue;
       const key = p.kind + ':' + Math.floor(p.distance / CHUNK_METERS);
       const list = cells.get(key) ?? [];

@@ -24,7 +24,8 @@ export function createWawelSky() {
        color=mix(color,vec3(.94,.94,.87),cloud*.88);
        vec2 uv=vec2(atan(ray.z,ray.x)/6.2831853+.25,asin(clamp(ray.y,0.,1.))/1.570796);
        vec3 sunset=texture2D(skyMap,uv).rgb;
-       gl_FragColor=vec4(mix(color,sunset,.42*smoothstep(-.06,.20,h)+.22),1.);
+       vec3 twilight=mix(sunset,vec3(.39,.55,.72),smoothstep(.12,.48,h));
+       gl_FragColor=vec4(mix(color,twilight,.48)+cloud*vec3(.10,.035,.01),1.);
       }
     `,
   });

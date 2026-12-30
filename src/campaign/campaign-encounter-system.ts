@@ -86,7 +86,7 @@ export class CampaignEncounterSystem {
       this.tutorialScout.state !== 'EXIT'
     )
       return;
-    const scout = spawn('scout', -25, this.tutorialCount === 0 ? 0 : 1.6, 4.5, 'scout');
+    const scout = spawn('scout', -25, this.tutorialCount === 0 ? -1.8 : 1.8, 4.5, 'scout');
     if (scout) {
       this.tutorialScout = scout;
       this.tutorialCount++;

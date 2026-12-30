@@ -14,11 +14,17 @@ interface Host {
   create(entry: Save): Ascension;
   world(): WorldManager;
   input(): InputController;
+  intro(): void;
+  ready(): void;
+  cancelIntro(): void;
 }
 export class ReplaySession {
   active = false;
   private returning?: Ascension;
   private loading = false;
+  get campaignBattle() {
+    return this.returning;
+  }
   constructor(
     private readonly host: Host,
     private readonly history: ReplayHistory,
@@ -32,23 +38,39 @@ export class ReplaySession {
     try {
       this.returning = this.session.playing ? this.host.current() : undefined;
       const entry = this.history.entry(level, active);
+      if (level === 1) this.host.intro();
       await this.host.prepare(entry);
       this.active = true;
       this.host.replace(this.host.create(entry));
       this.host.world().switch(level);
       this.host.input().reset(0);
       this.session.start();
+      this.host.ready();
       for (const id of ['campaign-map', 'selection', 'pause-menu'])
         document.getElementById(id)!.hidden = true;
+    } catch (error) {
+      this.host.cancelIntro();
+      this.returning = undefined;
+      console.error('Replay preparation failed', error);
+      document.getElementById('notice')!.textContent = 'Nie udało się przygotować powtórki.';
     } finally {
       this.loading = false;
     }
+  }
+  returnToCampaign() {
+    if (!this.active) return false;
+    this.finish();
+    document.getElementById('campaign-map')!.hidden = true;
+    this.session.closeModal();
+    this.session.resume();
+    return this.session.playing;
   }
   finish() {
     this.active = false;
     if (this.returning) {
       this.host.replace(this.returning);
       this.host.world().switch(this.returning.level);
+      this.host.input().reset(this.returning.x);
       this.returning = undefined;
       this.session.start();
       this.session.pause();

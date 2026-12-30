@@ -45,7 +45,7 @@ test('menu replay restart and defeat preserve later campaign checkpoint', async 
       projectileCount: 1,
       armorLevel: 0,
       maxHealth: 100,
-      shieldLevel: 0,
+      shieldLevel: 30,
       technologyLevel: 0,
       flightUnlocked: false,
       unlockedAbilities: ['wawel-first-clear'],

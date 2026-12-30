@@ -140,7 +140,7 @@ export class IllustratedCampaignMap {
       campaignRegistry.lastLevel,
       this.state.level - 1 + Number(this.state.completed),
     );
-    this.info.textContent = `${p.name} · ${state === 'done' ? 'Oczyszczony' : state === 'locked' ? 'Zablokowany' : 'Aktywny'} · ${completed}/15 sektorów · HP ${Math.round(this.state.hp)}/${this.state.maxHp} · Życia ${this.state.lives}`;
+    this.info.textContent = `${p.name} · ${state === 'done' ? 'Oczyszczony' : state === 'locked' ? 'Zablokowany' : 'Aktywny'} · ${completed}/${campaignRegistry.lastLevel} sektorów · HP ${Math.round(this.state.hp)}/${this.state.maxHp} · Życia ${this.state.lives}`;
     this.action.disabled = state === 'locked' || (state === 'done' && !!this.state.replayLevel);
     this.action.textContent =
       this.view < 0

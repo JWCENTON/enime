@@ -66,6 +66,7 @@ export class ReplaySession {
     return this.session.playing;
   }
   finish() {
+    const campaign = this.returning;
     this.active = false;
     if (this.returning) {
       this.host.replace(this.returning);
@@ -83,7 +84,15 @@ export class ReplaySession {
     document.getElementById('campaign-map')!.hidden = false;
     this.session.openModal();
     const saved = this.host.saved();
-    if (saved)
+    if (campaign) {
+      this.map.draw({
+        level: campaign.level,
+        hp: campaign.hp,
+        maxHp: campaign.maxHp,
+        lives: campaign.lives,
+        completed: campaign.completed,
+      });
+    } else if (saved)
       this.map.draw({
         level: saved.level,
         hp: saved.version === 2 ? (saved.hp ?? 100) : 100,

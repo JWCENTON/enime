@@ -4,6 +4,7 @@ import type { WorldSpace } from '../world/world-space';
 import playable from '../../assets/world/krakow/wawel-playable-v0981.json';
 import layout from '../../assets/environment/golden-hour/terrace-layout.json';
 import { wawelProps } from '../world/wawel-props';
+import { topSurfaceUvBounds } from './top-surface-uv';
 
 type Placement = { x: number; y: number; z: number; yaw: number; scale: THREE.Vector3 };
 const unit = new THREE.Vector3(1, 1, 1);
@@ -245,28 +246,14 @@ export class GoldenHourKit {
     const geometry = new THREE.PlaneGeometry(18, 24, 24, 32).rotateX(-Math.PI / 2);
     const positions = geometry.attributes.position,
       uv = geometry.attributes.uv;
-    const original = source.geometry.attributes.position,
-      sourceUv = source.geometry.attributes.uv;
-    source.geometry.computeBoundingBox();
-    const top = source.geometry.boundingBox!.max.y;
-    let u0 = 1,
-      v0 = 1,
-      u1 = 0,
-      v1 = 0;
-    for (let i = 0; i < original.count; i++)
-      if (original.getY(i) > top - 0.02) {
-        u0 = Math.min(u0, sourceUv.getX(i));
-        u1 = Math.max(u1, sourceUv.getX(i));
-        v0 = Math.min(v0, sourceUv.getY(i));
-        v1 = Math.max(v1, sourceUv.getY(i));
-      }
+    const { u0, v0, u1, v1 } = topSurfaceUvBounds(source.geometry);
     for (let i = 0; i < positions.count; i++) {
       const x = positions.getX(i),
         z = positions.getZ(i);
       const wx = center.x + Math.cos(yaw) * x + Math.sin(yaw) * z,
         wz = center.z - Math.sin(yaw) * x + Math.cos(yaw) * z;
       positions.setXYZ(i, wx, this.world.ground(wx, wz) + 0.345, wz);
-      uv.setXY(i, u0 + (u1 - u0) * uv.getX(i), v0 + (v1 - v0) * uv.getY(i));
+      uv.setXY(i, u0 + (u1 - u0) * uv.getX(i), v0 + (v1 - v0) * (1 - uv.getY(i)));
     }
     geometry.computeVertexNormals();
     const material = Array.isArray(source.material) ? source.material[0] : source.material;

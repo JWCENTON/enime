@@ -386,3 +386,11 @@ Post-record 12-drone benchmark: Intel UHD 620 / ANGLE D3D11, MEDIUM, 390×844, D
 ## V0.9.8.8
 
 The 60-second hardware benchmark holds 60.00 FPS at nominal 12 drones, p50/p95/p99/max 16.7/16.8/16.8/17.2 ms. Mean active/visible 11.98/11.15, 105.55 draw calls, 251125 triangles. Intel UHD 620, D3D11, MEDIUM, 390×844 DPR 1. Full comparison and raw paths are in `V0988_RELEASE.md`.
+
+## V0.9.8.9
+
+The sustained 12-drone Intel UHD 620 test reports 59.95 FPS, p50/p95/p99 16.7/16.8/16.8 ms and 49.8 ms maximum. Mean draws 106.78, triangles 248373, DPR 1, 390×844 MEDIUM. Earlier run 59.18 FPS with a 566.6 ms spike retained. See `V0989_RELEASE.md` for precise raw paths and limitations.
+
+## V0.9.8.9 final delivery
+
+After deferring next-sector preparation out of the guardian finale, final sustained load 60.00 FPS, 16.7/16.8/16.8/17.3 ms p50/p95/p99/max, zero frames above 33 ms. The real 390 finale had 77 frame samples and maximum 16.8 ms, compared with the earlier observed 750.1 ms preparation stall. Raw data and timing are in `V0989_RELEASE.md`.

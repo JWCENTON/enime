@@ -1,0 +1,161 @@
+{
+  "baseline": "1a421ac00fd75b7374556b5aef51c4b0785ea84d",
+  "implementation": "3f17c9dd68011644801a34f30e6df315dbe793ce",
+  "quality": "pass",
+  "eslintWarnings": 0,
+  "playwright": {
+    "fullSuite": 52,
+    "failed": 0,
+    "finalTargeted": 6,
+    "transitions": 14
+  },
+  "benchmark": {
+    "name": "BENCHMARK_012-MEDIUM",
+    "population": 12,
+    "profile": "MEDIUM",
+    "variant": "scout",
+    "warmupMs": 5000,
+    "durationMs": 60016.200000000004,
+    "frames": 3601,
+    "p50": 16.69999999999709,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "max": 17.299999999995634,
+    "fps": 60.00046654070067,
+    "onePercentLow": 58.9547482472885,
+    "long33": 0,
+    "long50": 0,
+    "long100": 0,
+    "enemies": {
+      "min": 10,
+      "max": 12,
+      "mean": 11.979450152735351
+    },
+    "visible": {
+      "min": 5,
+      "max": 12,
+      "mean": 11.149958344904194
+    },
+    "simulation": {
+      "min": 0,
+      "max": 6.0999999940395355,
+      "mean": 2.175617883924857
+    },
+    "rendering": {
+      "min": 2.7000000029802322,
+      "max": 7.899999998509884,
+      "mean": 4.6695917801157165
+    },
+    "drawCalls": {
+      "min": 87,
+      "max": 134,
+      "mean": 106.49291863371286
+    },
+    "triangles": {
+      "min": 218045,
+      "max": 273941,
+      "mean": 247821.56206609274
+    },
+    "geometry": {
+      "min": 124,
+      "max": 133,
+      "mean": 129.18356012218828
+    },
+    "textures": {
+      "min": 35,
+      "max": 35,
+      "mean": 35
+    },
+    "projectiles": {
+      "min": 0,
+      "max": 4,
+      "mean": 2.156345459594557
+    },
+    "explosions": {
+      "min": 0,
+      "max": 5,
+      "mean": 0.7681199666759233
+    },
+    "heap": 80471853,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "buffer": [
+      390,
+      844
+    ]
+  },
+  "recording": {
+    "frames": 9307,
+    "elapsedMs": 157566.79999999702,
+    "simSeconds": 154.0666666666814,
+    "killMs": 154355.90000000148,
+    "firstBurstMs": 154355.90000000148,
+    "lastBurstMs": 155405.90000000148,
+    "resultMs": 155622.50000000148,
+    "delayMs": 1266.6000000000058,
+    "finaleFrames": 77,
+    "maxFinaleFrameMs": 16.800000000017462,
+    "origin": {
+      "x": 3.119468680822596,
+      "y": 9.839014254404011,
+      "z": -16.649288607762614,
+      "eye": {
+        "x": 4.085688317691149,
+        "y": 9.839014254404011,
+        "z": -17.073743862306138
+      }
+    },
+    "firstBurst": {
+      "x": 3.119468680822596,
+      "y": 9.839014254404011,
+      "z": -16.649288607762614,
+      "eye": {
+        "x": 4.085688317691149,
+        "y": 9.839014254404011,
+        "z": -17.073743862306138
+      },
+      "age": 0,
+      "size": 2.2
+    },
+    "hp": 100,
+    "lives": 3,
+    "claimed": 3,
+    "errors": [],
+    "checkpointIdentical": true,
+    "checkpoint": {
+      "version": 2,
+      "hp": 100,
+      "shield": 0,
+      "pilot": "nova",
+      "level": 2,
+      "lives": 3,
+      "progression": {
+        "evolutionStage": 1,
+        "physicalHeight": 1.7,
+        "weaponType": "Pistolet energ.",
+        "weaponLevel": 1,
+        "fireRate": 1.5,
+        "projectileDamage": 10.5,
+        "projectileCount": 1,
+        "armorLevel": 0,
+        "maxHealth": 100,
+        "shieldLevel": 0,
+        "technologyLevel": 0,
+        "flightUnlocked": false,
+        "unlockedAbilities": [
+          "wawel-first-clear"
+        ]
+      },
+      "lost": false,
+      "seed": 667024213
+    }
+  },
+  "portrait430": {
+    "killMs": 7055.1,
+    "lastBurstMs": 8088.4,
+    "resultMs": 8305.2,
+    "preparationMs": 8321.8,
+    "delayMs": 1250.1000000000004
+  },
+  "comparisonSheets": 74
+}

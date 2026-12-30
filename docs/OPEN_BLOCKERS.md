@@ -85,3 +85,7 @@ The owner 17:08 video was unavailable locally. Recreated captures and source ana
 ## V0.9.8.8
 
 Wawel's dark masonry corner, inverted open-roof normals and court terrain intrusions were addressed and checked in actual portrait screenshots. The hardware desktop target is met in a sustained 12-drone run. Remaining visual fidelity, distant geography, and physical-device profiling remain owner acceptance items. See `V0988_RELEASE.md`.
+
+## V0.9.8.9
+
+The near tower has a closed roof and an appropriate capped connector; the final visual model is artistically reduced relative to the source measurement. Distant landscape, facade fidelity and actual phone hardware measurement remain acceptance limitations. The guardian preparation stall was addressed and verified in a real full-sector recording. See `V0989_RELEASE.md`.

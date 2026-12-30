@@ -127,3 +127,7 @@ The shared court definition owns terminal dimensions and route-relative projecti
 ## V0.9.8.8
 
 `EncounterDirector` retains ownership of independent ordinary formations; the environmental event system retains its scenic actors and damage. StageOne configuration supplies the initial guardian readability period to IskraLaserSystem without coupling the renderer to the combat rules. `courtTerrainCap` is a pure coordinate helper used only to prepare the display mesh. `createWawel.setVisualTime` consumes the active session clock while world view updates still consume route distance. Shared authored lamp material variants and static instancing preserve LOD and resource ownership. The new asset is generated offline from the existing geography and exported with explicit open-surface orientation.
+
+## V0.9.8.9
+
+The Wawel finale uses an immutable simulation-owned defeat snapshot, the shared eye anchor and a separate visual time lifecycle. The gameplay clock remains fixed-step. Replay destination and saved pilot selection are explicit presentation responsibilities. See `V0989_RELEASE.md`.

@@ -65,3 +65,7 @@ The owner-approved GoldenHour01 `runtime/intro.webp` and GoldenHour04 `runtime/c
 ## V0.9.8.8
 
 `assets/models/wawel-v0988.glb` is an original ENIME derivative of the previous Wawel generator, prepared offline by `tools/blender/generate_v0988_wawel.py`. Existing OSM/NMT data and CC0 brick/roughness/normal maps retain their original attribution. No new external assets; the existing owner-authorized Golden Hour lamp, vegetation, sky and river materials are reused.
+
+## V0.9.8.9
+
+`assets/models/wawel-v0989.glb` is an original offline ENIME derivative of the existing Wawel generator. The near tower and narrow connector retain source footprints, materials and existing OSM/NMT provenance; the owner-authorized visual height and cap are changed. No new external artwork or license.

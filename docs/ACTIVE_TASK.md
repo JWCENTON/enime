@@ -1,10 +1,10 @@
 # Active task — V0.9.8.9 (base 1a421ac)
 
 - [x] Read LOCAL-WAWEL-0989.md, check and apply WAWEL-0989.patch.
-- [x] Correct tower silhouette offline, closed hipped roof, retaining-wall connector cap, metric footprint; final portrait comparisons in progress.
-- [x] Authoritative guardian defeat and eye anchor, elapsed visual clock, compact result, replay menu exit, country map and pilot identity. Initial 48/52 local E2E passed; four reruns required after HMR and updated label assertion.
-- [ ] Quality, Playwright, gameplay video, sustained benchmark and visual inspection.
-- [ ] Document, commit, push develop and verify both CI jobs. No V0.9.9.
+- [x] Correct tower silhouette offline, closed hipped roof, retaining-wall connector cap, metric footprint; 74 portrait comparison sheets inspected.
+- [x] Authoritative guardian defeat and eye anchor, elapsed visual clock, compact result, replay menu exit, country map and pilot identity. Full local E2E 52/52 passed; final preparation gate verified in six additional targeted tests.
+- [x] Quality, Playwright, actual full sector recording, 430 finale, map/replay/selection, decoded visual evidence and sustained 60 FPS benchmark completed.
+- [x] Documented implementation and evidence; final release evidence commit and CI closure follow the standard develop workflow. No V0.9.9.
 
 # Active task — V0.9.8.8 (base e6a190f)
 

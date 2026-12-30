@@ -1,5 +1,9 @@
 # Roadmap
 
+## V0.9.8.9
+
+Wawel tower, final defeat presentation and campaign menu corrections. Owner visual acceptance and physical-device profiling remain open. No V0.9.9 implementation.
+
 ## V0.9.8.8
 
 Wawel final visual polish and fair guardian/Dragon encounter verification. Evidence in `docs/V0988_RELEASE.md`. V0.9.9 remains outside the active scope.

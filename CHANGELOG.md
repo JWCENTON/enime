@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.8.9 — Wawel finale and campaign UI
+
+- Make the near tower roof visible and regenerate its closed hipped roof and wall cap.
+- Render the authoritative guardian defeat and eye flash before the compact result.
+- Correct replay exit, country map controls and saved pilot selection.
+- See `docs/V0989_RELEASE.md`.
+
 ## 0.9.8.8 — Wawel visual polish and combat fairness
 
 - Correct masonry junctions, roof normals, corner shading and distant lamp detail.

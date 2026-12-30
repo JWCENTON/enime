@@ -7,7 +7,7 @@ Baseline develop 9d1a75e. Read authoritative EnimeReview0982/LOCAL_TASK.md and S
 - [x] Drone descent, guardian orientation/eye and laser effects, event frame timings.
 - [x] Fast startup, valid resume, intro and menu framing.
 - [x] Compare Stage1 and Heroes assets, walk and muzzle agreement, terrain and finale art.
-- [ ] Quality, regression, browser, 14 transitions, full video, three benchmarks, documentation and Git/CI.
+- [x] Quality, regression, browser, 14 transitions, full video, three benchmarks, documentation and Git/CI.
 
 ## Prior release record
 # Active task — V0.9.8.1
@@ -56,4 +56,7 @@ Open release deviations (not marked completed):
 
 
 V0.9.8.2: local quality passed on first implementation; eight actual reward trials succeeded; full recording and inspected decoded frames succeeded. Final browser/benchmark and Git verification pending. See V0982_RELEASE.md for deviations.
+
+
+Final V0.9.8.2 source 59e33a2: quality, 36/36 local browser tests, all 14 transitions, two full recordings, four sustained benchmarks and GitHub Actions run 52651925614 both jobs passed. Final evidence is documented in V0982_RELEASE.md and docs/evidence/v0.9.8.2. Open quality deviations remain explicit in OPEN_BLOCKERS.md: exact animation-phase muzzle agreement, fine Wawel art details and lamp-specific baked glow, long frame spikes/transfer, GPU cache eviction, physical mobile measurement and prior geographical gaps. No V0.9.9.
 

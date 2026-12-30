@@ -99,3 +99,7 @@ The domain consumes one offline playable route dataset containing the route, met
 ## V0.9.8.1 integration
 
 The existing domain systems own laser lock timing, XZ eye collision, near-miss resolution and guardian escort thresholds. `IskraLaserSystem`, `iskra-combat` and `iskra` configuration are independent of Three.js. `DragonPresentation`, `LaserRenderer` and `WawelCapsuleRenderer` consume simulation state and borrow original asset resources. `generate-v0981-promenade.mjs` prepares the physical path profile and prop placements offline; WorldSpace uses the same profile/footprints as rendering. MissionAssets narrows loading to the active sector, with shared AssetManager caching.
+
+## V0.9.8.2
+
+World footprint metadata now distinguishes ballistic and movement collision. The actual stopping blocker is exposed only through the development diagnostic capability. The reward planner handles entry health and uses the independent forward reachability calculation. Wawel prop configuration is shared by presentation and simulation. Character walk and upper-body action layers consume physical displacement and the existing shot event count. Menu background preload is deferred until the first portrait is ready. `V0982_RELEASE.md` documents the intentional behavior digest updates.

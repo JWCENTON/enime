@@ -317,3 +317,7 @@ After restarting the same Vite project server (no graphics or scenario changes),
 See `V0981_RELEASE.md` for cold/warm production resource timings and both sustained 12-drone measurements. Clean Intel UHD 620, MEDIUM, DPR 1, 390×844: 51.99 FPS over 60.0165 s, 3120 samples, p50/p95/p99 16.7/33.4/50 ms, max 950 ms. Mobile hardware and texture-byte accounting remain unverified.
 
 Follow-up `cf2db30`: 58.33 FPS, 60.0161 s, 3501 intervals, p50/p95/p99 16.7/16.8/16.8 ms, max 733.4 ms, JS heap 129.24 MB. Same hardware, viewport, DPR and quality. Raw samples are in `artifacts/v0.9.8.1/performance-12-fractures`. Final guardian recorded window: 54.63 FPS and p99 33.4 ms. Long startup/streaming stalls remain visible in the tail.
+
+## V0.9.8.2
+
+Four measured 60 s sustained 12-drone runs on Intel UHD 620: 58.47, 58.47, 23.08, 58.03 FPS (fourth after restarting Vite). p95/p99 of normal runs 16.8/16.8–17.0 ms; degraded third 66.8/100.2 ms. Long maximum frames remain. Final verified transition 316.5 ms maximum and 6.9 ms to first new-sector diagnostic. Dragon active 120 sampled intervals, maximum 16.8 ms. Cold menu 3.528 MB/1497 ms, mission 20.985 MB/8449.6 ms. See `V0982_RELEASE.md` for method and limitations.

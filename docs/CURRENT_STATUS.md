@@ -68,3 +68,8 @@ Final qualification: quality and 33/33 browser tests succeeded, including all 14
 ## V0.9.8.1 status
 
 Source commit 49b5baf was pushed to develop, matched remote SHA and passed local quality. First sector completed in actual browser with three lives; the source browser suite passed 34/34 and both source CI jobs passed; follow-up presentation quality passed and the final follow-up browser suite passed 34/34, and GitHub Actions run 52640730996 passed both quality and e2e. See `V0981_RELEASE.md` for the verified measurements and remaining scope.
+
+## V0.9.8.2
+
+Full actual Wawel recording passed, six portrait/desktop pilot checks passed, 36/36 local browser tests, and four sustained 12-drone measurements (including the degraded third run). Detailed verified results, startup and transition timing are in `V0982_RELEASE.md`. Source CI for 505c299 passed both jobs; final follow-up CI 52651925614 passed both quality and e2e.
+

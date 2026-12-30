@@ -58,3 +58,7 @@ Four named ZIPs were absent from the reference inventory. Exact approved pilot a
 - Physical-device mobile FPS and memory are unverified.
 - Legacy non-Wawel missile-capable archetypes still require laser conversion. Pooled glass shards and a dimming retirement visual are now implemented and covered by an integration test.
 - Visual acceptance remains with the owner. The supplied Wawel modules were compared; the mapped castle and animated river were retained and selected stone rail, vegetation and spire modules integrated.
+
+## V0.9.8.2
+
+Open: strict geographical sector gaps, physical-phone measurements, intermittent workstation slowdown and transition/preparation long frames, incremental transfer budget, exact animation-phase muzzle agreement, remaining fine environment details (including baked lamp glow and additional shoreline modules). Owner visual acceptance is pending. See `V0982_RELEASE.md` for actual evidence.

@@ -111,3 +111,7 @@ The shared ISKRA altitude predicate is owned by configuration and consumed by th
 ## V0.9.8.4
 
 ReplayHistory owns entry-history persistence; ReplaySession coordinates an isolated application session and returns to the saved campaign. RewardTutorial owns modal acknowledgement. The domain owns arrival timing, environmental membership and typed impact events; GoldenCombatEffects consumes readonly views and uses a bounded atlas pool. GoldenHourKit selects named GLB modules and chunks shared instances with hysteretic LOD; generated court geometry conforms to the existing terrain sampler. MissionAssets filters replaced scenery variants. Production remains independent of references.
+
+## V0.9.8.5
+
+SectorIntro is an application/presentation lifecycle component shared between new entry and historical replay; it owns the wall-clock image deadline and opens the session modal only once the runtime is ready. ReplaySession exposes its suspended campaign as the authoritative live map source, while the save service supplies the checkpoint for menu-origin replays. The in-game map remains a rendering of campaign state and never commits progression. Wawel uses the existing environmental event, reward planner, terrain profile, geometry kits and independent combat systems. The extended route and court profile have matching simulation and rendering coordinates. See V0985_RELEASE.md for actual evidence.

@@ -80,3 +80,7 @@ Source commit 3b9eab2 is on develop. Full quality passed, 37/37 browser tests an
 ## V0.9.8.4
 
 The owner-approved Golden Hour modules are integrated into the existing first-sector scene. The active campaign checkpoint is separated from replay history and replay sessions. See V0984_RELEASE.md for measured evidence, remaining art and performance gaps, and Git verification.
+
+## V0.9.8.5
+
+Shared production intro, isolated replay with explicit campaign return, three achievable reward pairs, scenic laser-to-Dragon response, extended finale and selected Golden Hour architecture improvements are implemented. The live Wawel scene still differs materially from the supplied image. No V0.9.9 work is included. See V0985_RELEASE.md for release evidence.

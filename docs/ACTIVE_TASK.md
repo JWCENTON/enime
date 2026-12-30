@@ -1,3 +1,19 @@
+# Active task — V0.9.8.5
+
+Baseline 60ef2f7; authoritative V0985 local specification read. Reproduced replay map bug: active 01 instead of 02 in actual browser. Existing V0984 normal-speed evidence is visual baseline.
+
+- [x] Replay map and direct restore, completion results, saves; baseline bug reproduced and corrected browser scenario passed.
+- [x] Shared intro and pause/skip in both phone sizes; production video verification passed for natural end, skip and checkpoint return.
+- [x] Offset first scout, three physical reward pairs, remove repeated shield from later offers; all six offers reachable in physical regression.
+- [x] Scenic laser salvo, later Dragon event with three physical kills, 251.978 m route extension and terrace; regression passed.
+- [x] Shield envelope, left-arm gait, named modules, facade frames, left-bank lamp rhythm, sky and canopy mask. Visual iterations reviewed; remaining visual gaps pending owner acceptance.
+- [x] Actual normal-speed complete sector and replay recording; 100 HP, three lives, gold, three Dragon kills. Four 60-second sustained runs all 60 FPS. Source pushed, source quality CI pass.
+- [x] Court atlas bleed diagnosed from GLB UVs and corrected; actual 390/430 finale screenshots inspected. Comparison sheets, decoded video frames, final loading profile and five sustained benchmark results saved.
+- [x] Full final local 46/46 (repeated after observer correction), timing subset 26/26, additional first-Scout and 15/30/60/120 FPS Dragon pause/restart tests. Final quality passed and source synchronized.
+- [x] Final-source full 145.383 s gameplay (three rewards, 100 HP, three lives, gold), actual production intro/replay, decoded event/finale and final post-record 60 FPS benchmark.
+- [x] Final implementation SHA 2af022a: GitHub Actions run 52765098907 Quality and E2E both succeeded. Documentation closure prepared for develop and subject to the same CI.
+
+Open acceptance gaps: visible Wawel fidelity (especially start skyline, wall detailing and distant shore), some shield-rim poses, no reliable reproduction of the named owner-video flicker, physical phone measurements, 22.690 MB mission assets and inherited 14 sector geography gaps. No V0.9.9. See V0985_RELEASE.md.
 # Active task — V0.9.8.4 Golden Hour
 
 Baseline 351cf89. All six packages and master specification read. Original reference artwork and baseline V0983 evidence retained.
@@ -87,6 +103,8 @@ V0.9.8.2: local quality passed on first implementation; eight actual reward tria
 
 
 Final V0.9.8.2 source 59e33a2: quality, 36/36 local browser tests, all 14 transitions, two full recordings, four sustained benchmarks and GitHub Actions run 52651925614 both jobs passed. Final evidence is documented in V0982_RELEASE.md and docs/evidence/v0.9.8.2. Open quality deviations remain explicit in OPEN_BLOCKERS.md: exact animation-phase muzzle agreement, fine Wawel art details and lamp-specific baked glow, long frame spikes/transfer, GPU cache eviction, physical mobile measurement and prior geographical gaps. No V0.9.9.
+
+
 
 
 

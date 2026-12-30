@@ -54,3 +54,7 @@ The owner reference direction remains active. Prioritize residual facade, water,
 ## V0.9.8.4 Golden Hour
 
 Selected six approved Golden Hour packages, revised Wawel presentation, isolated completed-sector replay, first reward tutorial, separated shield HUD and guardian damage feedback, reserved Dragon formation. Preserve approved mechanics and source geography. See docs/V0984_RELEASE.md for actual test and visual evidence. V0.9.9 remains outside the current scope.
+
+## V0.9.8.5
+
+Implemented the shared entry presentation, campaign-authoritative replay return, three physical reward pairs, Dragon scenic attack and extended court. Continue resolving explicit art fidelity, performance and geographic acceptance gaps documented in `docs/V0985_RELEASE.md`. V0.9.9 is outside this release.

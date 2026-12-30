@@ -1,6 +1,6 @@
 # ENIME — Mech Ascension
 
-Current development version: V0.9.7 (npm 0.9.7). Original science-fiction arcade shooter, set in Krakow in 2087.
+Current development version: V0.9.8.5 (npm 0.9.8+5). Original science-fiction arcade shooter, set in Krakow in 2087.
 
 ## Local development
 
@@ -15,7 +15,7 @@ Development-only controls include F3 diagnostics, F4 evolution preview, F6 heavy
 
 ## Project notes
 
-The V0.7 baseline is preserved in artifacts/baseline-v0.7. Original models are generated with Blender 5.3.1. The geographic pipeline and data provenance are documented under docs/ and tools/geography/. The Wawel route measures 576.048 m along the imported OSM path.
+The V0.7 baseline is preserved in artifacts/baseline-v0.7. Original models are generated with Blender 5.3.1. The geographic pipeline and data provenance are documented under docs/ and tools/geography/. The original Wawel route measures 576.048 m along the imported OSM path. The current owner-approved playable variant is 251.978 m, with source geography preserved and an extended final court.
 
 See docs/ARCHITECTURE.md, docs/CURRENT_STATUS.md and docs/PERFORMANCE.md for architecture, verification and remaining limitations. See ROADMAP.md and docs/ACTIVE_TASK.md for outstanding production work; measured balance is in docs/BALANCE_REPORT.md.
 
@@ -26,3 +26,6 @@ V0.9.8 uses an offline, owner-authorized 500.515 m playable Wawel variant; the o
 ## V0.9.8.1
 
 The first-sector owner-supplied drone and Wawel integration uses the existing engine. The release evidence and limitations are documented in [V0981_RELEASE](docs/V0981_RELEASE.md).
+
+
+V0.9.8.5: see [release evidence](docs/V0985_RELEASE.md) for the shared three-second entry presentation, direct replay return, actual gameplay and performance. The Wawel intro can be skipped, and continuing a saved campaign enters gameplay directly. The first sector has three mutually exclusive pairs of reward capsules.

@@ -69,3 +69,7 @@ Wawel active combat no longer prepares the next sector concurrently; completion 
 ## V0.9.8.4
 
 The named owner video was unavailable. The authored Golden Hour scenery is still below the reference in distant architecture, reflections and terrain joins. Stairs were omitted from the sloped terrace to protect movement. Physical-phone verification and actual GPU memory bytes remain open. See V0984_RELEASE.md for measured performance and test deviations.
+
+## V0.9.8.5
+
+The exact owner recording at 13:47 (3:41) was not located by filename. The prior baseline captures and supplied references are available. Commercial art acceptance, physical-phone measurements and inherited inter-sector geographic gaps remain open; see V0985_RELEASE.md. These do not prevent local development.

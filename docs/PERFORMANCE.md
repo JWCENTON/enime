@@ -340,3 +340,14 @@ Final-code 152.425 s normal-speed recording: 9001 rAF samples, p50/p95/p99 16.7/
 Final-code post-record run: 60.00 FPS, 3601 frames/60.0163 s, p95/p99 16.8/16.8 ms, max 17.3 ms; prior degraded 24.44 FPS result retained. The final-code resource disposal fix prevents repeated pilot skeleton texture growth across replay sessions.
 
 Final three identical-profile 60 s runs after the final recording and subsequent evidence inspection, without Vite restart: 60.00 FPS each, 3601 frames each, p50/p95/p99 16.7/16.8/17.0 ms, maximum 17.8/17.4/17.4 ms, no frames over 33 ms. Final production cold menu ready 341.1 ms and playable 3482.4 ms, 22.285 MB cumulative. Earlier degraded runs remain in the release evidence.
+
+## V0.9.8.5
+
+Intel UHD 620 (ANGLE D3D11), 390×844 DPR 1, MEDIUM, 5 sec warm-up. Three 60-second runs and immediate post-record run each measured 3601 frames at 60.00 FPS. p50/p95/p99 16.7/16.8/16.8 ms; maximum 20.0/17.6/17.3 and 17.3 ms respectively. Mean 11.98 active drones, 11.50 visible, 107.64–107.71 draws, 315829–315980 triangles, 34 textures, JS heap 81–95 MB. Normal-speed full capture p95/p99 16.8/16.8 ms, max 149.9 ms, 3 samples over 50 ms. This is hardware desktop evidence. Physical phones remain unmeasured. See V0985_RELEASE.md for raw paths and follow-up checks.
+
+Post-atlas fix validation: 60.00 FPS, 3601 frames, maximum 18.9 ms, 97.42 MB JS heap; raw benchmark-atlas-final/BENCHMARK_012-MEDIUM.json. Final production cumulative playable timing cold/warm 8133.5/5846.4 ms including deliberate intro, encoded mission 22.690 MB (43 models). Cold/warm actual transfer 22.710/6.612 MB. The unchanged historical 15 MB budget remains unmet.
+
+Final corrected terrace full recording: 145.383 simulation seconds, 8704 rAF samples, p50/p95/p99 16.7/16.8/16.8 ms, maximum 150.0 ms, 5 above 50 ms, all three reward pairs and three environmental kills, 100 HP and three lives. Raw video and frame intervals are in artifacts/v0.9.8.5/videos/wawel-v0985-final-real-time.*.
+
+
+Final normal-speed recording followed by the sustained benchmark: 60.00 FPS, 3601 samples, p50/p95/p99 16.7/16.8/16.9 ms, max 17.3 ms, no frames over 33 ms, 107.54 draws and 315553 triangles on average, JS heap 90.93 MB. Raw benchmark-final-post-record/BENCHMARK_012-MEDIUM.json. Hardware-only evidence.

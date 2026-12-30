@@ -97,3 +97,10 @@ Refined geographically anchored architecture, foliage, promenade, warm sector li
 - Added isolated completed-sector replay and persistent first-choice modal tutorial.
 - Shared scout arrival gate, separated guardian armor/eye feedback, one-hit shield HUD and reserved physical Dragon formation.
 - Added actual zero-metre loading frame, terrain-conforming court and reproducible verification scripts.
+
+## V0.9.8.5
+
+- Shared Wawel entry illustration with production skip, paused simulation and fade.
+- Campaign-authoritative replay map and direct restore of the suspended or persisted campaign.
+- Three authored reward pairs, off-axis initial scout, visible Dragon laser salvo and relocated final court.
+- Named Wawel modules, façade details, ground lighting and vegetation improvements; constant shield envelope and revised left-arm gait.

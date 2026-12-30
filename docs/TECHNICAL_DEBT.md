@@ -70,3 +70,8 @@ Keep the shared capsule/ISKRA presentation and collision contract. The observed 
 
 Full architectural reconstruction and surveyed surface joins remain art debt. Shared named modules reduce repeated resources; safe cross-sector cache eviction and accurate GPU texture byte accounting are still open. The first reward modal additionally detects early long-range shield damage before opening, and pauses on the next fixed step. Existing geography boundary gaps remain unchanged.
 
+
+## V0.9.8.5 remaining visual and technical debt
+
+The visible castle profile and long defensive wall still require art refinement against the approved image; some terrace joins and the distant shoreline block remain noticeable. The colored atlas patch was corrected by excluding vertical side UVs. The intro uses the exact supplied illustration, so the transition exposes the remaining live-rendering fidelity gap. Existing cross-sector geographic gaps and physical-device profiling remain open. No reliable reproduction of the specific owner-video flicker was established in the available recordings.
+

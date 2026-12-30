@@ -1,5 +1,5 @@
 import type { Save, LegacySave } from '../ascension-types';
-import { SaveGameService } from '../persistence/save-game-service';
+import { SaveGameService } from '../persistence/save-game-service.ts';
 export class SaveCoordinator {
   private readonly service: SaveGameService;
   private checkpoint?: Save | LegacySave;
@@ -18,6 +18,12 @@ export class SaveCoordinator {
   }
   get saved() {
     return this.checkpoint;
+  }
+  get resumable() {
+    const save = this.checkpoint;
+    return save && save.lives > 0 && !(save.version === 2 && save.chapterCompleted)
+      ? save
+      : undefined;
   }
   store(checkpoint: Save) {
     this.service.store(checkpoint);

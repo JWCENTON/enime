@@ -36,6 +36,14 @@ const planters = trees
 const originalRoute = new Route(
   original.points.map(([x, z]) => ({ x: x - origin.x, z: z - origin.z })),
 );
+export const wawelPavement = new Route([
+  ...playable.promenadeProfile,
+  ...Array.from({ length: 24 }, (_, i) => originalRoute.at(253.5 + i * 1.5)),
+]);
+export const pavementHalfWidth = (distance: number) =>
+  playable.roadHalfWidth +
+  Math.max(0, 1 - Math.abs(distance - 228) / 14) * 0.8 -
+  Math.min(1.7, Math.max(0, (distance - 244) / 16));
 const towerPoint = originalRoute.world(268, 10.5, 0);
 const tower = {
   ...onGround('brick-watchtower', 268, 10.5, 1.08),
@@ -43,17 +51,22 @@ const tower = {
   y: playableGroundHeight(towerPoint.x + origin.x, towerPoint.z + origin.z) + 0.02,
 };
 const finalRails: WawelProp[] = [];
-const lastPost = trees.filter((p) => p.kind === 'wisla-post').at(-1);
+const lastPost = trees.find((p) => p.kind === 'wisla-post');
 if (lastPost) {
-  let previous: WawelProp = lastPost;
-  for (let distance = previous.distance + 2.83; distance < 258; distance += 2.83) {
-    const p = originalRoute.world(distance, -5.25, 0);
+  let previous: WawelProp | undefined;
+  for (let distance = lastPost.distance; distance < 258; distance += 2.83) {
+    const p = wawelPavement.world(distance, -pavementHalfWidth(distance) - 0.22, 0);
     const post: WawelProp = {
-      ...previous,
+      ...lastPost,
       ...p,
       distance,
       y: playableGroundHeight(p.x + origin.x, p.z + origin.z) + 0.02,
     };
+    if (!previous) {
+      finalRails.push(post);
+      previous = post;
+      continue;
+    }
     const dx = post.x - previous.x,
       dz = post.z - previous.z,
       len = Math.hypot(dx, dz);
@@ -73,7 +86,7 @@ if (lastPost) {
 }
 const boat = onGround('river-launch', 86, -24, 0.85);
 export const wawelProps: readonly WawelProp[] = Object.freeze([
-  ...trees,
+  ...trees.filter((p) => p.kind !== 'wisla-post' && p.kind !== 'wisla-balustrade-240'),
   ...planters,
   ...finalRails,
   tower,

@@ -32,6 +32,10 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     diagnosticAccess(battle).configureScenario({ threats: [] });
     diagnosticAccess(battle).configureScenario({ bolts: [] });
     switch (kind) {
+      case 'reward-dragon':
+        diagnosticAccess(battle).configureScenario({ distance: 131, x: 0 });
+        diagnosticAccess(battle).prepareScenarioTime(131 / 2.2);
+        break;
       case 'reward':
         stageReward(battle, value);
         break;
@@ -49,23 +53,26 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       case 'guardian':
       case 'boss':
       case 'boss-equipped': {
-        const gap = kind.startsWith('boss') ? 5.1 : 0.1;
-        diagnosticAccess(battle).configureScenario({
-          distance: battle.routeLengthMeters - gap * 2.2,
-        });
-        diagnosticAccess(battle).prepareScenarioTime(battle.config.length - gap);
-        diagnosticAccess(battle).configureScenario({ barriers: [] });
-        if (kind === 'finish') {
-          diagnosticAccess(battle).configureScenarioEquipment({
-            projectileDamage: 1000,
-            fireRate: 6,
-          });
-        }
+        stageFinalEncounter(battle, kind);
         break;
       }
     }
     diagnosticAccess(battle).resetAim();
     return host.activate(battle, kind === 'route-hold', false);
+  }
+  function stageFinalEncounter(battle: Ascension, kind: string) {
+    const gap = kind.startsWith('boss') ? 5.1 : 0.1;
+    diagnosticAccess(battle).configureScenario({
+      distance: battle.routeLengthMeters - gap * 2.2,
+    });
+    diagnosticAccess(battle).prepareScenarioTime(battle.config.length - gap);
+    diagnosticAccess(battle).configureScenario({ barriers: [] });
+    if (kind === 'finish') {
+      diagnosticAccess(battle).configureScenarioEquipment({
+        projectileDamage: 1000,
+        fireRate: 6,
+      });
+    }
   }
   function stageReward(battle: Ascension, value?: string | number) {
     prepareRewardSector(battle, value);

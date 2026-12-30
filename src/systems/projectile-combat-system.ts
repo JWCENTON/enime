@@ -1,4 +1,9 @@
-import { armoredGuardian, guardianEyeRadius, iskra, iskraAnchor } from '../config/iskra.ts';
+import {
+  armoredGuardian,
+  guardianEyeRadius,
+  iskraCombatActive,
+  iskraAnchor,
+} from '../config/iskra.ts';
 import { projectileHull } from '../config/projectile-hulls.ts';
 import { combatConfig } from '../config/combat.ts';
 import type { Threat, Barrier } from '../ascension.ts';
@@ -46,7 +51,7 @@ export class ProjectileCombatSystem {
         !t.resolution &&
         (!frame.wawel ||
           t.kind === 'missile' ||
-          t.y - frame.world.surfaceHeight(t.x, t.z) < iskra.maxAltitude);
+          iskraCombatActive(t, frame.world.surfaceHeight(t.x, t.z)));
       const clear = (point: Vec) => frame.world.ballisticClear(point, t);
       if (guarded) {
         const eye = iskraAnchor(t, yaw, true, 'Eye');
@@ -165,7 +170,7 @@ export class ProjectileCombatSystem {
             !other.resolution &&
             (!frame.wawel || !armoredGuardian(other, frame.level)) &&
             (!frame.wawel ||
-              other.y - frame.world.surfaceHeight(other.x, other.z) < iskra.maxAltitude) &&
+              iskraCombatActive(other, frame.world.surfaceHeight(other.x, other.z))) &&
             distance(other, t) <= 2.4 &&
             frame.world.lineClear(t, other),
         )
@@ -186,7 +191,7 @@ export class ProjectileCombatSystem {
           !other.resolution &&
           distance(other, t) <= combatConfig.scoutSplashRadius &&
           (!frame.wawel ||
-            (other.y - frame.world.surfaceHeight(other.x, other.z) < iskra.maxAltitude &&
+            (iskraCombatActive(other, frame.world.surfaceHeight(other.x, other.z)) &&
               frame.world.lineClear(t, other))),
       )
       .sort((a, b) => distance(a, t) - distance(b, t))[0];

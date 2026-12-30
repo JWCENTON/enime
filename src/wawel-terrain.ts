@@ -3,7 +3,6 @@ import { wawelSurface } from './rendering/wawel-surfaces';
 import riverArea from '../assets/world/krakow/wawel-river-area.json';
 import terrain from '../assets/world/krakow/wawel-terrain.json';
 import ortho from '../assets/world/krakow/wawel-ortho-v0981.jpg?url';
-import playable from '../assets/world/krakow/wawel-playable-v0981.json';
 import {
   gridToLocal,
   playableGroundHeight as groundHeight,
@@ -22,7 +21,7 @@ export function terrainMesh(originX: number, originZ: number) {
       const i = y * terrain.width + x;
       positions.push(
         p.x - originX,
-        terrain.water[i] ? Math.min(0.18, terrain.values[i]) : playable.terrainValues[i],
+        terrain.water[i] ? Math.min(0.18, terrain.values[i]) : groundHeight(p.x, p.z),
         p.z - originZ,
       );
       uv.push((e - 566550) / 700, (n - 243000) / 550);
@@ -108,8 +107,8 @@ export function riverMesh(originX: number, originZ: number) {
          float a=p.x*1.35+p.z*.43+time*.7+ripples*.8;
          float b=p.x*.48-p.z*2.7-time*.9+sin(p.x*.15)*1.2;
          float attenuation=1.-smoothstep(20.,95.,length(viewPoint));
-         float sx=(cos(a)*.045+cos(b)*.025)*attenuation;
-         float sz=(cos(a)*.025-cos(b)*.06)*attenuation;
+         float sx=(cos(a)*.075+cos(b)*.035)*attenuation;
+         float sz=(cos(a)*.035-cos(b)*.085)*attenuation;
          vec3 normal=normalize(vec3(0.,1.,0.)+axisX*sx+axisZ*sz);
          vec3 eye=normalize(cameraPosition-worldPoint);
          float fresnel=.035+.8*pow(1.-clamp(dot(eye,normal),0.,1.),3.);
@@ -118,7 +117,7 @@ export function riverMesh(originX: number, originZ: number) {
          float sun=pow(max(0.,dot(normal,normalize(eye+normalize(vec3(-.48,.65,.59))))),36.);
          float current=.5+.22*sin(p.z*.043+p.x*.051+time*.11);
          vec3 base=mix(vec3(.09,.23,.26),vec3(.16,.36,.38),current);
-         float broad=sin(p.x*.22+p.z*.11+time*.4)*.025;
+         float broad=sin(p.x*.22+p.z*.11+time*.4)*.025 + sin(a+b)*.026*attenuation;
          vec3 color=mix(base,sky,fresnel)+sun*vec3(.32,.23,.12)+broad;
          gl_FragColor=vec4(mix(color,vec3(.71,.81,.82),smoothstep(100.,355.,length(viewPoint))),1.);
        }`,

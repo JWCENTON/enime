@@ -55,6 +55,8 @@ export function publishFrameDiagnostics(context: FrameDiagnosticContext) {
     transitionMs: worldManager.transitionMs,
     preparationMs: worldManager.preparationMs,
     simulationMs,
+    rawFrameMs: clock.rawFrameMs,
+    simulationSteps: clock.steps,
     renderingMs: performance.now() - renderingStarted,
     geometries: renderer.info.memory.geometries,
     textures: renderer.info.memory.textures,

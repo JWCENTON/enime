@@ -2,6 +2,8 @@
 export class SimulationClock {
   readonly stepSeconds = 1 / 60;
   private previous = 0;
+  rawFrameMs = 0;
+  steps = 0;
   private accumulator = 0;
   private readonly samples = new Float64Array(240);
   private index = 0;
@@ -10,6 +12,7 @@ export class SimulationClock {
   frame(now: number) {
     const raw = this.previous ? Math.max(0, (now - this.previous) / 1000) : 0;
     this.previous = now;
+    this.rawFrameMs = raw * 1000;
     if (raw > 0) {
       this.samples[this.index] = raw * 1000;
       this.index = (this.index + 1) % this.samples.length;
@@ -18,6 +21,7 @@ export class SimulationClock {
     return Math.min(0.15, raw);
   }
   advance(dt: number, rate: number, enabled: boolean, step: (seconds: number) => void) {
+    this.steps = 0;
     if (!enabled) {
       this.accumulator = 0;
       return;
@@ -25,6 +29,7 @@ export class SimulationClock {
     this.accumulator += dt * rate;
     while (this.accumulator >= this.stepSeconds) {
       step(this.stepSeconds);
+      this.steps++;
       this.accumulator -= this.stepSeconds;
     }
   }

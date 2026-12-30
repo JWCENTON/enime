@@ -42,14 +42,14 @@ export class EnvironmentalEffectsRenderer {
       const n = flame ? 120 : 8;
       for (let i = 0; i < n && count < CAPACITY; i++, count++) {
         const t = flame ? (i * 0.071 + event.elapsed * 1.65) % 1 : 0;
-        const spread = flame ? 0.12 + t * 1.05 : 0.09;
+        const spread = flame ? 0.035 + t * t * 0.9 : 0.035;
         const phase = i * 2.399 + event.elapsed * 12;
         const x = origin.x + (target.x - origin.x) * t + Math.sin(phase) * spread;
         const y = origin.y + (target.y - origin.y) * t + Math.cos(phase) * spread;
         const z = origin.z + (target.z - origin.z) * t + Math.sin(phase * 0.7) * spread;
         this.positions.set([x, y, z], count * 3);
         this.colors.set(t < 0.25 ? [1, 0.86, 0.27] : [1, 0.26 + 0.36 * (1 - t), 0.045], count * 3);
-        this.sizes[count] = flame ? 0.58 + t * 1.65 : 0.47 + Math.sin(event.elapsed * 18) * 0.14;
+        this.sizes[count] = flame ? 0.1 + t * 0.65 : 0.12 + Math.sin(event.elapsed * 18) * 0.04;
       }
     }
     this.geometry.setDrawRange(0, count);

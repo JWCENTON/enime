@@ -100,7 +100,7 @@ export function startApplication() {
     el('campaign-map-content'),
     () => {
       el('close-map').click();
-      if (!session.playing) void begin(!!saves.saved && saves.saved.lives > 0);
+      if (!session.playing) void begin(!!saves.resumable);
       else if (battle.completed) transitions.request(battle);
     },
     lifecycle.signal,
@@ -110,12 +110,17 @@ export function startApplication() {
     try {
       const checkpoint = battle.persistent();
       saves.store(checkpoint);
-      el('continue').hidden = checkpoint.lives === 0;
+      updateResume();
     } catch (error) {
       console.error('Save failed', error);
       el('notice').hidden = false;
       el('notice').textContent = 'Nie udało się zapisać kampanii';
     }
+  }
+  function updateResume() {
+    const checkpoint = saves.resumable;
+    el('continue').hidden = !checkpoint;
+    if (checkpoint) el('continue').textContent = 'Wznów · Sektor ' + checkpoint.level;
   }
   let starting = false;
   async function begin(resume: boolean) {
@@ -124,7 +129,7 @@ export function startApplication() {
     el('loading').hidden = false;
     el('loading').textContent = 'Przygotowanie misji 0%';
     try {
-      const saved = resume ? saves.saved : undefined;
+      const saved = resume ? saves.resumable : undefined;
       const level = saved?.level ?? 1;
       let pilot = saved?.pilot ?? selected;
       await prepareRuntime(level, pilot, true);
@@ -171,11 +176,13 @@ export function startApplication() {
     el('kai').classList.remove('selected');
   });
   onClick('start', () => void begin(false));
-  onClick('continue', () => void begin(true));
+  onClick('continue', () => {
+    if (saves.resumable) void begin(true);
+  });
   game.dataset.pilot = selected;
   el('loading').hidden = !saveWarning;
   if (saveWarning) el('loading').textContent = saveWarning;
-  el('continue').hidden = !saves.saved || saves.saved.lives === 0;
+  updateResume();
   onClick('retry', () => {
     if (battle.retry()) {
       session.start();
@@ -287,6 +294,7 @@ export function startApplication() {
       return true;
     }
     if (!session.playing) {
+      entityRenderer.clearOverlays();
       // Approved eight-view photography is rendered by the DOM turntable.
       return true;
     }
@@ -310,7 +318,7 @@ export function startApplication() {
     worldManager.current.update(battle.routeDistanceMeters);
     if ('setDragonFire' in worldManager.current)
       worldManager.current.setDragonFire(
-        battle.environmentEvents.some((event) => event.phase === 'ACTIVE'),
+        battle.environmentEvents.some((event) => event.phase !== 'COMPLETE'),
       );
     cameraController.prepare(battle, session.paused ? 0 : dt);
     character.update(battle, controls.previewArmor, dt, session.paused);
@@ -326,6 +334,7 @@ export function startApplication() {
       controls.lodOverride,
       controls.showDiagnostics,
       controls.overview,
+      !session.paused,
     );
     effectsRenderer.update(battle, controls.showDiagnostics);
     hud.update(battle, controls.previewArmor);

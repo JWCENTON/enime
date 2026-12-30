@@ -30,7 +30,9 @@ export class SectorTransitionCoordinator {
   update(battle: Ascension) {
     if (
       battle.level < campaignRegistry.lastLevel &&
-      battle.routeDistanceMeters / battle.routeLengthMeters >= 0.7
+      (battle.level === 1
+        ? battle.completed
+        : battle.routeDistanceMeters / battle.routeLengthMeters >= 0.7)
     )
       this.world.prepare(battle.level + 1, this.renderer, this.camera);
     if (this.requested && battle.completed && this.world.ready(battle.level + 1))

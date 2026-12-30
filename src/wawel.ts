@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 import playable from '../assets/world/krakow/wawel-playable-v0981.json';
-import oldRoute from '../assets/world/krakow/wawel-playable-v098.json';
+import { wawelPavement, pavementHalfWidth, wawelProps } from './world/wawel-props';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { buildWawelWalls } from './rendering/wawel-walls';
 import { BoulevardKit } from './rendering/boulevard-kit';
 import { DragonPresentation } from './rendering/dragon-presentation';
-import { Route } from './navigation';
+
 import { geographicWorld, WAWEL_ORIGIN } from './world/geography';
 import { applyWorldView, disposeOwnedWorld } from './rendering/world-view';
 import { createWawelSky } from './rendering/wawel-sky';
@@ -40,6 +40,9 @@ export function createWawel(scene: THREE.Scene) {
     color: 0xd5dfe5,
     normalScale: new THREE.Vector2(0.55, 0.55),
     roughness: 0.9,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
   });
   const grassMat = new THREE.MeshStandardMaterial({ ...surfaceTexture('grass'), roughness: 0.94 });
   grassMat.map!.repeat.set(110, 110);
@@ -103,7 +106,13 @@ export function createWawel(scene: THREE.Scene) {
   const detailed = new Set(detailedBuildingIds);
   function addMappedBuildings() {
     for (const b of playable.buildings) {
-      if (detailed.has(b.id)) continue;
+      if (detailed.has(b.id)) {
+        const base = groundHeight(b.points[0][0], b.points[0][1]);
+        const bottom = Math.min(...b.points.map(([x, z]) => groundHeight(x, z)));
+        if (base - bottom > 0.2 && /Baszta|Wieża/.test(b.name))
+          polygon(b, stone, base - bottom + 0.2, bottom - base - 0.2);
+        continue;
+      }
       const cx = b.points.reduce((a, p) => a + p[0], 0) / b.points.length - originX,
         cz = b.points.reduce((a, p) => a + p[1], 0) / b.points.length - originZ;
 
@@ -169,27 +178,23 @@ export function createWawel(scene: THREE.Scene) {
   const pathVertices: number[] = [],
     pathUv: number[] = [],
     pathIndices: number[] = [];
-  const sourceRoute = new Route(
-    oldRoute.points.map((p) => ({ x: p[0] - originX, z: p[1] - originZ })),
-  );
-  const continuation = Array.from({ length: 24 }, (_, i) => sourceRoute.at(253.5 + i * 1.5));
-  const pavement = new Route([...playable.promenadeProfile, ...continuation]);
+  const pavement = wawelPavement;
   const rows = Math.ceil((pavement.length + 6) / 0.4),
     columns = 6;
   function buildPathVertices() {
     for (let i = 0; i <= rows; i++)
       for (let j = 0; j <= columns; j++) {
         const distance = ((pavement.length + 6) * i) / rows - 6;
-        const width =
-          playable.roadHalfWidth +
-          Math.max(0, 1 - Math.abs(distance - 228) / 14) * 0.8 -
-          Math.min(1.7, Math.max(0, (distance - 244) / 16));
+        const width = pavementHalfWidth(distance);
         const p = pavement.world(distance, -width + (2 * width * j) / columns, 0);
         const center = pavement.at(distance);
-        const localHeight =
-          distance > 250
-            ? groundHeight(center.x + originX, center.z + originZ) + 0.4
-            : groundHeight(p.x + originX, p.z + originZ);
+        const terrainY = groundHeight(p.x + originX, p.z + originZ);
+        const continuationBlend = THREE.MathUtils.smoothstep(distance, 244, 258);
+        const localHeight = THREE.MathUtils.lerp(
+          terrainY,
+          groundHeight(center.x + originX, center.z + originZ) + 0.4,
+          continuationBlend,
+        );
         pathVertices.push(p.x, localHeight + playable.roadRise + 0.04, p.z);
         pathUv.push(p.x / 4.2, p.z / 4.2);
         if (i < rows && j < columns) {
@@ -217,7 +222,9 @@ export function createWawel(scene: THREE.Scene) {
     dummy = new THREE.Object3D();
   applyCameraFoliageFade(trunks.material);
   applyCameraFoliageFade(branches.material);
-  const treeShadowPoints: { x: number; z: number; height: number }[] = [];
+  const treeShadowPoints = wawelProps
+    .filter((p) => ['linden', 'maple', 'poplar'].includes(p.kind))
+    .map((p) => ({ x: p.x, z: p.z, height: 5 * p.scaleY }));
   let trees = 0,
     branchCount = 0;
   let boulevardKit: BoulevardKit | undefined;

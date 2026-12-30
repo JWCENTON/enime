@@ -1,4 +1,5 @@
 import { campaignRegistry, type CampaignRegistry } from '../campaign/campaign-registry.ts';
+import { stageOne } from '../config/stage-one.ts';
 import { combatConfig } from '../config/combat.ts';
 import type { WorldSpace } from '../world/world-space.ts';
 import type { Barrier } from '../ascension-types.ts';
@@ -16,10 +17,15 @@ export function createSectorRewards(
   entryHealth?: number,
 ): Barrier[] {
   const barriers: Barrier[] = [];
-  for (const plan of planRewardPairs(level, progression, registry, entryHealth)) {
+  const plans = planRewardPairs(level, progression, registry, entryHealth);
+  for (const [index, plan] of plans.entries()) {
     const distanceMeters =
       level === 1
-        ? reachablePairDistance(world, plan.distanceMeters, plan.health)
+        ? reachablePairDistance(
+            world,
+            stageOne.rewardDistances[index] ?? plan.distanceMeters,
+            plan.health,
+          )
         : plan.distanceMeters;
     const pair = nextId();
     for (let i = 0; i < plan.offers.length; i++) {

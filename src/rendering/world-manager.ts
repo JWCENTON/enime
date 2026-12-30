@@ -86,8 +86,12 @@ export class WorldManager {
     camera: THREE.Camera,
   ) {
     const started = performance.now();
+    const mark = (phase: string) => performance.mark(`sector-${job.level}-${phase}`);
+    mark('assets-start');
     await this.prepareAssets(job.level);
+    mark('assets-end');
     if (job.cancelled) return;
+    mark('geometry-start');
     const builder = buildChapterSector(job.scene, job.level, (name) => this.assets.clone(name));
     let next = builder.next();
     while (!next.done) {
@@ -99,6 +103,7 @@ export class WorldManager {
       }
       next = builder.next();
     }
+    mark('geometry-end');
     const world = next.value;
     if (job.cancelled) {
       world.dispose();
@@ -107,12 +112,16 @@ export class WorldManager {
     world.update(0);
     // Compile while the outgoing sector remains active; warm uploads.
     const preview = camera.clone();
+    mark('compile-start');
     await renderer.compileAsync(job.scene, preview);
+    mark('compile-end');
     if (job.cancelled) {
       world.dispose();
       return;
     }
+    mark('upload-start');
     await this.warmSectorUploads(job, renderer, preview);
+    mark('upload-end');
     if (!job.cancelled) await this.waitForUploads(job, renderer);
     if (job.cancelled) {
       world.dispose();

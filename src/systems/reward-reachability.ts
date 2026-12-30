@@ -1,3 +1,4 @@
+import { walkingWeaponMount } from '../config/weapons.ts';
 import { combatConfig, playerConfig } from '../config/combat.ts';
 import { TRAVEL_SPEED_METERS_PER_SECOND } from '../route-metrics.ts';
 import type { WorldSpace } from '../world/world-space.ts';
@@ -8,8 +9,14 @@ export function rewardWindow(world: WorldSpace, distance: number, lane: number) 
   let hits = 0;
   let first = Infinity;
   const travel = TRAVEL_SPEED_METERS_PER_SECOND;
-  for (let gap = 24; gap >= 2; gap -= travel / playerConfig.initialFireRate) {
-    const from = world.at(distance - gap, lane, 0.98);
+  const firingGap = 22;
+  for (let gap = firingGap; gap >= 2; gap -= travel / playerConfig.initialFireRate) {
+    const from = world.offset(
+      distance - gap,
+      lane + walkingWeaponMount.lateral,
+      walkingWeaponMount.height,
+      walkingWeaponMount.forward + 0.32 * 0.91,
+    );
     const heading = world.forward(distance - gap);
     const dx = target.x - from.x,
       dz = target.z - from.z;
@@ -23,10 +30,10 @@ export function rewardWindow(world: WorldSpace, distance: number, lane: number) 
     )
       continue;
     if (world.solid(from, combatConfig.playerRadius)) continue;
-    first = Math.min(first, (24 - gap) / travel);
+    first = Math.min(first, (firingGap - gap) / travel);
     hits++;
   }
-  return { hits, first, seconds: (24 - 2) / travel };
+  return { hits, first, seconds: (firingGap - 2) / travel };
 }
 
 export function reachablePairDistance(

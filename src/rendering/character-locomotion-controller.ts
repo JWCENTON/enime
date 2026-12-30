@@ -9,7 +9,7 @@ const subset = (clip: THREE.AnimationClip, name: string, lower: boolean) =>
     clip.duration,
     clip.tracks.filter((t) => lowerBody(t) === lower).map((t) => t.clone()),
   );
-const STRAFE_ANGLE = THREE.MathUtils.degToRad(75);
+const STRAFE_ANGLE = THREE.MathUtils.degToRad(38);
 /** Reorient the original authored stride, retaining its knee and ankle articulation. */
 export function directionalRun(clip: THREE.AnimationClip, name: string, yaw: number) {
   const result = subset(clip, name, true);
@@ -139,7 +139,7 @@ export class CharacterLocomotionController {
     const rate =
       Math.min(1.7, speed / 2.2) * (1 - Math.min(0.15, battle.progression.armorLevel * 0.015));
     this.applyWeights(this.gait.forward, this.gait.left, this.gait.right, this.gait.idle, rate);
-    this.advanceWalkPhase(movement);
+    this.advanceWalkPhase(Math.min(movement, 2.2 * 1.1 * sampleTime));
     if (current.hp < previous.hp && this.hit) {
       this.hit.reset().play();
       this.hitTime = this.hit.getClip().duration;

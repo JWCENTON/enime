@@ -683,11 +683,15 @@ button {
 }
 
 #game:has(#skip-intro:not([hidden])) #hud,
-#game:has(#pause-menu:not([hidden])) .reward-card {
+#game:has(#pause-menu:not([hidden])) .reward-card,
+#game:has(#selection:not([hidden])) .reward-card,
+#game:has(#selection:not([hidden])) #radio,
+#game:has(#selection:not([hidden])) #notice,
+#game:has(#skip-intro:not([hidden])) .reward-card {
   visibility: hidden;
 }
 #pilot-turntable .pilot-frame {
-  mask-image: linear-gradient(to bottom, #000 85%, transparent 100%);
+  mask-image: none;
 }
 
 .portrait-retry {

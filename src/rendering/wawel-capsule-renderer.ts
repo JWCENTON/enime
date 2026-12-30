@@ -4,6 +4,7 @@ import type { GameplayView } from './gameplay-view';
 import { isWawelSlice } from '../config/stage-one.ts';
 import type { Reward } from '../progression';
 import type { Barrier } from '../ascension-types';
+import glowAtlas from '../../assets/textures/capsule-glow-v0983.json' with { type: 'json' };
 import { CapsuleFractures } from './capsule-fractures.ts';
 
 const icons: Partial<Record<Reward, string>> = {
@@ -33,6 +34,13 @@ export class WawelCapsuleRenderer {
     roughness: 0.18,
     metalness: 0.1,
   });
+  private readonly glow = new THREE.DataTexture(
+    Uint8Array.from(glowAtlas.rgba),
+    glowAtlas.size,
+    glowAtlas.size,
+  );
+  private readonly rewardMaterials = new Map<Reward, THREE.MeshStandardMaterial>();
+  private readonly glowMaterials = new Map<Reward, THREE.SpriteMaterial>();
   private readonly models = new Map<number, Capsule>();
   private readonly glassMaterials = new Map<THREE.Material, THREE.Material>();
   private readonly fractures: CapsuleFractures;
@@ -44,11 +52,48 @@ export class WawelCapsuleRenderer {
     this.scene = scene;
     this.assets = assets;
     this.fractures = new CapsuleFractures(scene);
+    this.glow.needsUpdate = true;
+    this.glow.magFilter = THREE.LinearFilter;
   }
   private part(name: string) {
     const asset = this.assets.get(name);
     if (!asset) throw Error('Missing capsule part: ' + name);
     return asset.scene.clone(true);
+  }
+  private illuminate(icon: THREE.Object3D, reward: Reward) {
+    const color =
+      reward === 'boost-shield' ? 0x54f1ed : reward === 'boost-rate' ? 0xbe86ff : 0xffb84f;
+    let material = this.rewardMaterials.get(reward);
+    let glow = this.glowMaterials.get(reward);
+    if (!material) {
+      material = new THREE.MeshStandardMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: 0.65,
+        roughness: 0.36,
+        metalness: 0.2,
+      });
+      this.rewardMaterials.set(reward, material);
+    }
+    if (!glow) {
+      glow = new THREE.SpriteMaterial({
+        map: this.glow,
+        color,
+        transparent: true,
+        opacity: 0.65,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      this.glowMaterials.set(reward, glow);
+    }
+    const shared = material;
+    icon.traverse((node) => {
+      if (node instanceof THREE.Mesh) node.material = shared;
+    });
+    const sprite = new THREE.Sprite(glow);
+    sprite.position.y = 1.08;
+    sprite.scale.set(1.2, 1.2, 1);
+    icon.add(sprite);
   }
   private create(barrier: Readonly<Barrier>) {
     const group = new THREE.Group(),
@@ -70,9 +115,14 @@ export class WawelCapsuleRenderer {
         node.material = material;
       }
     });
-    group.add(glass, icon, ...cracks);
+    this.illuminate(icon, barrier.reward);
+    const display = new THREE.Group();
+    icon.scale.setScalar(1.38);
+    icon.position.y = 1.08 * (1 - 1.38);
+    display.add(icon);
+    group.add(glass, display, ...cracks);
     this.scene.add(group);
-    return { group, glass, cracks, icon, barrier, opened: barrier.unlocked };
+    return { group, glass, cracks, icon: display, barrier, opened: barrier.unlocked };
   }
   update(battle: GameplayView, time: number) {
     if (!isWawelSlice(battle.sector)) {
@@ -122,6 +172,7 @@ export class WawelCapsuleRenderer {
       model.retiredAt = battle.time;
       model.group.traverse((node) => {
         if (node instanceof THREE.Mesh) node.material = this.inactiveMaterial;
+        if (node instanceof THREE.Sprite) node.visible = false;
       });
       model.glass.visible = false;
       for (const crack of model.cracks) crack.visible = false;
@@ -144,6 +195,9 @@ export class WawelCapsuleRenderer {
   dispose() {
     this.fractures.dispose();
     this.bubbleGeometry.dispose();
+    this.glow.dispose();
+    for (const material of this.rewardMaterials.values()) material.dispose();
+    for (const material of this.glowMaterials.values()) material.dispose();
     this.bubbleMaterial.dispose();
     this.inactiveMaterial.dispose();
     for (const model of this.models.values()) model.group.removeFromParent();

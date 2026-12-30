@@ -21,7 +21,7 @@ export function treeShadows(world: WorldSpace, trees: readonly TreeShadow[]) {
           v = i / (grid - 1);
         const x = tree.x + tree.height * 0.32 + (u - 0.5) * radius * 2.7;
         const z = tree.z - tree.height * 0.3 + (v - 0.5) * radius * 2;
-        pos.push(x, world.surfaceHeight(x, z) + 0.035, z);
+        pos.push(x, world.surfaceHeight(x, z) + 0.065, z);
         uv.push(u, v);
         if (i < grid - 1 && j < grid - 1) {
           const a = base + i * grid + j;

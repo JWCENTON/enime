@@ -1,3 +1,4 @@
+import { iskraCombatActive } from '../config/iskra';
 import { isWawelSlice } from '../config/stage-one';
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
@@ -48,6 +49,7 @@ export class EntityRenderer {
   private readonly dummy = new THREE.Object3D();
   private readonly hitboxes: THREE.InstancedMesh;
   private readonly warnings: THREE.InstancedMesh;
+  private readonly approachPoints: THREE.InstancedMesh;
   private screenCount = 0;
   private readonly threatGroups = new Map<string, RenderInstance[]>();
   private readonly activeThreatIds = new Set<number>();
@@ -92,13 +94,32 @@ export class EntityRenderer {
     this.warnings.count = 0;
     this.warnings.frustumCulled = false;
     scene.add(this.warnings);
+    this.approachPoints = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.055, 6, 4),
+      new THREE.MeshBasicMaterial({ color: 0xffaa55 }),
+      420,
+    );
+    this.approachPoints.count = 0;
+    this.approachPoints.frustumCulled = false;
+    scene.add(this.approachPoints);
   }
   resize(width: number, height: number) {
     this.viewportWidth = width;
     this.viewportHeight = height;
   }
 
+  private combatActive(battle: GameplayView, t: Threat) {
+    return (
+      !isWawelSlice(battle.sector) ||
+      t.kind === 'missile' ||
+      iskraCombatActive(t, battle.world.surfaceHeight(t.x, t.z))
+    );
+  }
+  clearOverlays() {
+    this.rewardOverlay.update([], false);
+  }
   visible(battle: GameplayView, t: Threat, camera: THREE.Camera) {
+    if (!this.combatActive(battle, t)) return false;
     const p = battle.world.toViewInto(battle.routeDistanceMeters, t.x, t.y, t.z, this.visiblePoint);
     this.projection.set(p.x, p.y, p.z).project(camera);
     if (!(
@@ -121,15 +142,17 @@ export class EntityRenderer {
     lodOverride: number,
     diagnostics: boolean,
     overview: boolean,
+    overlays = true,
   ) {
     this.updateDebug(battle, diagnostics);
     this.shadowTargets.length = 0;
     this.shadowTargets.push({ ...battle.playerFoot, radius: (battle.physicalHeight / 1.7) * 0.95 });
     for (const t of battle.threats)
-      this.shadowTargets.push({ x: t.x, y: t.y, z: t.z, radius: t.radius * 2.5 });
+      if (this.combatActive(battle, t))
+        this.shadowTargets.push({ x: t.x, y: t.y, z: t.z, radius: t.radius * 2.5 });
     this.shadowSystem.update(battle.world, battle.routeDistanceMeters, this.shadowTargets);
     const lod = this.updateThreats(battle, camera, time, lodOverride, overview);
-    this.updateRewards(battle, camera, time, overview);
+    this.updateRewards(battle, camera, time, overview || !overlays);
     this.capsuleDamage.update(battle);
     this.wawelCapsules.update(battle, time);
     this.updateLabels(battle, camera);
@@ -139,7 +162,7 @@ export class EntityRenderer {
   private updateWarnings(battle: GameplayView, camera: THREE.Camera) {
     let count = 0;
     for (const t of battle.threats) {
-      if (t.state !== 'ATTACK_TELEGRAPH') continue;
+      if (t.state !== 'ATTACK_TELEGRAPH' || !this.combatActive(battle, t)) continue;
       const p = battle.world.toView(battle.routeDistanceMeters, t),
         pulse = 1 + 0.2 * Math.sin(t.age * 18);
       this.dummy.position.set(p.x, p.y, p.z);
@@ -242,11 +265,21 @@ export class EntityRenderer {
     const active = this.activeThreatIds;
     active.clear();
     const scoutCounts = [0, 0, 0];
+    let approachCount = 0;
     for (const t of battle.threats) {
       active.add(t.id);
       const p = battle.world.toView(battle.routeDistanceMeters, t);
       this.projection.set(p.x, p.y, p.z).project(camera);
       if (!overview && !this.projectedInside(1.4)) continue;
+      if (!this.combatActive(battle, t)) {
+        this.dummy.position.set(p.x, p.y, p.z);
+        this.dummy.rotation.set(0, 0, 0);
+        this.dummy.scale.setScalar(1);
+        this.dummy.updateMatrix();
+        this.approachPoints.setMatrixAt(approachCount++, this.dummy.matrix);
+        if (this.projectedInside(1)) this.screenCount++;
+        continue;
+      }
       const pixels = this.measureThreat(t.kind, p, camera);
       if (t.bossPart && t.bossPart !== 'guardian') continue;
       const detail = this.droneDetail(t.id, pixels, override);
@@ -259,6 +292,8 @@ export class EntityRenderer {
     for (const id of this.droneLod.keys()) if (!active.has(id)) this.droneLod.delete(id);
     for (const name of droneRenderNames)
       this.batches.draw(name, groups.get(name) ?? [], battle.world, battle.routeDistanceMeters);
+    this.approachPoints.count = approachCount;
+    this.approachPoints.instanceMatrix.needsUpdate = true;
     this.boss.update(battle, time);
     return scoutCounts;
   }
@@ -352,6 +387,9 @@ export class EntityRenderer {
   }
   dispose() {
     this.wawelCapsules.dispose();
+    this.approachPoints.removeFromParent();
+    this.approachPoints.geometry.dispose();
+    (this.approachPoints.material as THREE.Material).dispose();
     for (const model of this.rewards.values()) model.removeFromParent();
     this.rewards.clear();
     this.rewardCache.dispose();

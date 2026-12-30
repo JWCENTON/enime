@@ -1,6 +1,6 @@
 import type { Threat } from '../ascension-types.ts';
 import type { Vec } from '../steering.ts';
-import { iskra, iskraAnchor } from '../config/iskra.ts';
+import { iskra, iskraAnchor, iskraCombatActive } from '../config/iskra.ts';
 import { LaserCycle } from '../physics/iskra-combat.ts';
 import { add, dot, scale, subtract } from '../physics/vector.ts';
 import type { WorldSpace } from '../world/world-space.ts';
@@ -41,7 +41,7 @@ export class IskraLaserSystem {
       t.readable > 0.15 &&
       ahead > 2 &&
       ahead < 26 &&
-      t.y - frame.world.surfaceHeight(t.x, t.z) < iskra.maxAltitude &&
+      iskraCombatActive(t, frame.world.surfaceHeight(t.x, t.z)) &&
       !t.environmentFlight &&
       (!state.fired || t.bossPart === 'guardian')
     );

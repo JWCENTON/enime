@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import type { WorldSpace } from '../world/world-space';
 import playable from '../../assets/world/krakow/wawel-playable-v0981.json';
+import { court, courtCoordinates } from '../world/wawel-court';
 import layout from '../../assets/environment/golden-hour/terrace-layout.json';
 import { wawelProps } from '../world/wawel-props';
 import { WAWEL_ORIGIN } from '../world/geography';
@@ -10,14 +11,10 @@ import { topSurfaceUvBounds } from './top-surface-uv';
 type Placement = { x: number; y: number; z: number; yaw: number; scale: THREE.Vector3 };
 const unit = new THREE.Vector3(1, 1, 1);
 export function courtFootprint(world: WorldSpace) {
-  const center = world.offset(world.route.length, 0, 0, 8);
-  const yaw = -world.route.frame(world.route.length).angle;
-  const c = Math.cos(yaw),
-    s = Math.sin(yaw);
+  const project = courtCoordinates(world.route);
   return (point: { x: number; z: number }) => {
-    const dx = point.x - center.x,
-      dz = point.z - center.z;
-    return Math.abs(c * dx - s * dz) < 8.7 && Math.abs(s * dx + c * dz) < 11.7;
+    const { lateral, forward } = project(point);
+    return Math.abs(lateral) < court.width / 2 - 0.3 && Math.abs(forward) < court.depth / 2 - 0.3;
   };
 }
 /** Named module selection and shared static batches. The library scene is never attached. */
@@ -176,7 +173,9 @@ export class GoldenHourKit {
       p.y = this.world.ground(p.x, p.z);
       plants.push({ ...p, yaw: distance * 0.81, scale: new THREE.Vector3(0.7, 0.7, 0.7) });
     }
-    this.batch('green04', 'Shrub', plants);
+    const clear = (p: Placement) => this.world.sweepFootprints(p, p, p.scale.x, true) === Infinity;
+    const clearPlants = plants.filter(clear);
+    this.batch('green04', 'Shrub', clearPlants);
     this.batch(
       'green04',
       'Shrub',
@@ -185,12 +184,12 @@ export class GoldenHourKit {
         const p = this.world.at(d, 10 + Math.sin(i * 2.7) * 1.5);
         p.y = this.world.ground(p.x, p.z);
         return { ...p, yaw: i * 1.6, scale: new THREE.Vector3(1.6, 1.3, 1.6) };
-      }),
+      }).filter(clear),
     );
     this.batch(
       'green04',
       'Grass',
-      plants
+      clearPlants
         .filter((_, i) => i % 2 === 0)
         .map((p) => ({
           ...p,
@@ -202,14 +201,14 @@ export class GoldenHourKit {
     this.batch(
       'green04',
       'Groundcover',
-      plants
+      clearPlants
         .filter((_, i) => i % 3 === 0)
         .map((p) => ({ ...p, scale: new THREE.Vector3(0.85, 0.85, 0.85) })),
     );
     this.batch(
       'green04',
       'Daisy',
-      plants.filter((_, i) => i % 4 === 0).map((p) => ({ ...p, x: p.x - 0.5, z: p.z - 0.5 })),
+      clearPlants.filter((_, i) => i % 4 === 0).map((p) => ({ ...p, x: p.x - 0.5, z: p.z - 0.5 })),
     );
   }
   private riverVessels() {
@@ -246,7 +245,7 @@ export class GoldenHourKit {
     this.batch('river-launch', 'river-launch', placements);
   }
   private terrace() {
-    const center = this.world.offset(this.world.route.length, 0, 0, 8);
+    const center = this.world.offset(this.world.route.length, 0, 0, court.forward);
     const yaw = -this.world.route.frame(this.world.route.length).angle;
     this.court(center, yaw);
     for (const name of ['FlagPL', 'Planter', 'StoneRail3', 'Quay3']) {
@@ -278,7 +277,9 @@ export class GoldenHourKit {
   private court(center: { x: number; y: number; z: number }, yaw: number) {
     const source = this.assets.get('plac05')?.scene.getObjectByName('Court18x24');
     if (!(source instanceof THREE.Mesh)) return;
-    const geometry = new THREE.PlaneGeometry(18, 24, 24, 32).rotateX(-Math.PI / 2);
+    const geometry = new THREE.PlaneGeometry(court.width, court.depth, 24, 32).rotateX(
+      -Math.PI / 2,
+    );
     const positions = geometry.attributes.position,
       uv = geometry.attributes.uv;
     const { u0, v0, u1, v1 } = topSurfaceUvBounds(source.geometry);

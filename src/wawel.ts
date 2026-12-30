@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import playable from '../assets/world/krakow/wawel-playable-v0981.json';
+import { courtCoordinates } from './world/wawel-court';
 import { wawelPavement, pavementHalfWidth, wawelProps } from './world/wawel-props';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { buildWawelWalls } from './rendering/wawel-walls';
@@ -17,10 +18,12 @@ import {
   buildFoliage,
   type FoliagePlacement,
 } from './rendering/wawel-foliage';
+import { finishTowerFoundation, towerFoundationMaterial } from './rendering/tower-foundation';
 import { wawelSurface } from './rendering/wawel-surfaces';
 import { surfaceTexture } from './surfaces';
 import { buildStreetProps } from './street-props';
 import { terrainMesh, groundHeight, riverMesh } from './wawel-terrain';
+import { inspectWawelMasonry } from './diagnostics/wawel-masonry-inspection';
 import pois from '../assets/world/krakow/wawel-poi.json';
 import detailedBuildingIds from '../assets/world/krakow/wawel-v0971-buildings.json';
 import landmarkNames from '../assets/world/krakow/wawel-landmarks.json';
@@ -123,14 +126,22 @@ export function createWawel(scene: THREE.Scene) {
     height: number;
   }[] = [];
   const facadeDetails: { x: number; y: number; z: number; angle: number }[] = [];
+  const foundation = towerFoundationMaterial(stone);
   const detailed = new Set(detailedBuildingIds);
+  function addTowerPlinth(b: Feature) {
+    const base = groundHeight(b.points[0][0], b.points[0][1]);
+    const bottom = Math.min(...b.points.map(([x, z]) => groundHeight(x, z)));
+    if (base - bottom <= 0.2 || !/Baszta|Wieża/.test(b.name)) return;
+    const plinth = polygon(b, foundation, base - bottom + 0.2, bottom - base - 0.2);
+    if (plinth?.geometry instanceof THREE.ExtrudeGeometry) {
+      plinth.name = `Foundation-${b.name}`;
+      finishTowerFoundation(plinth.geometry);
+    }
+  }
   function addMappedBuildings() {
     for (const b of playable.buildings.filter((entry) => entry.kind !== 'boat')) {
       if (detailed.has(b.id)) {
-        const base = groundHeight(b.points[0][0], b.points[0][1]);
-        const bottom = Math.min(...b.points.map(([x, z]) => groundHeight(x, z)));
-        if (base - bottom > 0.2 && /Baszta|Wieża/.test(b.name))
-          polygon(b, stone, base - bottom + 0.2, bottom - base - 0.2);
+        addTowerPlinth(b);
         continue;
       }
       const cx = b.points.reduce((a, p) => a + p[0], 0) / b.points.length - originX,
@@ -281,11 +292,16 @@ export function createWawel(scene: THREE.Scene) {
   const routeSamples = Array.from({ length: Math.ceil(route.length / 5) + 1 }, (_, i) =>
     route.at(Math.min(route.length, i * 5)),
   );
+  const courtView = courtCoordinates(route);
   function addTree(p: (typeof pois)[number], x: number, y: number, z: number, distance: number) {
     if (distance < 4.2 || distance > 125) return;
-    const detail = distance < 55;
-    const species = Math.floor(Math.abs(Math.sin(p.x * 12.7 + p.z * 4.3)) * 3),
-      h = 4.7 + Math.abs(Math.sin(p.x * 7 + p.z)) * 4;
+    const h = 4.7 + Math.abs(Math.sin(p.x * 7 + p.z)) * 4;
+    const groundPoint = { x, y, z };
+    if (world.sweepFootprints(groundPoint, groundPoint, h * 0.4, true) !== Infinity) return;
+    const { forward, lateral } = courtView({ x, z });
+    const skyline = forward > 12 && forward < 90 && Math.abs(lateral) < 15;
+    const detail = distance < 55 || skyline;
+    const species = Math.floor(Math.abs(Math.sin(p.x * 12.7 + p.z * 4.3)) * 3);
     treeShadowPoints.push({ x, z, height: h });
     dummy.position.set(x, y + h * 0.35, z);
     dummy.scale.set(0.27, h * 0.7, 0.27);
@@ -302,10 +318,13 @@ export function createWawel(scene: THREE.Scene) {
     dummy.rotation.set(0, 0, 0);
     for (let k = 0; k < (detail ? 5 : 1); k++) {
       const a = k * 1.57 + p.z;
+      const top = !detail || k === 4;
+      const spread = top ? 0 : 0.19;
+      const crownHeight = top ? 0.94 : 0.73;
       dummy.position.set(
-        x + Math.cos(a) * h * (k === 4 ? 0 : 0.19),
-        y + h * (k === 4 ? 0.94 : 0.73),
-        z + Math.sin(a) * h * (k === 4 ? 0 : 0.19),
+        x + Math.cos(a) * h * spread,
+        y + h * crownHeight,
+        z + Math.sin(a) * h * spread,
       );
       dummy.scale.set(
         h * [0.4, 0.26, 0.32][species],
@@ -316,7 +335,7 @@ export function createWawel(scene: THREE.Scene) {
       foliage.push({
         matrix: dummy.matrix.clone(),
         color: new THREE.Color().setHSL(0.24 + (k % 3) * 0.035, 0.22, 0.68 + (k % 2) * 0.1),
-        detail: distance < 28,
+        detail: distance < 28 || skyline,
       });
     }
     trees++;
@@ -387,7 +406,9 @@ export function createWawel(scene: THREE.Scene) {
       }
       if (castle) {
         castle.traverse((node) => {
-          if (node instanceof THREE.Mesh && node.name.startsWith('Stone')) node.material = stone;
+          if (!(node instanceof THREE.Mesh)) return;
+          if (node.name.startsWith('Tower_foundation')) node.material = foundation;
+          else if (node.name.startsWith('Tower_string_course')) node.material = stone;
         });
         const { pivot, translation, yaw } = playable.castle;
         castle.rotation.y = yaw;
@@ -397,6 +418,7 @@ export function createWawel(scene: THREE.Scene) {
           pivot.z + translation.z + Math.sin(yaw) * pivot.x - Math.cos(yaw) * pivot.z,
         );
         group.add(castle);
+        if (import.meta.env.DEV) inspectWawelMasonry(group);
         const spire = assets?.get('wawel-spire');
         const tower = playable.buildings.find((b) => b.name === 'Wieża Zygmuntowska');
         if (spire && tower) {

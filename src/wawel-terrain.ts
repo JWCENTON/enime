@@ -4,6 +4,7 @@ import { wawelSurface } from './rendering/wawel-surfaces';
 import riverArea from '../assets/world/krakow/wawel-river-area.json';
 import terrain from '../assets/world/krakow/wawel-terrain.json';
 import ortho from '../assets/world/krakow/wawel-ortho-v0981.jpg?url';
+import riverMaskUrl from '../assets/world/krakow/wawel-river-mask-v0987.png?url';
 import {
   gridToLocal,
   playableGroundHeight as groundHeight,
@@ -46,7 +47,11 @@ export function terrainMesh(originX: number, originZ: number) {
   });
   const grass = wawelSurface('leafy_grass'),
     stone = wawelSurface('concrete_pavement_02');
+  const riverMask = new THREE.TextureLoader().load(riverMaskUrl);
+  riverMask.generateMipmaps = false;
+  riverMask.minFilter = THREE.LinearFilter;
   mat.userData.ownedTextures = [
+    riverMask,
     grass.map,
     grass.normalMap,
     grass.roughnessMap,
@@ -60,14 +65,16 @@ export function terrainMesh(originX: number, originZ: number) {
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.grassDetail = { value: grass.map };
     shader.uniforms.stoneDetail = { value: stone.map };
+    shader.uniforms.riverMask = { value: riverMask };
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\nuniform sampler2D grassDetail;uniform sampler2D stoneDetail;',
+        '#include <common>\nuniform sampler2D grassDetail;uniform sampler2D stoneDetail;uniform sampler2D riverMask;',
       )
       .replace(
         '#include <map_fragment>',
         `
+   if(texture2D(riverMask,vMapUv).r>.7)discard;
    vec4 photo=texture2D(map,vMapUv);
    vec2 detailUv=vMapUv*vec2(350.,275.);
    float vegetation=smoothstep(-.14,.025,photo.g-max(photo.r,photo.b));

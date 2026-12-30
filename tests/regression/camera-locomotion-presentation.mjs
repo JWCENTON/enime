@@ -112,8 +112,9 @@ console.log('Dragon reference in portrait frustum:', visibleSeconds.toFixed(2), 
 for (const lane of [-3.6, 0, 3.6, 'switch']) {
   const camera = new CameraController();
   camera.resize(390, 844);
-  for (let distance = 174; distance <= 206; distance += 2.2 / 60) {
-    const lateral = typeof lane === 'number' ? lane : Math.max(-3.6, Math.min(3.6, distance - 199));
+  for (let distance = 168.5; distance <= 206; distance += 2.2 / 60) {
+    const lateral =
+      typeof lane === 'number' ? lane : Math.max(-3.6, Math.min(3.6, distance - 193.5));
     const battle = {
       world: realWorld,
       routeDistanceMeters: distance,
@@ -124,7 +125,7 @@ for (const lane of [-3.6, 0, 3.6, 'switch']) {
     };
     camera.prepare(battle, 1 / 60);
     camera.fit(battle, () => false, 1 / 60);
-    if (distance < 196) continue;
+    if (distance < 190.5) continue;
     const cue = landmarkFraming(battle);
     const point = new Vector3(cue.point.x, cue.point.y, cue.point.z).project(camera.camera);
     const data = camera.diagnostics(battle);

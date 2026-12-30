@@ -11,8 +11,8 @@ export const environmentalEvents: Readonly<
     ? [
         {
           id: 'wawel-dragon-fire',
-          prepareDistance: 181,
-          triggerDistance: 196,
+          prepareDistance: 175.5,
+          triggerDistance: 190.5,
           warmup: 2.2,
           salvoSeconds: 0.85,
           duration: 2,

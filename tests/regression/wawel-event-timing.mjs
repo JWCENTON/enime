@@ -6,8 +6,8 @@ import { geographicWorld } from '../../src/world/geography.ts';
 function playEvent(battle, fps) {
   const diagnostics = scenario(battle);
   diagnostics.setEncounterSource(() => {});
-  diagnostics.configureScenario({ distance: 180, threats: [], barriers: [], bolts: [], x: 0 });
-  diagnostics.prepareScenarioTime(180 / 2.2);
+  diagnostics.configureScenario({ distance: 174, threats: [], barriers: [], bolts: [], x: 0 });
+  diagnostics.prepareScenarioTime(174 / 2.2);
   diagnostics.resetAim();
   const initialKills = battle.kills;
   const initialResolved = battle.resolutions.SHOT_DOWN;
@@ -15,6 +15,7 @@ function playEvent(battle, fps) {
   let paused = false;
   for (let frame = 0; frame < 20 * fps; frame++) {
     if (!paused && battle.environmentEvents[0]?.phase === 'TELEGRAPH') {
+      assert.ok(Math.abs(battle.routeDistanceMeters - 190.5) < 0.25);
       const elapsed = battle.environmentEvents[0].elapsed;
       const time = battle.time;
       for (let i = 0; i < fps; i++)

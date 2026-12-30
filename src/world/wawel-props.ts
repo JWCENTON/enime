@@ -3,6 +3,8 @@ import type { Point } from '../navigation.ts';
 import playable from '../../assets/world/krakow/wawel-playable-v0981.json' with { type: 'json' };
 import original from '../../assets/world/krakow/wawel-playable-v098.json' with { type: 'json' };
 import { playableGroundHeight } from './terrain-height.ts';
+import finalRoute from '../../assets/world/krakow/wawel-route-v0985.json' with { type: 'json' };
+import { court, courtCoordinates } from './wawel-court.ts';
 const origin = { x: -80.32, z: -54.55 };
 const route = new Route(playable.points.map(([x, z]) => ({ x: x - origin.x, z: z - origin.z })));
 export type WawelProp = (typeof playable.props)[number];
@@ -53,9 +55,15 @@ const tower = {
 const finalRails: WawelProp[] = [];
 const lastPost = trees.find((p) => p.kind === 'wisla-post');
 if (lastPost) {
+  const approach = new Route(
+    finalRoute.points.map(([x, z]) => ({ x: x - origin.x, z: z - origin.z })),
+  );
+  const project = courtCoordinates(approach);
   let previous: WawelProp | undefined;
-  for (let distance = lastPost.distance; distance < 258; distance += 2.83) {
+  for (let distance = lastPost.distance; distance < wawelPavement.length; distance += 2.83) {
     const p = wawelPavement.world(distance, -pavementHalfWidth(distance) - 0.22, 0);
+    // Reserve the entire post footprint before placing either the post or its span.
+    if (project(p).forward + 0.39 >= -court.depth / 2) break;
     const post: WawelProp = {
       ...lastPost,
       ...p,

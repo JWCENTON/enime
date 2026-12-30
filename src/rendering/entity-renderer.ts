@@ -324,11 +324,7 @@ export class EntityRenderer {
     return gap < 29 && gap > -2 && !this.landmarkOcclusion(battle) && pair === nearest;
   }
   private landmarkOcclusion(battle: GameplayView) {
-    return (
-      isWawelSlice(battle.sector) &&
-      battle.routeDistanceMeters > 190 &&
-      battle.routeDistanceMeters < 207
-    );
+    return battle.environmentEvents.some((event) => event.phase !== 'COMPLETE');
   }
   private updateRewards(
     battle: GameplayView,

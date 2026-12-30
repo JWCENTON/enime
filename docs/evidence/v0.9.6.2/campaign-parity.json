@@ -1,0 +1,69 @@
+{
+  "baselineSource": "dfcfea8f2fa29080b2cf4c3c562a5a14c6896cab",
+  "implementationSource": "8cc81052c2c60292b63e0ace58682444f62af7bb",
+  "verifiedSource": "dffc93ae39d292177cb540cde8c13b8f0fa9355a",
+  "baselinePath": "artifacts/v0.9.6.1/release-parity",
+  "currentPath": "artifacts/v0.9.6.2/parity",
+  "baseline": 600,
+  "current": 600,
+  "identical": 600,
+  "differences": 0,
+  "baselineDigest": "a06ca24f59d70420b825770449a108e38f1a240fa6f48b6bdcd28f17e668a262",
+  "currentDigest": "a06ca24f59d70420b825770449a108e38f1a240fa6f48b6bdcd28f17e668a262",
+  "strategies": [
+    {
+      "strategy": "idle",
+      "baseline": 100,
+      "current": 100,
+      "identical": 100,
+      "completed": 0,
+      "baselineDigest": "e86da7486b881f64b008afc71ad0058541f59e4022b145414ed8ade07dd903a3",
+      "currentDigest": "e86da7486b881f64b008afc71ad0058541f59e4022b145414ed8ade07dd903a3"
+    },
+    {
+      "strategy": "beginner",
+      "baseline": 100,
+      "current": 100,
+      "identical": 100,
+      "completed": 0,
+      "baselineDigest": "7861f8b6c167102e61c81127ce699f2c52da05b06ca1b8d63ff775d2d2f77a41",
+      "currentDigest": "7861f8b6c167102e61c81127ce699f2c52da05b06ca1b8d63ff775d2d2f77a41"
+    },
+    {
+      "strategy": "defensive",
+      "baseline": 100,
+      "current": 100,
+      "identical": 100,
+      "completed": 0,
+      "baselineDigest": "c03c9ae3fa79008fcd5f98e73fa5d0fc999eb3015d2ab9dbc2b95d0b99bccd4c",
+      "currentDigest": "c03c9ae3fa79008fcd5f98e73fa5d0fc999eb3015d2ab9dbc2b95d0b99bccd4c"
+    },
+    {
+      "strategy": "balanced",
+      "baseline": 100,
+      "current": 100,
+      "identical": 100,
+      "completed": 99,
+      "baselineDigest": "7666ccafc0fb90eb0fe39d19bf07d72ac254a2e9b5c2deac8f0aa87c132248bb",
+      "currentDigest": "7666ccafc0fb90eb0fe39d19bf07d72ac254a2e9b5c2deac8f0aa87c132248bb"
+    },
+    {
+      "strategy": "aggressive",
+      "baseline": 100,
+      "current": 100,
+      "identical": 100,
+      "completed": 100,
+      "baselineDigest": "5989a0b38d6a792cc961f742b70f0879f6b871e03c053caabed14f7880469664",
+      "currentDigest": "5989a0b38d6a792cc961f742b70f0879f6b871e03c053caabed14f7880469664"
+    },
+    {
+      "strategy": "advanced",
+      "baseline": 100,
+      "current": 100,
+      "identical": 100,
+      "completed": 100,
+      "baselineDigest": "7c9465c558d1eca8e9f4f251703a4b41526fd49dc068d25c8e086325ffd9d6a5",
+      "currentDigest": "7c9465c558d1eca8e9f4f251703a4b41526fd49dc068d25c8e086325ffd9d6a5"
+    }
+  ]
+}

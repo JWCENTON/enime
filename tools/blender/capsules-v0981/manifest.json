@@ -1,0 +1,34 @@
+{
+  "burst.glb": {
+    "bytes": 10740,
+    "triangles": 128
+  },
+  "crack-1.glb": {
+    "bytes": 10068,
+    "triangles": 112
+  },
+  "crack-2.glb": {
+    "bytes": 20056,
+    "triangles": 240
+  },
+  "crack-3.glb": {
+    "bytes": 30824,
+    "triangles": 378
+  },
+  "double.glb": {
+    "bytes": 8824,
+    "triangles": 96
+  },
+  "glass.glb": {
+    "bytes": 6188,
+    "triangles": 64
+  },
+  "shell.glb": {
+    "bytes": 90200,
+    "triangles": 1304
+  },
+  "shield.glb": {
+    "bytes": 15496,
+    "triangles": 200
+  }
+}

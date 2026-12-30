@@ -1,0 +1,452 @@
+[
+ {
+  "mesh": "Court18x24",
+  "xyz": [
+   0,
+   0,
+   0
+  ],
+  "yawDeg": 0
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   -8.62,
+   0,
+   10.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   -8.72,
+   0,
+   10.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   -8.62,
+   0,
+   7.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   -8.72,
+   0,
+   7.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   -8.62,
+   0,
+   4.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   -8.72,
+   0,
+   4.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   -8.62,
+   0,
+   1.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   -8.72,
+   0,
+   1.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   -8.62,
+   0,
+   -1.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   -8.72,
+   0,
+   -1.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   -8.62,
+   0,
+   -4.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   -8.72,
+   0,
+   -4.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   -8.62,
+   0,
+   -7.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   -8.72,
+   0,
+   -7.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   -8.62,
+   0,
+   -10.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   -8.72,
+   0,
+   -10.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Planter",
+  "xyz": [
+   -7.9,
+   0,
+   7.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Planter",
+  "xyz": [
+   -7.9,
+   0,
+   0
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Planter",
+  "xyz": [
+   -7.9,
+   0,
+   -7.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "lamp",
+  "xyz": [
+   -7.87,
+   0,
+   10.5
+  ],
+  "yawDeg": 0
+ },
+ {
+  "mesh": "lamp",
+  "xyz": [
+   -7.87,
+   0,
+   4
+  ],
+  "yawDeg": 0
+ },
+ {
+  "mesh": "lamp",
+  "xyz": [
+   -7.87,
+   0,
+   -4
+  ],
+  "yawDeg": 0
+ },
+ {
+  "mesh": "lamp",
+  "xyz": [
+   -7.87,
+   0,
+   -10.5
+  ],
+  "yawDeg": 0
+ },
+ {
+  "mesh": "FlagPL",
+  "xyz": [
+   -7.75,
+   0,
+   -8.98
+  ],
+  "yawDeg": 150
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   8.62,
+   0,
+   10.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   8.72,
+   0,
+   10.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   8.62,
+   0,
+   7.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   8.72,
+   0,
+   7.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   8.62,
+   0,
+   4.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   8.72,
+   0,
+   4.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   8.62,
+   0,
+   1.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   8.72,
+   0,
+   1.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   8.62,
+   0,
+   -1.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   8.72,
+   0,
+   -1.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   8.62,
+   0,
+   -4.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   8.72,
+   0,
+   -4.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   8.62,
+   0,
+   -7.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   8.72,
+   0,
+   -7.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Quay3",
+  "xyz": [
+   8.62,
+   0,
+   -10.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "StoneRail3",
+  "xyz": [
+   8.72,
+   0,
+   -10.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Planter",
+  "xyz": [
+   7.9,
+   0,
+   7.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Planter",
+  "xyz": [
+   7.9,
+   0,
+   0
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "Planter",
+  "xyz": [
+   7.9,
+   0,
+   -7.5
+  ],
+  "yawDeg": 90
+ },
+ {
+  "mesh": "lamp",
+  "xyz": [
+   7.87,
+   0,
+   10.5
+  ],
+  "yawDeg": 0
+ },
+ {
+  "mesh": "lamp",
+  "xyz": [
+   7.87,
+   0,
+   4
+  ],
+  "yawDeg": 0
+ },
+ {
+  "mesh": "lamp",
+  "xyz": [
+   7.87,
+   0,
+   -4
+  ],
+  "yawDeg": 0
+ },
+ {
+  "mesh": "lamp",
+  "xyz": [
+   7.87,
+   0,
+   -10.5
+  ],
+  "yawDeg": 0
+ },
+ {
+  "mesh": "FlagPL",
+  "xyz": [
+   7.75,
+   0,
+   -8.98
+  ],
+  "yawDeg": 30
+ },
+ {
+  "mesh": "Steps3",
+  "xyz": [
+   9.73,
+   0,
+   -8.45
+  ],
+  "yawDeg": -90
+ }
+]

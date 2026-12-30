@@ -1,0 +1,68 @@
+[
+  {
+    "name": "wawel-castle",
+    "triangles": 2454,
+    "bytes": 116712,
+    "clips": []
+  },
+  {
+    "name": "smok",
+    "triangles": 2016,
+    "bytes": 60232,
+    "clips": []
+  },
+  {
+    "name": "sukiennice",
+    "triangles": 5292,
+    "bytes": 189760,
+    "clips": []
+  },
+  {
+    "name": "mariacki",
+    "triangles": 2872,
+    "bytes": 110592,
+    "clips": []
+  },
+  {
+    "name": "florian-gate",
+    "triangles": 1094,
+    "bytes": 45196,
+    "clips": []
+  },
+  {
+    "name": "barbican",
+    "triangles": 3686,
+    "bytes": 183896,
+    "clips": []
+  },
+  {
+    "name": "tram",
+    "triangles": 648,
+    "bytes": 47604,
+    "clips": []
+  },
+  {
+    "name": "townhouse",
+    "triangles": 1188,
+    "bytes": 85592,
+    "clips": []
+  },
+  {
+    "name": "watcher",
+    "triangles": 1848,
+    "bytes": 56264,
+    "clips": []
+  },
+  {
+    "name": "relay",
+    "triangles": 1488,
+    "bytes": 56916,
+    "clips": []
+  },
+  {
+    "name": "gatekeeper",
+    "triangles": 1848,
+    "bytes": 58108,
+    "clips": []
+  }
+]

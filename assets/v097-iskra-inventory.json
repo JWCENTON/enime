@@ -1,0 +1,57 @@
+[
+  {
+    "name": "iskra",
+    "triangles": 17378,
+    "bytes": 484544
+  },
+  {
+    "name": "iskra-lod1",
+    "triangles": 9234,
+    "bytes": 259380
+  },
+  {
+    "name": "iskra-lod2",
+    "triangles": 7058,
+    "bytes": 219664
+  },
+  {
+    "name": "iskra-armored",
+    "triangles": 17702,
+    "bytes": 512392
+  },
+  {
+    "name": "iskra-armored-lod1",
+    "triangles": 9558,
+    "bytes": 285384
+  },
+  {
+    "name": "iskra-armored-lod2",
+    "triangles": 7382,
+    "bytes": 245664
+  },
+  {
+    "name": "wawel-capsule",
+    "triangles": 6336,
+    "bytes": 149720
+  },
+  {
+    "name": "wawel-icon-shield",
+    "triangles": 160,
+    "bytes": 5560
+  },
+  {
+    "name": "wawel-icon-rate",
+    "triangles": 112,
+    "bytes": 4412
+  },
+  {
+    "name": "wawel-icon-double",
+    "triangles": 256,
+    "bytes": 8068
+  },
+  {
+    "name": "wawel-capsule-weapon",
+    "triangles": 6336,
+    "bytes": 149720
+  }
+]

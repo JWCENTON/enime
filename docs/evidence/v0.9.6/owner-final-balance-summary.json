@@ -1,0 +1,4879 @@
+[
+  {
+    "strategy": "idle",
+    "runs": 100,
+    "campaignCompletions": 0,
+    "medianLives": 0,
+    "livesConsumed": 300,
+    "damageSources": {
+      "scout": {
+        "kills": 54642,
+        "impacts": 11103,
+        "healthDamage": 27293.27999999999,
+        "shieldDamage": 0
+      },
+      "heavy": {
+        "kills": 0,
+        "impacts": 300,
+        "healthDamage": 2700,
+        "shieldDamage": 0
+      }
+    },
+    "rewards": {},
+    "medianDistance": 397.0266666667327,
+    "perSector": [
+      {
+        "level": 1,
+        "reached": 100,
+        "completed": 0,
+        "conditionalCompletion": 0,
+        "medianHealth": 0,
+        "medianFirstDamage": 27.966666666667216,
+        "medianElapsed": 180.466666666659,
+        "medianDamage": 99.99999999999996,
+        "medianKills": 179,
+        "medianNominalDps": 15,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 54642,
+            "impacts": 11103,
+            "healthDamage": 27293.27999999999,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 0,
+            "impacts": 300,
+            "healthDamage": 2700,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 300
+      },
+      {
+        "level": 2,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 3,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 4,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 5,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 6,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 7,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 8,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 9,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 10,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 11,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 12,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 13,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 14,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 15,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      }
+    ]
+  },
+  {
+    "strategy": "beginner",
+    "runs": 100,
+    "campaignCompletions": 0,
+    "medianLives": 0,
+    "livesConsumed": 300,
+    "damageSources": {
+      "scout": {
+        "kills": 54877,
+        "impacts": 8451,
+        "healthDamage": 21319.267999999964,
+        "shieldDamage": 0
+      },
+      "heavy": {
+        "kills": 389,
+        "impacts": 103,
+        "healthDamage": 958.5,
+        "shieldDamage": 0
+      },
+      "boss-part": {
+        "kills": 170,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      },
+      "flanker": {
+        "kills": 8241,
+        "impacts": 3525,
+        "healthDamage": 8487.45999999998,
+        "shieldDamage": 0
+      },
+      "kamikaze": {
+        "kills": 2360,
+        "impacts": 251,
+        "healthDamage": 1035.959999999999,
+        "shieldDamage": 0
+      },
+      "hunter": {
+        "kills": 104,
+        "impacts": 8,
+        "healthDamage": 50.39999999999999,
+        "shieldDamage": 0
+      },
+      "missile": {
+        "kills": 11,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      },
+      "shield": {
+        "kills": 13,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      }
+    },
+    "rewards": {
+      "rate": 638,
+      "double": 100,
+      "damage": 480,
+      "repair": 178,
+      "pierce": 2,
+      "explosive": 2
+    },
+    "medianDistance": 205.91999999998237,
+    "perSector": [
+      {
+        "level": 1,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 77.91999999999999,
+        "medianFirstDamage": 26.93333333333383,
+        "medianElapsed": 264.36666666666133,
+        "medianDamage": 82.08000000000004,
+        "medianKills": 311,
+        "medianNominalDps": 45,
+        "medianMaxInactivity": 0.7333333333333333,
+        "damageSources": {
+          "scout": {
+            "kills": 30942,
+            "impacts": 2938,
+            "healthDamage": 7403.760000000001,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 0,
+            "impacts": 100,
+            "healthDamage": 900,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "rate": 100,
+          "double": 100,
+          "damage": 100,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 2.5000000000019895,
+        "medianFirstUpgrade": 10.033333333333308,
+        "deaths": 0
+      },
+      {
+        "level": 2,
+        "reached": 100,
+        "completed": 58,
+        "conditionalCompletion": 0.58,
+        "medianHealth": 0,
+        "medianFirstDamage": 6.799999999999986,
+        "medianElapsed": 100.59999999999685,
+        "medianDamage": 72.88,
+        "medianKills": 103,
+        "medianNominalDps": 84.37499999999999,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 14671,
+            "impacts": 2957,
+            "healthDamage": 6962.539999999998,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 6721,
+            "impacts": 3055,
+            "healthDamage": 7211.620000000002,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 184,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 58,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "rate": 368,
+          "damage": 160,
+          "repair": 58
+        },
+        "medianGuardianSeconds": 1.9999999999998863,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 126
+      },
+      {
+        "level": 3,
+        "reached": 58,
+        "completed": 2,
+        "conditionalCompletion": 0.034482758620689655,
+        "medianHealth": 0,
+        "medianFirstDamage": 6.966666666666652,
+        "medianElapsed": 60.63333333333245,
+        "medianDamage": 49.85999999999996,
+        "medianKills": 71,
+        "medianNominalDps": 126.56249999999999,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 8137,
+            "impacts": 2406,
+            "healthDamage": 6220.668,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 2250,
+            "impacts": 242,
+            "healthDamage": 967.1919999999991,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1462,
+            "impacts": 453,
+            "healthDamage": 1189.3200000000018,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 167,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 2,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "damage": 214,
+          "rate": 170,
+          "repair": 2
+        },
+        "medianGuardianSeconds": 0.9333333333332803,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 168
+      },
+      {
+        "level": 4,
+        "reached": 2,
+        "completed": 2,
+        "conditionalCompletion": 1,
+        "medianHealth": 87.17600000000006,
+        "medianFirstDamage": 16.933333333333334,
+        "medianElapsed": 56.2333333333327,
+        "medianDamage": 27.691999999999993,
+        "medianKills": 105,
+        "medianNominalDps": 182.24999999999997,
+        "medianMaxInactivity": 4.799999999999993,
+        "damageSources": {
+          "scout": {
+            "kills": 139,
+            "impacts": 12,
+            "healthDamage": 38.639999999999986,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 22,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 20,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 21,
+            "impacts": 2,
+            "healthDamage": 10.304000000000002,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 2,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 2,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 2,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "pierce": 2,
+          "repair": 2,
+          "damage": 2
+        },
+        "medianGuardianSeconds": 0.9333333333332803,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 5,
+        "reached": 2,
+        "completed": 2,
+        "conditionalCompletion": 1,
+        "medianHealth": 81.45999999999998,
+        "medianFirstDamage": 20.400000000000173,
+        "medianElapsed": 114.79999999999605,
+        "medianDamage": 107.18400000000008,
+        "medianKills": 203,
+        "medianNominalDps": 218.69999999999993,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 297,
+            "impacts": 36,
+            "healthDamage": 166.3200000000001,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 16,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 36,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 34,
+            "impacts": 2,
+            "healthDamage": 11.087999999999994,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 11,
+            "impacts": 7,
+            "healthDamage": 32.34000000000003,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 4,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 6,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 6,
+          "damage": 2
+        },
+        "medianGuardianSeconds": 4.999999999999716,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 6,
+        "reached": 2,
+        "completed": 2,
+        "conditionalCompletion": 1,
+        "medianHealth": 54.49199999999997,
+        "medianFirstDamage": 28.966666666667265,
+        "medianElapsed": 101.83333333333012,
+        "medianDamage": 142.12799999999993,
+        "medianKills": 180,
+        "medianNominalDps": 262.43999999999994,
+        "medianMaxInactivity": 2.533333333333334,
+        "damageSources": {
+          "scout": {
+            "kills": 277,
+            "impacts": 45,
+            "healthDamage": 226.79999999999993,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 20,
+            "impacts": 4,
+            "healthDamage": 32.256,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 26,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 8,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 4,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 16,
+            "impacts": 1,
+            "healthDamage": 5.039999999999999,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 2,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 2,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "explosive": 2,
+          "repair": 4,
+          "damage": 2
+        },
+        "medianGuardianSeconds": 0.7666666666666231,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 7,
+        "reached": 2,
+        "completed": 0,
+        "conditionalCompletion": 0,
+        "medianHealth": 0,
+        "medianFirstDamage": 16.43333333333331,
+        "medianElapsed": 80.399999999998,
+        "medianDamage": 89.49199999999996,
+        "medianKills": 111,
+        "medianNominalDps": 262.43999999999994,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 414,
+            "impacts": 57,
+            "healthDamage": 300.5399999999999,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 33,
+            "impacts": 3,
+            "healthDamage": 26.208000000000002,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 12,
+            "impacts": 3,
+            "healthDamage": 58.5,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 24,
+            "impacts": 6,
+            "healthDamage": 39.312,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 9,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 9,
+            "impacts": 9,
+            "healthDamage": 49.139999999999965,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 3,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 6
+        },
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 6
+      },
+      {
+        "level": 8,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 9,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 10,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 11,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 12,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 13,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 14,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 15,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      }
+    ]
+  },
+  {
+    "strategy": "defensive",
+    "runs": 100,
+    "campaignCompletions": 0,
+    "medianLives": 0,
+    "livesConsumed": 300,
+    "damageSources": {
+      "scout": {
+        "kills": 34802,
+        "impacts": 16528,
+        "healthDamage": 37044.438800000054,
+        "shieldDamage": 8097.239999999993
+      },
+      "boss-part": {
+        "kills": 353,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      },
+      "flanker": {
+        "kills": 2504,
+        "impacts": 4371,
+        "healthDamage": 8263.198399999981,
+        "shieldDamage": 2104.900000000003
+      },
+      "kamikaze": {
+        "kills": 542,
+        "impacts": 2209,
+        "healthDamage": 8314.14439999999,
+        "shieldDamage": 1456.548
+      },
+      "missile": {
+        "kills": 0,
+        "impacts": 294,
+        "healthDamage": 3400.3812000000007,
+        "shieldDamage": 82.64000000000003
+      },
+      "hunter": {
+        "kills": 15,
+        "impacts": 841,
+        "healthDamage": 2848.292400000007,
+        "shieldDamage": 378.6719999999999
+      },
+      "heavy": {
+        "kills": 0,
+        "impacts": 329,
+        "healthDamage": 4147.649999999981,
+        "shieldDamage": 0
+      }
+    },
+    "rewards": {
+      "armor": 200,
+      "shield": 404,
+      "repair": 1125
+    },
+    "medianDistance": 121.65990303295008,
+    "perSector": [
+      {
+        "level": 1,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 140,
+        "medianFirstDamage": 54.16666666666615,
+        "medianElapsed": 269.7666666666656,
+        "medianDamage": 46.344000000000015,
+        "medianKills": 295,
+        "medianNominalDps": 15,
+        "medianMaxInactivity": 0.9666666666666666,
+        "damageSources": {
+          "scout": {
+            "kills": 29392,
+            "impacts": 1911,
+            "healthDamage": 2261.034000000003,
+            "shieldDamage": 2363.519999999999
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "armor": 200,
+          "shield": 100,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 7.900000000006287,
+        "medianFirstUpgrade": 10.033333333333308,
+        "deaths": 0
+      },
+      {
+        "level": 2,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 109.22600000000017,
+        "medianFirstDamage": 6.033333333333322,
+        "medianElapsed": 140.26666666666128,
+        "medianDamage": 149.13599999999974,
+        "medianKills": 50,
+        "medianNominalDps": 15,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 2935,
+            "impacts": 4020,
+            "healthDamage": 6390.179999999986,
+            "shieldDamage": 2467.4000000000005
+          },
+          "flanker": {
+            "kills": 2008,
+            "impacts": 2688,
+            "healthDamage": 4778.90999999999,
+            "shieldDamage": 1087.54
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 0,
+            "impacts": 1,
+            "healthDamage": 0,
+            "shieldDamage": 11.9
+          }
+        },
+        "rewards": {
+          "repair": 253,
+          "shield": 100
+        },
+        "medianGuardianSeconds": 11.56666666666601,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 3,
+        "reached": 100,
+        "completed": 94,
+        "conditionalCompletion": 0.94,
+        "medianHealth": 73.83159999999987,
+        "medianFirstDamage": 5.933333333333322,
+        "medianElapsed": 105.26666666666326,
+        "medianDamage": 172.01640000000012,
+        "medianKills": 28,
+        "medianNominalDps": 15,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 1920,
+            "impacts": 3795,
+            "healthDamage": 7603.965200000015,
+            "shieldDamage": 1630.5359999999976
+          },
+          "kamikaze": {
+            "kills": 533,
+            "impacts": 1152,
+            "healthDamage": 3685.9159999999943,
+            "shieldDamage": 801.1679999999983
+          },
+          "flanker": {
+            "kills": 487,
+            "impacts": 890,
+            "healthDamage": 1708.9484000000036,
+            "shieldDamage": 457.9359999999997
+          },
+          "missile": {
+            "kills": 0,
+            "impacts": 186,
+            "healthDamage": 2226.4200000000033,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 94,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 267,
+          "shield": 94
+        },
+        "medianGuardianSeconds": 17.733333333332325,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 18
+      },
+      {
+        "level": 4,
+        "reached": 94,
+        "completed": 59,
+        "conditionalCompletion": 0.6276595744680851,
+        "medianHealth": 0,
+        "medianFirstDamage": 5.866666666666656,
+        "medianElapsed": 71.29999999999852,
+        "medianDamage": 158.2499999999999,
+        "medianKills": 3,
+        "medianNominalDps": 15,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 405,
+            "impacts": 4621,
+            "healthDamage": 11869.473599999996,
+            "shieldDamage": 1635.7840000000008
+          },
+          "kamikaze": {
+            "kills": 9,
+            "impacts": 817,
+            "healthDamage": 3184.8372000000018,
+            "shieldDamage": 655.38
+          },
+          "flanker": {
+            "kills": 9,
+            "impacts": 790,
+            "healthDamage": 1772.0604000000005,
+            "shieldDamage": 559.4240000000003
+          },
+          "hunter": {
+            "kills": 15,
+            "impacts": 613,
+            "healthDamage": 1780.4448000000025,
+            "shieldDamage": 378.6719999999999
+          },
+          "heavy": {
+            "kills": 0,
+            "impacts": 164,
+            "healthDamage": 1697.3999999999955,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 0,
+            "impacts": 107,
+            "healthDamage": 1173.961200000004,
+            "shieldDamage": 70.74000000000001
+          },
+          "boss-part": {
+            "kills": 59,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 328,
+          "shield": 110
+        },
+        "medianGuardianSeconds": 16.366666666665743,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 105
+      },
+      {
+        "level": 5,
+        "reached": 59,
+        "completed": 0,
+        "conditionalCompletion": 0,
+        "medianHealth": 0,
+        "medianFirstDamage": 5.866666666666656,
+        "medianElapsed": 15.899999999999954,
+        "medianDamage": 77.85640000000016,
+        "medianKills": 1,
+        "medianNominalDps": 15,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 150,
+            "impacts": 2181,
+            "healthDamage": 8919.786000000004,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 0,
+            "impacts": 240,
+            "healthDamage": 1443.3912000000012,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 0,
+            "impacts": 228,
+            "healthDamage": 1067.847600000001,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 0,
+            "impacts": 165,
+            "healthDamage": 2450.2499999999923,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 0,
+            "impacts": 3,
+            "healthDamage": 3.27959999999994,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 177
+        },
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 177
+      },
+      {
+        "level": 6,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 7,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 8,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 9,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 10,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 11,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 12,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 13,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 14,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      },
+      {
+        "level": 15,
+        "reached": 0,
+        "completed": 0,
+        "conditionalCompletion": null,
+        "medianHealth": null,
+        "medianFirstDamage": null,
+        "medianElapsed": null,
+        "medianDamage": null,
+        "medianKills": null,
+        "medianNominalDps": null,
+        "medianMaxInactivity": null,
+        "damageSources": {},
+        "rewards": {},
+        "medianGuardianSeconds": null,
+        "medianFirstUpgrade": null,
+        "deaths": 0
+      }
+    ]
+  },
+  {
+    "strategy": "balanced",
+    "runs": 100,
+    "campaignCompletions": 99,
+    "medianLives": 3,
+    "livesConsumed": 3,
+    "damageSources": {
+      "scout": {
+        "kills": 264744,
+        "impacts": 20782,
+        "healthDamage": 50483.198733333506,
+        "shieldDamage": 71629.8573333332
+      },
+      "heavy": {
+        "kills": 5673,
+        "impacts": 508,
+        "healthDamage": 5695.827666666667,
+        "shieldDamage": 2620.9466666666663
+      },
+      "boss-part": {
+        "kills": 2087,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      },
+      "flanker": {
+        "kills": 19603,
+        "impacts": 1679,
+        "healthDamage": 4593.088266666664,
+        "shieldDamage": 1097.2546666666635
+      },
+      "kamikaze": {
+        "kills": 18944,
+        "impacts": 732,
+        "healthDamage": 4025.72633333332,
+        "shieldDamage": 1469.9533333333309
+      },
+      "hunter": {
+        "kills": 14516,
+        "impacts": 1164,
+        "healthDamage": 2609.2863333333385,
+        "shieldDamage": 6829.449333333362
+      },
+      "missile": {
+        "kills": 3673,
+        "impacts": 106,
+        "healthDamage": 2482.799600000003,
+        "shieldDamage": 954.0293333333302
+      },
+      "shield": {
+        "kills": 2693,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      },
+      "sniper": {
+        "kills": 8760,
+        "impacts": 297,
+        "healthDamage": 0,
+        "shieldDamage": 2698.541999999998
+      },
+      "carrier": {
+        "kills": 891,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      },
+      "elite": {
+        "kills": 366,
+        "impacts": 30,
+        "healthDamage": 166.33000000000058,
+        "shieldDamage": 889.726666666666
+      }
+    },
+    "rewards": {
+      "rate": 400,
+      "double": 100,
+      "damage": 700,
+      "repair": 3087,
+      "pierce": 100,
+      "explosive": 100,
+      "shield": 102,
+      "triple": 99,
+      "electricity": 99,
+      "armor": 792,
+      "regeneration": 99
+    },
+    "medianDistance": 235.61178970709852,
+    "perSector": [
+      {
+        "level": 1,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 45.03333333333334,
+        "medianElapsed": 264.36666666666133,
+        "medianDamage": 34.19999999999996,
+        "medianKills": 338,
+        "medianNominalDps": 45,
+        "medianMaxInactivity": 2.4333333333333345,
+        "damageSources": {
+          "scout": {
+            "kills": 33648,
+            "impacts": 1009,
+            "healthDamage": 2542.6799999999957,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 0,
+            "impacts": 100,
+            "healthDamage": 900,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "rate": 100,
+          "double": 100,
+          "damage": 100,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 2.5000000000019895,
+        "medianFirstUpgrade": 10.033333333333308,
+        "deaths": 0
+      },
+      {
+        "level": 2,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 6.599999999999986,
+        "medianElapsed": 130.69999999999516,
+        "medianDamage": 58.47999999999995,
+        "medianKills": 179,
+        "medianNominalDps": 84.37499999999999,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 12002,
+            "impacts": 1174,
+            "healthDamage": 2794.1199999999976,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 5852,
+            "impacts": 955,
+            "healthDamage": 2272.899999999999,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 0,
+            "impacts": 100,
+            "healthDamage": 850,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "rate": 200,
+          "damage": 100,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 1.9999999999998863,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 3,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 87.85200000000013,
+        "medianFirstDamage": 6.099999999999988,
+        "medianElapsed": 89.16666666666417,
+        "medianDamage": 71.28799999999993,
+        "medianKills": 118,
+        "medianNominalDps": 151.87499999999997,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 7370,
+            "impacts": 1913,
+            "healthDamage": 5088.579999999995,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 2300,
+            "impacts": 270,
+            "healthDamage": 1149.1200000000003,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1941,
+            "impacts": 236,
+            "healthDamage": 627.7599999999993,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 67,
+            "impacts": 33,
+            "healthDamage": 313.5,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "damage": 200,
+          "rate": 100,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 0.9333333333332803,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 4,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 6.53333333333332,
+        "medianElapsed": 56.766666666666005,
+        "medianDamage": 13.524000000000001,
+        "medianKills": 100,
+        "medianNominalDps": 182.24999999999997,
+        "medianMaxInactivity": 5.066666666666658,
+        "damageSources": {
+          "scout": {
+            "kills": 6802,
+            "impacts": 341,
+            "healthDamage": 1098.0199999999998,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1039,
+            "impacts": 12,
+            "healthDamage": 61.82400000000001,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 961,
+            "impacts": 36,
+            "healthDamage": 115.91999999999996,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 900,
+            "impacts": 54,
+            "healthDamage": 208.65600000000023,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "pierce": 100,
+          "repair": 100,
+          "damage": 100
+        },
+        "medianGuardianSeconds": 1.4666666666665833,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 5,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 5.966666666666655,
+        "medianElapsed": 114.79999999999605,
+        "medianDamage": 51.744000000000035,
+        "medianKills": 219,
+        "medianNominalDps": 218.69999999999993,
+        "medianMaxInactivity": 0.5666666666666667,
+        "damageSources": {
+          "scout": {
+            "kills": 15934,
+            "impacts": 885,
+            "healthDamage": 4088.700000000003,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 800,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1876,
+            "impacts": 20,
+            "healthDamage": 147.83999999999992,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1678,
+            "impacts": 137,
+            "healthDamage": 759.5279999999982,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 179,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 300,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "damage": 100
+        },
+        "medianGuardianSeconds": 4.999999999999716,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 6,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 5.966666666666655,
+        "medianElapsed": 101.83333333333012,
+        "medianDamage": 78.62400000000005,
+        "medianKills": 183,
+        "medianNominalDps": 262.43999999999994,
+        "medianMaxInactivity": 1.1,
+        "damageSources": {
+          "scout": {
+            "kills": 14378,
+            "impacts": 1134,
+            "healthDamage": 5715.360000000004,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 961,
+            "impacts": 100,
+            "healthDamage": 806.3999999999987,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1251,
+            "impacts": 49,
+            "healthDamage": 296.3520000000001,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 400,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 853,
+            "impacts": 202,
+            "healthDamage": 1018.0800000000021,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "explosive": 100,
+          "repair": 200,
+          "damage": 100
+        },
+        "medianGuardianSeconds": 0.7666666666666231,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 7,
+        "reached": 100,
+        "completed": 99,
+        "conditionalCompletion": 0.99,
+        "medianHealth": 66.66000000000007,
+        "medianFirstDamage": 5.933333333333322,
+        "medianElapsed": 227.533333333323,
+        "medianDamage": 155.06399999999996,
+        "medianKills": 401,
+        "medianNominalDps": 262.43999999999994,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 31385,
+            "impacts": 2435,
+            "healthDamage": 10606.248000000001,
+            "shieldDamage": 2673.4320000000002
+          },
+          "kamikaze": {
+            "kills": 2859,
+            "impacts": 87,
+            "healthDamage": 760.0319999999994,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 889,
+            "impacts": 29,
+            "healthDamage": 565.5,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 2302,
+            "impacts": 140,
+            "healthDamage": 530.7120000000012,
+            "shieldDamage": 386.5680000000002
+          },
+          "shield": {
+            "kills": 711,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 2345,
+            "impacts": 102,
+            "healthDamage": 556.9199999999989,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 102,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 99,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 306,
+          "shield": 102
+        },
+        "medianGuardianSeconds": 0.7666666666666231,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 3
+      },
+      {
+        "level": 8,
+        "reached": 99,
+        "completed": 99,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 5.9999999999999885,
+        "medianElapsed": 157.29999999999364,
+        "medianDamage": 51.74400000000001,
+        "medianKills": 348,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 4.333333333333328,
+        "damageSources": {
+          "scout": {
+            "kills": 25697,
+            "impacts": 614,
+            "healthDamage": 3610.3200000000033,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 2075,
+            "impacts": 102,
+            "healthDamage": 959.6160000000013,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 693,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1583,
+            "impacts": 99,
+            "healthDamage": 698.5440000000001,
+            "shieldDamage": 0
+          },
+          "sniper": {
+            "kills": 1827,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1726,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 396,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 392,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 99,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "triple": 99,
+          "repair": 198,
+          "electricity": 99
+        },
+        "medianGuardianSeconds": 1.1666666666666003,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 9,
+        "reached": 99,
+        "completed": 99,
+        "conditionalCompletion": 1,
+        "medianHealth": 120,
+        "medianFirstDamage": 5.6999999999999895,
+        "medianElapsed": 157.96666666666027,
+        "medianDamage": 83.74033333333333,
+        "medianKills": 339,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 4.733333333333326,
+        "damageSources": {
+          "scout": {
+            "kills": 24626,
+            "impacts": 806,
+            "healthDamage": 2906.3033333333346,
+            "shieldDamage": 2018.5333333333342
+          },
+          "kamikaze": {
+            "kills": 2243,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 564,
+            "impacts": 129,
+            "healthDamage": 2757.375,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1773,
+            "impacts": 104,
+            "healthDamage": 97.02033333333354,
+            "shieldDamage": 684.1133333333321
+          },
+          "sniper": {
+            "kills": 1980,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 495,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1588,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 245,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 99,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "armor": 99,
+          "repair": 198,
+          "regeneration": 99
+        },
+        "medianGuardianSeconds": 0.6666666666666288,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 10,
+        "reached": 99,
+        "completed": 99,
+        "conditionalCompletion": 1,
+        "medianHealth": 140,
+        "medianFirstDamage": 5.833333333333322,
+        "medianElapsed": 31.53333333333406,
+        "medianDamage": 95.48906666666666,
+        "medianKills": 59,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 4164,
+            "impacts": 921,
+            "healthDamage": 1246.8686666666674,
+            "shieldDamage": 4876.626666666664
+          },
+          "heavy": {
+            "kills": 297,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 297,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 259,
+            "impacts": 27,
+            "healthDamage": 115.04373333333344,
+            "shieldDamage": 169.20533333333324
+          },
+          "sniper": {
+            "kills": 297,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 163,
+            "impacts": 99,
+            "healthDamage": 2372.7124000000026,
+            "shieldDamage": 828.8079999999978
+          },
+          "flanker": {
+            "kills": 99,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 297,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 198,
+          "armor": 99
+        },
+        "medianGuardianSeconds": 5.000000000000249,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 11,
+        "reached": 99,
+        "completed": 99,
+        "conditionalCompletion": 1,
+        "medianHealth": 160,
+        "medianFirstDamage": 5.666666666666656,
+        "medianElapsed": 93.99999999999723,
+        "medianDamage": 143.3529333333333,
+        "medianKills": 201,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 2.7,
+        "damageSources": {
+          "scout": {
+            "kills": 15362,
+            "impacts": 1310,
+            "healthDamage": 529.7350666666703,
+            "shieldDamage": 8760.026666666661
+          },
+          "kamikaze": {
+            "kills": 891,
+            "impacts": 99,
+            "healthDamage": 0,
+            "shieldDamage": 1130.9759999999985
+          },
+          "heavy": {
+            "kills": 297,
+            "impacts": 99,
+            "healthDamage": 0,
+            "shieldDamage": 2524.5
+          },
+          "hunter": {
+            "kills": 891,
+            "impacts": 99,
+            "healthDamage": 0,
+            "shieldDamage": 848.2319999999991
+          },
+          "sniper": {
+            "kills": 891,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 198,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 714,
+            "impacts": 47,
+            "healthDamage": 0,
+            "shieldDamage": 335.57999999999964
+          },
+          "missile": {
+            "kills": 396,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "carrier": {
+            "kills": 198,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 99,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 297,
+          "armor": 99
+        },
+        "medianGuardianSeconds": 2.433333333333195,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 12,
+        "reached": 99,
+        "completed": 99,
+        "conditionalCompletion": 1,
+        "medianHealth": 200,
+        "medianFirstDamage": 5.59999999999999,
+        "medianElapsed": 50.533333333333026,
+        "medianDamage": 109.9353333333333,
+        "medianKills": 114,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 0.4333333333333333,
+        "damageSources": {
+          "scout": {
+            "kills": 8718,
+            "impacts": 1329,
+            "healthDamage": 1131.9706666666762,
+            "shieldDamage": 8603.237333333322
+          },
+          "kamikaze": {
+            "kills": 491,
+            "impacts": 4,
+            "healthDamage": 25.20320000000001,
+            "shieldDamage": 16.87999999999999
+          },
+          "heavy": {
+            "kills": 296,
+            "impacts": 1,
+            "healthDamage": 8.52266666666668,
+            "shieldDamage": 16.346666666666664
+          },
+          "hunter": {
+            "kills": 564,
+            "impacts": 41,
+            "healthDamage": 18.474000000000473,
+            "shieldDamage": 347.31999999999925
+          },
+          "sniper": {
+            "kills": 368,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 99,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 437,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 42,
+            "impacts": 101,
+            "healthDamage": 1.5082666666667137,
+            "shieldDamage": 761.6746666666648
+          },
+          "carrier": {
+            "kills": 198,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 99,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "armor": 198,
+          "repair": 99
+        },
+        "medianGuardianSeconds": 0.9333333333332803,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 13,
+        "reached": 99,
+        "completed": 99,
+        "conditionalCompletion": 1,
+        "medianHealth": 220,
+        "medianFirstDamage": 5.49999999999999,
+        "medianElapsed": 100.8666666666635,
+        "medianDamage": 168.3518666666666,
+        "medianKills": 240,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 2.4666666666666677,
+        "damageSources": {
+          "scout": {
+            "kills": 18883,
+            "impacts": 1907,
+            "healthDamage": 2085.515600000008,
+            "shieldDamage": 12273.958666666658
+          },
+          "heavy": {
+            "kills": 396,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1089,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 978,
+            "impacts": 60,
+            "healthDamage": 0,
+            "shieldDamage": 574.5600000000006
+          },
+          "sniper": {
+            "kills": 990,
+            "impacts": 99,
+            "healthDamage": 0,
+            "shieldDamage": 869.0220000000012
+          },
+          "shield": {
+            "kills": 198,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 594,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "carrier": {
+            "kills": 99,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 396,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "elite": {
+            "kills": 69,
+            "impacts": 30,
+            "healthDamage": 166.33000000000058,
+            "shieldDamage": 889.726666666666
+          },
+          "boss-part": {
+            "kills": 99,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 297,
+          "armor": 99
+        },
+        "medianGuardianSeconds": 1.4666666666665833,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 14,
+        "reached": 99,
+        "completed": 99,
+        "conditionalCompletion": 1,
+        "medianHealth": 240,
+        "medianFirstDamage": 5.466666666666657,
+        "medianElapsed": 108.93333333332971,
+        "medianDamage": 188.83133333333325,
+        "medianKills": 257,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 2.9333333333333327,
+        "damageSources": {
+          "scout": {
+            "kills": 19852,
+            "impacts": 2044,
+            "healthDamage": 2857.236666666677,
+            "shieldDamage": 12973.66666666666
+          },
+          "kamikaze": {
+            "kills": 1187,
+            "impacts": 2,
+            "healthDamage": 0,
+            "shieldDamage": 26.880000000000003
+          },
+          "heavy": {
+            "kills": 379,
+            "impacts": 17,
+            "healthDamage": 300.93000000000046,
+            "shieldDamage": 80.09999999999923
+          },
+          "hunter": {
+            "kills": 1200,
+            "impacts": 87,
+            "healthDamage": 0,
+            "shieldDamage": 876.9600000000013
+          },
+          "sniper": {
+            "kills": 848,
+            "impacts": 198,
+            "healthDamage": 0,
+            "shieldDamage": 1829.5200000000016
+          },
+          "shield": {
+            "kills": 198,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 891,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "carrier": {
+            "kills": 198,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 523,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "elite": {
+            "kills": 99,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 99,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 297,
+          "armor": 99
+        },
+        "medianGuardianSeconds": 1.8333333333332291,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 15,
+        "reached": 99,
+        "completed": 99,
+        "conditionalCompletion": 1,
+        "medianHealth": 260,
+        "medianFirstDamage": 5.466666666666657,
+        "medianElapsed": 151.56666666666064,
+        "medianDamage": 274.5275333333333,
+        "medianKills": 335,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 0.26666666666666666,
+        "damageSources": {
+          "scout": {
+            "kills": 25923,
+            "impacts": 2960,
+            "healthDamage": 4181.540733333342,
+            "shieldDamage": 19450.375999999986
+          },
+          "heavy": {
+            "kills": 495,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1674,
+            "impacts": 9,
+            "healthDamage": 0.6474000000000899,
+            "shieldDamage": 126.01199999999986
+          },
+          "hunter": {
+            "kills": 1099,
+            "impacts": 294,
+            "healthDamage": 0,
+            "shieldDamage": 3111.6959999999967
+          },
+          "shield": {
+            "kills": 198,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "sniper": {
+            "kills": 1559,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 897,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "carrier": {
+            "kills": 198,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "elite": {
+            "kills": 198,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 640,
+            "impacts": 7,
+            "healthDamage": 110.0872000000004,
+            "shieldDamage": 125.22133333333278
+          },
+          "boss-part": {
+            "kills": 297,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 297,
+          "armor": 99
+        },
+        "medianGuardianSeconds": 6.599999999999625,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      }
+    ]
+  },
+  {
+    "strategy": "aggressive",
+    "runs": 100,
+    "campaignCompletions": 100,
+    "medianLives": 3,
+    "livesConsumed": 0,
+    "damageSources": {
+      "scout": {
+        "kills": 282231,
+        "impacts": 9908,
+        "healthDamage": 20205.750333333348,
+        "shieldDamage": 39387.323999999826
+      },
+      "heavy": {
+        "kills": 5993,
+        "impacts": 157,
+        "healthDamage": 1700,
+        "shieldDamage": 475.5
+      },
+      "boss-part": {
+        "kills": 2100,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      },
+      "flanker": {
+        "kills": 23014,
+        "impacts": 759,
+        "healthDamage": 2047.3815999999954,
+        "shieldDamage": 279.44799999999975
+      },
+      "kamikaze": {
+        "kills": 19813,
+        "impacts": 444,
+        "healthDamage": 1520.4511999999988,
+        "shieldDamage": 1930.3159999999975
+      },
+      "hunter": {
+        "kills": 16071,
+        "impacts": 573,
+        "healthDamage": 617.7389333333338,
+        "shieldDamage": 4239.197333333332
+      },
+      "missile": {
+        "kills": 3234,
+        "impacts": 100,
+        "healthDamage": 2032.8404000000032,
+        "shieldDamage": 1220.167999999996
+      },
+      "shield": {
+        "kills": 2740,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      },
+      "sniper": {
+        "kills": 9442,
+        "impacts": 4,
+        "healthDamage": 6.4680000000000035,
+        "shieldDamage": 24.948
+      },
+      "carrier": {
+        "kills": 900,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      },
+      "elite": {
+        "kills": 400,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      }
+    },
+    "rewards": {
+      "rate": 400,
+      "double": 100,
+      "damage": 700,
+      "repair": 3100,
+      "pierce": 100,
+      "explosive": 100,
+      "shield": 100,
+      "triple": 100,
+      "electricity": 100,
+      "armor": 800,
+      "regeneration": 100
+    },
+    "medianDistance": 235.61178970709852,
+    "perSector": [
+      {
+        "level": 1,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 90.39999999999743,
+        "medianElapsed": 264.36666666666133,
+        "medianDamage": 19.079999999999984,
+        "medianKills": 355,
+        "medianNominalDps": 45,
+        "medianMaxInactivity": 7.333333333333317,
+        "damageSources": {
+          "scout": {
+            "kills": 35383,
+            "impacts": 428,
+            "healthDamage": 1078.5599999999981,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 0,
+            "impacts": 100,
+            "healthDamage": 900,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "rate": 100,
+          "double": 100,
+          "damage": 100,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 2.5000000000019895,
+        "medianFirstUpgrade": 10.033333333333308,
+        "deaths": 0
+      },
+      {
+        "level": 2,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 7.133333333333318,
+        "medianElapsed": 130.36666666666184,
+        "medianDamage": 28.559999999999945,
+        "medianKills": 202,
+        "medianNominalDps": 84.37499999999999,
+        "medianMaxInactivity": 2.4333333333333345,
+        "damageSources": {
+          "scout": {
+            "kills": 12704,
+            "impacts": 681,
+            "healthDamage": 1620.779999999997,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 7293,
+            "impacts": 487,
+            "healthDamage": 1159.059999999998,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 98,
+            "impacts": 2,
+            "healthDamage": 17,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "rate": 200,
+          "damage": 100,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 1.666666666666572,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 3,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 8.166666666666648,
+        "medianElapsed": 89.16666666666417,
+        "medianDamage": 29.791999999999973,
+        "medianKills": 143,
+        "medianNominalDps": 151.87499999999997,
+        "medianMaxInactivity": 3.266666666666665,
+        "damageSources": {
+          "scout": {
+            "kills": 9270,
+            "impacts": 675,
+            "healthDamage": 1795.4999999999975,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 2400,
+            "impacts": 198,
+            "healthDamage": 842.687999999998,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 2400,
+            "impacts": 121,
+            "healthDamage": 321.85999999999956,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "damage": 200,
+          "rate": 100,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 0.9333333333332803,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 4,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 21.133333333333542,
+        "medianElapsed": 56.2333333333327,
+        "medianDamage": 0,
+        "medianKills": 115,
+        "medianNominalDps": 182.24999999999997,
+        "medianMaxInactivity": 7.999999999999981,
+        "damageSources": {
+          "scout": {
+            "kills": 7882,
+            "impacts": 10,
+            "healthDamage": 32.19999999999999,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1099,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1000,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "pierce": 100,
+          "repair": 100,
+          "damage": 100
+        },
+        "medianGuardianSeconds": 0.9333333333332803,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 5,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 41.33333333333355,
+        "medianElapsed": 114.79999999999605,
+        "medianDamage": 28.64400000000002,
+        "medianKills": 227,
+        "medianNominalDps": 218.69999999999993,
+        "medianMaxInactivity": 1.7666666666666688,
+        "damageSources": {
+          "scout": {
+            "kills": 16648,
+            "impacts": 605,
+            "healthDamage": 2795.100000000003,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 768,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1900,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1833,
+            "impacts": 37,
+            "healthDamage": 205.1279999999997,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 300,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "damage": 100
+        },
+        "medianGuardianSeconds": 4.999999999999716,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 6,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 38.000000000000405,
+        "medianElapsed": 101.83333333333012,
+        "medianDamage": 36.28800000000004,
+        "medianKills": 196,
+        "medianNominalDps": 262.43999999999994,
+        "medianMaxInactivity": 5.966666666666655,
+        "damageSources": {
+          "scout": {
+            "kills": 15420,
+            "impacts": 638,
+            "healthDamage": 3215.5200000000054,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1251,
+            "impacts": 49,
+            "healthDamage": 296.3520000000001,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 398,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 953,
+            "impacts": 111,
+            "healthDamage": 559.4400000000011,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "explosive": 100,
+          "repair": 200,
+          "damage": 100
+        },
+        "medianGuardianSeconds": 0.7666666666666231,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 7,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 80.499999999998,
+        "medianElapsed": 227.533333333323,
+        "medianDamage": 49.13999999999998,
+        "medianKills": 437,
+        "medianNominalDps": 262.43999999999994,
+        "medianMaxInactivity": 2.5666666666666673,
+        "damageSources": {
+          "scout": {
+            "kills": 33442,
+            "impacts": 765,
+            "healthDamage": 2042.1239999999968,
+            "shieldDamage": 2134.7760000000003
+          },
+          "kamikaze": {
+            "kills": 3000,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 869,
+            "impacts": 27,
+            "healthDamage": 526.5,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 2653,
+            "impacts": 36,
+            "healthDamage": 0,
+            "shieldDamage": 235.87199999999982
+          },
+          "shield": {
+            "kills": 700,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 2790,
+            "impacts": 1,
+            "healthDamage": 5.459999999999994,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "shield": 100
+        },
+        "medianGuardianSeconds": 0.7666666666666231,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 8,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 105.0999999999966,
+        "medianElapsed": 156.76666666666034,
+        "medianDamage": 15.287999999999997,
+        "medianKills": 362,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 5.899999999999989,
+        "damageSources": {
+          "scout": {
+            "kills": 26847,
+            "impacts": 77,
+            "healthDamage": 208.05599999999998,
+            "shieldDamage": 244.7039999999999
+          },
+          "kamikaze": {
+            "kills": 2202,
+            "impacts": 98,
+            "healthDamage": 602.0520000000006,
+            "shieldDamage": 319.9320000000001
+          },
+          "heavy": {
+            "kills": 700,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1900,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "sniper": {
+            "kills": 1895,
+            "impacts": 1,
+            "healthDamage": 6.4680000000000035,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 440,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1800,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 290,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "triple": 100,
+          "repair": 200,
+          "electricity": 100
+        },
+        "medianGuardianSeconds": 0.6333333333332973,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 9,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 120,
+        "medianFirstDamage": 60.29999999999914,
+        "medianElapsed": 157.93333333332694,
+        "medianDamage": 37.915,
+        "medianKills": 349,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 2.1000000000000023,
+        "damageSources": {
+          "scout": {
+            "kills": 25645,
+            "impacts": 442,
+            "healthDamage": 1277.5828000000015,
+            "shieldDamage": 1439.775999999997
+          },
+          "kamikaze": {
+            "kills": 2263,
+            "impacts": 3,
+            "healthDamage": 0,
+            "shieldDamage": 30.240000000000002
+          },
+          "heavy": {
+            "kills": 685,
+            "impacts": 12,
+            "healthDamage": 256.5,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1792,
+            "impacts": 105,
+            "healthDamage": 116.05200000000055,
+            "shieldDamage": 671.6399999999983
+          },
+          "shield": {
+            "kills": 500,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1676,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "sniper": {
+            "kills": 2000,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 275,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "armor": 100,
+          "repair": 200,
+          "regeneration": 100
+        },
+        "medianGuardianSeconds": 0.6333333333332973,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 10,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 140,
+        "medianFirstDamage": 6.799999999999986,
+        "medianElapsed": 31.53333333333406,
+        "medianDamage": 79.30666666666666,
+        "medianKills": 62,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 4325,
+            "impacts": 705,
+            "healthDamage": 495.67706666666624,
+            "shieldDamage": 4215.834666666666
+          },
+          "heavy": {
+            "kills": 300,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 395,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 257,
+            "impacts": 35,
+            "healthDamage": 75.71120000000008,
+            "shieldDamage": 296.62399999999997
+          },
+          "sniper": {
+            "kills": 300,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 165,
+            "impacts": 100,
+            "healthDamage": 2032.8404000000032,
+            "shieldDamage": 1220.167999999996
+          },
+          "flanker": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 300,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 200,
+          "armor": 100
+        },
+        "medianGuardianSeconds": 5.000000000000249,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 11,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 160,
+        "medianFirstDamage": 35.40000000000055,
+        "medianElapsed": 93.99999999999723,
+        "medianDamage": 61.137333333333345,
+        "medianKills": 212,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 4.599999999999993,
+        "damageSources": {
+          "scout": {
+            "kills": 16271,
+            "impacts": 678,
+            "healthDamage": 392.45519999999976,
+            "shieldDamage": 4404.858666666668
+          },
+          "kamikaze": {
+            "kills": 900,
+            "impacts": 100,
+            "healthDamage": 0,
+            "shieldDamage": 1142.3999999999985
+          },
+          "heavy": {
+            "kills": 392,
+            "impacts": 1,
+            "healthDamage": 0,
+            "shieldDamage": 25.5
+          },
+          "hunter": {
+            "kills": 970,
+            "impacts": 30,
+            "healthDamage": 0,
+            "shieldDamage": 257.04000000000013
+          },
+          "shield": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "sniper": {
+            "kills": 982,
+            "impacts": 2,
+            "healthDamage": 0,
+            "shieldDamage": 15.707999999999998
+          },
+          "flanker": {
+            "kills": 829,
+            "impacts": 32,
+            "healthDamage": 0,
+            "shieldDamage": 228.47999999999985
+          },
+          "missile": {
+            "kills": 307,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "carrier": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "armor": 100
+        },
+        "medianGuardianSeconds": 2.433333333333195,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 12,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 200,
+        "medianFirstDamage": 16.36666666666664,
+        "medianElapsed": 50.533333333333026,
+        "medianDamage": 69.0149333333333,
+        "medianKills": 121,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 3.3333333333333313,
+        "damageSources": {
+          "scout": {
+            "kills": 9329,
+            "impacts": 793,
+            "healthDamage": 327.79306666666974,
+            "shieldDamage": 5585.338666666661
+          },
+          "kamikaze": {
+            "kills": 500,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 300,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 600,
+            "impacts": 96,
+            "healthDamage": 0.2069333333333816,
+            "shieldDamage": 870.6533333333334
+          },
+          "sniper": {
+            "kills": 500,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 273,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 222,
+            "impacts": 7,
+            "healthDamage": 1.5616000000000554,
+            "shieldDamage": 50.96799999999993
+          },
+          "carrier": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "armor": 200,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 0.9333333333332803,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 13,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 220,
+        "medianFirstDamage": 36.73333333333381,
+        "medianElapsed": 100.3333333333302,
+        "medianDamage": 70.97453333333331,
+        "medianKills": 252,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 19933,
+            "impacts": 825,
+            "healthDamage": 1078.274400000002,
+            "shieldDamage": 5043.107999999996
+          },
+          "heavy": {
+            "kills": 400,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 977,
+            "impacts": 117,
+            "healthDamage": 0,
+            "shieldDamage": 1120.3920000000016
+          },
+          "sniper": {
+            "kills": 1180,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 753,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "carrier": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 315,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "elite": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "armor": 100
+        },
+        "medianGuardianSeconds": 0.9333333333332803,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 14,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 240,
+        "medianFirstDamage": 40.20000000000028,
+        "medianElapsed": 108.09999999999643,
+        "medianDamage": 84.73000000000002,
+        "medianKills": 273,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 0.36666666666666664,
+        "damageSources": {
+          "scout": {
+            "kills": 21367,
+            "impacts": 1061,
+            "healthDamage": 1274.7146666666697,
+            "shieldDamage": 6983.426666666656
+          },
+          "kamikaze": {
+            "kills": 1201,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 383,
+            "impacts": 15,
+            "healthDamage": 0,
+            "shieldDamage": 450
+          },
+          "hunter": {
+            "kills": 1287,
+            "impacts": 13,
+            "healthDamage": 0,
+            "shieldDamage": 131.04
+          },
+          "sniper": {
+            "kills": 985,
+            "impacts": 1,
+            "healthDamage": 0,
+            "shieldDamage": 9.240000000000002
+          },
+          "shield": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 900,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "carrier": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 526,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "elite": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "armor": 100
+        },
+        "medianGuardianSeconds": 0.9999999999999432,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 15,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 260,
+        "medianFirstDamage": 52.0999999999996,
+        "medianElapsed": 151.86666666666062,
+        "medianDamage": 129.86439999999993,
+        "medianKills": 355,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 0.3,
+        "damageSources": {
+          "scout": {
+            "kills": 27765,
+            "impacts": 1525,
+            "healthDamage": 2571.4131333333416,
+            "shieldDamage": 9335.501333333325
+          },
+          "heavy": {
+            "kills": 500,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1690,
+            "impacts": 10,
+            "healthDamage": 0,
+            "shieldDamage": 141.11999999999998
+          },
+          "hunter": {
+            "kills": 1413,
+            "impacts": 90,
+            "healthDamage": 0,
+            "shieldDamage": 952.5600000000009
+          },
+          "shield": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "sniper": {
+            "kills": 1600,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1099,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "carrier": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "elite": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 583,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 300,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "armor": 100
+        },
+        "medianGuardianSeconds": 6.899999999999608,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      }
+    ]
+  },
+  {
+    "strategy": "advanced",
+    "runs": 100,
+    "campaignCompletions": 100,
+    "medianLives": 3,
+    "livesConsumed": 0,
+    "damageSources": {
+      "scout": {
+        "kills": 276058,
+        "impacts": 10172,
+        "healthDamage": 20977.303733333367,
+        "shieldDamage": 40256.646666666515
+      },
+      "heavy": {
+        "kills": 5968,
+        "impacts": 116,
+        "healthDamage": 1237.125,
+        "shieldDamage": 30
+      },
+      "boss-part": {
+        "kills": 2100,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      },
+      "flanker": {
+        "kills": 22619,
+        "impacts": 652,
+        "healthDamage": 1763.0199999999961,
+        "shieldDamage": 344.3999999999997
+      },
+      "kamikaze": {
+        "kills": 19785,
+        "impacts": 407,
+        "healthDamage": 1303.331066666665,
+        "shieldDamage": 1824.522666666664
+      },
+      "hunter": {
+        "kills": 15624,
+        "impacts": 622,
+        "healthDamage": 627.2853333333336,
+        "shieldDamage": 4648.013333333341
+      },
+      "missile": {
+        "kills": 3386,
+        "impacts": 110,
+        "healthDamage": 2006.1840000000045,
+        "shieldDamage": 1637.279999999996
+      },
+      "shield": {
+        "kills": 2734,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      },
+      "sniper": {
+        "kills": 9245,
+        "impacts": 6,
+        "healthDamage": 0,
+        "shieldDamage": 47.123999999999995
+      },
+      "carrier": {
+        "kills": 900,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      },
+      "elite": {
+        "kills": 400,
+        "impacts": 0,
+        "healthDamage": 0,
+        "shieldDamage": 0
+      }
+    },
+    "rewards": {
+      "rate": 400,
+      "double": 100,
+      "damage": 700,
+      "repair": 3100,
+      "pierce": 100,
+      "explosive": 100,
+      "shield": 100,
+      "triple": 100,
+      "electricity": 100,
+      "armor": 800,
+      "regeneration": 100
+    },
+    "medianDistance": 235.61178970709852,
+    "perSector": [
+      {
+        "level": 1,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 90.39999999999743,
+        "medianElapsed": 264.36666666666133,
+        "medianDamage": 21.59999999999998,
+        "medianKills": 355,
+        "medianNominalDps": 45,
+        "medianMaxInactivity": 7.333333333333317,
+        "damageSources": {
+          "scout": {
+            "kills": 35419,
+            "impacts": 466,
+            "healthDamage": 1174.319999999998,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 0,
+            "impacts": 97,
+            "healthDamage": 873,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "rate": 100,
+          "double": 100,
+          "damage": 100,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 2.5000000000019895,
+        "medianFirstUpgrade": 10.033333333333308,
+        "deaths": 0
+      },
+      {
+        "level": 2,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 7.533333333333316,
+        "medianElapsed": 130.36666666666184,
+        "medianDamage": 26.17999999999995,
+        "medianKills": 197,
+        "medianNominalDps": 84.37499999999999,
+        "medianMaxInactivity": 2.4333333333333345,
+        "damageSources": {
+          "scout": {
+            "kills": 12362,
+            "impacts": 698,
+            "healthDamage": 1661.2399999999973,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 7160,
+            "impacts": 399,
+            "healthDamage": 949.6199999999982,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "rate": 200,
+          "damage": 100,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 1.666666666666572,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 3,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 8.69999999999998,
+        "medianElapsed": 89.16666666666417,
+        "medianDamage": 27.131999999999977,
+        "medianKills": 134,
+        "medianNominalDps": 151.87499999999997,
+        "medianMaxInactivity": 0.5666666666666667,
+        "damageSources": {
+          "scout": {
+            "kills": 8485,
+            "impacts": 607,
+            "healthDamage": 1614.6199999999978,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 2400,
+            "impacts": 198,
+            "healthDamage": 842.687999999998,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 2289,
+            "impacts": 91,
+            "healthDamage": 242.0599999999997,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "damage": 200,
+          "rate": 100,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 0.9333333333332803,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 4,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 8.099999999999982,
+        "medianElapsed": 56.49999999999935,
+        "medianDamage": 0,
+        "medianKills": 112,
+        "medianNominalDps": 182.24999999999997,
+        "medianMaxInactivity": 7.999999999999981,
+        "damageSources": {
+          "scout": {
+            "kills": 7609,
+            "impacts": 23,
+            "healthDamage": 74.05999999999997,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1196,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1087,
+            "impacts": 2,
+            "healthDamage": 6.439999999999998,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1000,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "pierce": 100,
+          "repair": 100,
+          "damage": 100
+        },
+        "medianGuardianSeconds": 1.1999999999999318,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 5,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 41.30000000000022,
+        "medianElapsed": 114.79999999999605,
+        "medianDamage": 32.34000000000003,
+        "medianKills": 222,
+        "medianNominalDps": 218.69999999999993,
+        "medianMaxInactivity": 1.5000000000000013,
+        "damageSources": {
+          "scout": {
+            "kills": 16159,
+            "impacts": 685,
+            "healthDamage": 3164.7000000000044,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 775,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1895,
+            "impacts": 2,
+            "healthDamage": 14.783999999999992,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1778,
+            "impacts": 37,
+            "healthDamage": 205.1279999999997,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 300,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "damage": 100
+        },
+        "medianGuardianSeconds": 4.999999999999716,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 6,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 38.000000000000405,
+        "medianElapsed": 101.83333333333012,
+        "medianDamage": 40.32000000000005,
+        "medianKills": 195,
+        "medianNominalDps": 262.43999999999994,
+        "medianMaxInactivity": 5.966666666666655,
+        "damageSources": {
+          "scout": {
+            "kills": 15262,
+            "impacts": 689,
+            "healthDamage": 3472.5600000000063,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 383,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1251,
+            "impacts": 49,
+            "healthDamage": 296.3520000000001,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 953,
+            "impacts": 111,
+            "healthDamage": 559.4400000000011,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "explosive": 100,
+          "repair": 200,
+          "damage": 100
+        },
+        "medianGuardianSeconds": 0.7666666666666231,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 7,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 80.499999999998,
+        "medianElapsed": 227.533333333323,
+        "medianDamage": 44.771999999999984,
+        "medianKills": 425,
+        "medianNominalDps": 262.43999999999994,
+        "medianMaxInactivity": 0.5666666666666667,
+        "damageSources": {
+          "scout": {
+            "kills": 32393,
+            "impacts": 757,
+            "healthDamage": 2006.603999999997,
+            "shieldDamage": 2126.616
+          },
+          "kamikaze": {
+            "kills": 2992,
+            "impacts": 2,
+            "healthDamage": 17.47200000000001,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 860,
+            "impacts": 11,
+            "healthDamage": 214.5,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 2527,
+            "impacts": 37,
+            "healthDamage": 0,
+            "shieldDamage": 242.4239999999998
+          },
+          "shield": {
+            "kills": 700,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 2781,
+            "impacts": 1,
+            "healthDamage": 5.459999999999994,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "shield": 100
+        },
+        "medianGuardianSeconds": 0.7666666666666231,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 8,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 100,
+        "medianFirstDamage": 56.39999999999936,
+        "medianElapsed": 157.033333333327,
+        "medianDamage": 23.51999999999999,
+        "medianKills": 351,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 7.699999999999982,
+        "damageSources": {
+          "scout": {
+            "kills": 26088,
+            "impacts": 335,
+            "healthDamage": 1391.6879999999996,
+            "shieldDamage": 578.1119999999999
+          },
+          "kamikaze": {
+            "kills": 2206,
+            "impacts": 46,
+            "healthDamage": 397.0320000000004,
+            "shieldDamage": 35.735999999999976
+          },
+          "heavy": {
+            "kills": 700,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1800,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "sniper": {
+            "kills": 1821,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1721,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 434,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 323,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "triple": 100,
+          "repair": 200,
+          "electricity": 100
+        },
+        "medianGuardianSeconds": 0.8999999999999488,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 9,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 120,
+        "medianFirstDamage": 60.3666666666658,
+        "medianElapsed": 157.96666666666027,
+        "medianDamage": 31.93,
+        "medianKills": 346,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 1.9666666666666694,
+        "damageSources": {
+          "scout": {
+            "kills": 25325,
+            "impacts": 367,
+            "healthDamage": 843.8609333333352,
+            "shieldDamage": 1423.825333333331
+          },
+          "kamikaze": {
+            "kills": 2263,
+            "impacts": 3,
+            "healthDamage": 1.1020000000000465,
+            "shieldDamage": 29.079999999999945
+          },
+          "heavy": {
+            "kills": 668,
+            "impacts": 7,
+            "healthDamage": 149.625,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 1792,
+            "impacts": 105,
+            "healthDamage": 125.80533333333385,
+            "shieldDamage": 661.3733333333319
+          },
+          "shield": {
+            "kills": 500,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1684,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "sniper": {
+            "kills": 2000,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 291,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "armor": 100,
+          "repair": 200,
+          "regeneration": 100
+        },
+        "medianGuardianSeconds": 0.6666666666666288,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 10,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 140,
+        "medianFirstDamage": 6.899999999999985,
+        "medianElapsed": 31.53333333333406,
+        "medianDamage": 79.25333333333333,
+        "medianKills": 63,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 0,
+        "damageSources": {
+          "scout": {
+            "kills": 4432,
+            "impacts": 660,
+            "healthDamage": 458.8246666666665,
+            "shieldDamage": 3952.2266666666665
+          },
+          "heavy": {
+            "kills": 300,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 395,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 256,
+            "impacts": 41,
+            "healthDamage": 30.253066666666697,
+            "shieldDamage": 408.98666666666685
+          },
+          "sniper": {
+            "kills": 300,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 165,
+            "impacts": 100,
+            "healthDamage": 1921.5840000000046,
+            "shieldDamage": 1337.279999999996
+          },
+          "flanker": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 300,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 200,
+          "armor": 100
+        },
+        "medianGuardianSeconds": 5.000000000000249,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 11,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 160,
+        "medianFirstDamage": 35.40000000000055,
+        "medianElapsed": 93.99999999999723,
+        "medianDamage": 68.98026666666667,
+        "medianKills": 209,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 4.599999999999993,
+        "damageSources": {
+          "scout": {
+            "kills": 16047,
+            "impacts": 622,
+            "healthDamage": 165.0972,
+            "shieldDamage": 4257.638666666664
+          },
+          "kamikaze": {
+            "kills": 900,
+            "impacts": 100,
+            "healthDamage": 0,
+            "shieldDamage": 1142.3999999999985
+          },
+          "heavy": {
+            "kills": 400,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 917,
+            "impacts": 83,
+            "healthDamage": 0,
+            "shieldDamage": 711.1439999999993
+          },
+          "sniper": {
+            "kills": 940,
+            "impacts": 6,
+            "healthDamage": 0,
+            "shieldDamage": 47.123999999999995
+          },
+          "shield": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 336,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 819,
+            "impacts": 44,
+            "healthDamage": 0,
+            "shieldDamage": 314.1599999999997
+          },
+          "carrier": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "armor": 100
+        },
+        "medianGuardianSeconds": 2.433333333333195,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 12,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 200,
+        "medianFirstDamage": 16.399999999999974,
+        "medianElapsed": 50.533333333333026,
+        "medianDamage": 69.05866666666662,
+        "medianKills": 119,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 3.3666666666666645,
+        "damageSources": {
+          "scout": {
+            "kills": 9053,
+            "impacts": 809,
+            "healthDamage": 328.1642666666701,
+            "shieldDamage": 5705.83466666666
+          },
+          "kamikaze": {
+            "kills": 494,
+            "impacts": 1,
+            "healthDamage": 0,
+            "shieldDamage": 12.096
+          },
+          "heavy": {
+            "kills": 299,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "hunter": {
+            "kills": 534,
+            "impacts": 94,
+            "healthDamage": 0,
+            "shieldDamage": 852.7680000000001
+          },
+          "sniper": {
+            "kills": 495,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 369,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 224,
+            "impacts": 4,
+            "healthDamage": 0,
+            "shieldDamage": 30.239999999999995
+          },
+          "carrier": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "armor": 200,
+          "repair": 100
+        },
+        "medianGuardianSeconds": 0.9333333333332803,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 13,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 220,
+        "medianFirstDamage": 36.80000000000047,
+        "medianElapsed": 100.59999999999685,
+        "medianDamage": 75.49733333333333,
+        "medianKills": 248,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 4.599999999999993,
+        "damageSources": {
+          "scout": {
+            "kills": 19608,
+            "impacts": 863,
+            "healthDamage": 1098.3037333333364,
+            "shieldDamage": 5317.7346666666635
+          },
+          "heavy": {
+            "kills": 400,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1099,
+            "impacts": 1,
+            "healthDamage": 0,
+            "shieldDamage": 12.768
+          },
+          "hunter": {
+            "kills": 982,
+            "impacts": 110,
+            "healthDamage": 0,
+            "shieldDamage": 1053.3600000000013
+          },
+          "sniper": {
+            "kills": 1143,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 708,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "carrier": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 315,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "elite": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "armor": 100
+        },
+        "medianGuardianSeconds": 1.1999999999999318,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 14,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 240,
+        "medianFirstDamage": 40.20000000000028,
+        "medianElapsed": 108.66666666666306,
+        "medianDamage": 84.75333333333333,
+        "medianKills": 266,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 0.03333333333333333,
+        "damageSources": {
+          "scout": {
+            "kills": 20791,
+            "impacts": 1081,
+            "healthDamage": 1199.329333333337,
+            "shieldDamage": 7263.919999999995
+          },
+          "kamikaze": {
+            "kills": 1201,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "heavy": {
+            "kills": 383,
+            "impacts": 1,
+            "healthDamage": 0,
+            "shieldDamage": 30
+          },
+          "hunter": {
+            "kills": 1289,
+            "impacts": 11,
+            "healthDamage": 0,
+            "shieldDamage": 110.88
+          },
+          "sniper": {
+            "kills": 946,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "shield": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 900,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "carrier": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 515,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "elite": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "boss-part": {
+            "kills": 100,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "armor": 100
+        },
+        "medianGuardianSeconds": 1.5666666666665776,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      },
+      {
+        "level": 15,
+        "reached": 100,
+        "completed": 100,
+        "conditionalCompletion": 1,
+        "medianHealth": 260,
+        "medianFirstDamage": 52.0999999999996,
+        "medianElapsed": 151.86666666666062,
+        "medianDamage": 130.32426666666666,
+        "medianKills": 348,
+        "medianNominalDps": 393.6599999999999,
+        "medianMaxInactivity": 0.19999999999999998,
+        "damageSources": {
+          "scout": {
+            "kills": 27025,
+            "impacts": 1510,
+            "healthDamage": 2323.931600000008,
+            "shieldDamage": 9630.738666666655
+          },
+          "heavy": {
+            "kills": 500,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "kamikaze": {
+            "kills": 1683,
+            "impacts": 13,
+            "healthDamage": 0,
+            "shieldDamage": 183.45599999999996
+          },
+          "hunter": {
+            "kills": 1359,
+            "impacts": 96,
+            "healthDamage": 0,
+            "shieldDamage": 1016.0640000000005
+          },
+          "shield": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "sniper": {
+            "kills": 1600,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "flanker": {
+            "kills": 1093,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "carrier": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "elite": {
+            "kills": 200,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          },
+          "missile": {
+            "kills": 572,
+            "impacts": 10,
+            "healthDamage": 84.60000000000008,
+            "shieldDamage": 300
+          },
+          "boss-part": {
+            "kills": 300,
+            "impacts": 0,
+            "healthDamage": 0,
+            "shieldDamage": 0
+          }
+        },
+        "rewards": {
+          "repair": 300,
+          "armor": 100
+        },
+        "medianGuardianSeconds": 6.899999999999608,
+        "medianFirstUpgrade": 4.999999999999992,
+        "deaths": 0
+      }
+    ]
+  }
+]

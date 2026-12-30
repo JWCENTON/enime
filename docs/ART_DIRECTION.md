@@ -1,0 +1,4 @@
+# V0.9.7 art direction
+The three owner-approved ENIME references govern Stage 1. Menu: dark hangar, warm Wawel skyline, graphite tactical apparel, ceramic armor, cyan KAI and violet NOVA, national patches. Gameplay: river promenade, brick and limestone, red roof silhouettes, foliage, small readable pilot and compact overlay. ISKRA: four ducted rotors, orange optical sensor, graphite and polished metal, glass reward capsules.
+
+The 576.048 m route and surveyed footprints remain in the original metric coordinate system. The first stretch is a narrow existing pedestrian path rather than the wide illustrative promenade. Geometry and props should respect that distinction. The castle model is an authored interpretation of mapped building polygons, with inferred roofing and architectural details. No commercial reference asset is incorporated. The live menu preview uses an original rig and CC0 facial topology. 

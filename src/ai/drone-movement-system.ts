@@ -1,0 +1,134 @@
+import type { Threat } from '../ascension.ts';
+import type { WorldSpace } from '../world/world-space.ts';
+import { DroneGrid } from '../drone-grid.ts';
+import { moveGuardian } from '../campaign/sector-guardian-controller.ts';
+import { updateFlight } from './drone-ai.ts';
+import { AttackSlots } from './attack-slots.ts';
+import { distance, dot, scale, subtract } from '../physics/vector.ts';
+import type { Vec } from '../steering.ts';
+export interface DroneFrame {
+  player: Vec;
+  previousPlayer: Vec;
+  forward: Vec;
+  world: WorldSpace;
+  speedScale: number;
+  trackAfter: number;
+  activeLimit: number;
+  lockedCharge?: boolean;
+  routeDistance?: number;
+  lane?: number;
+  visible?: (t: Threat) => boolean;
+}
+export class DroneMovementSystem {
+  private readonly grid = new DroneGrid<Threat>();
+  nearby(position: Vec) {
+    return this.grid.nearby(position);
+  }
+  advance(
+    threats: Threat[],
+    dt: number,
+    frame: DroneFrame,
+    effect: (point: Vec, size: number) => void,
+  ) {
+    const { player, previousPlayer, forward, world } = frame;
+    const velocity = scale(subtract(player, previousPlayer), 1 / dt);
+    const previous = new Map<number, Vec & { headingYaw?: number }>();
+    const slots = new AttackSlots(frame.activeLimit, threats);
+    for (const t of threats) {
+      if (!this.isActive(t)) continue;
+      previous.set(t.id, { x: t.x, y: t.y, z: t.z, headingYaw: t.headingYaw });
+      const delta = subtract(t, player),
+        ahead = dot(delta, forward),
+        gap = distance(t, player);
+      const readable = this.readable(t, frame, ahead, gap);
+      if (t.arrivalRemaining && t.arrivalRemaining > 0) {
+        t.arrivalRemaining = Math.max(0, t.arrivalRemaining - dt);
+        continue;
+      }
+      if (t.environmentFlight) {
+        t.age += dt;
+        t.x += t.environmentFlight.x * dt;
+        t.y += t.environmentFlight.y * dt;
+        t.z += t.environmentFlight.z * dt;
+        continue;
+      }
+      if (this.holdLaser(t, frame, readable, dt)) continue;
+      if (t.bossPart) {
+        t.age += dt;
+        t.readable = readable ? t.readable + dt : 0;
+        moveGuardian(t, world, dt);
+        continue;
+      }
+      const wasApproaching = t.state === 'APPROACH' || t.state === 'REPOSITION';
+      updateFlight(t, dt, {
+        player,
+        velocity,
+        forward,
+        readable,
+        speedScale: frame.speedScale,
+        trackAfter: frame.trackAfter,
+        mayTrack: slots.available(t),
+        lockedCharge: frame.lockedCharge,
+      });
+      if (wasApproaching && t.state === 'TRACK') slots.reserve(t);
+    }
+    this.grid.separate(
+      frame.lockedCharge
+        ? threats.filter((t) => !t.environmentFlight && !t.arrivalRemaining)
+        : threats,
+      dt,
+    );
+    for (const t of threats)
+      this.resolveEnvironment(t, world, previous.get(t.id), dt, effect, frame.lockedCharge);
+    this.grid.rebuild(threats);
+    return previous;
+  }
+  private holdLaser(t: Threat, frame: DroneFrame, readable: boolean, dt: number) {
+    if (!frame.lockedCharge) return false;
+    if (t.laser?.phase !== 'WARNING') {
+      if (t.bossPart || readable)
+        t.headingYaw = Math.atan2(frame.player.x - t.x, frame.player.z - t.z);
+      return false;
+    }
+    t.age += dt;
+    t.readable = readable ? t.readable + dt : 0;
+    t.vx = t.vy = t.vz = 0;
+    return true;
+  }
+  private readable(t: Threat, frame: DroneFrame, ahead: number, gap: number) {
+    return (
+      ahead > 0 &&
+      (frame.visible ? frame.visible(t) : gap < 50 && ahead > gap * 0.55) &&
+      ((!frame.lockedCharge && gap > 20) || frame.world.lineClear(frame.player, t))
+    );
+  }
+  private isActive(threat: Threat) {
+    return threat.hp > 0 && !threat.resolution;
+  }
+  private resolveEnvironment(
+    t: Threat,
+    world: WorldSpace,
+    old: Vec | undefined,
+    dt: number,
+    effect: (point: Vec, size: number) => void,
+    swept = false,
+  ) {
+    if (t.resolution || t.bossPart || t.environmentFlight || t.arrivalRemaining) return;
+    t.y = Math.max(t.y, world.surfaceHeight(t.x, t.z) + t.radius + 0.06);
+    if (
+      !world.solid(t, t.radius) &&
+      (!swept || !old || world.sweepFootprints(old, t, t.radius) === Infinity)
+    )
+      return;
+    if (old) {
+      t.x = old.x;
+      t.z = old.z;
+      t.y = old.y + dt * 3;
+      t.vy = Math.max(t.vy, 2);
+    }
+    if (!old || world.solid(t, t.radius)) {
+      t.resolution = 'ENVIRONMENT_COLLISION';
+      effect(t, 0.8);
+    }
+  }
+}

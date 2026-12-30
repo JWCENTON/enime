@@ -1,0 +1,172 @@
+{
+  "elapsedMs": 271535.1999999881,
+  "frameCallbacks": 15666,
+  "avgCallbacksPerSecond": 57.694177403153205,
+  "occupancy": {
+    "min": 0.0998897758993591,
+    "median": 0.1121993754438817,
+    "max": 0.12080279585782666
+  },
+  "telegraph": {
+    "first": {
+      "elapsed": 99690.99999998212,
+      "time": 99.54999999999563,
+      "distance": 219.0099999999806,
+      "hp": 93,
+      "lives": 3,
+      "enemies": 5,
+      "visible": 5,
+      "occupancy": 0.10405281448613848,
+      "event": [
+        {
+          "id": "wawel-dragon-fire",
+          "phase": "TELEGRAPH",
+          "elapsed": 0.016666666666666666,
+          "duration": 2,
+          "origin": {
+            "x": 40.21619336087351,
+            "z": -51.14636205785554,
+            "y": 10.883151471228356
+          },
+          "target": {
+            "x": 51.37098594594212,
+            "z": -41.71753944354473,
+            "y": 10.405818977519004
+          },
+          "kills": 0
+        }
+      ],
+      "drawCalls": 212,
+      "triangles": 505136
+    },
+    "last": {
+      "elapsed": 100757.69999998211,
+      "time": 100.61666666666224,
+      "distance": 221.35666666664696,
+      "hp": 93,
+      "lives": 3,
+      "enemies": 3,
+      "visible": 3,
+      "occupancy": 0.10423281599149278,
+      "event": [
+        {
+          "id": "wawel-dragon-fire",
+          "phase": "TELEGRAPH",
+          "elapsed": 1.0833333333333344,
+          "duration": 2,
+          "origin": {
+            "x": 40.21619336087351,
+            "z": -51.14636205785554,
+            "y": 10.883151471228356
+          },
+          "target": {
+            "x": 51.37098594594212,
+            "z": -41.71753944354473,
+            "y": 10.405818977519004
+          },
+          "kills": 0
+        }
+      ],
+      "drawCalls": 189,
+      "triangles": 472956
+    }
+  },
+  "active": {
+    "first": {
+      "elapsed": 100774.39999998212,
+      "time": 100.6333333333289,
+      "distance": 221.39333333331362,
+      "hp": 93,
+      "lives": 3,
+      "enemies": 0,
+      "visible": 0,
+      "occupancy": 0.10423256666224356,
+      "event": [
+        {
+          "id": "wawel-dragon-fire",
+          "phase": "ACTIVE",
+          "elapsed": 1.100000000000001,
+          "duration": 2,
+          "origin": {
+            "x": 40.21619336087351,
+            "z": -51.14636205785554,
+            "y": 10.883151471228356
+          },
+          "target": {
+            "x": 51.37098594594212,
+            "z": -41.71753944354473,
+            "y": 10.405818977519004
+          },
+          "kills": 3
+        }
+      ],
+      "drawCalls": 180,
+      "triangles": 453294
+    },
+    "last": {
+      "elapsed": 102774.29999998212,
+      "time": 102.63333333332879,
+      "distance": 225.79333333331303,
+      "hp": 93,
+      "lives": 3,
+      "enemies": 3,
+      "visible": 1,
+      "occupancy": 0.10428843980666677,
+      "event": [
+        {
+          "id": "wawel-dragon-fire",
+          "phase": "ACTIVE",
+          "elapsed": 3.099999999999994,
+          "duration": 2,
+          "origin": {
+            "x": 40.21619336087351,
+            "z": -51.14636205785554,
+            "y": 10.883151471228356
+          },
+          "target": {
+            "x": 51.37098594594212,
+            "z": -41.71753944354473,
+            "y": 10.405818977519004
+          },
+          "kills": 3
+        }
+      ],
+      "drawCalls": 185,
+      "triangles": 472572
+    }
+  },
+  "last": {
+    "elapsed": 271289.69999998214,
+    "time": 269.88333333341654,
+    "distance": 576.0478617567526,
+    "hp": 100,
+    "lives": 3,
+    "enemies": 0,
+    "visible": 0,
+    "occupancy": 0.1129013359159177,
+    "event": [
+      {
+        "id": "wawel-dragon-fire",
+        "phase": "COMPLETE",
+        "elapsed": 3.1166666666666605,
+        "duration": 2,
+        "origin": {
+          "x": 40.21619336087351,
+          "z": -51.14636205785554,
+          "y": 10.883151471228356
+        },
+        "target": {
+          "x": 51.37098594594212,
+          "z": -41.71753944354473,
+          "y": 10.405818977519004
+        },
+        "kills": 3
+      }
+    ],
+    "drawCalls": 52,
+    "triangles": 254325
+  },
+  "errors": [],
+  "requestedCaptureFps": 30,
+  "source": "artifacts/v0.9.7.1/videos/wawel-final-real-time.json"
+}

@@ -4,7 +4,7 @@ from mathutils import Vector
 # Reuse the established material, shape, rig and export helpers without running the old asset batch.
 source=Path(__file__).with_name('generate.py')
 exec(compile(source.read_text(encoding='utf-8-sig').split("for name in ['soldier','zombie','heavy-mutant','assault-rifle'")[0],str(source),'exec'))
-PREVIEWS=ROOT/'artifacts/v0.8.1/model-previews'
+PREVIEWS=ROOT/'artifacts/v0.8.2/model-previews'
 teal=material('Arc teal',(.02,.55,.57),.48)
 ivory=material('Ceramic ivory',(.76,.83,.85),.16)
 violet=material('Nova violet',(.36,.14,.62),.2)
@@ -36,12 +36,12 @@ def drone(heavy=False):
     s=1.6 if heavy else 1
     shape('Armored central hull',(0,0,0),(.72*s,.92*s,.32*s),steel,'ellipsoid')
     shape('Sensor array',(0,-.40*s,0),(.42*s,.13*s,.15*s),hostile,'box')
-    shape('Ceramic dorsal plate',(0,0,.15*s),(.55*s,.55*s,.10*s),ivory,'box')
+    shape('Ceramic dorsal plate',(0,0,.15*s),(.55*s,.55*s,.10*s),ivory,'ellipsoid');shape('Reactor spine',(0,.15*s,.22*s),(.22*s,.42*s,.15*s),ion,'ellipsoid')
     for side in (-1,1):
-        shape('Swept wing',(side*.56*s,0,0),(.64*s,.42*s,.12*s),steel,'box')
+        shape('Swept wing',(side*.56*s,0,0),(.64*s,.42*s,.12*s),steel,'ellipsoid');shape('Wing armor',(side*.52*s,-.12*s,.055*s),(.38*s,.28*s,.09*s),ivory,'ellipsoid')
         shape('Turbine housing',(side*.78*s,0,0),(.34*s,.34*s,.25*s),silver,'cylinder')
-        shape('Turbine glow',(side*.78*s,0,-.13*s),(.24*s,.24*s,.08*s),hostile,'cylinder')
-        if heavy:shape('Weapon pod',(side*.45*s,-.4*s,0),(.25*s,.65*s,.24*s),steel,'box')
+        shape('Turbine glow',(side*.78*s,0,-.13*s),(.24*s,.24*s,.08*s),hostile,'cylinder');shape('Turbine hub',(side*.78*s,0,.14*s),(.10*s,.10*s,.07*s),silver,'cylinder');[shape('Turbine blade',(side*.78*s+math.cos(a)*.09*s,math.sin(a)*.09*s,.145*s),(.07*s,.035*s,.025*s),steel) for a in [i*math.tau/5 for i in range(5)]]
+        if heavy:shape('Weapon pod',(side*.45*s,-.4*s,0),(.25*s,.65*s,.24*s),steel,'ellipsoid');shape('Missile tube',(side*.45*s,-.65*s,.02*s),(.17*s,.37*s,.17*s),silver,'ellipsoid')
     bpy.ops.object.empty_add(type='PLAIN_AXES');root=bpy.context.object;root.name='Drone root'
     for o in list(bpy.context.scene.objects):
         if o.type=='MESH':o.parent=root
@@ -53,7 +53,7 @@ def missile():
     shape('Warhead',(0,-.68,0),(.40,.48,.40),hostile,'ellipsoid')
     shape('Exhaust nozzle',(0,.82,0),(.32,.23,.32),steel,'box')
     for side in (-1,1):shape('Stabilizer',(side*.30,.56,0),(.31,.38,.07),steel,'box')
-    shape('Engine plume',(0,1.13,0),(.26,.64,.26),ion,'ellipsoid')
+    shape('Engine plume',(0,1.13,0),(.26,.64,.26),ion,'ellipsoid');shape('Guidance collar',(0,-.36,0),(.44,.12,.44),steel,'ellipsoid');shape('Panel seam',(0,.39,0),(.43,.11,.43),steel,'ellipsoid')
 def mech(light=False):
     # Modular mechanical frame with distinct articulated skinned limbs.
     character('soldier')
@@ -73,7 +73,7 @@ def mech(light=False):
         plate('spine','Canopy',(0,-.42,1.30),(.49,.15,.43),glass,'ellipsoid')
         plate('head','Sensor crown',(0,0,1.78),(.58,.42,.18),steel)
         plate('head','Visor',(0,-.24,1.69),(.46,.08,.12),ion)
-for name in ['kai','nova','scout-drone','heavy-drone','missile','exoskeleton','light-mech']:
+for name in ['scout-drone','heavy-drone','missile']:
     reset()
     if name in ('kai','nova'):pilot(name)
     elif name in ('scout-drone','heavy-drone'):drone(name=='heavy-drone')
@@ -81,3 +81,4 @@ for name in ['kai','nova','scout-drone','heavy-drone','missile','exoskeleton','l
     else:mech(name=='light-mech')
     export(name)
 (ROOT/'assets/mech-inventory.json').write_text(json.dumps(inventory,indent=2))
+

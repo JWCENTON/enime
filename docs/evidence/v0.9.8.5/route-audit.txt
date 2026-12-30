@@ -1,0 +1,21 @@
+
+> enime@0.9.8+5 validate:routes
+> node tools/geography/validate-routes.mjs --strict
+
+[
+  { level: 1, length: 251.97778055191264, issues: [] },
+  { level: 2, length: 283.09441502700554, issues: [ 'SECTOR_GAP' ] },
+  { level: 3, length: 194.06366646036412, issues: [ 'SECTOR_GAP' ] },
+  { level: 4, length: 121.65990303295008, issues: [ 'SECTOR_GAP' ] },
+  { level: 5, length: 252.5141192890867, issues: [ 'SECTOR_GAP' ] },
+  { level: 6, length: 222.2803760325252, issues: [ 'SECTOR_GAP' ] },
+  { level: 7, length: 498.86573170315387, issues: [ 'SECTOR_GAP' ] },
+  { level: 8, length: 343.421481768635, issues: [ 'SECTOR_GAP' ] },
+  { level: 9, length: 346.00147627654326, issues: [ 'SECTOR_GAP' ] },
+  { level: 10, length: 69.3257231535067, issues: [ 'SECTOR_GAP' ] },
+  { level: 11, length: 201.40145074230733, issues: [ 'SECTOR_GAP' ] },
+  { level: 12, length: 109.07349184402689, issues: [ 'SECTOR_GAP' ] },
+  { level: 13, length: 218.65695914318712, issues: [ 'SECTOR_GAP' ] },
+  { level: 14, length: 235.61178970709852, issues: [ 'SECTOR_GAP' ] },
+  { level: 15, length: 329.8621302573816, issues: [ 'SECTOR_GAP' ] }
+]

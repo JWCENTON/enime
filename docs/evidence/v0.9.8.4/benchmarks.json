@@ -1,0 +1,610 @@
+[
+  {
+    "run": "benchmark-1",
+    "name": "BENCHMARK_012-MEDIUM",
+    "population": 12,
+    "profile": "MEDIUM",
+    "variant": "scout",
+    "warmupMs": 5000,
+    "durationMs": 60016.2,
+    "frames": 3582,
+    "p50": 16.69999999999709,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "max": 165.3000000000029,
+    "fps": 59.683885350955244,
+    "onePercentLow": 38.6847195357832,
+    "long33": 5,
+    "long50": 2,
+    "long100": 2,
+    "enemies": {
+      "min": 10,
+      "max": 12,
+      "mean": 11.977945281965383
+    },
+    "visible": {
+      "min": 7,
+      "max": 12,
+      "mean": 11.446119486320491
+    },
+    "simulation": {
+      "min": 0,
+      "max": 27.40000000037253,
+      "mean": 2.3323841429290026
+    },
+    "rendering": {
+      "min": 2.599999999627471,
+      "max": 34.399999998509884,
+      "mean": 5.2408710217830325
+    },
+    "drawCalls": {
+      "min": 78,
+      "max": 132,
+      "mean": 102.33780011166945
+    },
+    "triangles": {
+      "min": 242885,
+      "max": 318785,
+      "mean": 283624.91066443326
+    },
+    "geometry": {
+      "min": 121,
+      "max": 131,
+      "mean": 127.08766052484646
+    },
+    "textures": {
+      "min": 26,
+      "max": 26,
+      "mean": 26
+    },
+    "projectiles": {
+      "min": 0,
+      "max": 4,
+      "mean": 2.1105527638190953
+    },
+    "explosions": {
+      "min": 0,
+      "max": 3,
+      "mean": 0.7571189279731994
+    },
+    "heap": 81660829,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "buffer": [
+      390,
+      844
+    ]
+  },
+  {
+    "run": "benchmark-2",
+    "name": "BENCHMARK_012-MEDIUM",
+    "population": 12,
+    "profile": "MEDIUM",
+    "variant": "scout",
+    "warmupMs": 5000,
+    "durationMs": 60016.3,
+    "frames": 3583,
+    "p50": 16.69999999999709,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "max": 116.59999999999854,
+    "fps": 59.700448044947784,
+    "onePercentLow": 39.60831774672445,
+    "long33": 7,
+    "long50": 4,
+    "long100": 1,
+    "enemies": {
+      "min": 10,
+      "max": 12,
+      "mean": 11.97906782026235
+    },
+    "visible": {
+      "min": 7,
+      "max": 12,
+      "mean": 11.449623220764723
+    },
+    "simulation": {
+      "min": 0,
+      "max": 19.5,
+      "mean": 2.4371476416532474
+    },
+    "rendering": {
+      "min": 2.699999999254942,
+      "max": 110.29999999888241,
+      "mean": 5.478202623484369
+    },
+    "drawCalls": {
+      "min": 78,
+      "max": 132,
+      "mean": 102.30002790957299
+    },
+    "triangles": {
+      "min": 242885,
+      "max": 318785,
+      "mean": 283550.99609265977
+    },
+    "geometry": {
+      "min": 121,
+      "max": 131,
+      "mean": 127.09293887803517
+    },
+    "textures": {
+      "min": 26,
+      "max": 26,
+      "mean": 26
+    },
+    "projectiles": {
+      "min": 0,
+      "max": 4,
+      "mean": 2.102986324309238
+    },
+    "explosions": {
+      "min": 0,
+      "max": 3,
+      "mean": 0.7580240022327659
+    },
+    "heap": 75756611,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "buffer": [
+      390,
+      844
+    ]
+  },
+  {
+    "run": "benchmark-3",
+    "name": "BENCHMARK_012-MEDIUM",
+    "population": 12,
+    "profile": "MEDIUM",
+    "variant": "scout",
+    "warmupMs": 5000,
+    "durationMs": 60016.299999999996,
+    "frames": 3590,
+    "p50": 16.69999999999709,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "max": 162.89999999999782,
+    "fps": 59.817083025778004,
+    "onePercentLow": 45.19774011299352,
+    "long33": 2,
+    "long50": 2,
+    "long100": 1,
+    "enemies": {
+      "min": 10,
+      "max": 12,
+      "mean": 11.977994428969359
+    },
+    "visible": {
+      "min": 7,
+      "max": 12,
+      "mean": 11.447632311977715
+    },
+    "simulation": {
+      "min": 0,
+      "max": 18.699999999254942,
+      "mean": 2.3266295264555468
+    },
+    "rendering": {
+      "min": 2.799999998882413,
+      "max": 141,
+      "mean": 5.218690807804528
+    },
+    "drawCalls": {
+      "min": 78,
+      "max": 132,
+      "mean": 102.24707520891364
+    },
+    "triangles": {
+      "min": 242885,
+      "max": 318785,
+      "mean": 283462.03955431754
+    },
+    "geometry": {
+      "min": 121,
+      "max": 131,
+      "mean": 127.11225626740946
+    },
+    "textures": {
+      "min": 26,
+      "max": 26,
+      "mean": 26
+    },
+    "projectiles": {
+      "min": 0,
+      "max": 4,
+      "mean": 2.1041782729805014
+    },
+    "explosions": {
+      "min": 0,
+      "max": 3,
+      "mean": 0.7593314763231198
+    },
+    "heap": 87006804,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "buffer": [
+      390,
+      844
+    ]
+  },
+  {
+    "run": "benchmark-post-record",
+    "name": "BENCHMARK_012-MEDIUM",
+    "population": 12,
+    "profile": "MEDIUM",
+    "variant": "scout",
+    "warmupMs": 5000,
+    "durationMs": 60016.100000000006,
+    "frames": 1467,
+    "p50": 33.39999999999418,
+    "p95": 83.39999999999418,
+    "p99": 100.10000000000582,
+    "max": 483.89999999999964,
+    "fps": 24.44344100999565,
+    "onePercentLow": 6.610259122157593,
+    "long33": 1042,
+    "long50": 375,
+    "long100": 20,
+    "enemies": {
+      "min": 10,
+      "max": 12,
+      "mean": 11.98295841854124
+    },
+    "visible": {
+      "min": 7,
+      "max": 12,
+      "mean": 11.291751874573961
+    },
+    "simulation": {
+      "min": 3.399999998509884,
+      "max": 90.40000000037253,
+      "mean": 10.813974096770535
+    },
+    "rendering": {
+      "min": 5.5,
+      "max": 425.8999999985099,
+      "mean": 11.547102931160644
+    },
+    "drawCalls": {
+      "min": 78,
+      "max": 132,
+      "mean": 100.60054533060668
+    },
+    "triangles": {
+      "min": 242885,
+      "max": 317625,
+      "mean": 281482.01704158145
+    },
+    "geometry": {
+      "min": 118,
+      "max": 131,
+      "mean": 127.51806407634629
+    },
+    "textures": {
+      "min": 26,
+      "max": 26,
+      "mean": 26
+    },
+    "projectiles": {
+      "min": 0,
+      "max": 4,
+      "mean": 2.0906612133605997
+    },
+    "explosions": {
+      "min": 0,
+      "max": 3,
+      "mean": 0.7839127471029311
+    },
+    "heap": 76485274,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "buffer": [
+      390,
+      844
+    ]
+  },
+  {
+    "run": "benchmark-release-1",
+    "name": "BENCHMARK_012-MEDIUM",
+    "population": 12,
+    "profile": "MEDIUM",
+    "variant": "scout",
+    "warmupMs": 5000,
+    "durationMs": 60016.299999999996,
+    "frames": 3601,
+    "p50": 16.69999999999709,
+    "p95": 16.80000000000291,
+    "p99": 17,
+    "max": 17.799999999995634,
+    "fps": 60.000366567082615,
+    "onePercentLow": 58.387249487139464,
+    "long33": 0,
+    "long50": 0,
+    "long100": 0,
+    "enemies": {
+      "min": 10,
+      "max": 12,
+      "mean": 11.978339350180505
+    },
+    "visible": {
+      "min": 7,
+      "max": 12,
+      "mean": 11.449041932796446
+    },
+    "simulation": {
+      "min": 0,
+      "max": 9.799999998882413,
+      "mean": 1.97686753680599
+    },
+    "rendering": {
+      "min": 2.200000001117587,
+      "max": 8,
+      "mean": 4.185642876954823
+    },
+    "drawCalls": {
+      "min": 74,
+      "max": 132,
+      "mean": 101.9033601777284
+    },
+    "triangles": {
+      "min": 242885,
+      "max": 318785,
+      "mean": 282861.8830880311
+    },
+    "geometry": {
+      "min": 123,
+      "max": 131,
+      "mean": 127.20161066370453
+    },
+    "textures": {
+      "min": 26,
+      "max": 26,
+      "mean": 26
+    },
+    "projectiles": {
+      "min": 0,
+      "max": 4,
+      "mean": 2.0991391280199942
+    },
+    "explosions": {
+      "min": 0,
+      "max": 3,
+      "mean": 0.7636767564565399
+    },
+    "heap": 90245614,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "buffer": [
+      390,
+      844
+    ]
+  },
+  {
+    "run": "benchmark-release-2",
+    "name": "BENCHMARK_012-MEDIUM",
+    "population": 12,
+    "profile": "MEDIUM",
+    "variant": "scout",
+    "warmupMs": 5000,
+    "durationMs": 60016.40000000001,
+    "frames": 3601,
+    "p50": 16.69999999999709,
+    "p95": 16.80000000000291,
+    "p99": 17,
+    "max": 17.39999999999418,
+    "fps": 60.00026659379769,
+    "onePercentLow": 58.54430379746971,
+    "long33": 0,
+    "long50": 0,
+    "long100": 0,
+    "enemies": {
+      "min": 10,
+      "max": 12,
+      "mean": 11.97889475145793
+    },
+    "visible": {
+      "min": 7,
+      "max": 12,
+      "mean": 11.444043321299638
+    },
+    "simulation": {
+      "min": 0,
+      "max": 8.099999999627471,
+      "mean": 1.8967231324744809
+    },
+    "rendering": {
+      "min": 2.300000000745058,
+      "max": 8.300000000745058,
+      "mean": 3.8806720355303708
+    },
+    "drawCalls": {
+      "min": 74,
+      "max": 132,
+      "mean": 101.535129130797
+    },
+    "triangles": {
+      "min": 242885,
+      "max": 318785,
+      "mean": 282063.3293529575
+    },
+    "geometry": {
+      "min": 125,
+      "max": 131,
+      "mean": 127.28658705915024
+    },
+    "textures": {
+      "min": 26,
+      "max": 26,
+      "mean": 26
+    },
+    "projectiles": {
+      "min": 0,
+      "max": 4,
+      "mean": 2.0919189114134964
+    },
+    "explosions": {
+      "min": 0,
+      "max": 3,
+      "mean": 0.7664537628436545
+    },
+    "heap": 80536487,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "buffer": [
+      390,
+      844
+    ]
+  },
+  {
+    "run": "benchmark-release-3",
+    "name": "BENCHMARK_012-MEDIUM",
+    "population": 12,
+    "profile": "MEDIUM",
+    "variant": "scout",
+    "warmupMs": 5000,
+    "durationMs": 60016.49999999999,
+    "frames": 3601,
+    "p50": 16.69999999999709,
+    "p95": 16.80000000000291,
+    "p99": 17,
+    "max": 17.400000000001455,
+    "fps": 60.00016662084594,
+    "onePercentLow": 58.38724948714113,
+    "long33": 0,
+    "long50": 0,
+    "long100": 0,
+    "enemies": {
+      "min": 10,
+      "max": 12,
+      "mean": 11.978617050819217
+    },
+    "visible": {
+      "min": 7,
+      "max": 12,
+      "mean": 11.441266314912525
+    },
+    "simulation": {
+      "min": 0,
+      "max": 8,
+      "mean": 1.920772007761445
+    },
+    "rendering": {
+      "min": 2.400000000372529,
+      "max": 7.599999999627471,
+      "mean": 3.8267425715031558
+    },
+    "drawCalls": {
+      "min": 74,
+      "max": 132,
+      "mean": 101.4334906970286
+    },
+    "triangles": {
+      "min": 242885,
+      "max": 318785,
+      "mean": 281903.7481255207
+    },
+    "geometry": {
+      "min": 125,
+      "max": 131,
+      "mean": 127.30158289364066
+    },
+    "textures": {
+      "min": 26,
+      "max": 26,
+      "mean": 26
+    },
+    "projectiles": {
+      "min": 0,
+      "max": 4,
+      "mean": 2.0938628158844765
+    },
+    "explosions": {
+      "min": 0,
+      "max": 3,
+      "mean": 0.7572896417661761
+    },
+    "heap": 86387795,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "buffer": [
+      390,
+      844
+    ]
+  },
+  {
+    "run": "benchmark-release-post-record",
+    "name": "BENCHMARK_012-MEDIUM",
+    "population": 12,
+    "profile": "MEDIUM",
+    "variant": "scout",
+    "warmupMs": 5000,
+    "durationMs": 60016.3,
+    "frames": 3601,
+    "p50": 16.69999999999709,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "max": 17.30000000000291,
+    "fps": 60.00036656708261,
+    "onePercentLow": 58.83288281125608,
+    "long33": 0,
+    "long50": 0,
+    "long100": 0,
+    "enemies": {
+      "min": 10,
+      "max": 12,
+      "mean": 11.979450152735351
+    },
+    "visible": {
+      "min": 7,
+      "max": 12,
+      "mean": 11.450152735351292
+    },
+    "simulation": {
+      "min": 0,
+      "max": 11.5,
+      "mean": 1.8950291585463743
+    },
+    "rendering": {
+      "min": 2.5,
+      "max": 7.400000000372529,
+      "mean": 4.235962232726894
+    },
+    "drawCalls": {
+      "min": 78,
+      "max": 132,
+      "mean": 102.29352957511803
+    },
+    "triangles": {
+      "min": 242885,
+      "max": 318785,
+      "mean": 283562.1519022494
+    },
+    "geometry": {
+      "min": 121,
+      "max": 131,
+      "mean": 127.09830602610386
+    },
+    "textures": {
+      "min": 26,
+      "max": 26,
+      "mean": 26
+    },
+    "projectiles": {
+      "min": 0,
+      "max": 4,
+      "mean": 2.107192446542627
+    },
+    "explosions": {
+      "min": 0,
+      "max": 3,
+      "mean": 0.757845043043599
+    },
+    "heap": 84402145,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "buffer": [
+      390,
+      844
+    ]
+  }
+]

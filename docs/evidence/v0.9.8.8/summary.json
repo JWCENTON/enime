@@ -1,0 +1,234 @@
+{
+  "baseline": "e6a190fb66e685c111b2bd6ac3baccd39e04d8ab",
+  "implementation": "601752aad6263f0a23798bc249f6f05355ad0685",
+  "quality": "pass",
+  "eslintWarnings": 0,
+  "playwright": {
+    "passed": 49,
+    "failed": 0,
+    "transitions": 14,
+    "durationMinutes": 6.6
+  },
+  "sourceCI": {
+    "run": 52808866442,
+    "quality": "success",
+    "e2e": "success"
+  },
+  "benchmark": {
+    "name": "BENCHMARK_012-MEDIUM",
+    "population": 12,
+    "profile": "MEDIUM",
+    "variant": "scout",
+    "warmupMs": 5000,
+    "durationMs": 60016.399999999994,
+    "frames": 3601,
+    "p50": 16.69999999999709,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "max": 17.200000000000728,
+    "fps": 60.000266593797704,
+    "onePercentLow": 58.89843998726428,
+    "long33": 0,
+    "long50": 0,
+    "long100": 0,
+    "enemies": {
+      "min": 10,
+      "max": 12,
+      "mean": 11.97917245209664
+    },
+    "visible": {
+      "min": 5,
+      "max": 12,
+      "mean": 11.151902249375173
+    },
+    "simulation": {
+      "min": 0,
+      "max": 5.899999998509884,
+      "mean": 2.1626214939739863
+    },
+    "rendering": {
+      "min": 2.5999999940395355,
+      "max": 10.799999997019768,
+      "mean": 4.629908358831847
+    },
+    "drawCalls": {
+      "min": 86,
+      "max": 133,
+      "mean": 105.55373507359067
+    },
+    "triangles": {
+      "min": 221327,
+      "max": 277207,
+      "mean": 251125.1671757845
+    },
+    "geometry": {
+      "min": 123,
+      "max": 132,
+      "mean": 128.1768953068592
+    },
+    "textures": {
+      "min": 35,
+      "max": 35,
+      "mean": 35
+    },
+    "projectiles": {
+      "min": 0,
+      "max": 4,
+      "mean": 2.1557900583171343
+    },
+    "explosions": {
+      "min": 0,
+      "max": 5,
+      "mean": 0.7670091641210774
+    },
+    "heap": 75327645,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1,
+    "buffer": [
+      390,
+      844
+    ]
+  },
+  "recording": {
+    "frames": 8151,
+    "elapsedMs": 137756.1000000015,
+    "completion": {
+      "elapsed": 137406.6999999985,
+      "time": 137.25000000000136,
+      "distance": 251.97778055191264,
+      "hp": 100,
+      "lives": 3,
+      "enemies": 2,
+      "visible": 2,
+      "occupancy": 0.11250183086744439,
+      "event": [
+        {
+          "id": "wawel-dragon-fire",
+          "phase": "COMPLETE",
+          "elapsed": 4.216666666666657,
+          "duration": 2,
+          "salvoSeconds": 0.85,
+          "origin": {
+            "x": 45.312493057134304,
+            "z": -39.48193392341375,
+            "y": 11.755454117025295
+          },
+          "target": {
+            "x": 52.86277045130684,
+            "z": -39.40865804355109,
+            "y": 10.377688212187627
+          },
+          "kills": 3
+        }
+      ],
+      "drawCalls": 55,
+      "triangles": 188761,
+      "frameMs": 16.699999999982538,
+      "steps": 1,
+      "simulationMs": 1.8000000044703484,
+      "renderingMs": 37.29999999701977,
+      "preparationMs": 0,
+      "claimed": 3,
+      "boost": {
+        "shield": false,
+        "firstClearGranted": true,
+        "rateSeconds": 0,
+        "doubleSeconds": 0
+      },
+      "shots": 1,
+      "weapon": "weapon-pistol",
+      "projectiles": 0
+    },
+    "errors": [],
+    "checkpointPreserved": true
+  },
+  "event": [
+    {
+      "phase": "before",
+      "width": 390,
+      "lane": "center",
+      "path": "event-lanes/before/390/center/samples.json",
+      "maxOrdinary": 6,
+      "kills": 3
+    },
+    {
+      "phase": "before",
+      "width": 430,
+      "lane": "center",
+      "path": "event-lanes/before/430/center/samples.json",
+      "maxOrdinary": 6,
+      "kills": 3
+    },
+    {
+      "phase": "after",
+      "width": 390,
+      "lane": "left",
+      "path": "event-lanes/after/390/left/samples.json",
+      "maxOrdinary": 0,
+      "kills": 3
+    },
+    {
+      "phase": "after",
+      "width": 390,
+      "lane": "center",
+      "path": "event-lanes/after/390/center/samples.json",
+      "maxOrdinary": 0,
+      "kills": 3
+    },
+    {
+      "phase": "after",
+      "width": 390,
+      "lane": "right",
+      "path": "event-lanes/after/390/right/samples.json",
+      "maxOrdinary": 0,
+      "kills": 3
+    },
+    {
+      "phase": "after",
+      "width": 390,
+      "lane": "switch",
+      "path": "event-lanes/after/390/switch/samples.json",
+      "maxOrdinary": 0,
+      "kills": 3
+    },
+    {
+      "phase": "after",
+      "width": 430,
+      "lane": "center",
+      "path": "event-lanes/after/430/center/samples.json",
+      "maxOrdinary": 0,
+      "kills": 3
+    }
+  ],
+  "water": {
+    "samples": [
+      {
+        "time": 114.8853547963239,
+        "distance": 251.97778055191264,
+        "hp": 100
+      },
+      {
+        "time": 116.76868812965712,
+        "distance": 251.97778055191264,
+        "hp": 100
+      },
+      {
+        "time": 117.7020214629904,
+        "distance": 251.97778055191264,
+        "hp": 90
+      },
+      {
+        "time": 117.7020214629904,
+        "distance": 251.97778055191264,
+        "hp": 90
+      }
+    ],
+    "activeChangedPixels": 3338,
+    "pausedChangedPixels": 0,
+    "cropPixels": 3375
+  },
+  "screenshots": {
+    "comparisons": 42,
+    "root": "artifacts/v0.9.8.8/comparisons"
+  }
+}

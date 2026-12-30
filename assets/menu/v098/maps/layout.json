@@ -1,0 +1,229 @@
+{
+  "country": {
+    "title": "Polska",
+    "image": "polska",
+    "total": 100,
+    "points": [
+      {
+        "id": "krakow",
+        "name": "Kraków",
+        "x": 430,
+        "y": 745,
+        "status": "active",
+        "info": "1 / 15 sektorów"
+      },
+      {
+        "id": "wroclaw",
+        "name": "Wrocław",
+        "x": 201,
+        "y": 640,
+        "status": "locked"
+      },
+      {
+        "id": "poznan",
+        "name": "Poznań",
+        "x": 224,
+        "y": 476,
+        "status": "locked"
+      },
+      {
+        "id": "gdansk",
+        "name": "Gdańsk",
+        "x": 365,
+        "y": 282,
+        "status": "locked"
+      },
+      {
+        "id": "warszawa",
+        "name": "Warszawa",
+        "x": 535,
+        "y": 493,
+        "status": "final"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "Kraków",
+      "area": "Wawel",
+      "image": "krakow",
+      "total": 15,
+      "points": [
+        {
+          "id": "01",
+          "routeId": "krk-01",
+          "name": "Bulwar Czerwieński",
+          "title": "Poranek nad Wisłą",
+          "radio": "Oczyść Bulwar Czerwieński z dronów ISKRA.",
+          "x": 365,
+          "y": 832,
+          "boss": null
+        },
+        {
+          "id": "02",
+          "routeId": "krk-02",
+          "name": "Smocza Jama",
+          "title": "Cień pod skałą",
+          "radio": "Czerwone oko oznacza przygotowanie do szarży.",
+          "x": 140,
+          "y": 621,
+          "boss": null
+        },
+        {
+          "id": "03",
+          "routeId": "krk-03",
+          "name": "Podzamcze",
+          "title": "Brama zamku",
+          "radio": "Osłona pęka po kilku trafieniach. Wybierz jedną kapsułę.",
+          "x": 190,
+          "y": 327,
+          "boss": null
+        },
+        {
+          "id": "04",
+          "routeId": "krk-04",
+          "name": "Planty przy Wawelu",
+          "title": "Zielony korytarz",
+          "radio": "Dwie grupy nad koronami drzew. Obserwuj boki.",
+          "x": 495,
+          "y": 204,
+          "boss": null
+        }
+      ]
+    },
+    {
+      "title": "Kraków",
+      "area": "Stare Miasto",
+      "image": "rynek",
+      "total": 15,
+      "points": [
+        {
+          "id": "05",
+          "routeId": "krk-05",
+          "name": "Grodzka",
+          "title": "Oko NEXUS",
+          "radio": "Zniszcz oba sensory Strażnika, potem rdzeń.",
+          "x": 351,
+          "y": 865,
+          "boss": "watcher"
+        },
+        {
+          "id": "06",
+          "routeId": "krk-06",
+          "name": "Plac Wszystkich Świętych",
+          "title": "Przerwana transmisja",
+          "radio": "Odebrano fragment wiadomości z północy.",
+          "x": 320,
+          "y": 711,
+          "boss": null
+        },
+        {
+          "id": "07",
+          "routeId": "krk-07",
+          "name": "Grodzka przy Rynku",
+          "title": "Wąskie przejście",
+          "radio": "Ciężki dron osłania środek. Szukaj bocznej luki.",
+          "x": 368,
+          "y": 573,
+          "boss": null
+        },
+        {
+          "id": "08",
+          "routeId": "krk-08",
+          "name": "Rynek Główny",
+          "title": "Echo Sukiennic",
+          "radio": "Przechwyć rakietę w środku formacji.",
+          "x": 562,
+          "y": 430,
+          "boss": null
+        }
+      ]
+    },
+    {
+      "title": "Kraków",
+      "area": "Barbakan",
+      "image": "barbakan",
+      "total": 15,
+      "points": [
+        {
+          "id": "09",
+          "routeId": "krk-09",
+          "name": "Floriańska",
+          "title": "Czerwony korytarz",
+          "radio": "Przeciwnicy atakują naprzemiennie. Zachowaj miejsce na unik.",
+          "x": 385,
+          "y": 760,
+          "boss": null
+        },
+        {
+          "id": "10",
+          "routeId": "krk-10",
+          "name": "Barbakan",
+          "title": "Przekaźnik",
+          "radio": "Zniszcz anteny zanim przekaźnik wezwie kolejną falę.",
+          "x": 389,
+          "y": 520,
+          "boss": "relay"
+        },
+        {
+          "id": "11",
+          "routeId": "krk-11",
+          "name": "Plac Matejki",
+          "title": "Sygnał z Warszawy",
+          "radio": "Ocalał konwój. Jego ostatni sygnał prowadzi na północ.",
+          "x": 382,
+          "y": 294,
+          "boss": null
+        },
+        {
+          "id": "12",
+          "routeId": "krk-12",
+          "name": "Warszawska",
+          "title": "Nad torami",
+          "radio": "Wybierz między odpornością a przebiciem pancerza.",
+          "x": 439,
+          "y": 186,
+          "boss": null
+        }
+      ]
+    },
+    {
+      "title": "Kraków",
+      "area": "Północ",
+      "image": "wegrzce",
+      "total": 15,
+      "points": [
+        {
+          "id": "13",
+          "routeId": "krk-13",
+          "name": "Aleja 29 Listopada",
+          "title": "Pościg",
+          "radio": "Ciężkie maszyny nadciągają za pierwszą linią.",
+          "x": 427,
+          "y": 858,
+          "boss": null
+        },
+        {
+          "id": "14",
+          "routeId": "krk-14",
+          "name": "Prądnik Czerwony",
+          "title": "Ostatnia transmisja",
+          "radio": "Przed nami blokada. Przygotuj broń na długą walkę.",
+          "x": 254,
+          "y": 550,
+          "boss": null
+        },
+        {
+          "id": "15",
+          "routeId": "krk-15",
+          "name": "Wylot na Węgrzce",
+          "title": "Północna granica",
+          "radio": "Zniszcz silniki Strażnika Bramy i otwórz drogę na Miechów.",
+          "x": 164,
+          "y": 327,
+          "boss": "gatekeeper"
+        }
+      ]
+    }
+  ]
+}

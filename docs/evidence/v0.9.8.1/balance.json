@@ -1,0 +1,1170 @@
+{
+  "summary": [
+    {
+      "strategy": "idle",
+      "attempts": 12,
+      "complete": 0,
+      "dead": 12,
+      "meanHealth": 0,
+      "meanTime": 75.8347222222192
+    },
+    {
+      "strategy": "beginner",
+      "attempts": 12,
+      "complete": 12,
+      "dead": 0,
+      "meanHealth": 77.83333333333333,
+      "meanTime": 120.76666666666112
+    },
+    {
+      "strategy": "experienced",
+      "attempts": 12,
+      "complete": 12,
+      "dead": 0,
+      "meanHealth": 80.10416666666667,
+      "meanTime": 118.43333333332792
+    }
+  ],
+  "rows": [
+    {
+      "strategy": "idle",
+      "seed": 1,
+      "complete": false,
+      "ended": true,
+      "health": 0,
+      "lives": 2,
+      "time": 77.21666666666357,
+      "distance": 169.87666666665388,
+      "kills": 20,
+      "guardianTime": null,
+      "firstDamage": 5.366666666666653,
+      "stats": {
+        "scout": {
+          "kills": 16,
+          "impacts": 18,
+          "healthDamage": 73.5,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 4,
+          "impacts": 6,
+          "healthDamage": 26.5,
+          "shieldDamage": 0
+        }
+      }
+    },
+    {
+      "strategy": "idle",
+      "seed": 2,
+      "complete": false,
+      "ended": true,
+      "health": 0,
+      "lives": 2,
+      "time": 75.98333333333031,
+      "distance": 167.1633333333209,
+      "kills": 18,
+      "guardianTime": null,
+      "firstDamage": 5.366666666666653,
+      "stats": {
+        "scout": {
+          "kills": 15,
+          "impacts": 17,
+          "healthDamage": 68.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 3,
+          "impacts": 7,
+          "healthDamage": 31.75,
+          "shieldDamage": 0
+        }
+      }
+    },
+    {
+      "strategy": "idle",
+      "seed": 3,
+      "complete": false,
+      "ended": true,
+      "health": 0,
+      "lives": 2,
+      "time": 75.98333333333031,
+      "distance": 167.1633333333209,
+      "kills": 18,
+      "guardianTime": null,
+      "firstDamage": 5.366666666666653,
+      "stats": {
+        "scout": {
+          "kills": 15,
+          "impacts": 17,
+          "healthDamage": 68.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 3,
+          "impacts": 7,
+          "healthDamage": 31.75,
+          "shieldDamage": 0
+        }
+      }
+    },
+    {
+      "strategy": "idle",
+      "seed": 4,
+      "complete": false,
+      "ended": true,
+      "health": 0,
+      "lives": 2,
+      "time": 76.01666666666364,
+      "distance": 167.23666666665423,
+      "kills": 19,
+      "guardianTime": null,
+      "firstDamage": 5.366666666666653,
+      "stats": {
+        "scout": {
+          "kills": 16,
+          "impacts": 17,
+          "healthDamage": 68.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 3,
+          "impacts": 7,
+          "healthDamage": 31.75,
+          "shieldDamage": 0
+        }
+      }
+    },
+    {
+      "strategy": "idle",
+      "seed": 5,
+      "complete": false,
+      "ended": true,
+      "health": 0,
+      "lives": 2,
+      "time": 76.0333333333303,
+      "distance": 167.2733333333209,
+      "kills": 19,
+      "guardianTime": null,
+      "firstDamage": 5.366666666666653,
+      "stats": {
+        "scout": {
+          "kills": 16,
+          "impacts": 17,
+          "healthDamage": 68.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 3,
+          "impacts": 7,
+          "healthDamage": 31.75,
+          "shieldDamage": 0
+        }
+      }
+    },
+    {
+      "strategy": "idle",
+      "seed": 6,
+      "complete": false,
+      "ended": true,
+      "health": 0,
+      "lives": 2,
+      "time": 76.01666666666364,
+      "distance": 167.23666666665423,
+      "kills": 19,
+      "guardianTime": null,
+      "firstDamage": 5.366666666666653,
+      "stats": {
+        "scout": {
+          "kills": 16,
+          "impacts": 17,
+          "healthDamage": 68.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 3,
+          "impacts": 7,
+          "healthDamage": 31.75,
+          "shieldDamage": 0
+        }
+      }
+    },
+    {
+      "strategy": "idle",
+      "seed": 7,
+      "complete": false,
+      "ended": true,
+      "health": 0,
+      "lives": 2,
+      "time": 73.7999999999971,
+      "distance": 162.35999999998822,
+      "kills": 16,
+      "guardianTime": null,
+      "firstDamage": 5.366666666666653,
+      "stats": {
+        "scout": {
+          "kills": 13,
+          "impacts": 17,
+          "healthDamage": 71.75,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 3,
+          "impacts": 7,
+          "healthDamage": 28.25,
+          "shieldDamage": 0
+        }
+      }
+    },
+    {
+      "strategy": "idle",
+      "seed": 8,
+      "complete": false,
+      "ended": true,
+      "health": 0,
+      "lives": 2,
+      "time": 73.7999999999971,
+      "distance": 162.35999999998822,
+      "kills": 17,
+      "guardianTime": null,
+      "firstDamage": 5.366666666666653,
+      "stats": {
+        "scout": {
+          "kills": 14,
+          "impacts": 17,
+          "healthDamage": 71.75,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 3,
+          "impacts": 7,
+          "healthDamage": 28.25,
+          "shieldDamage": 0
+        }
+      }
+    },
+    {
+      "strategy": "idle",
+      "seed": 9,
+      "complete": false,
+      "ended": true,
+      "health": 0,
+      "lives": 2,
+      "time": 75.98333333333031,
+      "distance": 167.1633333333209,
+      "kills": 19,
+      "guardianTime": null,
+      "firstDamage": 5.366666666666653,
+      "stats": {
+        "scout": {
+          "kills": 15,
+          "impacts": 18,
+          "healthDamage": 73.5,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 4,
+          "impacts": 6,
+          "healthDamage": 26.5,
+          "shieldDamage": 0
+        }
+      }
+    },
+    {
+      "strategy": "idle",
+      "seed": 10,
+      "complete": false,
+      "ended": true,
+      "health": 0,
+      "lives": 2,
+      "time": 75.98333333333031,
+      "distance": 167.1633333333209,
+      "kills": 18,
+      "guardianTime": null,
+      "firstDamage": 5.366666666666653,
+      "stats": {
+        "scout": {
+          "kills": 15,
+          "impacts": 17,
+          "healthDamage": 68.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 3,
+          "impacts": 7,
+          "healthDamage": 31.75,
+          "shieldDamage": 0
+        }
+      }
+    },
+    {
+      "strategy": "idle",
+      "seed": 11,
+      "complete": false,
+      "ended": true,
+      "health": 0,
+      "lives": 2,
+      "time": 77.21666666666357,
+      "distance": 169.87666666665388,
+      "kills": 20,
+      "guardianTime": null,
+      "firstDamage": 5.366666666666653,
+      "stats": {
+        "scout": {
+          "kills": 16,
+          "impacts": 18,
+          "healthDamage": 73.5,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 4,
+          "impacts": 6,
+          "healthDamage": 26.5,
+          "shieldDamage": 0
+        }
+      }
+    },
+    {
+      "strategy": "idle",
+      "seed": 12,
+      "complete": false,
+      "ended": true,
+      "health": 0,
+      "lives": 2,
+      "time": 75.98333333333031,
+      "distance": 167.1633333333209,
+      "kills": 18,
+      "guardianTime": null,
+      "firstDamage": 5.366666666666653,
+      "stats": {
+        "scout": {
+          "kills": 15,
+          "impacts": 17,
+          "healthDamage": 68.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 3,
+          "impacts": 7,
+          "healthDamage": 31.75,
+          "shieldDamage": 0
+        }
+      }
+    },
+    {
+      "strategy": "beginner",
+      "seed": 1,
+      "complete": true,
+      "ended": false,
+      "health": 80.5,
+      "lives": 3,
+      "time": 120.7666666666611,
+      "distance": 227.97789684842738,
+      "kills": 30,
+      "guardianTime": 17.13333333333236,
+      "firstDamage": 25.149999999999853,
+      "firstReward": 29.999999999999577,
+      "stats": {
+        "scout": {
+          "kills": 24,
+          "impacts": 7,
+          "healthDamage": 25.25,
+          "shieldDamage": 4
+        },
+        "flanker": {
+          "kills": 5,
+          "impacts": 3,
+          "healthDamage": 9.25,
+          "shieldDamage": 4
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 2,
+          "healthDamage": 10,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "beginner",
+      "seed": 2,
+      "complete": true,
+      "ended": false,
+      "health": 80.5,
+      "lives": 3,
+      "time": 120.7666666666611,
+      "distance": 227.97789684842738,
+      "kills": 30,
+      "guardianTime": 17.13333333333236,
+      "firstDamage": 25.133333333333187,
+      "firstReward": 29.999999999999577,
+      "stats": {
+        "scout": {
+          "kills": 24,
+          "impacts": 7,
+          "healthDamage": 25.25,
+          "shieldDamage": 4
+        },
+        "flanker": {
+          "kills": 5,
+          "impacts": 3,
+          "healthDamage": 9.25,
+          "shieldDamage": 4
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 2,
+          "healthDamage": 10,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "beginner",
+      "seed": 3,
+      "complete": true,
+      "ended": false,
+      "health": 89.75,
+      "lives": 3,
+      "time": 120.7666666666611,
+      "distance": 227.97789684842738,
+      "kills": 31,
+      "guardianTime": 17.13333333333236,
+      "firstDamage": 25.149999999999853,
+      "firstReward": 29.999999999999577,
+      "stats": {
+        "scout": {
+          "kills": 24,
+          "impacts": 7,
+          "healthDamage": 25.25,
+          "shieldDamage": 4
+        },
+        "flanker": {
+          "kills": 6,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 4
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 2,
+          "healthDamage": 10,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "beginner",
+      "seed": 4,
+      "complete": true,
+      "ended": false,
+      "health": 71.25,
+      "lives": 3,
+      "time": 120.7666666666611,
+      "distance": 227.97789684842738,
+      "kills": 29,
+      "guardianTime": 17.13333333333236,
+      "firstDamage": 25.149999999999853,
+      "firstReward": 29.999999999999577,
+      "stats": {
+        "scout": {
+          "kills": 23,
+          "impacts": 8,
+          "healthDamage": 34.5,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 5,
+          "impacts": 4,
+          "healthDamage": 9.25,
+          "shieldDamage": 8
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 2,
+          "healthDamage": 10,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "beginner",
+      "seed": 5,
+      "complete": true,
+      "ended": false,
+      "health": 80.5,
+      "lives": 3,
+      "time": 120.7666666666611,
+      "distance": 227.97789684842738,
+      "kills": 30,
+      "guardianTime": 17.13333333333236,
+      "firstDamage": 25.149999999999853,
+      "firstReward": 29.999999999999577,
+      "stats": {
+        "scout": {
+          "kills": 23,
+          "impacts": 8,
+          "healthDamage": 30.5,
+          "shieldDamage": 4
+        },
+        "flanker": {
+          "kills": 6,
+          "impacts": 2,
+          "healthDamage": 4,
+          "shieldDamage": 4
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 2,
+          "healthDamage": 10,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "beginner",
+      "seed": 6,
+      "complete": true,
+      "ended": false,
+      "health": 80.5,
+      "lives": 3,
+      "time": 120.7666666666611,
+      "distance": 227.97789684842738,
+      "kills": 28,
+      "guardianTime": 17.13333333333236,
+      "firstDamage": 25.16666666666652,
+      "firstReward": 29.999999999999577,
+      "stats": {
+        "scout": {
+          "kills": 21,
+          "impacts": 8,
+          "healthDamage": 30.5,
+          "shieldDamage": 4
+        },
+        "flanker": {
+          "kills": 6,
+          "impacts": 2,
+          "healthDamage": 4,
+          "shieldDamage": 4
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 2,
+          "healthDamage": 10,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "beginner",
+      "seed": 7,
+      "complete": true,
+      "ended": false,
+      "health": 76.5,
+      "lives": 3,
+      "time": 120.7666666666611,
+      "distance": 227.97789684842738,
+      "kills": 30,
+      "guardianTime": 17.13333333333236,
+      "firstDamage": 25.149999999999853,
+      "firstReward": 29.999999999999577,
+      "stats": {
+        "scout": {
+          "kills": 24,
+          "impacts": 8,
+          "healthDamage": 29.25,
+          "shieldDamage": 4
+        },
+        "flanker": {
+          "kills": 5,
+          "impacts": 3,
+          "healthDamage": 9.25,
+          "shieldDamage": 4
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 2,
+          "healthDamage": 10,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "beginner",
+      "seed": 8,
+      "complete": true,
+      "ended": false,
+      "health": 84.5,
+      "lives": 3,
+      "time": 120.7666666666611,
+      "distance": 227.97789684842738,
+      "kills": 30,
+      "guardianTime": 17.13333333333236,
+      "firstDamage": 25.216666666666516,
+      "firstReward": 29.999999999999577,
+      "stats": {
+        "scout": {
+          "kills": 23,
+          "impacts": 8,
+          "healthDamage": 30.5,
+          "shieldDamage": 4
+        },
+        "flanker": {
+          "kills": 6,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 4
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 2,
+          "healthDamage": 10,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "beginner",
+      "seed": 9,
+      "complete": true,
+      "ended": false,
+      "health": 72.5,
+      "lives": 3,
+      "time": 120.7666666666611,
+      "distance": 227.97789684842738,
+      "kills": 28,
+      "guardianTime": 17.13333333333236,
+      "firstDamage": 25.133333333333187,
+      "firstReward": 29.999999999999577,
+      "stats": {
+        "scout": {
+          "kills": 22,
+          "impacts": 8,
+          "healthDamage": 33.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 5,
+          "impacts": 4,
+          "healthDamage": 9.25,
+          "shieldDamage": 8
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 2,
+          "healthDamage": 10,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "beginner",
+      "seed": 10,
+      "complete": true,
+      "ended": false,
+      "health": 77.75,
+      "lives": 3,
+      "time": 120.7666666666611,
+      "distance": 227.97789684842738,
+      "kills": 29,
+      "guardianTime": 17.13333333333236,
+      "firstDamage": 25.133333333333187,
+      "firstReward": 29.999999999999577,
+      "stats": {
+        "scout": {
+          "kills": 22,
+          "impacts": 8,
+          "healthDamage": 33.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 6,
+          "impacts": 3,
+          "healthDamage": 4,
+          "shieldDamage": 8
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 2,
+          "healthDamage": 10,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "beginner",
+      "seed": 11,
+      "complete": true,
+      "ended": false,
+      "health": 71.25,
+      "lives": 3,
+      "time": 120.7666666666611,
+      "distance": 227.97789684842738,
+      "kills": 27,
+      "guardianTime": 17.13333333333236,
+      "firstDamage": 25.133333333333187,
+      "firstReward": 29.999999999999577,
+      "stats": {
+        "scout": {
+          "kills": 21,
+          "impacts": 9,
+          "healthDamage": 34.5,
+          "shieldDamage": 4
+        },
+        "flanker": {
+          "kills": 5,
+          "impacts": 3,
+          "healthDamage": 9.25,
+          "shieldDamage": 4
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 2,
+          "healthDamage": 10,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "beginner",
+      "seed": 12,
+      "complete": true,
+      "ended": false,
+      "health": 68.5,
+      "lives": 3,
+      "time": 120.7666666666611,
+      "distance": 227.97789684842738,
+      "kills": 29,
+      "guardianTime": 17.13333333333236,
+      "firstDamage": 25.149999999999853,
+      "firstReward": 29.999999999999577,
+      "stats": {
+        "scout": {
+          "kills": 24,
+          "impacts": 8,
+          "healthDamage": 33.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 4,
+          "impacts": 5,
+          "healthDamage": 13.25,
+          "shieldDamage": 9.25
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 2,
+          "healthDamage": 10,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "experienced",
+      "seed": 1,
+      "complete": true,
+      "ended": false,
+      "health": 79.75,
+      "lives": 3,
+      "time": 118.4333333333279,
+      "distance": 227.97789684842738,
+      "kills": 33,
+      "guardianTime": 14.799999999999159,
+      "firstDamage": 25.149999999999853,
+      "firstReward": 30.016666666666243,
+      "stats": {
+        "scout": {
+          "kills": 25,
+          "impacts": 8,
+          "healthDamage": 33.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 7,
+          "impacts": 3,
+          "healthDamage": 12,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "experienced",
+      "seed": 2,
+      "complete": true,
+      "ended": false,
+      "health": 78.5,
+      "lives": 3,
+      "time": 118.4333333333279,
+      "distance": 227.97789684842738,
+      "kills": 32,
+      "guardianTime": 14.799999999999159,
+      "firstDamage": 25.133333333333187,
+      "firstReward": 30.016666666666243,
+      "stats": {
+        "scout": {
+          "kills": 25,
+          "impacts": 7,
+          "healthDamage": 29.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 6,
+          "impacts": 4,
+          "healthDamage": 17.25,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "experienced",
+      "seed": 3,
+      "complete": true,
+      "ended": false,
+      "health": 79.75,
+      "lives": 3,
+      "time": 118.4333333333279,
+      "distance": 227.97789684842738,
+      "kills": 33,
+      "guardianTime": 14.799999999999159,
+      "firstDamage": 25.149999999999853,
+      "firstReward": 30.016666666666243,
+      "stats": {
+        "scout": {
+          "kills": 25,
+          "impacts": 8,
+          "healthDamage": 33.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 7,
+          "impacts": 3,
+          "healthDamage": 12,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "experienced",
+      "seed": 4,
+      "complete": true,
+      "ended": false,
+      "health": 83.75,
+      "lives": 3,
+      "time": 118.4333333333279,
+      "distance": 227.97789684842738,
+      "kills": 33,
+      "guardianTime": 14.799999999999159,
+      "firstDamage": 25.149999999999853,
+      "firstReward": 30.016666666666243,
+      "stats": {
+        "scout": {
+          "kills": 26,
+          "impacts": 6,
+          "healthDamage": 24,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 6,
+          "impacts": 4,
+          "healthDamage": 17.25,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "experienced",
+      "seed": 5,
+      "complete": true,
+      "ended": false,
+      "health": 85,
+      "lives": 3,
+      "time": 118.4333333333279,
+      "distance": 227.97789684842738,
+      "kills": 34,
+      "guardianTime": 14.799999999999159,
+      "firstDamage": 25.149999999999853,
+      "firstReward": 30.016666666666243,
+      "stats": {
+        "scout": {
+          "kills": 26,
+          "impacts": 7,
+          "healthDamage": 28,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 7,
+          "impacts": 3,
+          "healthDamage": 12,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "experienced",
+      "seed": 6,
+      "complete": true,
+      "ended": false,
+      "health": 78.5,
+      "lives": 3,
+      "time": 118.4333333333279,
+      "distance": 227.97789684842738,
+      "kills": 32,
+      "guardianTime": 14.799999999999159,
+      "firstDamage": 25.16666666666652,
+      "firstReward": 30.016666666666243,
+      "stats": {
+        "scout": {
+          "kills": 25,
+          "impacts": 7,
+          "healthDamage": 29.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 6,
+          "impacts": 4,
+          "healthDamage": 17.25,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "experienced",
+      "seed": 7,
+      "complete": true,
+      "ended": false,
+      "health": 89,
+      "lives": 3,
+      "time": 118.4333333333279,
+      "distance": 227.97789684842738,
+      "kills": 34,
+      "guardianTime": 14.799999999999159,
+      "firstDamage": 25.149999999999853,
+      "firstReward": 30.016666666666243,
+      "stats": {
+        "scout": {
+          "kills": 26,
+          "impacts": 6,
+          "healthDamage": 24,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 7,
+          "impacts": 3,
+          "healthDamage": 12,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "experienced",
+      "seed": 8,
+      "complete": true,
+      "ended": false,
+      "health": 69.25,
+      "lives": 3,
+      "time": 118.4333333333279,
+      "distance": 227.97789684842738,
+      "kills": 31,
+      "guardianTime": 14.799999999999159,
+      "firstDamage": 25.216666666666516,
+      "firstReward": 30.016666666666243,
+      "stats": {
+        "scout": {
+          "kills": 24,
+          "impacts": 9,
+          "healthDamage": 38.5,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 6,
+          "impacts": 4,
+          "healthDamage": 17.25,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "experienced",
+      "seed": 9,
+      "complete": true,
+      "ended": false,
+      "health": 70.5,
+      "lives": 3,
+      "time": 118.4333333333279,
+      "distance": 227.97789684842738,
+      "kills": 32,
+      "guardianTime": 14.799999999999159,
+      "firstDamage": 25.133333333333187,
+      "firstReward": 30.016666666666243,
+      "stats": {
+        "scout": {
+          "kills": 24,
+          "impacts": 10,
+          "healthDamage": 42.5,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 7,
+          "impacts": 3,
+          "healthDamage": 12,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "experienced",
+      "seed": 10,
+      "complete": true,
+      "ended": false,
+      "health": 83.75,
+      "lives": 3,
+      "time": 118.4333333333279,
+      "distance": 227.97789684842738,
+      "kills": 33,
+      "guardianTime": 14.799999999999159,
+      "firstDamage": 25.133333333333187,
+      "firstReward": 30.016666666666243,
+      "stats": {
+        "scout": {
+          "kills": 26,
+          "impacts": 6,
+          "healthDamage": 24,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 6,
+          "impacts": 4,
+          "healthDamage": 17.25,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "experienced",
+      "seed": 11,
+      "complete": true,
+      "ended": false,
+      "health": 85,
+      "lives": 3,
+      "time": 118.4333333333279,
+      "distance": 227.97789684842738,
+      "kills": 34,
+      "guardianTime": 14.799999999999159,
+      "firstDamage": 25.133333333333187,
+      "firstReward": 30.016666666666243,
+      "stats": {
+        "scout": {
+          "kills": 26,
+          "impacts": 7,
+          "healthDamage": 28,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 7,
+          "impacts": 3,
+          "healthDamage": 12,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 10
+        }
+      }
+    },
+    {
+      "strategy": "experienced",
+      "seed": 12,
+      "complete": true,
+      "ended": false,
+      "health": 78.5,
+      "lives": 3,
+      "time": 118.4333333333279,
+      "distance": 227.97789684842738,
+      "kills": 32,
+      "guardianTime": 14.799999999999159,
+      "firstDamage": 25.149999999999853,
+      "firstReward": 30.016666666666243,
+      "stats": {
+        "scout": {
+          "kills": 25,
+          "impacts": 7,
+          "healthDamage": 29.25,
+          "shieldDamage": 0
+        },
+        "flanker": {
+          "kills": 6,
+          "impacts": 4,
+          "healthDamage": 17.25,
+          "shieldDamage": 0
+        },
+        "boss-part": {
+          "kills": 1,
+          "impacts": 1,
+          "healthDamage": 0,
+          "shieldDamage": 10
+        }
+      }
+    }
+  ]
+}

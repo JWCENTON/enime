@@ -1,0 +1,110 @@
+{
+  "advanced": {
+    "runs": 6,
+    "complete": 6,
+    "medianHP": 100,
+    "medianDamage": 3.5,
+    "medianKills": 124,
+    "medianGuardian": 8.033333333339726,
+    "medianInactivity": 13.399999999999963,
+    "medianElapsed": 269.89999999999907,
+    "allRewardCount": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "aggressive": {
+    "runs": 6,
+    "complete": 6,
+    "medianHP": 100,
+    "medianDamage": 7,
+    "medianKills": 122,
+    "medianGuardian": 8.033333333339726,
+    "medianInactivity": 13.399999999999963,
+    "medianElapsed": 269.89999999999907,
+    "allRewardCount": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "balanced": {
+    "runs": 6,
+    "complete": 6,
+    "medianHP": 93.5,
+    "medianDamage": 31.5,
+    "medianKills": 120,
+    "medianGuardian": 8.033333333339726,
+    "medianInactivity": 13.399999999999963,
+    "medianElapsed": 269.89999999999907,
+    "allRewardCount": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "beginner": {
+    "runs": 6,
+    "complete": 6,
+    "medianHP": 41,
+    "medianDamage": 87.5,
+    "medianKills": 98,
+    "medianGuardian": 8.033333333339726,
+    "medianInactivity": 8.333333333333314,
+    "medianElapsed": 269.89999999999907,
+    "allRewardCount": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "defensive": {
+    "runs": 6,
+    "complete": 6,
+    "medianHP": 100,
+    "medianDamage": 3.5,
+    "medianKills": 117,
+    "medianGuardian": 8.400000000006685,
+    "medianInactivity": 13.399999999999963,
+    "medianElapsed": 270.266666666666,
+    "allRewardCount": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "idle": {
+    "runs": 6,
+    "complete": 6,
+    "medianHP": 44.5,
+    "medianDamage": 94.5,
+    "medianKills": 101,
+    "medianGuardian": 7.900000000006287,
+    "medianInactivity": 8.333333333333314,
+    "medianElapsed": 269.7666666666656,
+    "allRewardCount": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

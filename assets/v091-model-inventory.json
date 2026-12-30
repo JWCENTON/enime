@@ -1,0 +1,68 @@
+[
+  {
+    "name": "kai",
+    "triangles": 9624,
+    "bytes": 511656,
+    "clips": []
+  },
+  {
+    "name": "nova",
+    "triangles": 9912,
+    "bytes": 524360,
+    "clips": []
+  },
+  {
+    "name": "weapon-pistol",
+    "triangles": 828,
+    "bytes": 49540,
+    "clips": []
+  },
+  {
+    "name": "weapon-reinforced-pistol",
+    "triangles": 828,
+    "bytes": 49536,
+    "clips": []
+  },
+  {
+    "name": "weapon-dual-pistol",
+    "triangles": 1044,
+    "bytes": 64984,
+    "clips": []
+  },
+  {
+    "name": "weapon-triple-pistol",
+    "triangles": 1260,
+    "bytes": 79532,
+    "clips": []
+  },
+  {
+    "name": "weapon-smg",
+    "triangles": 936,
+    "bytes": 56388,
+    "clips": []
+  },
+  {
+    "name": "weapon-assault",
+    "triangles": 936,
+    "bytes": 57164,
+    "clips": []
+  },
+  {
+    "name": "weapon-railgun",
+    "triangles": 936,
+    "bytes": 56356,
+    "clips": []
+  },
+  {
+    "name": "weapon-minigun",
+    "triangles": 1368,
+    "bytes": 87932,
+    "clips": []
+  },
+  {
+    "name": "weapon-plasma",
+    "triangles": 936,
+    "bytes": 56380,
+    "clips": []
+  }
+]

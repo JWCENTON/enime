@@ -1,0 +1,771 @@
+{
+  "units": "m",
+  "up": "+Y",
+  "front": "+Z",
+  "models": {
+    "maple": {
+      "path": "models/maple.glb",
+      "bytes": 314748,
+      "sha256": "5f198261038d4af70fb07db28d9db83e58281a5b136d17c89cd00eac0b907dbf",
+      "group": "green",
+      "triangles": 3088,
+      "min": [
+        -2.6771,
+        -0.007,
+        -2.5558
+      ],
+      "max": [
+        3.2285,
+        6.9962,
+        2.9658
+      ],
+      "extent": [
+        5.9056,
+        7.0032,
+        5.5216
+      ],
+      "collisionHint": "trunk-and-crown",
+      "lod": "maple-low"
+    },
+    "maple-low": {
+      "path": "models/maple-low.glb",
+      "bytes": 45088,
+      "sha256": "0fd00efcc8c082b4028b24c4fc47f6a96612cbb348f6bb9e2df498daff41c12a",
+      "group": "green",
+      "triangles": 480,
+      "min": [
+        -2.1905,
+        -0.007,
+        -2.3425
+      ],
+      "max": [
+        2.6756,
+        7.1888,
+        2.4253
+      ],
+      "extent": [
+        4.8661,
+        7.1958,
+        4.7678
+      ],
+      "collisionHint": "trunk-and-crown"
+    },
+    "poplar": {
+      "path": "models/poplar.glb",
+      "bytes": 314748,
+      "sha256": "74a20ef78562aba8dae47688abe04ad6906d26d8b24f14fe7a89a53243d54d3a",
+      "group": "green",
+      "triangles": 3088,
+      "min": [
+        -1.788,
+        -0.007,
+        -1.6407
+      ],
+      "max": [
+        1.9586,
+        8.6042,
+        1.99
+      ],
+      "extent": [
+        3.7466,
+        8.6112,
+        3.6307
+      ],
+      "collisionHint": "trunk-and-crown",
+      "lod": "poplar-low"
+    },
+    "poplar-low": {
+      "path": "models/poplar-low.glb",
+      "bytes": 45088,
+      "sha256": "1dbdc8013f2b97449297bc37811174c6052f673d61df27698fef3f2c4c227741",
+      "group": "green",
+      "triangles": 480,
+      "min": [
+        -1.4847,
+        -0.007,
+        -1.6259
+      ],
+      "max": [
+        1.8757,
+        8.6072,
+        1.4875
+      ],
+      "extent": [
+        3.3604,
+        8.6142,
+        3.1134
+      ],
+      "collisionHint": "trunk-and-crown"
+    },
+    "hedge": {
+      "path": "models/hedge.glb",
+      "bytes": 112548,
+      "sha256": "ca48888a602f21a8a63d255082dd5705a143e5403632b060cdf74a0b2ba314bb",
+      "group": "green",
+      "triangles": 1068,
+      "min": [
+        -1.1152,
+        -0.0045,
+        -0.5885
+      ],
+      "max": [
+        1.1075,
+        0.8372,
+        0.6051
+      ],
+      "extent": [
+        2.2227,
+        0.8417,
+        1.1936
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "flower-trough": {
+      "path": "models/flower-trough.glb",
+      "bytes": 143864,
+      "sha256": "f967fe1e3c048985196bd31b9cb67b91ba8e855d236fbfd06169ba7cf22edd80",
+      "group": "green",
+      "triangles": 1392,
+      "min": [
+        -0.8956,
+        0.0,
+        -0.395
+      ],
+      "max": [
+        0.865,
+        1.1372,
+        0.395
+      ],
+      "extent": [
+        1.7606,
+        1.1372,
+        0.79
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "sedge": {
+      "path": "models/sedge.glb",
+      "bytes": 51272,
+      "sha256": "dae71931785e3241c09a33cbdffa9827a1ba43527d9af3aa0732a6ad6bb2452a",
+      "group": "green",
+      "triangles": 576,
+      "min": [
+        -0.3637,
+        -0.0151,
+        -0.5887
+      ],
+      "max": [
+        0.7401,
+        0.4013,
+        0.5549
+      ],
+      "extent": [
+        1.1038,
+        0.4164,
+        1.1436
+      ],
+      "collisionHint": "none"
+    },
+    "limestone-bank": {
+      "path": "models/limestone-bank.glb",
+      "bytes": 29896,
+      "sha256": "e5c0bf0a0932ae54dddeaecfe8fd563a4e3b814813b86a05b516d86156198997",
+      "group": "green",
+      "triangles": 252,
+      "min": [
+        -0.4407,
+        -0.3775,
+        -0.955
+      ],
+      "max": [
+        1.379,
+        0.7575,
+        0.6192
+      ],
+      "extent": [
+        1.8197,
+        1.135,
+        1.5742
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "terrace-edge": {
+      "path": "models/terrace-edge.glb",
+      "bytes": 2976,
+      "sha256": "30e83298eecb8136ea76c5858f384f7c1ddf1bfb74272904f9201fc5fea58964",
+      "group": "river",
+      "triangles": 24,
+      "min": [
+        -1.0,
+        0.0,
+        -0.2325
+      ],
+      "max": [
+        1.0,
+        0.46,
+        0.2325
+      ],
+      "extent": [
+        2.0,
+        0.46,
+        0.465
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "bank-steps": {
+      "path": "models/bank-steps.glb",
+      "bytes": 5788,
+      "sha256": "a44fd79ceba5900836fb90ebbeca1d0ba3617c3e921ab8d6d38fb86cd895fd20",
+      "group": "river",
+      "triangles": 60,
+      "min": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        1.0,
+        0.8,
+        1.8
+      ],
+      "extent": [
+        2.0,
+        0.8,
+        1.8
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "mooring": {
+      "path": "models/mooring.glb",
+      "bytes": 14936,
+      "sha256": "1e55da2b0f1922e11cfbf7509e937d5db550646b198e28ecfeb215b04cfa97e7",
+      "group": "river",
+      "triangles": 212,
+      "min": [
+        -0.28,
+        0.0,
+        -0.19
+      ],
+      "max": [
+        0.28,
+        0.59,
+        0.19
+      ],
+      "extent": [
+        0.56,
+        0.59,
+        0.38
+      ],
+      "collisionHint": "cylinder"
+    },
+    "quay-480": {
+      "path": "models/quay-480.glb",
+      "bytes": 30176,
+      "sha256": "6082b4516db0ffecdb5047ba50c426dbb4cbb6e9570fda89ed53df71cf86f137",
+      "group": "river",
+      "triangles": 372,
+      "min": [
+        -2.4,
+        0.0035,
+        -0.305
+      ],
+      "max": [
+        2.4,
+        2.505,
+        0.305
+      ],
+      "extent": [
+        4.8,
+        2.5015,
+        0.61
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "post": {
+      "path": "models/post.glb",
+      "bytes": 13012,
+      "sha256": "d76a07e95758493a7c76ef620d290df59bae99a5d7fb63a8b6835e1d983a36d6",
+      "group": "river",
+      "triangles": 180,
+      "min": [
+        -0.1255,
+        0.0,
+        -0.132
+      ],
+      "max": [
+        0.1255,
+        0.86,
+        0.132
+      ],
+      "extent": [
+        0.251,
+        0.86,
+        0.264
+      ],
+      "collisionHint": "cylinder"
+    },
+    "bike-stand": {
+      "path": "models/bike-stand.glb",
+      "bytes": 11580,
+      "sha256": "e9cafeaaba5818db7baf89b58be33a6ee829557f9fc6eba5c0a64739e1b7b540",
+      "group": "river",
+      "triangles": 156,
+      "min": [
+        -0.5399,
+        0.0,
+        -0.105
+      ],
+      "max": [
+        0.5399,
+        0.848,
+        0.105
+      ],
+      "extent": [
+        1.0798,
+        0.848,
+        0.21
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "river-launch": {
+      "path": "models/river-launch.glb",
+      "bytes": 46316,
+      "sha256": "a65be02150eb94d6c769a9e14f8b3ae93e3b756317d4d9fd4e4d2f59a1ab56d3",
+      "group": "river",
+      "triangles": 612,
+      "min": [
+        -3.3,
+        0.005,
+        -1.035
+      ],
+      "max": [
+        3.3,
+        1.938,
+        1.035
+      ],
+      "extent": [
+        6.6,
+        1.933,
+        2.07
+      ],
+      "collisionHint": "none"
+    },
+    "plaquette": {
+      "path": "models/plaquette.glb",
+      "bytes": 10524,
+      "sha256": "1d53997988e57871fb41526dc99fa7a6306cd4fc77d44a721bf478828be49d29",
+      "group": "river",
+      "triangles": 124,
+      "min": [
+        -0.495,
+        0.0,
+        -0.2366
+      ],
+      "max": [
+        0.495,
+        0.6938,
+        0.2366
+      ],
+      "extent": [
+        0.99,
+        0.6938,
+        0.4732
+      ],
+      "collisionHint": "cylinder"
+    },
+    "brick-watchtower": {
+      "path": "models/brick-watchtower.glb",
+      "bytes": 194288,
+      "sha256": "8ca068454218d1f2f980d77ff69470406495f86ddc16b2992fd2531651670b4c",
+      "group": "castle",
+      "triangles": 2488,
+      "min": [
+        -4.562,
+        0.0,
+        -4.1538
+      ],
+      "max": [
+        4.562,
+        17.33,
+        4.1538
+      ],
+      "extent": [
+        9.124,
+        17.33,
+        8.3076
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "chimney": {
+      "path": "models/chimney.glb",
+      "bytes": 5832,
+      "sha256": "4440c3c6d56708ff61c1f63ef0bcde2e820eee91a2c94d4131602ed6bbdb1b21",
+      "group": "castle",
+      "triangles": 60,
+      "min": [
+        -0.455,
+        0.0005,
+        -0.43
+      ],
+      "max": [
+        0.455,
+        2.004,
+        0.43
+      ],
+      "extent": [
+        0.91,
+        2.0035,
+        0.86
+      ],
+      "collisionHint": "none"
+    },
+    "dormer": {
+      "path": "models/dormer.glb",
+      "bytes": 15004,
+      "sha256": "27c9aa5bdcd84f53ca5c2a25ba357ff2259c135c4dddd8cb4e4c35f1000f4fc6",
+      "group": "castle",
+      "triangles": 188,
+      "min": [
+        -0.907,
+        0.0,
+        -0.8769
+      ],
+      "max": [
+        0.907,
+        2.246,
+        0.9
+      ],
+      "extent": [
+        1.814,
+        2.246,
+        1.7769
+      ],
+      "collisionHint": "none"
+    },
+    "golden-cupola": {
+      "path": "models/golden-cupola.glb",
+      "bytes": 110764,
+      "sha256": "770d15385c8cb20dee3d63cbe32cc98dd3a2b6e44dc92bd5ce866092f1a2a857",
+      "group": "castle",
+      "triangles": 1564,
+      "min": [
+        -1.97,
+        0.0,
+        -1.97
+      ],
+      "max": [
+        1.97,
+        4.62,
+        1.97
+      ],
+      "extent": [
+        3.94,
+        4.62,
+        3.94
+      ],
+      "collisionHint": "none"
+    },
+    "side-arch": {
+      "path": "models/side-arch.glb",
+      "bytes": 31636,
+      "sha256": "73ea6d86a7077da17c86578015579ea1c565fae5aefe40b6385e7e1802027067",
+      "group": "castle",
+      "triangles": 416,
+      "min": [
+        -3.047,
+        0.0,
+        -1.0551
+      ],
+      "max": [
+        3.047,
+        5.606,
+        1.0551
+      ],
+      "extent": [
+        6.094,
+        5.606,
+        2.1102
+      ],
+      "collisionHint": "two-piers-plus-lintel"
+    },
+    "tenement-1": {
+      "path": "models/tenement-1.glb",
+      "bytes": 52460,
+      "sha256": "2b2253a8eb2651a8e0639f901ec7a1748a205bbeaf599ef7b8bfa5b34a310050",
+      "group": "castle",
+      "triangles": 668,
+      "min": [
+        -3.067,
+        0.0,
+        -2.8346
+      ],
+      "max": [
+        3.067,
+        13.186,
+        2.8346
+      ],
+      "extent": [
+        6.134,
+        13.186,
+        5.6692
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "tenement-2": {
+      "path": "models/tenement-2.glb",
+      "bytes": 71180,
+      "sha256": "47dafe282ec1dd341ae996d65496a20b71cdb366383e88919a45c631e986f68f",
+      "group": "castle",
+      "triangles": 908,
+      "min": [
+        -3.067,
+        0.0,
+        -2.8346
+      ],
+      "max": [
+        3.067,
+        13.186,
+        3.565
+      ],
+      "extent": [
+        6.134,
+        13.186,
+        6.3996
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "buttress": {
+      "path": "models/buttress.glb",
+      "bytes": 6748,
+      "sha256": "6ba42a36bdc6964333e409e32d9759cf8f7a07b8bbba2c2b634344879fb94552",
+      "group": "castle",
+      "triangles": 72,
+      "min": [
+        -0.695,
+        0.0,
+        -1.035
+      ],
+      "max": [
+        0.695,
+        4.2185,
+        1.035
+      ],
+      "extent": [
+        1.39,
+        4.2185,
+        2.07
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "flag-pl": {
+      "path": "models/flag-pl.glb",
+      "bytes": 7420,
+      "sha256": "be6d4509c28928d14ee718357dbaeec003cd8202d7ce2ddfb18652ab6cc1cfd5",
+      "group": "castle",
+      "triangles": 88,
+      "min": [
+        -0.062,
+        0.0,
+        -0.0847
+      ],
+      "max": [
+        1.44,
+        4.3,
+        0.085
+      ],
+      "extent": [
+        1.502,
+        4.3,
+        0.1697
+      ],
+      "collisionHint": "cylinder"
+    },
+    "beacon-cyan": {
+      "path": "models/beacon-cyan.glb",
+      "bytes": 7692,
+      "sha256": "a3c1122b9b08d6f0e3666b063f1bd12e5467dff52d067a7da52b1351f4ecb308",
+      "group": "combat",
+      "triangles": 84,
+      "min": [
+        -0.245,
+        0.0,
+        -0.285
+      ],
+      "max": [
+        0.245,
+        1.784,
+        0.285
+      ],
+      "extent": [
+        0.49,
+        1.784,
+        0.57
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "beacon-amber": {
+      "path": "models/beacon-amber.glb",
+      "bytes": 7696,
+      "sha256": "986457a59e1609fbe956debf6f55074d6efd70175711b59184822b9fbed00424",
+      "group": "combat",
+      "triangles": 84,
+      "min": [
+        -0.245,
+        0.0,
+        -0.285
+      ],
+      "max": [
+        0.245,
+        1.784,
+        0.285
+      ],
+      "extent": [
+        0.49,
+        1.784,
+        0.57
+      ],
+      "collisionHint": "oriented-box"
+    },
+    "shard-0": {
+      "path": "models/shard-0.glb",
+      "bytes": 2080,
+      "sha256": "26c1a68bbe90d863ec9cf501329864559ebca86b32c7175baf6ad5207dac745c",
+      "group": "combat",
+      "triangles": 12,
+      "min": [
+        -0.0639,
+        -0.0392,
+        -0.0397
+      ],
+      "max": [
+        0.0634,
+        0.0392,
+        0.0397
+      ],
+      "extent": [
+        0.1273,
+        0.0784,
+        0.0794
+      ],
+      "collisionHint": "none"
+    },
+    "shard-1": {
+      "path": "models/shard-1.glb",
+      "bytes": 3020,
+      "sha256": "6e9b65a1e5852f68a33f04f9a7ecbbe2b39a51e63e7faf2a883953b92c668137",
+      "group": "combat",
+      "triangles": 24,
+      "min": [
+        -0.0639,
+        -0.0392,
+        -0.0539
+      ],
+      "max": [
+        0.0634,
+        0.0581,
+        0.0397
+      ],
+      "extent": [
+        0.1273,
+        0.0973,
+        0.0936
+      ],
+      "collisionHint": "none"
+    },
+    "shard-2": {
+      "path": "models/shard-2.glb",
+      "bytes": 3020,
+      "sha256": "82814b334f1f4f36b81fa24126b6a0a2d4458d8287bd4d8f6f27ef815bbc6f06",
+      "group": "combat",
+      "triangles": 24,
+      "min": [
+        -0.0639,
+        -0.0392,
+        -0.0539
+      ],
+      "max": [
+        0.0634,
+        0.0581,
+        0.0397
+      ],
+      "extent": [
+        0.1273,
+        0.0973,
+        0.0936
+      ],
+      "collisionHint": "none"
+    }
+  },
+  "textures": {
+    "brick": {
+      "path": "textures/brick.webp",
+      "bytes": 75642,
+      "sha256": "9a8780143e021fad3cf49c5029e8f39b9422fe85a216413fe625ffa0cde1930f",
+      "role": "sRGB",
+      "periodMeters": 2.4
+    },
+    "tile": {
+      "path": "textures/tile.webp",
+      "bytes": 57264,
+      "sha256": "a44919b4c82e59d150667753d09bbdb4c297feccedef16523427ca86b00cdc8e",
+      "role": "sRGB",
+      "periodMeters": 2.4
+    },
+    "limestone": {
+      "path": "textures/limestone.webp",
+      "bytes": 67850,
+      "sha256": "71d226c5efae4224dd12260cfd1c3311a3bd9003a87a927264429044f56277fb",
+      "role": "sRGB",
+      "periodMeters": 2.4
+    },
+    "turf": {
+      "path": "textures/turf.webp",
+      "bytes": 79768,
+      "sha256": "676ada9ce6dc267374481c63bd463c130d1cbe2f8d3df748886d2c564f4ddfbc",
+      "role": "sRGB",
+      "periodMeters": 4
+    },
+    "promenade": {
+      "path": "textures/promenade.webp",
+      "bytes": 255952,
+      "sha256": "baf2417e024ed44bd2712398d8d2400006dd5de4da6521379def91a63e79039f",
+      "role": "sRGB",
+      "periodMeters": 4.2
+    },
+    "river-normal": {
+      "path": "textures/river-normal.webp",
+      "bytes": 8880,
+      "sha256": "839e941702bfddbc43be43c0af58b0a004aacf404bf31629a401abfc977a316d",
+      "role": "linear",
+      "periodMeters": 5
+    },
+    "beam": {
+      "path": "textures/beam.webp",
+      "bytes": 374,
+      "sha256": "9f50b8d1ec94b0f2f8f1a77be84cf84396ad886e1a36ce30c3bbd793fc57c6df",
+      "role": "alpha",
+      "periodMeters": 0
+    },
+    "flare": {
+      "path": "textures/flare.webp",
+      "bytes": 2450,
+      "sha256": "18b29b1ed4f4453fe6013dbf360f0f78180960c5d1c0246170de6eb22fb154cc",
+      "role": "alpha",
+      "periodMeters": 0
+    },
+    "canopy-shadow": {
+      "path": "textures/canopy-shadow.webp",
+      "bytes": 10834,
+      "sha256": "aaa6ca51fcabdc8d1c13a6ce4f420113796b31bda6647e33ef07ded88df3464d",
+      "role": "alpha",
+      "periodMeters": 0
+    },
+    "scorch": {
+      "path": "textures/scorch.webp",
+      "bytes": 4452,
+      "sha256": "e3a9e261ee921596ef58a87e0af3c41e2a146968e2d3668a22a62759f63621a2",
+      "role": "alpha",
+      "periodMeters": 0
+    }
+  }
+}

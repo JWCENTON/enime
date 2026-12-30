@@ -1,0 +1,58 @@
+[
+  {
+    "name": "kai-v097",
+    "triangles": 20548,
+    "bytes": 1247824,
+    "clips": [
+      "Idle",
+      "Run",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit"
+    ]
+  },
+  {
+    "name": "kai-v097-preview",
+    "triangles": 50128,
+    "bytes": 2428624,
+    "clips": [
+      "Idle",
+      "Run",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit"
+    ]
+  },
+  {
+    "name": "nova-v097",
+    "triangles": 21444,
+    "bytes": 1285552,
+    "clips": [
+      "Idle",
+      "Run",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit"
+    ]
+  },
+  {
+    "name": "nova-v097-preview",
+    "triangles": 51556,
+    "bytes": 2487448,
+    "clips": [
+      "Idle",
+      "Run",
+      "Shoot",
+      "Attack",
+      "Hit",
+      "Death",
+      "Recruit"
+    ]
+  }
+]

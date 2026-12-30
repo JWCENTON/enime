@@ -1,0 +1,62 @@
+{
+  "recording": "artifacts/v0.9.7/videos/wawel-real-time.webm",
+  "elapsedMs": 271393.6999999881,
+  "renderFrames": 16185,
+  "maxActiveDrones": 9,
+  "maxVisibleDrones": 8,
+  "occupancy": {
+    "min": 0.07544884730660256,
+    "median": 0.09185372815139264,
+    "max": 0.09823108482503695
+  },
+  "last": {
+    "elapsed": 271043.8,
+    "time": 270.5500000000826,
+    "distance": 576.0478617567526,
+    "hp": 100,
+    "lives": 3,
+    "enemies": 0,
+    "visible": 0,
+    "occupancy": 0.09225860783492634,
+    "drawCalls": 51,
+    "triangles": 213562
+  },
+  "errors": [],
+  "decodedFramesSeconds": [
+    2,
+    12,
+    35,
+    70,
+    102,
+    121,
+    160,
+    220,
+    265,
+    269
+  ],
+  "finalPresentation": {
+    "recording": "artifacts/v0.9.7/videos/wawel-final-90s.webm",
+    "elapsedMs": 90244.70000001788,
+    "renderFrames": 5402,
+    "last": {
+      "elapsed": 90099.20000000596,
+      "time": 90.2833333333295,
+      "distance": 198.62333333331668,
+      "hp": 100,
+      "lives": 3,
+      "enemies": 4,
+      "visible": 4,
+      "occupancy": 0.08937208735946497,
+      "drawCalls": 105,
+      "triangles": 422131
+    },
+    "errors": [],
+    "decodedFramesSeconds": [
+      2,
+      12,
+      35,
+      70,
+      85
+    ]
+  }
+}

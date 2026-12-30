@@ -1,6 +1,6 @@
 # Current status
 
-V0.9.8.6 source and verified release evidence are tracked in `V0986_RELEASE.md` and `ACTIVE_TASK.md`. Scope remains Wawel and the existing campaign, with original Crisp menu images, pending guardian reward effects and revised environmental and pilot presentation.
+V0.9.8.8 source and verified release evidence are tracked in `V0988_RELEASE.md` and `ACTIVE_TASK.md`. Scope remains Wawel and the existing campaign, with original Crisp menu images, pending guardian reward effects and revised environmental and pilot presentation.
 
 The V0.9.4.1 material below is historical; current release evidence and scope are tracked in ACTIVE_TASK.md.
 

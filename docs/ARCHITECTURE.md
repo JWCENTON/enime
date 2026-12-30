@@ -123,3 +123,7 @@ StageOneBoosts owns the pending and active temporary effect lifecycle. The final
 ## V0.9.8.7
 
 The shared court definition owns terminal dimensions and route-relative projection. The authored prop planner and rendering court use that same coordinate frame. The existing EnvironmentalEventSystem owns the earlier Dragon timing; reward label visibility consumes the actual event phase. Masonry UV and material preparation are isolated in tower-foundation, while a development-only visual inspection mode exposes normals and generated-plinth visibility without changing domain physics. The original Blender source regenerates the revised asset offline; a geodata-derived static river mask is loaded as part of the existing terrain material. Foliage placement consults existing physical footprints during scene construction only.
+
+## V0.9.8.8
+
+`EncounterDirector` retains ownership of independent ordinary formations; the environmental event system retains its scenic actors and damage. StageOne configuration supplies the initial guardian readability period to IskraLaserSystem without coupling the renderer to the combat rules. `courtTerrainCap` is a pure coordinate helper used only to prepare the display mesh. `createWawel.setVisualTime` consumes the active session clock while world view updates still consume route distance. Shared authored lamp material variants and static instancing preserve LOD and resource ownership. The new asset is generated offline from the existing geography and exported with explicit open-surface orientation.

@@ -6,8 +6,8 @@ Owner LOCAL-WAWEL-0988.md and WAWEL-0988.patch read; check and application succe
 - [x] Lamp LOD and emissive readability on both sides; mobile-friendly shared materials.
 - [x] Wawel ordinary wave separation, scenic event protection, all lanes and imperfect aiming; guardian entry warning and full final reward duration.
 - [x] Court terrain/vegetation clearance, distant background, sky and active visual water time.
-- [ ] Tests incl. quality, 49 browser scenarios and all 14 transitions, actual normal-speed recording, comparisons and sustained benchmark.
-- [ ] Documentation, commit/push develop, matching SHA and both CI jobs.
+- [x] Quality, all 49 browser scenarios including 14 transitions, actual normal-speed recording, comparisons and sustained 12-drone benchmark passed. Timed event comparison complete in both portrait sizes; actual lane samples confirm zero ordinary threats and three scenic kills.
+- [x] Documentation and evidence complete; implementation commit pushed with both Quality and E2E successful. Final evidence commit follows the same develop workflow.
 # Active task — V0.9.8.7 (base 38c8e27)
 
 - [x] Verify applied patch: advance the encounter by 5.5 m at 2.2 m/s. Camera lane checks, 15/30/60/120 FPS, pause, restart and three scenic kills passed.

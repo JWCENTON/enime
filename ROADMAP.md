@@ -1,5 +1,9 @@
 # Roadmap
 
+## V0.9.8.8
+
+Wawel final visual polish and fair guardian/Dragon encounter verification. Evidence in `docs/V0988_RELEASE.md`. V0.9.9 remains outside the active scope.
+
 ## V0.9.8.6
 
 Wawel reward timing, first ISKRA reaction, Dragon presentation, original Crisp portrait fade, locomotion, shield and environment refinements. Measured verification and outstanding art/performance work are tracked in `docs/V0986_RELEASE.md`. V0.9.9 remains outside the active scope.

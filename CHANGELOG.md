@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.8.8 — Wawel visual polish and combat fairness
+
+- Correct masonry junctions, roof normals, corner shading and distant lamp detail.
+- Separate normal waves from the Dragon event and extend the guardian's first warning window.
+- Clear the court's display terrain, vary background foliage and animate the river using active simulation time.
+- See `docs/V0988_RELEASE.md` for evidence.
+
 ## 0.9.8.7 — Wawel masonry and approach polish
 
 - Advance the Dragon event and camera cue by 5.5 m; keep three scenic kills and existing combat rules.

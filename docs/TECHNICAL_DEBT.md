@@ -83,3 +83,7 @@ Offline UV reconstruction and reuse of the boat assets improve visible surfaces.
 ## V0.9.8.7
 
 The overlapping exterior masonry and visible vegetation penetration were corrected. The distinct dark tower corner is normal-based architectural shading. Remaining environmental debt includes detailed distant architecture, static vegetation selection outside the terminal corridor, water reflections and finer terrain joins. The river mask adds one texture resource with no measured GPU byte count. The first reward can still produce an isolated long browser frame; no timing regression was seen around the earlier scenic event or arena.
+
+## V0.9.8.8
+
+The active tower asset has explicit upward roof faces and outward gable winding. Runtime shared local fill keeps the shaded tower facade readable. Distant path/architecture, foliage silhouettes, finer terrain contacts and physical-device profiling remain art/performance debt. No new gameplay or campaign architecture is necessary for these improvements.

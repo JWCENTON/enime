@@ -382,3 +382,7 @@ Each measured 60.016–60.017 s after the five-second warmup. Final runs average
 ## V0.9.8.7
 
 Post-record 12-drone benchmark: Intel UHD 620 / ANGLE D3D11, MEDIUM, 390×844, DPR 1, 5-second warm-up. 3601 frames / 60.0166 s, 60.00 FPS, p50/p95/p99 16.7/16.9/17.0 ms, maximum 17.9 ms, zero above 33 ms. Mean 11.98 drones, 11.05 visible, 104.00 draws, 248191 triangles, 35 texture resources, 76.13 MB heap. V0986 comparable final benchmark 59.98 FPS and 317152 triangles (21.7% fewer in V0987). Actual full-game tower, Dragon and arena frame times and triangle counts are compared in V0987_RELEASE.md. Physical-phone evidence remains open.
+
+## V0.9.8.8
+
+The 60-second hardware benchmark holds 60.00 FPS at nominal 12 drones, p50/p95/p99/max 16.7/16.8/16.8/17.2 ms. Mean active/visible 11.98/11.15, 105.55 draw calls, 251125 triangles. Intel UHD 620, D3D11, MEDIUM, 390×844 DPR 1. Full comparison and raw paths are in `V0988_RELEASE.md`.

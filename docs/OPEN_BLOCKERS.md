@@ -81,3 +81,7 @@ The named owner recording could not be inspected locally. Recreated normal-speed
 ## V0.9.8.7
 
 The owner 17:08 video was unavailable locally. Recreated captures and source analysis identify and correct the overlapping exterior masonry, plant penetration and terrain-grid shoreline teeth. The normal-speed video verifies the earlier event and court approach, but the original reference art still exceeds the live scene's detail. Physical-phone verification and the isolated first-reward long frame remain open. No new geographical regions were introduced.
+
+## V0.9.8.8
+
+Wawel's dark masonry corner, inverted open-roof normals and court terrain intrusions were addressed and checked in actual portrait screenshots. The hardware desktop target is met in a sustained 12-drone run. Remaining visual fidelity, distant geography, and physical-device profiling remain owner acceptance items. See `V0988_RELEASE.md`.

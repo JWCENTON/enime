@@ -8,6 +8,7 @@ export const stageOne = Object.freeze({
   impactScale: 0.5,
   lateImpactScale: 0.75,
   tutorialSeconds: 10,
+  guardianOpeningSeconds: 1.8,
   guardianHealth: 240,
   rewardDistances: [57, 123, 236] as const,
   guardianRewardPair: 2,

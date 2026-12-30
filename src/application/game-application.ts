@@ -326,6 +326,7 @@ export function startApplication() {
     const renderingStarted = performance.now();
     transitions.update(battle);
     worldManager.current.update(battle.routeDistanceMeters);
+    if ('setVisualTime' in worldManager.current) worldManager.current.setVisualTime(battle.time);
     if ('setDragonFire' in worldManager.current)
       worldManager.current.setDragonFire(
         battle.environmentEvents.some(

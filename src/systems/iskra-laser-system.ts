@@ -34,12 +34,18 @@ export class IskraLaserSystem {
     }
   }
   private eligible(t: Threat, frame: LaserFrame, state: Cycle) {
+    const readiness =
+      t.bossPart === 'guardian' && !state.fired
+        ? stageOne.guardianOpeningSeconds
+        : t.initialScout
+          ? stageOne.initialScoutReadiness
+          : 0.15;
     const ahead = dot(subtract(t, frame.playerCenter), frame.forward);
     return (
       t.hp > 0 &&
       !t.resolution &&
       t.state !== 'EXIT' &&
-      t.readable > (t.initialScout ? stageOne.initialScoutReadiness : 0.15) &&
+      t.readable > readiness &&
       ahead > 2 &&
       ahead < 26 &&
       iskraCombatActive(t, frame.world.surfaceHeight(t.x, t.z)) &&

@@ -1,3 +1,5 @@
+import type { WorldSpace } from './world/world-space';
+import { courtTerrainCap } from './world/wawel-court';
 import * as THREE from 'three';
 import normalImage from '../assets/environment/golden-hour/wisla-normal.png?url';
 import { wawelSurface } from './rendering/wawel-surfaces';
@@ -11,7 +13,13 @@ import {
   localToGrid,
 } from './world/terrain-height';
 export { gridToLocal, groundHeight, localToGrid };
-export function terrainMesh(originX: number, originZ: number) {
+export function terrainMesh(originX: number, originZ: number, world: WorldSpace) {
+  const end = world.route.frame(world.route.length);
+  const cap = courtTerrainCap(
+    world.route,
+    world.ground(end.x, end.z),
+    Math.hypot(terrain.stepX, terrain.stepY),
+  );
   const positions: number[] = [],
     uv: number[] = [],
     indices: number[] = [];
@@ -23,7 +31,9 @@ export function terrainMesh(originX: number, originZ: number) {
       const i = y * terrain.width + x;
       positions.push(
         p.x - originX,
-        terrain.water[i] ? Math.min(0.18, terrain.values[i]) : groundHeight(p.x, p.z),
+        terrain.water[i]
+          ? Math.min(0.18, terrain.values[i])
+          : cap({ x: p.x - originX, z: p.z - originZ }, groundHeight(p.x, p.z)),
         p.z - originZ,
       );
       uv.push((e - 566550) / 700, (n - 243000) / 550);
@@ -128,7 +138,7 @@ export function riverMesh(originX: number, originZ: number) {
          float sun=pow(max(0.,dot(normal,normalize(eye+normalize(vec3(-.48,.65,.59))))),36.);
          float current=.5+.22*sin(p.z*.043+p.x*.051+time*.11);
          vec3 base=mix(vec3(.09,.23,.26),vec3(.16,.36,.38),current);
-         float broad=sin(p.x*.22+p.z*.11+time*.4)*.025 + sin(a+b)*.026*attenuation;
+         float broad=sin(p.x*.22+p.z*.11+time*.62)*.041 + sin(a+b)*.030*attenuation;
          vec3 color=mix(base,sky,fresnel)+sun*vec3(.32,.23,.12)+broad;
          gl_FragColor=vec4(mix(color,vec3(.76,.72,.69),smoothstep(100.,355.,length(viewPoint))),1.);
        }`,

@@ -10,11 +10,13 @@ import { topSurfaceUvBounds } from './top-surface-uv';
 
 type Placement = { x: number; y: number; z: number; yaw: number; scale: THREE.Vector3 };
 const unit = new THREE.Vector3(1, 1, 1);
-export function courtFootprint(world: WorldSpace) {
+export function courtFootprint(world: WorldSpace, padding = -0.3) {
   const project = courtCoordinates(world.route);
   return (point: { x: number; z: number }) => {
     const { lateral, forward } = project(point);
-    return Math.abs(lateral) < court.width / 2 - 0.3 && Math.abs(forward) < court.depth / 2 - 0.3;
+    return (
+      Math.abs(lateral) < court.width / 2 + padding && Math.abs(forward) < court.depth / 2 + padding
+    );
   };
 }
 /** Named module selection and shared static batches. The library scene is never attached. */
@@ -173,8 +175,27 @@ export class GoldenHourKit {
       p.y = this.world.ground(p.x, p.z);
       plants.push({ ...p, yaw: distance * 0.81, scale: new THREE.Vector3(0.7, 0.7, 0.7) });
     }
-    const clear = (p: Placement) => this.world.sweepFootprints(p, p, p.scale.x, true) === Infinity;
+    const nearCourt = courtFootprint(this.world, 1.5);
+    const clear = (p: Placement) =>
+      !nearCourt(p) && this.world.sweepFootprints(p, p, p.scale.x, true) === Infinity;
     const clearPlants = plants.filter(clear);
+    // Frame the court with smaller, varied crowns on solid land behind the arena.
+    const skyline = [
+      [5.8, 24, 0.62],
+      [8.4, 30, 0.82],
+      [4.1, 35, 0.55],
+    ]
+      .map(([lane, forward, size], i) => {
+        const p = this.world.offset(this.world.route.length, lane, 0, forward);
+        p.y = this.world.ground(p.x, p.z);
+        return {
+          ...p,
+          yaw: i * 1.7,
+          scale: new THREE.Vector3(size, size * (1.1 + i * 0.12), size),
+        };
+      })
+      .filter((p) => p.y > 0.8 && clear(p));
+    this.detailBatches('green04', 'Chestnut', skyline);
     this.batch('green04', 'Shrub', clearPlants);
     this.batch(
       'green04',
@@ -196,7 +217,8 @@ export class GoldenHourKit {
           x: p.x + 0.65,
           z: p.z + 0.5,
           scale: new THREE.Vector3(0.65, 0.65, 0.65),
-        })),
+        }))
+        .filter(clear),
     );
     this.batch(
       'green04',

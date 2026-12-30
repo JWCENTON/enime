@@ -1,3 +1,13 @@
+# Active task — V0.9.8.8 (base e6a190f)
+
+Owner LOCAL-WAWEL-0988.md and WAWEL-0988.patch read; check and application succeeded. Baseline 390/430 portrait comparisons captured at exact route and lane positions. Preserve Crisp menu, map, weapons, XZ controls, rewards and previous sectors. No V0.9.9.
+
+- [x] Tower geometry, materials, normals, UVs and joints; actual camera comparison and offline correction.
+- [x] Lamp LOD and emissive readability on both sides; mobile-friendly shared materials.
+- [x] Wawel ordinary wave separation, scenic event protection, all lanes and imperfect aiming; guardian entry warning and full final reward duration.
+- [x] Court terrain/vegetation clearance, distant background, sky and active visual water time.
+- [ ] Tests incl. quality, 49 browser scenarios and all 14 transitions, actual normal-speed recording, comparisons and sustained benchmark.
+- [ ] Documentation, commit/push develop, matching SHA and both CI jobs.
 # Active task — V0.9.8.7 (base 38c8e27)
 
 - [x] Verify applied patch: advance the encounter by 5.5 m at 2.2 m/s. Camera lane checks, 15/30/60/120 FPS, pause, restart and three scenic kills passed.

@@ -62,7 +62,7 @@ function overlaps(a, b) {
 }
 
 const before = readModel('assets/models/wawel-v0981.glb');
-const after = readModel('assets/models/wawel-v0987.glb');
+const after = readModel('assets/models/wawel-v0988.glb');
 const brick = 'Wawel fired brick';
 const limestone = 'Wawel warm limestone';
 const beforeOverlap = overlaps(wallIntervals(before, brick), wallIntervals(before, limestone));
@@ -76,3 +76,12 @@ assert.equal(
 console.log(
   `PASS: coplanar brick/limestone wall triangle pairs ${beforeOverlap} → ${afterOverlap}; finite UVs`,
 );
+const roofMeshes = after.json.meshes.filter((mesh) => /^Historic roof/.test(mesh.name));
+assert(roofMeshes.length > 0);
+for (const mesh of roofMeshes) {
+  for (const primitive of mesh.primitives) {
+    const normals = accessor(after, primitive.attributes.NORMAL);
+    assert(normals.every((normal) => normal.every(Number.isFinite) && normal[1] >= -0.001));
+  }
+}
+console.log('PASS: exported open roof faces point toward the sky');

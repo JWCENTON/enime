@@ -31,12 +31,16 @@ function wawelSchedule(sector: Sector): Event[] {
     id: sector.routeId + '-' + i,
     offers: pair,
   }));
-  for (let at = 12, wave = 0; at < duration - 18; at += at < duration * 0.25 ? 9 : 7, wave++) {
+  // Three scouts in a fan occupy the left half (-3.10, -1.55, 0 m).
+  // Launch at 143 m, then resume after the 216 m dragon camera cue.
+  const waveSeconds = [12, 21, 30, 36, 42, 48, 54, 60, 65, 99];
+  for (const [wave, at] of waveSeconds.entries()) {
+    if (at >= duration) break;
     const progress = at / duration;
     events.push({
       at,
       kind: 'wave',
-      formation: formations[wave % formations.length],
+      formation: wave < formations.length ? formations[wave] : 'fan',
       count: progress < 0.25 ? 2 : 3,
       spacing: 1.55,
     });

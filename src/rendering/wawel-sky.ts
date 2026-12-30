@@ -21,7 +21,10 @@ export function createWawelSky() {
        vec2 p=ray.xz/(max(.06,h)+.22)*2.5;
        float n=.5+.24*sin(p.x*1.1+sin(p.y*.8))+.14*cos(p.y*1.6+p.x*.45)+.08*sin(p.x*3.1-p.y*2.2);
        float cloud=smoothstep(.58,.88,n)*smoothstep(.05,.24,h);
+       float streak=sin(ray.x*18.+ray.z*9.)*.008+sin(ray.z*36.)*.003;
+       float veil=(1.-smoothstep(.002,.021,abs(h-.067-streak)))*smoothstep(.48,.82,n);
        color=mix(color,vec3(.94,.94,.87),cloud*.88);
+       color=mix(color,vec3(1.,.84,.77),veil*.48);
        vec2 uv=vec2(atan(ray.z,ray.x)/6.2831853+.25,asin(clamp(ray.y,0.,1.))/1.570796);
        vec3 sunset=texture2D(skyMap,uv).rgb;
        vec3 twilight=mix(sunset,vec3(.39,.55,.72),smoothstep(.12,.48,h));

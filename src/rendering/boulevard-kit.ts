@@ -4,11 +4,24 @@ import { wawelProps, type WawelProp } from '../world/wawel-props';
 type Placement = WawelProp;
 const CHUNK_METERS = 24;
 const FAR_METERS = 36;
+const LAMP_DETAIL_METERS = 84;
 /** Static world-space instancing with one LOD decision per kind and route chunk. */
 export class BoulevardKit {
   readonly group = new THREE.Group();
   private readonly instances: THREE.InstancedMesh[] = [];
   constructor(assets: ReadonlyMap<string, GLTF>) {
+    // The two authored lamp LODs share the same luminous glass response.
+    for (const name of ['golden-lamp', 'golden-lamp-low']) {
+      assets.get(name)?.scene.traverse((node) => {
+        if (!(node instanceof THREE.Mesh)) return;
+        const materials = Array.isArray(node.material) ? node.material : [node.material];
+        for (const material of materials) {
+          if (material instanceof THREE.MeshStandardMaterial && material.name === 'AmberGlass') {
+            material.emissiveIntensity = 1.35;
+          }
+        }
+      });
+    }
     const cells = new Map<string, Placement[]>();
     for (const p of wawelProps) {
       if (assets.has('wawel02') && p.kind === 'brick-watchtower') continue;
@@ -30,7 +43,10 @@ export class BoulevardKit {
     const lod = new THREE.LOD();
     lod.position.set(center.x, center.y, center.z);
     lod.addLevel(this.batch(high, points, center), 0);
-    lod.addLevel(this.batch(low, points, center), FAR_METERS, 0.12);
+    if (low !== high) {
+      const limit = center.kind === 'lamp' ? LAMP_DETAIL_METERS : FAR_METERS;
+      lod.addLevel(this.batch(low, points, center), limit, 0.12);
+    }
     this.group.add(lod);
   }
   private batch(asset: GLTF, points: Placement[], center: Placement) {

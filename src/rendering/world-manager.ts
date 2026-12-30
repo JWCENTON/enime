@@ -48,7 +48,7 @@ export class WorldManager {
       this.current.attachLandmarks(
         castle,
         this.assets.clone('smok-v0971') ?? this.assets.clone('smok'),
-        this.assets.clone('wawel-v0987'),
+        this.assets.clone('wawel-v0988'),
         this.assets.models,
         this.assets.textures,
       );

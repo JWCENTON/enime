@@ -29,7 +29,7 @@ export function goldenLampGlows(world: WorldSpace) {
         'varying float glowDistance;\n' +
         shader.fragmentShader.replace(
           '#include <map_fragment>',
-          '#include <map_fragment>\ndiffuseColor.a*=1.-smoothstep(24.,75.,glowDistance);',
+          '#include <map_fragment>\ndiffuseColor.a*=1.-smoothstep(40.,92.,glowDistance);',
         );
     };
     return new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), material, lamps.length);

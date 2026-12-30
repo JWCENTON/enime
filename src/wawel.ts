@@ -64,7 +64,7 @@ export function createWawel(scene: THREE.Scene) {
   scene.add(group);
   const world = geographicWorld(1),
     route = world.route;
-  group.add(terrainMesh(originX, originZ));
+  group.add(terrainMesh(originX, originZ, world));
   const originalWalls = buildWawelWalls();
   group.add(originalWalls);
 
@@ -127,6 +127,8 @@ export function createWawel(scene: THREE.Scene) {
   }[] = [];
   const facadeDetails: { x: number; y: number; z: number; angle: number }[] = [];
   const foundation = towerFoundationMaterial(stone);
+  const towerMasonry = foundation.clone();
+  towerMasonry.polygonOffset = false;
   const detailed = new Set(detailedBuildingIds);
   function addTowerPlinth(b: Feature) {
     const base = groundHeight(b.points[0][0], b.points[0][1]);
@@ -408,7 +410,9 @@ export function createWawel(scene: THREE.Scene) {
         castle.traverse((node) => {
           if (!(node instanceof THREE.Mesh)) return;
           if (node.name.startsWith('Tower_foundation')) node.material = foundation;
-          else if (node.name.startsWith('Tower_string_course')) node.material = stone;
+          else if (node.name.startsWith('Tower_string_course') || node.name.startsWith('Baszta_')) {
+            node.material = towerMasonry;
+          }
         });
         const { pivot, translation, yaw } = playable.castle;
         castle.rotation.y = yaw;
@@ -455,14 +459,17 @@ export function createWawel(scene: THREE.Scene) {
     setDragonFire(active: boolean) {
       dragonBurning = active;
     },
+    setVisualTime(seconds: number) {
+      river.material.uniforms.time.value = seconds;
+    },
     update(time: number) {
       const p = world.at(time);
       dragonPresentation?.update(p, dragonBurning);
       sky.position.set(p.x, p.y + 5, p.z);
-      river.material.uniforms.time.value = time / 2.2;
       applyWorldView(group, world, time);
     },
     dispose(deferred = false) {
+      towerMasonry.dispose();
       boulevardKit?.dispose();
       goldenKit?.dispose();
       disposeOwnedWorld(scene, group, deferred);

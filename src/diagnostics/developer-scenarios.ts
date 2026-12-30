@@ -57,10 +57,12 @@ export function installDeveloperScenarios(host: ScenarioHost) {
         diagnosticAccess(battle).configureScenario({ barriers: [] });
         break;
       case 'route':
-      case 'route-hold':
-        diagnosticAccess(battle).configureScenario({ distance: Number(value) });
+      case 'route-hold': {
+        const [distance, lane = '0'] = String(value).split(':');
+        diagnosticAccess(battle).configureScenario({ distance: Number(distance), x: Number(lane) });
         diagnosticAccess(battle).configureScenario({ barriers: [] });
         break;
+      }
       case 'finish':
       case 'guardian':
       case 'boss':

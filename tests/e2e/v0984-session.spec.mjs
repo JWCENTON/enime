@@ -10,8 +10,8 @@ test('completed sector replay leaves the active checkpoint byte-identical', asyn
   const checkpoint = await page.evaluate(() => localStorage.getItem('enime-mech-v1'));
   await page.click('#pause');
   await page.click('#pause-map');
-  await page.click('.campaign-action');
   for (let replay = 0; replay < 3; replay++) {
+    await page.click('.campaign-action');
     await page.locator('.campaign-pin.done').first().click();
     await expect(page.locator('.campaign-action')).toHaveText('Zagraj ponownie');
     await page.click('.campaign-action');

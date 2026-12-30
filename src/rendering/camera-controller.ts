@@ -96,7 +96,9 @@ export class CameraController {
     this.previousWorld = world;
     this.previousDistance = distance;
     const cue = landmarkFraming(battle);
-    const weight = cue ? cue.weight * THREE.MathUtils.smoothstep(-cue.point.z, 18, 30) : 0;
+    const weight = cue
+      ? cue.weight * THREE.MathUtils.smoothstep(-cue.point.z, cue.nearFade[0], cue.nearFade[1])
+      : 0;
     this.landmarkWeight = weight;
     const ahead = world.toView(distance, world.at(distance + 14.5));
     const routeYaw = Math.atan2(THREE.MathUtils.clamp(ahead.x * 0.35, -2, 2), COMBAT.lookDistance);
@@ -122,11 +124,7 @@ export class CameraController {
     this.updateLens(rig, isWawelSlice(battle.sector), size, weight);
     const anchor = this.anchorHeight - (center.y - viewCenter.y);
     // During the landmark cue, follow the lane more closely to preserve the pilot's screen space.
-    const followX =
-      foot.x * (0.6 + 0.4 * weight) -
-      (isWawelSlice(battle.sector)
-        ? Math.sin(this.yaw) * rig.distanceBehindPilot * 0.55 * weight
-        : 0);
+    const followX = this.lateralFollow(foot.x, rig, battle, cue, weight);
     this.nominalPosition.set(
       followX,
       anchor + rig.height * size + rig.landmarkLift * weight,
@@ -141,6 +139,18 @@ export class CameraController {
     );
     this.pilotCenter.set(foot.x, foot.y + battle.physicalHeight * 0.5, foot.z);
     this.applyPose(this.clearance.offset);
+  }
+  private lateralFollow(
+    x: number,
+    rig: { distanceBehindPilot: number },
+    battle: GameplayView,
+    cue: ReturnType<typeof landmarkFraming>,
+    weight: number,
+  ) {
+    const offset = isWawelSlice(battle.sector)
+      ? Math.sin(this.yaw) * rig.distanceBehindPilot * (cue?.lateralOffsetScale ?? 0.55) * weight
+      : 0;
+    return x * (0.6 + 0.4 * weight) - offset;
   }
   private updateLens(
     rig: { fov: number; landmarkFov: number },

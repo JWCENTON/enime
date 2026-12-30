@@ -108,6 +108,32 @@ for (let distance = 169; distance < 190; distance += 2.2 / 60) {
 }
 assert.ok(visibleSeconds >= 6 && visibleSeconds <= 10, String(visibleSeconds));
 console.log('Dragon reference in portrait frustum:', visibleSeconds.toFixed(2), 'seconds');
+for (const lane of [-3.6, 0, 3.6, 'switch']) {
+  const camera = new CameraController();
+  camera.resize(390, 844);
+  for (let distance = 174; distance <= 206; distance += 2.2 / 60) {
+    const lateral = typeof lane === 'number' ? lane : Math.max(-3.6, Math.min(3.6, distance - 199));
+    const battle = {
+      world: realWorld,
+      routeDistanceMeters: distance,
+      physicalHeight: 1.7,
+      playerFoot: realWorld.at(distance, lateral),
+      level: 1,
+      sector: { routeId: 'krk-01' },
+    };
+    camera.prepare(battle, 1 / 60);
+    camera.fit(battle, () => false, 1 / 60);
+    if (distance < 196) continue;
+    const cue = landmarkFraming(battle);
+    const point = new Vector3(cue.point.x, cue.point.y, cue.point.z).project(camera.camera);
+    const data = camera.diagnostics(battle);
+    assert.ok(Math.abs(point.x) < 0.85 && Math.abs(point.y) < 1, `${lane}: ${distance}`);
+    assert.ok(data.pilotX > 0.1 && data.pilotX < 0.9 && data.occupancy < 0.15);
+  }
+}
+console.log(
+  'PASS: Dragon telegraph and fire remain framed in both outer lanes and during reversal',
+);
 assert.equal(selectQuality('SwiftShader', 16, 16), 'LOW');
 assert.equal(selectQuality('Intel UHD 620', 8, 8), 'MEDIUM');
 assert.equal(technicalQuality('ULTRA'), 'ULTRA');

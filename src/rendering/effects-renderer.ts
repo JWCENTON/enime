@@ -177,9 +177,15 @@ export class EffectsRenderer {
       this.dummy.scale.setScalar(s * Math.sin(Math.PI * Math.min(0.99, k)));
       this.dummy.updateMatrix();
       this.fire.setMatrixAt(i, this.dummy.matrix);
+      const eye = this.finale.eyeFlash;
+      if (eye) {
+        const point = battle.world.toView(battle.routeDistanceMeters, eye);
+        this.dummy.position.set(point.x, point.y, point.z);
+      }
       this.dummy.scale.setScalar(s * Math.max(0.03, 1 - k) * 0.65);
       this.dummy.updateMatrix();
       this.flash.setMatrixAt(i, this.dummy.matrix);
+      this.dummy.position.set(p.x, p.y, p.z);
       this.dummy.rotation.x = Math.PI / 2;
       this.dummy.scale.setScalar(s * (0.5 + 2 * k));
       this.dummy.updateMatrix();

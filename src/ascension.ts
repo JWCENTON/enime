@@ -92,9 +92,8 @@ export class Ascension {
     return this.#ended;
   }
   #completed = false;
-  #guardianDefeat?: Readonly<Vec>;
   get guardianDefeat() {
-    return this.#guardianDefeat;
+    return this.#effects.guardianDefeat;
   }
   get completed() {
     return this.#completed;
@@ -268,7 +267,6 @@ export class Ascension {
     this.#rewards.reset();
     this.#ended = false;
     this.#completed = false;
-    this.#guardianDefeat = undefined;
     this.#threatsValue = [];
     this.#boltsValue = [];
     this.#effects.reset();
@@ -466,9 +464,7 @@ export class Ascension {
         destroyPart: (part) =>
           this.#runtime.encounters.destroyPart(part, this.#spawnThreat.bind(this)),
         onBossDefeated: (threat) => {
-          if (threat.bossPart === 'guardian') {
-            this.#guardianDefeat = Object.freeze({ x: threat.x, y: threat.y, z: threat.z });
-          }
+          this.#effects.recordGuardianDefeat(threat);
           this.#vitality.heal(25, this.maxHp);
           this.#rewardNotice = 'repair';
           this.#transform = 2;

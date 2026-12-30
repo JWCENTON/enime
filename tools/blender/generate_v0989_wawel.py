@@ -146,7 +146,8 @@ for b in data['buildings']:
  slab('Stone cornice',cornice,body_top,.36,limestone)
  slab('Tower foundation' if tower else 'Limestone foundation',pts,base-1,1.8,foundation if tower else limestone)
  if b['id']=='25516318':closed_tower_roof(pts,base+h,4.5)
- else:roof('Historic roof',pts,base+h,min(8,max(2,math.sqrt(n)*1.5)),patina if 'Wieża' in name else tiles,tower)
+ # The mapped narrow connector is a retaining wall; its existing stone cornice is the cap.
+ elif b['id']!='399921635':roof('Historic roof',pts,base+h,min(8,max(2,math.sqrt(n)*1.5)),patina if 'Wieża' in name else tiles,tower)
  for i in range(n):
   a,bp=pts[i],pts[(i+1)%n];length=math.dist(a,bp)
   if length<3:continue

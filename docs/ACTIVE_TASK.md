@@ -1,8 +1,8 @@
 # Active task — V0.9.8.9 (base 1a421ac)
 
 - [x] Read LOCAL-WAWEL-0989.md, check and apply WAWEL-0989.patch.
-- [ ] Correct tower silhouette and join offline; compare gameplay across lanes.
-- [ ] Authoritative guardian defeat, delayed compact result, replay, map and pilot identity.
+- [x] Correct tower silhouette offline, closed hipped roof, retaining-wall connector cap, metric footprint; final portrait comparisons in progress.
+- [x] Authoritative guardian defeat and eye anchor, elapsed visual clock, compact result, replay menu exit, country map and pilot identity. Initial 48/52 local E2E passed; four reruns required after HMR and updated label assertion.
 - [ ] Quality, Playwright, gameplay video, sustained benchmark and visual inspection.
 - [ ] Document, commit, push develop and verify both CI jobs. No V0.9.9.
 

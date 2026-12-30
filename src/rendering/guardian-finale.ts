@@ -22,6 +22,9 @@ export class GuardianFinale {
   get pending() {
     return this.active && this.elapsed < 1.25;
   }
+  get eyeFlash() {
+    return this.elapsed < 0.15 ? this.origin?.eye : undefined;
+  }
   get burst() {
     if (!this.origin || this.elapsed >= 1.05) return undefined;
     const phase = this.elapsed / 1.05;

@@ -1,3 +1,11 @@
+# Active task — V0.9.8.9 (base 1a421ac)
+
+- [x] Read LOCAL-WAWEL-0989.md, check and apply WAWEL-0989.patch.
+- [ ] Correct tower silhouette and join offline; compare gameplay across lanes.
+- [ ] Authoritative guardian defeat, delayed compact result, replay, map and pilot identity.
+- [ ] Quality, Playwright, gameplay video, sustained benchmark and visual inspection.
+- [ ] Document, commit, push develop and verify both CI jobs. No V0.9.9.
+
 # Active task — V0.9.8.8 (base e6a190f)
 
 Owner LOCAL-WAWEL-0988.md and WAWEL-0988.patch read; check and application succeeded. Baseline 390/430 portrait comparisons captured at exact route and lane positions. Preserve Crisp menu, map, weapons, XZ controls, rewards and previous sectors. No V0.9.9.

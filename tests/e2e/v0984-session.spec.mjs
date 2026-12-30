@@ -18,7 +18,8 @@ test('completed sector replay leaves the active checkpoint byte-identical', asyn
     await page.waitForFunction(() => window.enime?.level === 1);
     await page.click('#pause');
     await page.click('#exit-game');
-    await expect(page.locator('#campaign-map')).toBeVisible();
+    await expect(page.locator('#selection')).toBeVisible();
+    await expect(page.locator('#campaign-map')).toBeHidden();
     expect(await page.evaluate(() => localStorage.getItem('enime-mech-v1'))).toBe(checkpoint);
     memory.push(
       await page.evaluate(() => ({
@@ -27,6 +28,7 @@ test('completed sector replay leaves the active checkpoint byte-identical', asyn
         textures: window.enime?.textures,
       })),
     );
+    await page.click('#menu-map');
   }
   console.log('Replay memory', JSON.stringify(memory));
   expect(memory[2].textures).toBe(memory[0].textures);

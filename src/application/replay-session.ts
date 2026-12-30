@@ -22,15 +22,24 @@ export class ReplaySession {
   active = false;
   private returning?: Ascension;
   private loading = false;
+  private readonly host: Host;
+  private readonly history: ReplayHistory;
+  private readonly session: GameSessionController;
+  private readonly map: IllustratedCampaignMap;
   get campaignBattle() {
     return this.returning;
   }
   constructor(
-    private readonly host: Host,
-    private readonly history: ReplayHistory,
-    private readonly session: GameSessionController,
-    private readonly map: IllustratedCampaignMap,
-  ) {}
+    host: Host,
+    history: ReplayHistory,
+    session: GameSessionController,
+    map: IllustratedCampaignMap,
+  ) {
+    this.host = host;
+    this.history = history;
+    this.session = session;
+    this.map = map;
+  }
   async begin(level: number) {
     const active = this.host.saved();
     if (!active || this.active || this.loading) return;
@@ -65,7 +74,7 @@ export class ReplaySession {
     this.session.resume();
     return this.session.playing;
   }
-  finish() {
+  finish(destination: 'map' | 'menu' = 'map') {
     const campaign = this.returning;
     this.active = false;
     if (this.returning) {
@@ -81,6 +90,12 @@ export class ReplaySession {
     }
     for (const id of ['complete', 'defeat', 'pause-menu'])
       document.getElementById(id)!.hidden = true;
+    if (destination === 'menu') {
+      document.getElementById('campaign-map')!.hidden = true;
+      document.getElementById('selection')!.hidden = false;
+      this.session.menu();
+      return;
+    }
     document.getElementById('campaign-map')!.hidden = false;
     this.session.openModal();
     const saved = this.host.saved();

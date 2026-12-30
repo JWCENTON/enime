@@ -21,6 +21,7 @@ export type GameplayView = Readonly<
     | 'bossName'
     | 'objectives'
     | 'completed'
+    | 'guardianDefeat'
     | 'ended'
     | 'damage'
     | 'hp'

@@ -42,7 +42,7 @@ export class GoldenCombatEffects {
   update(battle: GameplayView, camera: THREE.Camera) {
     for (const mesh of this.sprites.values()) mesh.count = 0;
     this.shield.update(battle);
-    if (battle.level !== 1) return;
+    if (battle.level !== 1 || battle.completed) return;
     const put = (frame: Frame, point: { x: number; y: number; z: number }, size: number) => {
       const mesh = this.sprites.get(frame);
       if (!mesh || mesh.count >= 32) return;

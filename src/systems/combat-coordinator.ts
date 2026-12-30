@@ -40,7 +40,7 @@ interface ContactFrame extends CombatFrame {
   height: number;
   damageScale: number;
   destroyPart(part: string): boolean;
-  onBossDefeated(): void;
+  onBossDefeated(threat: Threat): void;
   onKill(): void;
   takeDamage(impact: number): { health: number; shield: number };
 }
@@ -155,7 +155,7 @@ export class CombatCoordinator {
   }
   private resolveDeath(frame: ContactFrame, t: Threat) {
     if (t.bossPart && frame.destroyPart(t.bossPart)) {
-      frame.onBossDefeated();
+      frame.onBossDefeated(t);
     }
     if (t.bossPart === 'guardian')
       for (const escort of frame.threats)

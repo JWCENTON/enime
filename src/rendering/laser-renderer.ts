@@ -78,6 +78,7 @@ export class LaserRenderer {
   }
   update(battle: GameplayView) {
     for (const mesh of [this.warning, this.pulse, this.core, this.glows]) mesh.count = 0;
+    if (battle.completed && battle.guardianDefeat) return;
     for (const threat of battle.threats) {
       const laser = threat.laser;
       if (threat.hp <= 0 || threat.resolution) continue;

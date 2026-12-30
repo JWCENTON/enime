@@ -25,7 +25,7 @@ function stageOneAsset(boulevard: boolean, name: string, pilot: Pilot) {
   return (
     boulevard ||
     name.startsWith('iskra') ||
-    ['wawel-v0988', 'wawel-survey-v0986'].includes(name) ||
+    ['wawel-v0989', 'wawel-survey-v0986'].includes(name) ||
     name === 'smok-v0971' ||
     name === `${pilot}-walk` ||
     name === `${pilot}-armor-kit` ||

@@ -62,7 +62,7 @@ function overlaps(a, b) {
 }
 
 const before = readModel('assets/models/wawel-v0981.glb');
-const after = readModel('assets/models/wawel-v0988.glb');
+const after = readModel('assets/models/wawel-v0989.glb');
 const brick = 'Wawel fired brick';
 const limestone = 'Wawel warm limestone';
 const beforeOverlap = overlaps(wallIntervals(before, brick), wallIntervals(before, limestone));

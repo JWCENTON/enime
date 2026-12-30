@@ -6,6 +6,7 @@ import { RewardSystem } from './systems/reward-system.ts';
 import { PlayerMovementSystem } from './systems/player-movement-system.ts';
 import { type Archetype } from './config/enemy-archetypes.ts';
 import { combatConfig } from './config/combat.ts';
+import { CombatEffectsBuffer } from './systems/combat-effects-buffer.ts';
 import { sectorObjectives } from './campaign/sector-objectives.ts';
 import { SectorRuntime } from './campaign/sector-runtime.ts';
 import { CheckpointService } from './persistence/checkpoint-service.ts';
@@ -32,7 +33,6 @@ import type {
   LegacySave,
   SimulationDiagnostics,
   ScenarioPosition,
-  Burst,
   CombatEffectKind,
   ThreatView,
   ProjectileView,
@@ -92,6 +92,10 @@ export class Ascension {
     return this.#ended;
   }
   #completed = false;
+  #guardianDefeat?: Readonly<Vec>;
+  get guardianDefeat() {
+    return this.#guardianDefeat;
+  }
   get completed() {
     return this.#completed;
   }
@@ -119,9 +123,9 @@ export class Ascension {
   get rewardNotice() {
     return this.#rewardNotice;
   }
-  #bursts: Burst[] = [];
-  get bursts(): readonly Readonly<Burst>[] {
-    return this.#bursts;
+  readonly #effects = new CombatEffectsBuffer();
+  get bursts() {
+    return this.#effects.bursts;
   }
   get resolutions() {
     return this.#combat.resolutions;
@@ -264,9 +268,10 @@ export class Ascension {
     this.#rewards.reset();
     this.#ended = false;
     this.#completed = false;
+    this.#guardianDefeat = undefined;
     this.#threatsValue = [];
     this.#boltsValue = [];
-    this.#bursts = [];
+    this.#effects.reset();
     this.#combat.weapons.reset(this.forward);
     spawnInitialFormation(
       this.#spawnThreat.bind(this),
@@ -417,15 +422,7 @@ export class Ascension {
     return this.#combat.projectileResolutions;
   }
   private effect(point: Vec, size?: number, impact = false, kind?: CombatEffectKind) {
-    this.#bursts.push({
-      x: point.x,
-      y: point.y,
-      z: point.z,
-      age: 0,
-      size,
-      impact,
-      ...(kind ? { kind } : {}),
-    });
+    this.#effects.add(point, size, impact, kind);
   }
   private collectNearbyRewards() {
     this.#barriersValue = this.#rewards.nearby(
@@ -468,7 +465,10 @@ export class Ascension {
           : this.config.damage,
         destroyPart: (part) =>
           this.#runtime.encounters.destroyPart(part, this.#spawnThreat.bind(this)),
-        onBossDefeated: () => {
+        onBossDefeated: (threat) => {
+          if (threat.bossPart === 'guardian') {
+            this.#guardianDefeat = Object.freeze({ x: threat.x, y: threat.y, z: threat.z });
+          }
           this.#vitality.heal(25, this.maxHp);
           this.#rewardNotice = 'repair';
           this.#transform = 2;
@@ -485,7 +485,7 @@ export class Ascension {
       difficulty,
     );
     this.collectNearbyRewards();
-    this.#bursts = this.#bursts.filter((b) => (b.age += dt) < combatConfig.deathEffectSeconds);
+    this.#effects.advance(dt);
     if (this.hp <= 0) {
       this.#vitality.restoreHealth(0);
       this.#ended = true;

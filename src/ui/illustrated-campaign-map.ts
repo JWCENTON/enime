@@ -111,6 +111,9 @@ export class IllustratedCampaignMap {
       view < 0
         ? `${Math.min(this.activeLevel(), campaignRegistry.lastLevel)}/${campaignRegistry.lastLevel} odblokowanych sektorów`
         : `${view + 1} / ${layout.sections.length}`;
+    this.previous.hidden = view < 0;
+    this.next.hidden = view < 0;
+    this.country.hidden = view < 0;
     this.previous.disabled = view <= 0;
     this.next.disabled = view < 0 || view === layout.sections.length - 1;
     this.country.disabled = view < 0;

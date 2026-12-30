@@ -35,7 +35,9 @@ export class PilotTurntable {
       this.image.addEventListener(
         'load',
         () => {
+          if (this.image.currentSrc !== this.image.src) return;
           root.dataset.portraitReady = 'true';
+          this.image.style.visibility = '';
           retry.hidden = true;
           resolve();
         },
@@ -123,6 +125,7 @@ export class PilotTurntable {
     );
   }
   select(pilot: Pilot) {
+    if (pilot !== this.pilot) this.image.style.visibility = 'hidden';
     this.pilot = pilot;
     this.index = 0;
     this.show();
@@ -135,7 +138,12 @@ export class PilotTurntable {
     const angle = angles[((this.index % 8) + 8) % 8];
     const source = url(this.pilot, angle);
     this.preload(source);
-    this.image.src = source;
+    if (this.image.src !== new URL(source, document.baseURI).href) {
+      this.image.style.visibility = 'hidden';
+      this.image.src = source;
+    } else if (this.image.complete && this.image.naturalWidth) {
+      this.image.style.visibility = '';
+    }
     this.image.alt = this.pilot.toUpperCase();
     this.root.dataset.angle = String(angle);
   }

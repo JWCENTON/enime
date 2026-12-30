@@ -1,3 +1,4 @@
+import { GuardianFinale } from './guardian-finale';
 import { LaserRenderer } from './laser-renderer';
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
@@ -13,7 +14,11 @@ export class EffectsRenderer {
   private lifted = 0;
   private maxLift = 0;
   get projectilePresentation() {
-    return { lifted: this.lifted, maxLift: this.maxLift };
+    return {
+      lifted: this.lifted,
+      maxLift: this.maxLift,
+      finale: { pending: this.finale.pending, burst: this.finale.burst },
+    };
   }
   private readonly dummy = new THREE.Object3D();
   private readonly forward = new THREE.Vector3(0, 0, 1);
@@ -71,8 +76,13 @@ export class EffectsRenderer {
     this.debugLines.frustumCulled = false;
     scene.add(this.debugLines);
   }
-  update(battle: GameplayView, diagnostics: boolean) {
-    this.updateProjectiles(battle, diagnostics);
+  private readonly finale = new GuardianFinale();
+  get finalePending() {
+    return this.finale.pending;
+  }
+  update(battle: GameplayView, diagnostics: boolean, dt = 0) {
+    this.finale.advance(battle, dt);
+    this.updateProjectiles(battle, diagnostics, this.finale.active ? 0 : battle.bolts.length);
     this.updateExplosions(battle);
     this.environmental.update(battle);
     this.lasers.update(battle);
@@ -81,10 +91,10 @@ export class EffectsRenderer {
     this.environmental.dispose();
     this.lasers.dispose();
   }
-  private updateProjectiles(battle: GameplayView, diagnostics: boolean) {
+  private updateProjectiles(battle: GameplayView, diagnostics: boolean, count: number) {
     const project = (point: { x: number; y: number; z: number }) =>
       battle.world.toView(battle.routeDistanceMeters, point);
-    this.bolt.count = this.trail.count = Math.min(512, battle.bolts.length);
+    this.bolt.count = this.trail.count = Math.min(512, count);
     this.lifted = this.maxLift = 0;
     const surface = (x: number, z: number) => battle.world.surfaceHeight(x, z);
     for (let i = 0; i < this.bolt.count; i++) {
@@ -149,7 +159,12 @@ export class EffectsRenderer {
     this.debugLines.geometry.attributes.position.needsUpdate = true;
   }
   private updateExplosions(battle: GameplayView) {
-    const ordinary = battle.bursts.filter((b) => !b.kind || b.kind === 'reward');
+    const burst = this.finale.burst;
+    const ordinary = this.finale.active
+      ? burst
+        ? [burst]
+        : []
+      : battle.bursts.filter((b) => !b.kind || b.kind === 'reward');
     const explosions = ordinary.filter((b) => b.size).slice(0, 256);
     this.fire.count = this.flash.count = this.shock.count = explosions.length;
     this.smoke.count = explosions.length * 2;

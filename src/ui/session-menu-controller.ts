@@ -1,5 +1,6 @@
 import type { GameSessionController } from '../core/game-session-controller';
 interface MenuHost {
+  blocked?(): boolean;
   drawMap(): void;
   restart(): void;
   exit(): void | boolean;
@@ -16,7 +17,13 @@ export function bindSessionMenu(
     return node;
   };
   const onClick = (id: string, action: () => void) =>
-    el(id).addEventListener('click', action, { signal });
+    el(id).addEventListener(
+      'click',
+      () => {
+        if (!host.blocked?.()) action();
+      },
+      { signal },
+    );
   onClick('map', () => {
     el('campaign-map').hidden = false;
     session.openModal();

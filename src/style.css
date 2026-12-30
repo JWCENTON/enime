@@ -638,6 +638,10 @@ button {
   padding: 5px 9px;
   font-size: 12px;
 }
+.campaign-paging button[hidden],
+#complete [hidden] {
+  display: none !important;
+}
 .campaign-pin {
   position: absolute;
   transform: translate(-50%, -50%);

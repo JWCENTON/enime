@@ -27,7 +27,7 @@ export class HUDController {
       percent = Math.max(0, Math.min(100, value)).toFixed(2) + '%';
     if (node.style.width !== percent) node.style.width = percent;
   }
-  update(battle: GameplayView, previewArmor: number, replay = false) {
+  update(battle: GameplayView, previewArmor: number, replay = false, finalePending = false) {
     this.element('hud').classList.toggle('wawel-hud', isWawelSlice(battle.sector));
     const parts = battle.threats.filter((t) => t.bossPart);
     this.hidden('boss-hud', !parts.length);
@@ -45,9 +45,11 @@ export class HUDController {
     this.updateRadio(battle);
     this.text(
       'chapter-title',
-      campaignRegistry.isChapterEnd(battle.level)
-        ? 'Kraków opuszczony · Kierunek Miechów'
-        : 'Sektor zabezpieczony',
+      isWawelSlice(battle.sector)
+        ? 'Gratulacje!'
+        : campaignRegistry.isChapterEnd(battle.level)
+          ? 'Kraków opuszczony · Kierunek Miechów'
+          : 'Sektor zabezpieczony',
     );
     this.text(
       'next',
@@ -59,7 +61,7 @@ export class HUDController {
     );
     this.text('stage', battle.pilot.toUpperCase());
     this.updateBoosts(battle);
-    this.updateStats(battle, previewArmor);
+    this.updateStats(battle, previewArmor, replay, finalePending);
   }
   private updateRadio(battle: GameplayView) {
     const tutorial = isWawelSlice(battle.sector) && battle.time >= 12 && battle.time < 20;
@@ -105,7 +107,12 @@ export class HUDController {
         .join(' · '),
     );
   }
-  private updateStats(battle: GameplayView, previewArmor: number) {
+  private updateStats(
+    battle: GameplayView,
+    previewArmor: number,
+    replay: boolean,
+    finalePending: boolean,
+  ) {
     this.text(
       'energy',
       battle.progression.weaponType + ' · ' + battle.progression.projectileCount + '×',
@@ -148,15 +155,14 @@ export class HUDController {
     );
     this.hidden('defeat', !battle.ended);
     this.text('retry', battle.lives ? 'Ponów sektor' : 'Nowa kampania');
-    this.hidden('complete', !battle.completed);
-    this.hidden('sector-reward', !battle.temporaryBoosts.firstClearGranted);
-    if (battle.temporaryBoosts.firstClearGranted) {
-      const after = battle.progression.projectileDamage;
-      this.text(
-        'sector-reward',
-        `Obrażenia pocisku +5% na stałe · ${(after / 1.05).toFixed(2)} → ${after.toFixed(2)}`,
-      );
-    }
+    const compact = isWawelSlice(battle.sector);
+    this.hidden('complete', !battle.completed || finalePending);
+    this.hidden('sector-medal', compact);
+    this.hidden('sector-stats', compact);
+    this.hidden('sector-objectives', compact);
+    const granted = !replay && battle.temporaryBoosts.firstClearGranted;
+    this.hidden('sector-reward', !granted);
+    if (granted) this.text('sector-reward', '+5% do obrażeń pocisków na stałe');
     if (battle.completed) {
       const result = battle.objectives;
       this.text(

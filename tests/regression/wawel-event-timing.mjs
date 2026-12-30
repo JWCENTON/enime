@@ -6,8 +6,8 @@ import { geographicWorld } from '../../src/world/geography.ts';
 function playEvent(battle, fps) {
   const diagnostics = scenario(battle);
   diagnostics.setEncounterSource(() => {});
-  diagnostics.configureScenario({ distance: 190, threats: [], barriers: [], bolts: [], x: 0 });
-  diagnostics.prepareScenarioTime(190 / 2.2);
+  diagnostics.configureScenario({ distance: 180, threats: [], barriers: [], bolts: [], x: 0 });
+  diagnostics.prepareScenarioTime(180 / 2.2);
   diagnostics.resetAim();
   const initialKills = battle.kills;
   const initialResolved = battle.resolutions.SHOT_DOWN;

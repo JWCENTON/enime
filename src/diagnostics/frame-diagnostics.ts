@@ -64,6 +64,8 @@ export function publishFrameDiagnostics(context: FrameDiagnosticContext) {
     projectileResolutions: battle.projectileResolutions,
     sessionState: session.state,
     claimedCount: battle.claimedPairs.size,
+    temporaryBoosts: battle.temporaryBoosts,
+    guardianHp: battle.threats.find((t) => t.bossPart === 'guardian')?.hp,
     armor: Math.max(previewArmor, battle.progression.armorLevel),
     armorParts: character.armorParts,
     assemblyReady: character.ready,

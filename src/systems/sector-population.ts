@@ -36,6 +36,9 @@ export function createSectorRewards(
         ...position,
         id: nextId(),
         pair,
+        ...(level === 1 && index === stageOne.guardianRewardPair
+          ? { activation: 'guardian' as const }
+          : {}),
         reward: plan.offers[i],
         lane,
         distanceMeters,

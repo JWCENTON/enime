@@ -318,7 +318,7 @@ export class Ascension {
     });
     if (!result) return false;
     this.#equipment.changed();
-    if (isWawelSlice(this.sector)) this.#equipment.boosts.activate(b.reward);
+    if (isWawelSlice(this.sector)) this.#equipment.boosts.collect(b.reward, b.activation);
     this.#vitality.restore(result.hp, result.shield);
     this.#rewardNotice = b.reward;
     this.#transform = 2;
@@ -408,7 +408,7 @@ export class Ascension {
       threats: this.#threatsValue,
       barriers: this.#barriersValue,
       bolts: this.#boltsValue,
-      progression: this.#equipment.combat,
+      progression: this.#equipment.combatForEncounter(this),
       effect: this.effect.bind(this),
       nextId: () => this.#runtime.nextId(),
     };

@@ -1,3 +1,6 @@
+import { guardianRewardReady } from './guardian-reward-readiness.ts';
+import type { WorldSpace } from '../world/world-space.ts';
+import type { ThreatView } from '../ascension-types.ts';
 import {
   applyReward,
   type Reward,
@@ -14,6 +17,23 @@ export class PlayerEquipment {
   readonly boosts = new StageOneBoosts();
   get combat() {
     return this.boosts.effective(this.value);
+  }
+  combatForEncounter(frame: {
+    world: WorldSpace;
+    routeDistanceMeters: number;
+    x: number;
+    threats: readonly ThreatView[];
+  }) {
+    if (
+      this.boosts.status.pending &&
+      frame.threats.some(
+        (t) =>
+          t.bossPart === 'guardian' &&
+          guardianRewardReady(frame.world, frame.routeDistanceMeters, frame.x, t),
+      )
+    )
+      this.boosts.activatePending();
+    return this.combat;
   }
   get effectiveRead(): ProgressionView {
     const effective = this.combat;

@@ -87,15 +87,20 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     }
   }
   function stageReward(battle: Ascension, value?: string | number) {
-    prepareRewardSector(battle, value);
-    const original = battle.barriers.find((t) => t.reward === value);
+    const final = typeof value === 'string' && value.startsWith('final:');
+    const reward = final ? String(value).slice(6) : value;
+    prepareRewardSector(battle, reward);
+    const original = battle.barriers.find(
+      (t) => t.reward === reward && (!final || t.activation === 'guardian'),
+    );
     if (!original) throw Error('Missing scenario reward');
     const target = { ...original };
-    diagnosticAccess(battle).configureScenario({ distance: 60 });
-    target.distanceMeters = 70;
-    Object.assign(target, battle.world.at(70, target.lane, 1.08));
-    diagnosticAccess(battle).configureScenario({ barriers: [target] });
-    diagnosticAccess(battle).configureScenario({ x: target.lane });
+    const distance = final ? target.distanceMeters - 16 : 60;
+    diagnosticAccess(battle).configureScenario({ distance });
+    if (final) diagnosticAccess(battle).prepareScenarioTime(distance / 2.2);
+    else target.distanceMeters = 70;
+    Object.assign(target, battle.world.at(target.distanceMeters, target.lane, 1.08));
+    diagnosticAccess(battle).configureScenario({ barriers: [target], x: target.lane });
   }
   function prepareClearance(battle: Ascension) {
     diagnosticAccess(battle).configureScenario({ threats: [] });

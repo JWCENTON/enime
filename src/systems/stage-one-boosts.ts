@@ -6,15 +6,31 @@ export class StageOneBoosts {
   private rateUntil = 0;
   private doubleUntil = 0;
   private protection = false;
+  private pending?: Reward;
   private clock = 0;
   private firstClearGranted = false;
   reset() {
     this.rateUntil = this.doubleUntil = this.clock = 0;
+    this.pending = undefined;
     this.protection = false;
     this.firstClearGranted = false;
   }
   advance(time: number) {
     this.clock = time;
+  }
+  collect(reward: Reward, activation?: 'guardian') {
+    if (
+      activation === 'guardian' &&
+      (reward === stageOne.rateReward || reward === stageOne.doubleReward)
+    )
+      this.pending = reward;
+    else this.activate(reward);
+  }
+  activatePending() {
+    if (!this.pending) return;
+    const reward = this.pending;
+    this.pending = undefined;
+    this.activate(reward);
   }
   activate(reward: Reward) {
     if (reward === stageOne.shieldReward) this.protection = true;
@@ -24,6 +40,7 @@ export class StageOneBoosts {
   get status() {
     return {
       shield: this.protection,
+      pending: this.pending,
       firstClearGranted: this.firstClearGranted,
       rateSeconds: Math.max(0, this.rateUntil - this.clock),
       doubleSeconds: Math.max(0, this.doubleUntil - this.clock),

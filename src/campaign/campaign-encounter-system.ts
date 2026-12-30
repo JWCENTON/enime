@@ -88,6 +88,7 @@ export class CampaignEncounterSystem {
       return;
     const scout = spawn('scout', -25, this.tutorialCount === 0 ? -1.8 : 1.8, 4.5, 'scout');
     if (scout) {
+      scout.initialScout = this.tutorialCount === 0;
       this.tutorialScout = scout;
       this.tutorialCount++;
     }

@@ -95,6 +95,8 @@ export class HUDController {
     this.text(
       'temporary-boosts',
       [
+        boost.pending === 'boost-double' ? 'Podwójny strzał · gotowy na strażnika' : '',
+        boost.pending === 'boost-rate' ? 'Szybkostrzelność · gotowa na strażnika' : '',
         boost.shield ? '🛡 TARCZA ×1 · blokuje 1 trafienie' : '',
         boost.rateSeconds > 0 ? 'SZYBKOSTRZELNOŚĆ ' + Math.ceil(boost.rateSeconds) + ' s' : '',
         boost.doubleSeconds > 0 ? 'PODWÓJNY STRZAŁ ' + Math.ceil(boost.doubleSeconds) + ' s' : '',

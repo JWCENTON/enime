@@ -10,6 +10,8 @@ export const stageOne = Object.freeze({
   tutorialSeconds: 10,
   guardianHealth: 240,
   rewardDistances: [57, 123, 236] as const,
+  guardianRewardPair: 2,
+  initialScoutReadiness: 1.7,
   shieldReward: 'boost-shield',
   rateReward: 'boost-rate',
   doubleReward: 'boost-double',

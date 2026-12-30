@@ -1,6 +1,7 @@
 import type { Threat } from '../ascension-types.ts';
 import type { Vec } from '../steering.ts';
 import { iskra, iskraAnchor, iskraCombatActive } from '../config/iskra.ts';
+import { stageOne } from '../config/stage-one.ts';
 import { LaserCycle } from '../physics/iskra-combat.ts';
 import { add, dot, scale, subtract } from '../physics/vector.ts';
 import type { WorldSpace } from '../world/world-space.ts';
@@ -38,7 +39,7 @@ export class IskraLaserSystem {
       t.hp > 0 &&
       !t.resolution &&
       t.state !== 'EXIT' &&
-      t.readable > 0.15 &&
+      t.readable > (t.initialScout ? stageOne.initialScoutReadiness : 0.15) &&
       ahead > 2 &&
       ahead < 26 &&
       iskraCombatActive(t, frame.world.surfaceHeight(t.x, t.z)) &&

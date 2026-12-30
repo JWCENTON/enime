@@ -22,11 +22,13 @@ export interface Threat extends FlightThreat {
   guardianPayloadReady?: boolean;
   payloadReleased?: boolean;
   arrivalRemaining?: number;
+  initialScout?: boolean;
   environmentFlight?: Readonly<{ x: number; y: number; z: number }>;
 }
 export interface Barrier {
   id: number;
   pair: number;
+  activation?: 'guardian';
   reward: Reward;
   y: number;
   lane: number;

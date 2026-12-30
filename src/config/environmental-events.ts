@@ -11,8 +11,8 @@ export const environmentalEvents: Readonly<
     ? [
         {
           id: 'wawel-dragon-fire',
-          prepareDistance: 191,
-          triggerDistance: 206,
+          prepareDistance: 181,
+          triggerDistance: 196,
           warmup: 2.2,
           salvoSeconds: 0.85,
           duration: 2,
@@ -23,7 +23,7 @@ export const environmentalEvents: Readonly<
           },
           emitterOffset: dragonAnchor('mouth'),
           destination: { distance: 211, lane: 2.8, height: 2.4 },
-          formation: [-0.8, 0, 0.8],
+          formation: [-1.25, 0, 1.25],
           radius: 2.5,
         },
       ]

@@ -351,3 +351,30 @@ Final corrected terrace full recording: 145.383 simulation seconds, 8704 rAF sam
 
 
 Final normal-speed recording followed by the sustained benchmark: 60.00 FPS, 3601 samples, p50/p95/p99 16.7/16.8/16.9 ms, max 17.3 ms, no frames over 33 ms, 107.54 draws and 315553 triangles on average, JS heap 90.93 MB. Raw benchmark-final-post-record/BENCHMARK_012-MEDIUM.json. Hardware-only evidence.
+
+## V0.9.8.6
+
+Identical desktop GPU, resolution, DPR, profile and five-second warmup; 12 requested drones, 60 seconds per sustained run. Actual browser frame intervals:
+
+| Run | Frames | FPS | p50/p95/p99 ms | Maximum ms | >50 ms |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Post-record | 1782 | 29.68 | 33.2/66.7/99.9 | 149.9 | 315 |
+| 1 | 2844 | 47.39 | 16.7/50.0/99.6 | 149.8 | 133 |
+| 2 | 1468 | 24.46 | 33.4/83.4/116.7 | 733.2 | 378 |
+| 3 | 714 | 11.89 | 83.3/150.0/200.0 | 650.0 | 589 |
+
+Mean geometry and texture counts remained around 126 and 34. Mean draw calls 105.65–110.10 and triangles 315171–323404; average simulation and rendering times rose substantially in degraded runs. Host process sampling showed concurrently active OneDrive CPU usage (4.59 CPU seconds in a five-second sample), but causation has not been isolated. The measured performance regresses from V0.9.8.5 clean runs. No physical phone data. Raw files and both full recordings are linked in V0986_RELEASE.md.
+
+Production mission resources 22,697,759 encoded bytes (43 models); cold/warm transfer 22,717,859/6,611,644 bytes. Cold/warm playable 10,553/7,071.6 ms including the deliberate three-second intro. The derived survey GLB is 943,364 bytes, 6,500 bytes larger than its source. Existing mission transfer budget remains open.
+
+After restarting the development server and correcting the landmark cue, the same controlled benchmark recovered. A final normal-speed gameplay recording was followed by four consecutive trials without restarting Vite.
+
+| Trial | Frames | FPS | p50/p95/p99 ms | Maximum ms | >33 ms |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Initial restarted | 3601 | 60.00 | 16.7/16.8/16.8 | 17.8 | 0 |
+| Final post-record | 3601 | 60.00 | 16.7/16.8/16.9 | 17.7 | 0 |
+| Final 1 | 3601 | 60.00 | 16.7/16.8/16.9 | 17.8 | 0 |
+| Final 2 | 3601 | 60.00 | 16.7/16.8/16.8 | 20.0 | 0 |
+| Final 3 | 3601 | 60.00 | 16.7/16.8/16.8 | 17.8 | 0 |
+
+Each measured 60.016–60.017 s after the five-second warmup. Final runs averaged 11.98 drones, 11.35–11.39 visible, 106.62–106.87 draws and 317239–317831 triangles. JS heap 75.23–98.67 MB, texture resources 34. These measurements precede the final shield envelope dimensional follow-up, which changes only an existing mesh's scale/position. All original degraded runs are retained in the evidence. The final full recording p95/p99 was 16.8/16.8 ms, with a 283.4 ms frame at 55.37 m near the initial reward tutorial. See `V0986_RELEASE.md`.

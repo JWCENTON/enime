@@ -115,3 +115,7 @@ ReplayHistory owns entry-history persistence; ReplaySession coordinates an isola
 ## V0.9.8.5
 
 SectorIntro is an application/presentation lifecycle component shared between new entry and historical replay; it owns the wall-clock image deadline and opens the session modal only once the runtime is ready. ReplaySession exposes its suspended campaign as the authoritative live map source, while the save service supplies the checkpoint for menu-origin replays. The in-game map remains a rendering of campaign state and never commits progression. Wawel uses the existing environmental event, reward planner, terrain profile, geometry kits and independent combat systems. The extended route and court profile have matching simulation and rendering coordinates. See V0985_RELEASE.md for actual evidence.
+
+## V0.9.8.6
+
+StageOneBoosts owns the pending and active temporary effect lifecycle. The final reward activation policy is selected in sector population planning. PlayerEquipment supplies the pure guardian readiness predicate with the simulation's existing world geometry and previous visibility state. HUD reads the equipment snapshot. PilotShieldPresentation owns its geometry and materials, while CharacterLocomotionController blends the existing animation tracks. The menu retains the shared PilotTurntable and applies a CSS-only fade to the unchanged Crisp views. World texture preparation runs offline. No new dependency crosses the domain boundary.

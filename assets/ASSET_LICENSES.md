@@ -53,3 +53,7 @@ Owner-provided GoldenHour01–06 packages, authorized for the ENIME game. Produc
 ## V0.9.8.5
 
 The owner-approved GoldenHour01 `runtime/intro.webp` and GoldenHour04 `runtime/canopy-mask.png` are copied unchanged under `assets/environment/golden-hour`. They are original owner-authorized ENIME assets; used only inside the product. Existing Wawel02/03/04 model libraries and CC0 surface textures are reused, with no external additions. The authored route extension uses the existing sampled promenade coordinates in `wawel-playable-v0981.json`, preserving original OSM/GUGiK provenance.
+
+## V0.9.8.6
+
+`assets/models/wawel-survey-v0986.glb` derives from `wawel-survey-v098.glb`, an existing ENIME owner-authorized model; `tools/world-texture-v0986.mjs` adds metric UV coordinates to previously untextured mesh surfaces. Original geometry, geographic provenance and existing surface texture licenses remain applicable. Existing river-launch, Golden Hour and Crisp assets are reused. The original 16 portrait PNGs are untouched; the fade is CSS presentation. No new external artwork or asset license is introduced.

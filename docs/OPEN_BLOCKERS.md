@@ -73,3 +73,7 @@ The named owner video was unavailable. The authored Golden Hour scenery is still
 ## V0.9.8.5
 
 The exact owner recording at 13:47 (3:41) was not located by filename. The prior baseline captures and supplied references are available. Commercial art acceptance, physical-phone measurements and inherited inter-sector geographic gaps remain open; see V0985_RELEASE.md. These do not prevent local development.
+
+## V0.9.8.6
+
+The named owner recording could not be inspected locally. Recreated normal-speed recordings confirm both reward timers, the event kills and changes in shield/arm presentation. Exact source flicker remains unresolved. Sustained hardware measurements were degraded in the initial four runs; after restarting Vite the subsequent five runs recovered to 60 FPS. The intermittent degraded state and the isolated first-reward long frame remain open. Physical-phone evidence, simplified walls and distant shore, inherited geography gaps and owner visual approval remain open.

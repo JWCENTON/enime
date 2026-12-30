@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.8.6 — Wawel guardian rewards and presentation
+
+- Final timed capsule rewards activate only when the guardian eye is accessible; earlier offers remain immediate.
+- Extended the first ISKRA reaction window and advanced the Dragon flyby with wider separation.
+- Original Crisp menu portraits use a shared lower alpha fade; revised left-arm blending and shield envelope.
+- Updated promenade lighting, brick and stone materials, and vessel presentation. See `docs/V0986_RELEASE.md` for measured results and remaining acceptance gaps.
+
 ## 0.9.7 — Wawel vertical slice
 - Stage 1 capped at 12 mechanical threats, ISKRA standard and armored guardian.
 - Timed rewards and a checkpointed first-clear damage bonus.

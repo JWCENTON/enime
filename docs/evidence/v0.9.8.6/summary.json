@@ -1,0 +1,2192 @@
+{
+  "benchmarks": {
+    "1": {
+      "name": "BENCHMARK_012-MEDIUM",
+      "population": 12,
+      "profile": "MEDIUM",
+      "variant": "scout",
+      "warmupMs": 5000,
+      "durationMs": 60016.40000000001,
+      "frames": 2844,
+      "p50": 16.69999999999891,
+      "p95": 50,
+      "p99": 99.59999999999854,
+      "max": 149.79999999999563,
+      "fps": 47.38704754033897,
+      "onePercentLow": 9.158955247449697,
+      "long33": 364,
+      "long50": 133,
+      "long100": 17,
+      "enemies": {
+        "min": 10,
+        "max": 12,
+        "mean": 11.979606188466947
+      },
+      "visible": {
+        "min": 9,
+        "max": 12,
+        "mean": 11.700773558368494
+      },
+      "simulation": {
+        "min": 0,
+        "max": 43.599999997764826,
+        "mean": 4.213115330543186
+      },
+      "rendering": {
+        "min": 2.600000001490116,
+        "max": 24.700000002980232,
+        "mean": 6.23312236284955
+      },
+      "drawCalls": {
+        "min": 85,
+        "max": 136,
+        "mean": 109.41279887482419
+      },
+      "triangles": {
+        "min": 275453,
+        "max": 353573,
+        "mean": 320954.0281293952
+      },
+      "geometry": {
+        "min": 121,
+        "max": 130,
+        "mean": 125.90365682137833
+      },
+      "textures": {
+        "min": 34,
+        "max": 34,
+        "mean": 34
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 2.2218706047819974
+      },
+      "explosions": {
+        "min": 0,
+        "max": 5,
+        "mean": 0.7313642756680732
+      },
+      "heap": 80395931,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    },
+    "2": {
+      "name": "BENCHMARK_012-MEDIUM",
+      "population": 12,
+      "profile": "MEDIUM",
+      "variant": "scout",
+      "warmupMs": 5000,
+      "durationMs": 60016.2,
+      "frames": 1468,
+      "p50": 33.39999999999418,
+      "p95": 83.40000000000146,
+      "p99": 116.70000000000437,
+      "max": 733.1999999999989,
+      "fps": 24.46006244980522,
+      "onePercentLow": 5.113520147269337,
+      "long33": 921,
+      "long50": 378,
+      "long100": 30,
+      "enemies": {
+        "min": 10,
+        "max": 12,
+        "mean": 11.975476839237057
+      },
+      "visible": {
+        "min": 9,
+        "max": 12,
+        "mean": 11.689373297002724
+      },
+      "simulation": {
+        "min": 0,
+        "max": 58.899999998509884,
+        "mean": 8.754564032765558
+      },
+      "rendering": {
+        "min": 3,
+        "max": 684.3000000007451,
+        "mean": 9.763896457729125
+      },
+      "drawCalls": {
+        "min": 86,
+        "max": 136,
+        "mean": 105.64986376021798
+      },
+      "triangles": {
+        "min": 285441,
+        "max": 352413,
+        "mean": 315171.3678474114
+      },
+      "geometry": {
+        "min": 118,
+        "max": 130,
+        "mean": 126.22888283378747
+      },
+      "textures": {
+        "min": 34,
+        "max": 34,
+        "mean": 34
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 2.204359673024523
+      },
+      "explosions": {
+        "min": 0,
+        "max": 5,
+        "mean": 0.7799727520435967
+      },
+      "heap": 73772785,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    },
+    "3": {
+      "name": "BENCHMARK_012-MEDIUM",
+      "population": 12,
+      "profile": "MEDIUM",
+      "variant": "scout",
+      "warmupMs": 5000,
+      "durationMs": 60066.2,
+      "frames": 714,
+      "p50": 83.29999999999927,
+      "p95": 150,
+      "p99": 200,
+      "max": 650,
+      "fps": 11.886884803766511,
+      "onePercentLow": 3.4782608695652284,
+      "long33": 706,
+      "long50": 589,
+      "long100": 154,
+      "enemies": {
+        "min": 10,
+        "max": 12,
+        "mean": 11.977591036414566
+      },
+      "visible": {
+        "min": 9,
+        "max": 12,
+        "mean": 11.707282913165265
+      },
+      "simulation": {
+        "min": 2.400000002235174,
+        "max": 51.899999998509884,
+        "mean": 17.89887955178525
+      },
+      "rendering": {
+        "min": 4.100000001490116,
+        "max": 610,
+        "mean": 11.017086834764156
+      },
+      "drawCalls": {
+        "min": 86,
+        "max": 135,
+        "mean": 107.3921568627451
+      },
+      "triangles": {
+        "min": 286393,
+        "max": 353573,
+        "mean": 319427.50980392157
+      },
+      "geometry": {
+        "min": 118,
+        "max": 130,
+        "mean": 125.80392156862744
+      },
+      "textures": {
+        "min": 34,
+        "max": 34,
+        "mean": 34
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 2.168067226890756
+      },
+      "explosions": {
+        "min": 0,
+        "max": 5,
+        "mean": 0.7492997198879552
+      },
+      "heap": 87714877,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    },
+    "post-record": {
+      "name": "BENCHMARK_012-MEDIUM",
+      "population": 12,
+      "profile": "MEDIUM",
+      "variant": "scout",
+      "warmupMs": 5000,
+      "durationMs": 60032.90000000001,
+      "frames": 1782,
+      "p50": 33.19999999999709,
+      "p95": 66.70000000000437,
+      "p99": 99.90000000000146,
+      "max": 149.90000000000146,
+      "fps": 29.683723424988628,
+      "onePercentLow": 8.712487899322346,
+      "long33": 910,
+      "long50": 315,
+      "long100": 11,
+      "enemies": {
+        "min": 10,
+        "max": 12,
+        "mean": 11.97979797979798
+      },
+      "visible": {
+        "min": 9,
+        "max": 12,
+        "mean": 11.69584736251403
+      },
+      "simulation": {
+        "min": 0,
+        "max": 63,
+        "mean": 9.570202020167319
+      },
+      "rendering": {
+        "min": 3.599999997764826,
+        "max": 81,
+        "mean": 9.765207631908583
+      },
+      "drawCalls": {
+        "min": 86,
+        "max": 136,
+        "mean": 110.09988776655443
+      },
+      "triangles": {
+        "min": 276057,
+        "max": 353573,
+        "mean": 323403.9337822671
+      },
+      "geometry": {
+        "min": 118,
+        "max": 130,
+        "mean": 125.53086419753086
+      },
+      "textures": {
+        "min": 34,
+        "max": 34,
+        "mean": 34
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 2.2093153759820425
+      },
+      "explosions": {
+        "min": 0,
+        "max": 5,
+        "mean": 0.702020202020202
+      },
+      "heap": 111991009,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    },
+    "restarted": {
+      "name": "BENCHMARK_012-MEDIUM",
+      "population": 12,
+      "profile": "MEDIUM",
+      "variant": "scout",
+      "warmupMs": 5000,
+      "durationMs": 60016.3,
+      "frames": 3601,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "max": 17.80000000000109,
+      "fps": 60.00036656708261,
+      "onePercentLow": 58.75813879624889,
+      "long33": 0,
+      "long50": 0,
+      "long100": 0,
+      "enemies": {
+        "min": 10,
+        "max": 12,
+        "mean": 11.97917245209664
+      },
+      "visible": {
+        "min": 6,
+        "max": 12,
+        "mean": 11.313524021105248
+      },
+      "simulation": {
+        "min": 0,
+        "max": 4.699999999254942,
+        "mean": 2.216911968879321
+      },
+      "rendering": {
+        "min": 2.599999997764826,
+        "max": 10.899999998509884,
+        "mean": 5.027853374075382
+      },
+      "drawCalls": {
+        "min": 87,
+        "max": 136,
+        "mean": 106.43543460149958
+      },
+      "triangles": {
+        "min": 285441,
+        "max": 353573,
+        "mean": 316821.3632324354
+      },
+      "geometry": {
+        "min": 124,
+        "max": 130,
+        "mean": 126.18300472091086
+      },
+      "textures": {
+        "min": 34,
+        "max": 34,
+        "mean": 34
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 2.126076089975007
+      },
+      "explosions": {
+        "min": 0,
+        "max": 5,
+        "mean": 0.779783393501805
+      },
+      "heap": 79372616,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    },
+    "clean-post-record": {
+      "name": "BENCHMARK_012-MEDIUM",
+      "population": 12,
+      "profile": "MEDIUM",
+      "variant": "scout",
+      "warmupMs": 5000,
+      "durationMs": 60016.2,
+      "frames": 3601,
+      "p50": 16.69999999999709,
+      "p95": 16.80000000000109,
+      "p99": 16.89999999999418,
+      "max": 17.69999999999709,
+      "fps": 60.00046654070068,
+      "onePercentLow": 58.71152015233422,
+      "long33": 0,
+      "long50": 0,
+      "long100": 0,
+      "enemies": {
+        "min": 10,
+        "max": 12,
+        "mean": 11.97889475145793
+      },
+      "visible": {
+        "min": 6,
+        "max": 12,
+        "mean": 11.351013607331296
+      },
+      "simulation": {
+        "min": 0,
+        "max": 7.199999999254942,
+        "mean": 1.9653985004099301
+      },
+      "rendering": {
+        "min": 2.399999998509884,
+        "max": 9.5,
+        "mean": 4.455206886969426
+      },
+      "drawCalls": {
+        "min": 87,
+        "max": 136,
+        "mean": 106.6489863926687
+      },
+      "triangles": {
+        "min": 285441,
+        "max": 352413,
+        "mean": 317305.75423493475
+      },
+      "geometry": {
+        "min": 122,
+        "max": 130,
+        "mean": 126.12163287975562
+      },
+      "textures": {
+        "min": 34,
+        "max": 34,
+        "mean": 34
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 2.142738128297695
+      },
+      "explosions": {
+        "min": 0,
+        "max": 5,
+        "mean": 0.77506248264371
+      },
+      "heap": 91638733,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    },
+    "clean-1": {
+      "name": "BENCHMARK_012-MEDIUM",
+      "population": 12,
+      "profile": "MEDIUM",
+      "variant": "scout",
+      "warmupMs": 5000,
+      "durationMs": 60016.200000000004,
+      "frames": 3601,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "max": 17.80000000000291,
+      "fps": 60.00046654070067,
+      "onePercentLow": 58.72083796222428,
+      "long33": 0,
+      "long50": 0,
+      "long100": 0,
+      "enemies": {
+        "min": 10,
+        "max": 12,
+        "mean": 11.979450152735351
+      },
+      "visible": {
+        "min": 6,
+        "max": 12,
+        "mean": 11.346292696473203
+      },
+      "simulation": {
+        "min": 0,
+        "max": 6.100000001490116,
+        "mean": 2.0481532907593967
+      },
+      "rendering": {
+        "min": 2.599999997764826,
+        "max": 8.299999997019768,
+        "mean": 4.622938072738739
+      },
+      "drawCalls": {
+        "min": 87,
+        "max": 136,
+        "mean": 106.61788392113301
+      },
+      "triangles": {
+        "min": 285441,
+        "max": 353573,
+        "mean": 317238.56289919466
+      },
+      "geometry": {
+        "min": 123,
+        "max": 130,
+        "mean": 126.13190780338795
+      },
+      "textures": {
+        "min": 34,
+        "max": 34,
+        "mean": 34
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 2.1405165231880035
+      },
+      "explosions": {
+        "min": 0,
+        "max": 5,
+        "mean": 0.7781171896695362
+      },
+      "heap": 93060394,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    },
+    "clean-2": {
+      "name": "BENCHMARK_012-MEDIUM",
+      "population": 12,
+      "profile": "MEDIUM",
+      "variant": "scout",
+      "warmupMs": 5000,
+      "durationMs": 60016.7,
+      "frames": 3601,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "max": 20,
+      "fps": 59.99996667594186,
+      "onePercentLow": 58.35962145110276,
+      "long33": 0,
+      "long50": 0,
+      "long100": 0,
+      "enemies": {
+        "min": 10,
+        "max": 12,
+        "mean": 11.97889475145793
+      },
+      "visible": {
+        "min": 6,
+        "max": 12,
+        "mean": 11.375173562899194
+      },
+      "simulation": {
+        "min": 0,
+        "max": 6.099999997764826,
+        "mean": 2.3163287975566482
+      },
+      "rendering": {
+        "min": 3,
+        "max": 13.799999997019768,
+        "mean": 5.252402110514096
+      },
+      "drawCalls": {
+        "min": 87,
+        "max": 136,
+        "mean": 106.78089419605665
+      },
+      "triangles": {
+        "min": 285441,
+        "max": 353573,
+        "mean": 317623.6959178006
+      },
+      "geometry": {
+        "min": 121,
+        "max": 130,
+        "mean": 126.06692585392946
+      },
+      "textures": {
+        "min": 34,
+        "max": 34,
+        "mean": 34
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 2.1546792557622885
+      },
+      "explosions": {
+        "min": 0,
+        "max": 5,
+        "mean": 0.7708969730630381
+      },
+      "heap": 75229046,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    },
+    "clean-3": {
+      "name": "BENCHMARK_012-MEDIUM",
+      "population": 12,
+      "profile": "MEDIUM",
+      "variant": "scout",
+      "warmupMs": 5000,
+      "durationMs": 60016.3,
+      "frames": 3601,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "max": 17.80000000000291,
+      "fps": 60.00036656708261,
+      "onePercentLow": 59.2948717948635,
+      "long33": 0,
+      "long50": 0,
+      "long100": 0,
+      "enemies": {
+        "min": 10,
+        "max": 12,
+        "mean": 11.980560955290198
+      },
+      "visible": {
+        "min": 6,
+        "max": 12,
+        "mean": 11.389058594834768
+      },
+      "simulation": {
+        "min": 0,
+        "max": 9.199999999254942,
+        "mean": 2.6073590668610933
+      },
+      "rendering": {
+        "min": 3,
+        "max": 13.100000001490116,
+        "mean": 5.8433490697396895
+      },
+      "drawCalls": {
+        "min": 87,
+        "max": 136,
+        "mean": 106.8742016106637
+      },
+      "triangles": {
+        "min": 285441,
+        "max": 353573,
+        "mean": 317830.76728686475
+      },
+      "geometry": {
+        "min": 121,
+        "max": 130,
+        "mean": 126.03026936961955
+      },
+      "textures": {
+        "min": 34,
+        "max": 34,
+        "mean": 34
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 2.1546792557622885
+      },
+      "explosions": {
+        "min": 0,
+        "max": 5,
+        "mean": 0.7678422660372118
+      },
+      "heap": 98671524,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    }
+  },
+  "recordings": {
+    "double": {
+      "frames": 4659,
+      "elapsed": 141867.5,
+      "last": {
+        "elapsed": 141575.20000000298,
+        "time": 139.98333333333687,
+        "distance": 251.97778055191264,
+        "hp": 100,
+        "lives": 3,
+        "enemies": 2,
+        "visible": 2,
+        "occupancy": 0.11253199635751351,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ],
+        "drawCalls": 59,
+        "triangles": 191995,
+        "frameMs": 16.60000000000582,
+        "steps": 1,
+        "simulationMs": 0,
+        "renderingMs": 5.399999998509884,
+        "preparationMs": 0,
+        "claimed": 3,
+        "boost": {
+          "shield": false,
+          "firstClearGranted": true,
+          "rateSeconds": 0,
+          "doubleSeconds": 0
+        },
+        "shots": 1,
+        "weapon": "weapon-pistol",
+        "projectiles": 0
+      },
+      "pending": {
+        "elapsed": 108108.80000000299,
+        "time": 106.59999999999523,
+        "distance": 234.51999999997852,
+        "hp": 90.75,
+        "lives": 3,
+        "enemies": 0,
+        "visible": 0,
+        "occupancy": 0.11243459904097844,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ],
+        "drawCalls": 55,
+        "triangles": 191543,
+        "frameMs": 16.60000000000582,
+        "steps": 1,
+        "simulationMs": 1.199999999254942,
+        "renderingMs": 11,
+        "preparationMs": 0,
+        "claimed": 3,
+        "boost": {
+          "shield": false,
+          "pending": "boost-double",
+          "firstClearGranted": false,
+          "rateSeconds": 0,
+          "doubleSeconds": 0
+        },
+        "shots": 1,
+        "weapon": "weapon-pistol",
+        "projectiles": 3
+      },
+      "activation": {
+        "elapsed": 116075.40000000298,
+        "time": 114.56666666666145,
+        "distance": 251.97778055191264,
+        "hp": 90.75,
+        "lives": 3,
+        "enemies": 1,
+        "visible": 1,
+        "occupancy": 0.11248158355490223,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ],
+        "drawCalls": 56,
+        "triangles": 193603,
+        "frameMs": 16.69999999999709,
+        "steps": 1,
+        "simulationMs": 2.2000000029802322,
+        "renderingMs": 38.399999998509884,
+        "preparationMs": 0,
+        "claimed": 3,
+        "boost": {
+          "shield": false,
+          "firstClearGranted": false,
+          "rateSeconds": 0,
+          "doubleSeconds": 8
+        },
+        "shots": 2,
+        "weapon": "weapon-dual-pistol",
+        "projectiles": 2,
+        "guardian": 240
+      },
+      "lastActive": {
+        "elapsed": 124075.30000000299,
+        "time": 122.56666666666099,
+        "distance": 251.97778055191264,
+        "hp": 90.75,
+        "lives": 3,
+        "enemies": 3,
+        "visible": 3,
+        "occupancy": 0.11252350980877315,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ],
+        "drawCalls": 57,
+        "triangles": 193299,
+        "frameMs": 16.60000000000582,
+        "steps": 1,
+        "simulationMs": 0.6999999992549419,
+        "renderingMs": 6.099999997764826,
+        "preparationMs": 0,
+        "claimed": 3,
+        "boost": {
+          "shield": false,
+          "firstClearGranted": false,
+          "rateSeconds": 0,
+          "doubleSeconds": 4.547473508864641e-13
+        },
+        "shots": 2,
+        "weapon": "weapon-dual-pistol",
+        "projectiles": 2,
+        "guardian": 150
+      },
+      "percentiles": [
+        16.70000000001164,
+        66.80000000000291,
+        100
+      ],
+      "worst": {
+        "elapsed": 26342.80000000298,
+        "time": 25.099999999999856,
+        "distance": 55.22000000000091,
+        "hp": 96,
+        "lives": 3,
+        "enemies": 1,
+        "visible": 1,
+        "occupancy": 0.11345445812720617,
+        "event": [],
+        "drawCalls": 102,
+        "triangles": 251584,
+        "frameMs": 766.5999999999985,
+        "steps": 9,
+        "simulationMs": 9.399999998509884,
+        "renderingMs": 11.700000002980232,
+        "preparationMs": 0,
+        "claimed": 0,
+        "boost": {
+          "shield": false,
+          "firstClearGranted": false,
+          "rateSeconds": 0,
+          "doubleSeconds": 0
+        },
+        "shots": 1,
+        "weapon": "weapon-pistol",
+        "projectiles": 3
+      },
+      "above50": 713,
+      "errors": []
+    },
+    "rate": {
+      "frames": 3912,
+      "elapsed": 154469.90000000224,
+      "last": {
+        "elapsed": 152311.39999999927,
+        "time": 151.0833333333457,
+        "distance": 251.97778055191264,
+        "hp": 100,
+        "lives": 3,
+        "enemies": 0,
+        "visible": 0,
+        "occupancy": 0.11250304316604731,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ],
+        "drawCalls": 48,
+        "triangles": 191139,
+        "frameMs": 50.10000000000582,
+        "steps": 3,
+        "simulationMs": 1.7999999970197678,
+        "renderingMs": 53.80000000074506,
+        "preparationMs": 0,
+        "claimed": 3,
+        "boost": {
+          "shield": false,
+          "firstClearGranted": true,
+          "rateSeconds": 0,
+          "doubleSeconds": 0
+        },
+        "shots": 1,
+        "weapon": "weapon-pistol",
+        "projectiles": 0
+      },
+      "pending": {
+        "elapsed": 107811.69999999925,
+        "time": 106.59999999999523,
+        "distance": 234.51999999997852,
+        "hp": 94.75,
+        "lives": 3,
+        "enemies": 0,
+        "visible": 0,
+        "occupancy": 0.11256689341919429,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ],
+        "drawCalls": 60,
+        "triangles": 233755,
+        "frameMs": 66.69999999999709,
+        "steps": 4,
+        "simulationMs": 1.5,
+        "renderingMs": 9.100000001490116,
+        "preparationMs": 0,
+        "claimed": 3,
+        "boost": {
+          "shield": false,
+          "pending": "boost-rate",
+          "firstClearGranted": false,
+          "rateSeconds": 0,
+          "doubleSeconds": 0
+        },
+        "shots": 1,
+        "weapon": "weapon-pistol",
+        "projectiles": 3
+      },
+      "activation": {
+        "elapsed": 115778.29999999926,
+        "time": 114.56666666666145,
+        "distance": 251.97778055191264,
+        "hp": 94.75,
+        "lives": 3,
+        "enemies": 1,
+        "visible": 1,
+        "occupancy": 0.11248394619822635,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ],
+        "drawCalls": 54,
+        "triangles": 193387,
+        "frameMs": 16.70000000001164,
+        "steps": 1,
+        "simulationMs": 2.199999999254942,
+        "renderingMs": 8.899999998509884,
+        "preparationMs": 0,
+        "claimed": 3,
+        "boost": {
+          "shield": false,
+          "firstClearGranted": false,
+          "rateSeconds": 10,
+          "doubleSeconds": 0
+        },
+        "shots": 1,
+        "weapon": "weapon-pistol",
+        "projectiles": 2,
+        "guardian": 240
+      },
+      "lastActive": {
+        "elapsed": 125778.19999999925,
+        "time": 124.56666666666088,
+        "distance": 251.97778055191264,
+        "hp": 94.75,
+        "lives": 3,
+        "enemies": 3,
+        "visible": 3,
+        "occupancy": 0.11250479817139478,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ],
+        "drawCalls": 55,
+        "triangles": 194643,
+        "frameMs": 16.70000000001164,
+        "steps": 1,
+        "simulationMs": 1,
+        "renderingMs": 8.800000000745058,
+        "preparationMs": 0,
+        "claimed": 3,
+        "boost": {
+          "shield": false,
+          "firstClearGranted": false,
+          "rateSeconds": 5.684341886080801e-13,
+          "doubleSeconds": 0
+        },
+        "shots": 1,
+        "weapon": "weapon-pistol",
+        "projectiles": 0,
+        "guardian": 160
+      },
+      "percentiles": [
+        33.30000000000291,
+        83.30000000000291,
+        116.70000000000073
+      ],
+      "worst": {
+        "elapsed": 26245.599999999256,
+        "time": 25.216666666666516,
+        "distance": 55.47666666666759,
+        "hp": 100,
+        "lives": 3,
+        "enemies": 1,
+        "visible": 1,
+        "occupancy": 0.112727666819016,
+        "event": [],
+        "drawCalls": 101,
+        "triangles": 251468,
+        "frameMs": 566.5999999999985,
+        "steps": 9,
+        "simulationMs": 7.100000001490116,
+        "renderingMs": 10.5,
+        "preparationMs": 0,
+        "claimed": 0,
+        "boost": {
+          "shield": false,
+          "firstClearGranted": false,
+          "rateSeconds": 0,
+          "doubleSeconds": 0
+        },
+        "shots": 1,
+        "weapon": "weapon-pistol",
+        "projectiles": 3
+      },
+      "above50": 923,
+      "errors": []
+    },
+    "final": {
+      "frames": 8743,
+      "elapsed": 147532.5,
+      "last": {
+        "elapsed": 146367.8999999985,
+        "time": 146.0333333333417,
+        "distance": 251.97778055191264,
+        "hp": 100,
+        "lives": 3,
+        "enemies": 2,
+        "visible": 2,
+        "occupancy": 0.11249578981113287,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ],
+        "drawCalls": 53,
+        "triangles": 193611,
+        "frameMs": 16.60000000000582,
+        "steps": 1,
+        "simulationMs": 0,
+        "renderingMs": 4.400000002235174,
+        "preparationMs": 0,
+        "claimed": 3,
+        "boost": {
+          "shield": false,
+          "firstClearGranted": true,
+          "rateSeconds": 0,
+          "doubleSeconds": 0
+        },
+        "shots": 1,
+        "weapon": "weapon-pistol",
+        "projectiles": 0
+      },
+      "pending": {
+        "elapsed": 106784.89999999851,
+        "time": 106.59999999999523,
+        "distance": 234.51999999997852,
+        "hp": 94.75,
+        "lives": 3,
+        "enemies": 0,
+        "visible": 0,
+        "occupancy": 0.11244256433707764,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ],
+        "drawCalls": 55,
+        "triangles": 191543,
+        "frameMs": 16.69999999999709,
+        "steps": 1,
+        "simulationMs": 0.5,
+        "renderingMs": 5.300000000745058,
+        "preparationMs": 0,
+        "claimed": 3,
+        "boost": {
+          "shield": false,
+          "pending": "boost-double",
+          "firstClearGranted": false,
+          "rateSeconds": 0,
+          "doubleSeconds": 0
+        },
+        "shots": 1,
+        "weapon": "weapon-pistol",
+        "projectiles": 3
+      },
+      "activation": {
+        "elapsed": 114751.49999999852,
+        "time": 114.56666666666145,
+        "distance": 251.97778055191264,
+        "hp": 94.75,
+        "lives": 3,
+        "enemies": 1,
+        "visible": 1,
+        "occupancy": 0.11247720100985542,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ],
+        "drawCalls": 56,
+        "triangles": 193603,
+        "frameMs": 16.70000000001164,
+        "steps": 1,
+        "simulationMs": 0.8999999985098839,
+        "renderingMs": 18.400000002235174,
+        "preparationMs": 0,
+        "claimed": 3,
+        "boost": {
+          "shield": false,
+          "firstClearGranted": false,
+          "rateSeconds": 0,
+          "doubleSeconds": 8
+        },
+        "shots": 2,
+        "weapon": "weapon-dual-pistol",
+        "projectiles": 2,
+        "guardian": 240
+      },
+      "lastActive": {
+        "elapsed": 122751.39999999851,
+        "time": 122.56666666666099,
+        "distance": 251.97778055191264,
+        "hp": 94.75,
+        "lives": 3,
+        "enemies": 1,
+        "visible": 1,
+        "occupancy": 0.11251897654946544,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ],
+        "drawCalls": 54,
+        "triangles": 194823,
+        "frameMs": 16.60000000000582,
+        "steps": 1,
+        "simulationMs": 0.5,
+        "renderingMs": 4.5,
+        "preparationMs": 0,
+        "claimed": 3,
+        "boost": {
+          "shield": false,
+          "firstClearGranted": false,
+          "rateSeconds": 0,
+          "doubleSeconds": 4.547473508864641e-13
+        },
+        "shots": 2,
+        "weapon": "weapon-dual-pistol",
+        "projectiles": 2,
+        "guardian": 210
+      },
+      "percentiles": [
+        16.69999999999709,
+        16.799999999995634,
+        16.80000000000291
+      ],
+      "worst": {
+        "elapsed": 25352.199999998513,
+        "time": 25.16666666666652,
+        "distance": 55.366666666667584,
+        "hp": 100,
+        "lives": 3,
+        "enemies": 1,
+        "visible": 1,
+        "occupancy": 0.11442879819076845,
+        "event": [],
+        "drawCalls": 98,
+        "triangles": 249900,
+        "frameMs": 283.40000000000146,
+        "steps": 9,
+        "simulationMs": 4.100000001490116,
+        "renderingMs": 6.800000000745058,
+        "preparationMs": 0,
+        "claimed": 0,
+        "boost": {
+          "shield": false,
+          "firstClearGranted": false,
+          "rateSeconds": 0,
+          "doubleSeconds": 0
+        },
+        "shots": 1,
+        "weapon": "weapon-pistol",
+        "projectiles": 3
+      },
+      "above50": 4,
+      "errors": []
+    }
+  },
+  "lanes": {
+    "left": [
+      {
+        "distance": 189.36666666666514,
+        "time": 5.166666666666654,
+        "lane": -3.7,
+        "event": []
+      },
+      {
+        "distance": 196.2966666666642,
+        "time": 8.31666666666666,
+        "lane": -3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "TELEGRAPH",
+            "elapsed": 0.15,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "distance": 199.30333333333047,
+        "time": 9.683333333333394,
+        "lane": -3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "TELEGRAPH",
+            "elapsed": 1.5166666666666662,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "distance": 201.42999999999685,
+        "time": 10.650000000000109,
+        "lane": -3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "ACTIVE",
+            "elapsed": 2.4833333333333294,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "distance": 203.4099999999966,
+        "time": 11.550000000000153,
+        "lane": -3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "ACTIVE",
+            "elapsed": 3.383333333333326,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "distance": 205.38999999999632,
+        "time": 12.450000000000198,
+        "lane": -3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "distance": 208.35999999999592,
+        "time": 13.800000000000265,
+        "lane": -3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      }
+    ],
+    "center": [
+      {
+        "distance": 189.47666666666512,
+        "time": 5.2166666666666535,
+        "lane": 0,
+        "event": []
+      },
+      {
+        "distance": 196.47999999999752,
+        "time": 8.399999999999997,
+        "lane": 0,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "TELEGRAPH",
+            "elapsed": 0.2333333333333333,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "distance": 199.5599999999971,
+        "time": 9.800000000000066,
+        "lane": 0,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "TELEGRAPH",
+            "elapsed": 1.6333333333333324,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "distance": 201.4666666666635,
+        "time": 10.666666666666776,
+        "lane": 0,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "ACTIVE",
+            "elapsed": 2.499999999999996,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "distance": 203.4833333333299,
+        "time": 11.583333333333488,
+        "lane": 0,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "ACTIVE",
+            "elapsed": 3.4166666666666594,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "distance": 205.42666666666298,
+        "time": 12.466666666666866,
+        "lane": 0,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "distance": 208.4699999999959,
+        "time": 13.850000000000268,
+        "lane": 0,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      }
+    ],
+    "right": [
+      {
+        "distance": 189.43999999999846,
+        "time": 5.199999999999987,
+        "lane": 3.7,
+        "event": []
+      },
+      {
+        "distance": 196.47999999999752,
+        "time": 8.399999999999997,
+        "lane": 3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "TELEGRAPH",
+            "elapsed": 0.2333333333333333,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "distance": 199.48666666666378,
+        "time": 9.766666666666731,
+        "lane": 3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "TELEGRAPH",
+            "elapsed": 1.5999999999999992,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "distance": 201.4666666666635,
+        "time": 10.666666666666776,
+        "lane": 3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "ACTIVE",
+            "elapsed": 2.499999999999996,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "distance": 203.37333333332992,
+        "time": 11.533333333333486,
+        "lane": 3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "ACTIVE",
+            "elapsed": 3.3666666666666596,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "distance": 205.42666666666298,
+        "time": 12.466666666666866,
+        "lane": 3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "distance": 208.39666666666258,
+        "time": 13.816666666666933,
+        "lane": 3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      }
+    ],
+    "switch": [
+      {
+        "distance": 189.5133333333318,
+        "time": 5.23333333333332,
+        "lane": -3.7,
+        "event": []
+      },
+      {
+        "distance": 196.4066666666642,
+        "time": 8.366666666666662,
+        "lane": -3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "TELEGRAPH",
+            "elapsed": 0.19999999999999998,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "distance": 199.48666666666378,
+        "time": 9.766666666666731,
+        "lane": 3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "TELEGRAPH",
+            "elapsed": 1.5999999999999992,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "distance": 201.50333333333018,
+        "time": 10.683333333333444,
+        "lane": 3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "ACTIVE",
+            "elapsed": 2.5166666666666626,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "distance": 203.44666666666325,
+        "time": 11.566666666666821,
+        "lane": 3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "ACTIVE",
+            "elapsed": 3.399999999999993,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "distance": 205.42666666666298,
+        "time": 12.466666666666866,
+        "lane": 3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "distance": 208.43333333332924,
+        "time": 13.8333333333336,
+        "lane": 3.7,
+        "event": [
+          {
+            "id": "wawel-dragon-fire",
+            "phase": "COMPLETE",
+            "elapsed": 4.216666666666657,
+            "duration": 2,
+            "salvoSeconds": 0.85,
+            "origin": {
+              "x": 45.312493057134304,
+              "z": -39.48193392341375,
+              "y": 11.755454117025295
+            },
+            "target": {
+              "x": 52.86277045130684,
+              "z": -39.40865804355109,
+              "y": 10.377688212187627
+            },
+            "kills": 3
+          }
+        ]
+      }
+    ]
+  },
+  "scouts": {
+    "kai": {
+      "visible": 0.7500000000000007,
+      "warning": 2.466666666666663,
+      "pulse": 3.683333333333325,
+      "damage": 3.683333333333325
+    },
+    "nova": {
+      "visible": 0.7500000000000007,
+      "warning": 2.466666666666663,
+      "pulse": 3.683333333333325,
+      "damage": 3.683333333333325
+    }
+  },
+  "loading": [
+    {
+      "cache": "cold",
+      "firstImage": 914.5,
+      "menuReady": 923.6999999992549,
+      "playable": 10553,
+      "menu": {
+        "bytes": 1817769,
+        "decoded": 3804203,
+        "transfer": 1819269,
+        "glbs": [],
+        "heap": 13807846
+      },
+      "mission": {
+        "bytes": 22697759,
+        "decoded": 24684193,
+        "transfer": 22717859,
+        "glbs": [
+          "/assets/iskra-armored-lod1-BWRyfE6b.glb",
+          "/assets/iskra-armored-lod2-DbdW5b67.glb",
+          "/assets/iskra-armored-CG86xBEV.glb",
+          "/assets/iskra-lod1-D5BVA95B.glb",
+          "/assets/iskra-lod2-DL1LYY24.glb",
+          "/assets/iskra-irI_1JDf.glb",
+          "/assets/kai-armor-kit-C7UdsPst.glb",
+          "/assets/kai-walk-Cmgq-yP5.glb",
+          "/assets/missile-lod1-ZWvscZog.glb",
+          "/assets/missile-lod2-Bh1Nohqj.glb",
+          "/assets/missile-C7VHjru_.glb",
+          "/assets/smok-v0971-DLICk7Ip.glb",
+          "/assets/wawel-survey-v0986-B48kqRTG.glb",
+          "/assets/wawel-v0981-DRFo8RNE.glb",
+          "/assets/weapon-dual-pistol-DkM78C3m.glb",
+          "/assets/weapon-pistol-DfFkiXlf.glb",
+          "/assets/weapon-reinforced-pistol-nSzMdseF.glb",
+          "/assets/bench-low-B4kMxM-9.glb",
+          "/assets/bench-DLiJny7Q.glb",
+          "/assets/bin-low-B2uWBJPd.glb",
+          "/assets/bin-RLSKZ48j.glb",
+          "/assets/rail-low-XMcSHREE.glb",
+          "/assets/rail-DGEyweUT.glb",
+          "/assets/burst-CKktRi-u.glb",
+          "/assets/crack-1-CAYDG-aG.glb",
+          "/assets/crack-2-DIiYu5Uk.glb",
+          "/assets/crack-3-C2phUPDA.glb",
+          "/assets/double-Cv_LGArX.glb",
+          "/assets/glass-B3WlI-LW.glb",
+          "/assets/shell-BVFHdDnq.glb",
+          "/assets/shield-CEkN5brL.glb",
+          "/assets/wawel-spire-CxDbHyJE.glb",
+          "/assets/wisla-balustrade-240-Bu0Ydoj2.glb",
+          "/assets/wisla-post-Ctxkgm9y.glb",
+          "/assets/brick-watchtower-DodzNS_C.glb",
+          "/assets/flower-trough-DAPrxT6c.glb",
+          "/assets/river-launch-DW_xiy5c.glb",
+          "/assets/golden-lamp-low-Dz4v1rMM.glb",
+          "/assets/golden-lamp-DvsJs1p-.glb",
+          "/assets/green04-cMNqG702.glb",
+          "/assets/plac05-5B_CaGfr.glb",
+          "/assets/wawel02-BYPUFZuV.glb",
+          "/assets/wawel03-DpidxlQJ.glb"
+        ],
+        "heap": 73546387
+      }
+    },
+    {
+      "cache": "warm",
+      "firstImage": 478.19999999925494,
+      "menuReady": 629,
+      "playable": 7071.599999997765,
+      "menu": {
+        "bytes": 9688114,
+        "decoded": 11674548,
+        "transfer": 14400,
+        "glbs": [
+          "/assets/iskra-armored-lod1-BWRyfE6b.glb",
+          "/assets/iskra-armored-lod2-DbdW5b67.glb",
+          "/assets/iskra-armored-CG86xBEV.glb",
+          "/assets/iskra-lod1-D5BVA95B.glb",
+          "/assets/iskra-lod2-DL1LYY24.glb",
+          "/assets/iskra-irI_1JDf.glb",
+          "/assets/kai-armor-kit-C7UdsPst.glb",
+          "/assets/kai-walk-Cmgq-yP5.glb",
+          "/assets/missile-lod1-ZWvscZog.glb",
+          "/assets/missile-lod2-Bh1Nohqj.glb",
+          "/assets/missile-C7VHjru_.glb",
+          "/assets/smok-v0971-DLICk7Ip.glb",
+          "/assets/wawel-survey-v0986-B48kqRTG.glb",
+          "/assets/weapon-dual-pistol-DkM78C3m.glb",
+          "/assets/weapon-pistol-DfFkiXlf.glb",
+          "/assets/weapon-reinforced-pistol-nSzMdseF.glb",
+          "/assets/bench-low-B4kMxM-9.glb",
+          "/assets/bench-DLiJny7Q.glb",
+          "/assets/bin-low-B2uWBJPd.glb",
+          "/assets/bin-RLSKZ48j.glb",
+          "/assets/rail-low-XMcSHREE.glb",
+          "/assets/rail-DGEyweUT.glb",
+          "/assets/burst-CKktRi-u.glb",
+          "/assets/crack-1-CAYDG-aG.glb",
+          "/assets/crack-2-DIiYu5Uk.glb",
+          "/assets/crack-3-C2phUPDA.glb",
+          "/assets/double-Cv_LGArX.glb",
+          "/assets/glass-B3WlI-LW.glb",
+          "/assets/shell-BVFHdDnq.glb",
+          "/assets/shield-CEkN5brL.glb",
+          "/assets/wawel-spire-CxDbHyJE.glb",
+          "/assets/wisla-balustrade-240-Bu0Ydoj2.glb",
+          "/assets/wisla-post-Ctxkgm9y.glb",
+          "/assets/brick-watchtower-DodzNS_C.glb",
+          "/assets/flower-trough-DAPrxT6c.glb",
+          "/assets/river-launch-DW_xiy5c.glb",
+          "/assets/golden-lamp-low-Dz4v1rMM.glb",
+          "/assets/golden-lamp-DvsJs1p-.glb",
+          "/assets/green04-cMNqG702.glb",
+          "/assets/plac05-5B_CaGfr.glb",
+          "/assets/wawel02-BYPUFZuV.glb",
+          "/assets/wawel03-DpidxlQJ.glb"
+        ],
+        "heap": 45624472
+      },
+      "mission": {
+        "bytes": 22697759,
+        "decoded": 24684193,
+        "transfer": 6611644,
+        "glbs": [
+          "/assets/iskra-armored-lod1-BWRyfE6b.glb",
+          "/assets/iskra-armored-lod2-DbdW5b67.glb",
+          "/assets/iskra-armored-CG86xBEV.glb",
+          "/assets/iskra-lod1-D5BVA95B.glb",
+          "/assets/iskra-lod2-DL1LYY24.glb",
+          "/assets/iskra-irI_1JDf.glb",
+          "/assets/kai-armor-kit-C7UdsPst.glb",
+          "/assets/kai-walk-Cmgq-yP5.glb",
+          "/assets/missile-lod1-ZWvscZog.glb",
+          "/assets/missile-lod2-Bh1Nohqj.glb",
+          "/assets/missile-C7VHjru_.glb",
+          "/assets/smok-v0971-DLICk7Ip.glb",
+          "/assets/wawel-survey-v0986-B48kqRTG.glb",
+          "/assets/wawel-v0981-DRFo8RNE.glb",
+          "/assets/weapon-dual-pistol-DkM78C3m.glb",
+          "/assets/weapon-pistol-DfFkiXlf.glb",
+          "/assets/weapon-reinforced-pistol-nSzMdseF.glb",
+          "/assets/bench-low-B4kMxM-9.glb",
+          "/assets/bench-DLiJny7Q.glb",
+          "/assets/bin-low-B2uWBJPd.glb",
+          "/assets/bin-RLSKZ48j.glb",
+          "/assets/rail-low-XMcSHREE.glb",
+          "/assets/rail-DGEyweUT.glb",
+          "/assets/burst-CKktRi-u.glb",
+          "/assets/crack-1-CAYDG-aG.glb",
+          "/assets/crack-2-DIiYu5Uk.glb",
+          "/assets/crack-3-C2phUPDA.glb",
+          "/assets/double-Cv_LGArX.glb",
+          "/assets/glass-B3WlI-LW.glb",
+          "/assets/shell-BVFHdDnq.glb",
+          "/assets/shield-CEkN5brL.glb",
+          "/assets/wawel-spire-CxDbHyJE.glb",
+          "/assets/wisla-balustrade-240-Bu0Ydoj2.glb",
+          "/assets/wisla-post-Ctxkgm9y.glb",
+          "/assets/brick-watchtower-DodzNS_C.glb",
+          "/assets/flower-trough-DAPrxT6c.glb",
+          "/assets/river-launch-DW_xiy5c.glb",
+          "/assets/golden-lamp-low-Dz4v1rMM.glb",
+          "/assets/golden-lamp-DvsJs1p-.glb",
+          "/assets/green04-cMNqG702.glb",
+          "/assets/plac05-5B_CaGfr.glb",
+          "/assets/wawel02-BYPUFZuV.glb",
+          "/assets/wawel03-DpidxlQJ.glb"
+        ],
+        "heap": 71935540
+      }
+    }
+  ]
+}

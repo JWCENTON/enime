@@ -1,3 +1,15 @@
+# Active task — V0.9.8.6
+
+Baseline 3e6f90eb7375877a04e988a77c40fb077730ed24. Read owner ENIME-V0986-LOCAL.md, AGENTS and current architecture. Existing source portraits are cropped at thighs; owner video absent (only Dragon and FX videos locally). Baseline first scout active 0.75 s, warning 0.917 s, pulse 2.117 s (1.367 s after active, headless visible predicate).
+
+- [x] Deferred final reward and physical guardian eligibility, lifecycle and HUD tests; 2/2 browser reward scenarios passed.
+- [x] First scout reaction time 2.933 s, warning 1.217 s; earlier Dragon and all four actual lane checks plus camera regression, each with three kills.
+- [x] Owner final menu correction: exact original Crisp images, CSS bottom 24% alpha fade, all sixteen angles tested and visually inspected. Arm animation and shield presentation implemented and inspected in decoded gameplay. All PNG hashes match approved Crisp HTML.
+- [x] Golden hour material, lamps, drone lights, masonry and shoreline refinements; actual 390/430/360 evidence and BEFORE/AFTER comparison inspected, remaining fidelity/flicker limitations recorded.
+- [x] Quality, full CI E2E on implementation + camera source, local 48/49 and targeted 6/6 after restart, both normal-speed reward choices, final camera recording, benchmark repetitions, loading profile and documentation. Both pilots separately inspected with final shield envelope. Final evidence and source closure follow the same develop CI workflow.
+
+Open acceptance gaps: user-video flicker not reproducible, visible Wawel fidelity below reference, first reward tutorial isolated long frames, restart-sensitive desktop performance, physical-phone measurements and inherited geography gaps. Clean final sustained runs 60 FPS. No V0.9.9. See V0986_RELEASE.md.
+
 # Active task — V0.9.8.5
 
 Baseline 60ef2f7; authoritative V0985 local specification read. Reproduced replay map bug: active 01 instead of 02 in actual browser. Existing V0984 normal-speed evidence is visual baseline.
@@ -103,6 +115,8 @@ V0.9.8.2: local quality passed on first implementation; eight actual reward tria
 
 
 Final V0.9.8.2 source 59e33a2: quality, 36/36 local browser tests, all 14 transitions, two full recordings, four sustained benchmarks and GitHub Actions run 52651925614 both jobs passed. Final evidence is documented in V0982_RELEASE.md and docs/evidence/v0.9.8.2. Open quality deviations remain explicit in OPEN_BLOCKERS.md: exact animation-phase muzzle agreement, fine Wawel art details and lamp-specific baked glow, long frame spikes/transfer, GPU cache eviction, physical mobile measurement and prior geographical gaps. No V0.9.9.
+
+
 
 
 

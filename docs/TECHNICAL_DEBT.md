@@ -75,3 +75,7 @@ Full architectural reconstruction and surveyed surface joins remain art debt. Sh
 
 The visible castle profile and long defensive wall still require art refinement against the approved image; some terrace joins and the distant shoreline block remain noticeable. The colored atlas patch was corrected by excluding vertical side UVs. The intro uses the exact supplied illustration, so the transition exposes the remaining live-rendering fidelity gap. Existing cross-sector geographic gaps and physical-device profiling remain open. No reliable reproduction of the specific owner-video flicker was established in the available recordings.
 
+## V0.9.8.6
+
+Offline UV reconstruction and reuse of the boat assets improve visible surfaces. The castle roof seam, simplified long wall, limited foliage variety and distant shore remain visual debt. Sustained load tests showed higher simulation and rendering times under the recorded workstation conditions; a controlled performance investigation and physical-device verification remain necessary.
+

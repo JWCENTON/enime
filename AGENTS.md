@@ -67,3 +67,7 @@ Use named modules from the approved Golden Hour libraries, not their complete wo
 ## V0.9.8.5 sector entry and replay
 
 Sector entry presentation is shared by new missions and Wawel replay. It gates fixed-step simulation until both the scene and the skippable presentation are ready. Active campaign map state comes from the suspended campaign or saved checkpoint, never the historic battle. The authored Wawel route extension uses the already sampled promenade profile, keeps source geography and has a validated open terrace foundation. Scenic drone laser effects cannot damage the pilot. Preserve original art and independent XZ combat.
+
+## V0.9.8.6 owner menu correction
+
+Use the exact original V0.9.8.5 Crisp pilot images for all eight angles per pilot. The accepted mid-thigh framing uses a shared CSS alpha gradient over the bottom 24% of the image element. Do not modify the source images, generate replacement models or render a 3D menu scene. The final guardian reward activation policy lives in the simulation and its countdown starts only once the visible guardian has a reachable frontal shot lane.

@@ -67,11 +67,22 @@ export class LaserRenderer {
     this.transform.updateMatrix();
     this.glows.setMatrixAt(this.glows.count++, this.transform.matrix);
   }
+  private positionGlow(battle: GameplayView, threat: GameplayView['threats'][number]) {
+    if (battle.level !== 1 || threat.arrivalRemaining) return;
+    const eye = iskraAnchor(threat, threat.headingYaw ?? 0, threat.kind === 'heavy', 'Eye');
+    const p = battle.world.toView(battle.routeDistanceMeters, eye);
+    this.glow(
+      this.endpoint.set(p.x, p.y, p.z),
+      threat.laser?.phase === 'WARNING' ? 0.26 + 0.1 * Math.sin(threat.age * 18) : 0.15,
+    );
+  }
   update(battle: GameplayView) {
     for (const mesh of [this.warning, this.pulse, this.core, this.glows]) mesh.count = 0;
     for (const threat of battle.threats) {
       const laser = threat.laser;
-      if (!laser || threat.hp <= 0 || threat.resolution) continue;
+      if (threat.hp <= 0 || threat.resolution) continue;
+      this.positionGlow(battle, threat);
+      if (!laser) continue;
       const a = battle.world.toView(battle.routeDistanceMeters, laser.origin),
         b = battle.world.toView(battle.routeDistanceMeters, laser.target);
       this.from.set(a.x, a.y, a.z);

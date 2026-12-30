@@ -43,7 +43,7 @@ export function treeShadows(world: WorldSpace, trees: readonly TreeShadow[]) {
     vertexShader:
       'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:
-      'uniform sampler2D mask;varying vec2 v;void main(){float alpha=texture2D(mask,v).r;gl_FragColor=vec4(.04,.07,.07,.38*alpha);}',
+      'uniform sampler2D mask;varying vec2 v;void main(){float alpha=texture2D(mask,v).r;gl_FragColor=vec4(.04,.07,.07,.56*alpha);}',
   });
   material.userData.ownedTextures = [mask];
   return new THREE.Mesh(geo, material);

@@ -4,6 +4,7 @@ import type { WorldSpace } from '../world/world-space';
 import playable from '../../assets/world/krakow/wawel-playable-v0981.json';
 import layout from '../../assets/environment/golden-hour/terrace-layout.json';
 import { wawelProps } from '../world/wawel-props';
+import { WAWEL_ORIGIN } from '../world/geography';
 import { topSurfaceUvBounds } from './top-surface-uv';
 
 type Placement = { x: number; y: number; z: number; yaw: number; scale: THREE.Vector3 };
@@ -32,6 +33,7 @@ export class GoldenHourKit {
     this.panorama();
     this.vegetation();
     this.terrace();
+    this.riverVessels();
   }
   private batch(
     library: string,
@@ -209,6 +211,39 @@ export class GoldenHourKit {
       'Daisy',
       plants.filter((_, i) => i % 4 === 0).map((p) => ({ ...p, x: p.x - 0.5, z: p.z - 0.5 })),
     );
+  }
+  private riverVessels() {
+    const placements: Placement[] = [];
+    for (const boat of playable.buildings.filter((b) => b.kind === 'boat')) {
+      let angle = 0,
+        length = 0;
+      for (let i = 1; i < boat.points.length; i++) {
+        const dx = boat.points[i][0] - boat.points[i - 1][0];
+        const dz = boat.points[i][1] - boat.points[i - 1][1];
+        if (Math.hypot(dx, dz) > length) {
+          length = Math.hypot(dx, dz);
+          angle = Math.atan2(dz, dx);
+        }
+      }
+      const c = Math.cos(angle),
+        s = Math.sin(angle);
+      const xs = boat.points.map(([x, z]) => x * c + z * s),
+        zs = boat.points.map(([x, z]) => -x * s + z * c);
+      const a = (Math.min(...xs) + Math.max(...xs)) / 2,
+        b = (Math.min(...zs) + Math.max(...zs)) / 2;
+      placements.push({
+        x: a * c - b * s - WAWEL_ORIGIN.x,
+        y: 0.27,
+        z: a * s + b * c - WAWEL_ORIGIN.z,
+        yaw: -angle,
+        scale: new THREE.Vector3(
+          (Math.max(...xs) - Math.min(...xs)) / 6.6,
+          boat.height / 1.94,
+          (Math.max(...zs) - Math.min(...zs)) / 2.07,
+        ),
+      });
+    }
+    this.batch('river-launch', 'river-launch', placements);
   }
   private terrace() {
     const center = this.world.offset(this.world.route.length, 0, 0, 8);

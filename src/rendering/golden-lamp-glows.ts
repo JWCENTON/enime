@@ -18,15 +18,29 @@ export function goldenLampGlows(world: WorldSpace) {
       blending: THREE.AdditiveBlending,
       side: THREE.DoubleSide,
     });
+    material.onBeforeCompile = (shader) => {
+      shader.vertexShader =
+        'varying float glowDistance;\n' +
+        shader.vertexShader.replace(
+          '#include <project_vertex>',
+          '#include <project_vertex>\nglowDistance=length(mvPosition.xyz);',
+        );
+      shader.fragmentShader =
+        'varying float glowDistance;\n' +
+        shader.fragmentShader.replace(
+          '#include <map_fragment>',
+          '#include <map_fragment>\ndiffuseColor.a*=1.-smoothstep(24.,75.,glowDistance);',
+        );
+    };
     return new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), material, lamps.length);
   };
-  const halos = create(haloUrl, 0.42),
-    pools = create(poolUrl, 0.32),
+  const halos = create(haloUrl, 0.72),
+    pools = create(poolUrl, 0.68),
     dummy = new THREE.Object3D();
   lamps.forEach((p, i) => {
     dummy.position.set(p.x, p.y + 3.02, p.z);
     dummy.rotation.set(0, -world.route.frame(p.distance).angle, 0);
-    dummy.scale.set(1.3, 1.3, 1);
+    dummy.scale.set(1.65, 1.65, 1);
     dummy.updateMatrix();
     halos.setMatrixAt(i, dummy.matrix);
     const center = world.at(p.distance),
@@ -35,7 +49,7 @@ export function goldenLampGlows(world: WorldSpace) {
     const ground = world.at(p.distance, 3.8 * side);
     dummy.position.set(ground.x, ground.y + 0.065, ground.z);
     dummy.rotation.set(-Math.PI / 2, 0, world.route.frame(p.distance).angle);
-    dummy.scale.set(1.6, 2.6, 1);
+    dummy.scale.set(2.6, 3.8, 1);
     dummy.updateMatrix();
     pools.setMatrixAt(i, dummy.matrix);
   });

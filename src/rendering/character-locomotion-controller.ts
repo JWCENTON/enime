@@ -9,23 +9,22 @@ const subset = (clip: THREE.AnimationClip, name: string, lower: boolean) =>
     clip.duration,
     clip.tracks.filter((t) => lowerBody(t) === lower).map((t) => t.clone()),
   );
+const leftArmTrack = (track: THREE.KeyframeTrack) =>
+  /(?:upperL|lowerL|handL)\.quaternion$/i.test(track.name);
 const STRAFE_ANGLE = THREE.MathUtils.degToRad(38);
 function firingWalk(clip: THREE.AnimationClip) {
   const pose = subset(clip, 'Firing', false);
-  const rotation = new THREE.Quaternion(),
-    swing = new THREE.Quaternion();
-  const axis = new THREE.Vector3(1, 0, 0);
+  const rotation = new THREE.Quaternion();
+  const poseEuler = new THREE.Euler();
   for (const track of pose.tracks) {
-    if (!/(upperL|lowerL)\.quaternion$/i.test(track.name)) continue;
+    if (!/(upperL|lowerL|handL)\.quaternion$/i.test(track.name)) continue;
     for (let i = 0; i < track.times.length; i++) {
       const phase = (track.times[i] / pose.duration) * Math.PI * 2;
-      const amplitude = /upperL/i.test(track.name) ? 0.16 : 0.09;
-      swing.setFromAxisAngle(axis, Math.sin(phase) * amplitude);
-      rotation
-        .fromArray(track.values, i * 4)
-        .multiply(swing)
-        .normalize()
-        .toArray(track.values, i * 4);
+      if (/upperL/i.test(track.name)) poseEuler.set(-0.02 - 0.28 * Math.cos(phase), 0, 0.09);
+      else if (/lowerL/i.test(track.name))
+        poseEuler.set(-0.45 - 0.12 * Math.cos(phase - 0.55), 0, 0);
+      else poseEuler.set(-0.05 + 0.055 * Math.cos(phase - 0.85), 0, 0);
+      rotation.setFromEuler(poseEuler).toArray(track.values, i * 4);
     }
   }
   return pose;
@@ -76,6 +75,8 @@ export class CharacterLocomotionController {
   private right?: THREE.AnimationAction;
   private idle?: THREE.AnimationAction;
   private upper?: THREE.AnimationAction;
+  private leftArm?: THREE.AnimationAction;
+  private leftIdle?: THREE.AnimationAction;
   private hit?: THREE.AnimationAction;
   private recoil?: THREE.AnimationAction;
   private previousShots = 0;
@@ -105,10 +106,7 @@ export class CharacterLocomotionController {
       ? mixer.clipAction(directionalRun(run, 'StrideRight', -STRAFE_ANGLE)).play()
       : undefined;
     this.idle = idle ? mixer.clipAction(subset(idle, 'Standing', true)).play() : undefined;
-    const upperPose = walk ?? shoot;
-    this.upper = upperPose
-      ? mixer.clipAction(walk ? firingWalk(upperPose) : subset(upperPose, 'Firing', false)).play()
-      : undefined;
+    this.attachUpper(mixer, walk, shoot, idle);
     this.hit = hit ? mixer.clipAction(subset(hit, 'Damage', false)) : undefined;
     this.hit?.setLoop(THREE.LoopOnce, 1);
     this.recoil = walk && shoot ? mixer.clipAction(subset(shoot, 'WalkRecoil', false)) : undefined;
@@ -125,6 +123,48 @@ export class CharacterLocomotionController {
     this.sampleElapsed = 0;
     this.gait = { strafe: 0, forward: 0, left: 0, right: 0, idle: 1 };
     this.applyWeights(0, 0, 0, 1, 1);
+    this.leftArm?.setEffectiveWeight(0);
+    this.leftIdle?.setEffectiveWeight(1);
+  }
+  private attachUpper(
+    mixer: THREE.AnimationMixer,
+    walk?: THREE.AnimationClip,
+    shoot?: THREE.AnimationClip,
+    idle?: THREE.AnimationClip,
+  ) {
+    const upperPose = walk ? firingWalk(walk) : shoot ? subset(shoot, 'Firing', false) : undefined;
+    if (walk && upperPose && idle) {
+      this.upper = mixer
+        .clipAction(
+          new THREE.AnimationClip(
+            'FiringGrip',
+            upperPose.duration,
+            upperPose.tracks.filter((t) => !leftArmTrack(t)),
+          ),
+        )
+        .play();
+      this.leftArm = mixer
+        .clipAction(
+          new THREE.AnimationClip(
+            'LeftArmStride',
+            upperPose.duration,
+            upperPose.tracks.filter(leftArmTrack),
+          ),
+        )
+        .play();
+      this.leftIdle = mixer
+        .clipAction(
+          new THREE.AnimationClip(
+            'LeftArmIdle',
+            idle.duration,
+            idle.tracks.filter(leftArmTrack).map((t) => t.clone()),
+          ),
+        )
+        .play();
+    } else {
+      this.upper = upperPose ? mixer.clipAction(upperPose).play() : undefined;
+      this.leftArm = this.leftIdle = undefined;
+    }
   }
   prepare(battle: GameplayView, dt: number) {
     if (this.root) this.root.quaternion.copy(this.rootBase);
@@ -182,11 +222,13 @@ export class CharacterLocomotionController {
     const recoil = Math.min(1, this.recoilTime * 8) * (1 - impact);
     this.recoil?.setEffectiveWeight(recoil);
     this.upper?.setEffectiveWeight(Math.max(0, 1 - impact - recoil));
+    this.leftArm?.setEffectiveWeight(1 - this.gait.idle);
+    this.leftIdle?.setEffectiveWeight(this.gait.idle);
   }
   private advanceWalkPhase(movement: number) {
     if (this.walking) {
       this.strideMeters = (this.strideMeters + movement) % 1.56;
-      for (const action of [this.run, this.left, this.right, this.upper])
+      for (const action of [this.run, this.left, this.right, this.upper, this.leftArm])
         if (action) {
           action.timeScale = 0;
           action.time = (this.strideMeters / 1.56) * action.getClip().duration;

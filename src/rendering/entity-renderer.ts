@@ -326,8 +326,8 @@ export class EntityRenderer {
   private landmarkOcclusion(battle: GameplayView) {
     return (
       isWawelSlice(battle.sector) &&
-      battle.routeDistanceMeters > 200 &&
-      battle.routeDistanceMeters < 217
+      battle.routeDistanceMeters > 190 &&
+      battle.routeDistanceMeters < 207
     );
   }
   private updateRewards(

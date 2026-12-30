@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import atlas from '../../assets/environment/golden-hour/atlas.json';
 import textureUrl from '../../assets/environment/golden-hour/fx06.png?url';
+import { PilotShieldPresentation } from './pilot-shield-presentation';
 import type { GameplayView } from './gameplay-view';
 type Frame = keyof typeof atlas.frames | 'eye';
 
@@ -9,10 +10,11 @@ export class GoldenCombatEffects {
   private readonly texture = new THREE.TextureLoader().load(textureUrl);
   private readonly sprites = new Map<Frame, THREE.InstancedMesh>();
   private readonly pose = new THREE.Object3D();
+  private readonly shield: PilotShieldPresentation;
   constructor(private readonly scene: THREE.Scene) {
+    this.shield = new PilotShieldPresentation(scene);
     this.texture.colorSpace = THREE.SRGBColorSpace;
-    for (const frame of ['shield', 'block', 'gain', 'spark', 'eye', 'fall'] as const)
-      this.add(frame);
+    for (const frame of ['block', 'gain', 'spark', 'eye', 'fall'] as const) this.add(frame);
   }
   private add(frame: Frame) {
     const [x, y, w, h] = atlas.frames[frame === 'eye' ? 'spark' : frame];
@@ -39,6 +41,7 @@ export class GoldenCombatEffects {
   }
   update(battle: GameplayView, camera: THREE.Camera) {
     for (const mesh of this.sprites.values()) mesh.count = 0;
+    this.shield.update(battle);
     if (battle.level !== 1) return;
     const put = (frame: Frame, point: { x: number; y: number; z: number }, size: number) => {
       const mesh = this.sprites.get(frame);
@@ -50,7 +53,7 @@ export class GoldenCombatEffects {
       this.pose.updateMatrix();
       mesh.setMatrixAt(mesh.count++, this.pose.matrix);
     };
-    if (battle.temporaryBoosts.shield) put('shield', battle.playerCenter, 2.45);
+
     for (const burst of battle.bursts) {
       if (burst.kind === 'shield-block') put('block', burst, 2.4);
       if (burst.kind === 'guardian-eye' && burst.age < 0.1) put('eye', burst, 0.44);
@@ -62,6 +65,7 @@ export class GoldenCombatEffects {
     for (const mesh of this.sprites.values()) mesh.instanceMatrix.needsUpdate = true;
   }
   dispose() {
+    this.shield.dispose();
     for (const mesh of this.sprites.values()) {
       mesh.removeFromParent();
       mesh.geometry.dispose();

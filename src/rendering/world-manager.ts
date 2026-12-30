@@ -43,7 +43,7 @@ export class WorldManager {
   }
   attachLandmarks() {
     if (!('attachLandmarks' in this.current)) return;
-    const castle = this.assets.clone('wawel-survey-v098');
+    const castle = this.assets.clone('wawel-survey-v0986');
     if (castle)
       this.current.attachLandmarks(
         castle,

@@ -35,8 +35,8 @@ const cues: readonly LandmarkCue[] = dragon
   ? [
       {
         level: 1,
-        start: 169,
-        end: 190,
+        start: 174,
+        end: 210,
         x: sector.dragon.x,
         z: sector.dragon.z,
         height: 3,

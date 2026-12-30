@@ -689,7 +689,7 @@ button {
   visibility: hidden;
 }
 #pilot-turntable .pilot-frame {
-  mask-image: none;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
 }
 
 .portrait-retry {
@@ -755,4 +755,16 @@ button {
 #game:has(#sector-intro:not([hidden])) #hud,
 #game:has(#sector-intro:not([hidden])) .reward-card {
   visibility: hidden;
+}
+
+@media (max-height: 660px) {
+  #selection {
+    padding: 14px 16px 14px;
+  }
+  #selection .brand h1 {
+    font-size: 30px;
+  }
+  #pilot-turntable {
+    grid-template-rows: minmax(0, 1fr) 32px;
+  }
 }

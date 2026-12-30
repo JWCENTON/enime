@@ -74,7 +74,7 @@ export function terrainMesh(originX: number, originZ: number) {
    vec4 stone=texture2D(stoneDetail,detailUv);
    vec4 grass=texture2D(grassDetail,detailUv)*vec4(.55,.88,.48,1.);
    vec4 detail=mix(stone,grass,vegetation);
-   diffuseColor*=mix(detail,photo,smoothstep(110.,260.,length(vViewPosition)));
+   diffuseColor*=mix(detail,photo,smoothstep(110.,260.,length(vViewPosition)))*.84;
   `,
       );
   };

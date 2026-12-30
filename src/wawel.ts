@@ -36,7 +36,7 @@ export function createWawel(scene: THREE.Scene) {
   const facadeSurface = wawelSurface('concrete_pavement_02');
   const masonry = new THREE.MeshStandardMaterial({
       ...facadeSurface,
-      color: 0xd9c8b3,
+      color: 0xbfb1a0,
       roughness: 0.92,
     }),
     roof = material(0x803e35),
@@ -48,7 +48,7 @@ export function createWawel(scene: THREE.Scene) {
     waterMat = material(0x267d91);
   const pavingMat = new THREE.MeshStandardMaterial({
     ...wawelSurface('concrete_pavement_02'),
-    color: 0xd5dfe5,
+    color: 0xbfc9ce,
     normalScale: new THREE.Vector2(0.55, 0.55),
     roughness: 0.9,
     polygonOffset: true,
@@ -114,10 +114,18 @@ export function createWawel(scene: THREE.Scene) {
     return m;
   }
   // Preserve mapped footprints. The play corridor follows the measured pedestrian route.
+  const facadeBands: {
+    x: number;
+    y: number;
+    z: number;
+    angle: number;
+    length: number;
+    height: number;
+  }[] = [];
   const facadeDetails: { x: number; y: number; z: number; angle: number }[] = [];
   const detailed = new Set(detailedBuildingIds);
   function addMappedBuildings() {
-    for (const b of playable.buildings) {
+    for (const b of playable.buildings.filter((entry) => entry.kind !== 'boat')) {
       if (detailed.has(b.id)) {
         const base = groundHeight(b.points[0][0], b.points[0][1]);
         const bottom = Math.min(...b.points.map(([x, z]) => groundHeight(x, z)));
@@ -146,6 +154,14 @@ export function createWawel(scene: THREE.Scene) {
             dz = e[1] - a[1],
             length = Math.hypot(dx, dz);
           if (length < 2) continue;
+          facadeBands.push({
+            x: (a[0] + e[0]) / 2 - originX,
+            z: (a[1] + e[1]) / 2 - originZ,
+            y: base,
+            angle: Math.atan2(dx, dz),
+            length,
+            height: h,
+          });
           for (let floor = 1; floor < h / 3; floor++)
             for (let n = 1; n < Math.ceil(length / 2); n++) {
               const t = n / Math.ceil(length / 2);
@@ -196,6 +212,19 @@ export function createWawel(scene: THREE.Scene) {
       facadeFrames.setMatrixAt(i * 4 + j, windowDummy.matrix);
     }
   });
+  const bands = new THREE.InstancedMesh(boxGeo, stone, facadeBands.length * 2);
+  facadeBands.forEach((v, i) => {
+    windowDummy.rotation.y = v.angle;
+    windowDummy.position.set(v.x, v.y + 0.7, v.z);
+    windowDummy.scale.set(0.24, 1.4, v.length);
+    windowDummy.updateMatrix();
+    bands.setMatrixAt(i * 2, windowDummy.matrix);
+    windowDummy.position.y = v.y + v.height - 0.24;
+    windowDummy.scale.set(0.38, 0.22, v.length);
+    windowDummy.updateMatrix();
+    bands.setMatrixAt(i * 2 + 1, windowDummy.matrix);
+  });
+  group.add(bands);
   group.add(facadeWindows, facadeFrames);
 
   const pathVertices: number[] = [],
@@ -358,7 +387,7 @@ export function createWawel(scene: THREE.Scene) {
       }
       if (castle) {
         castle.traverse((node) => {
-          if (node instanceof THREE.Mesh && node.name === 'Stone cornice') node.material = masonry;
+          if (node instanceof THREE.Mesh && node.name.startsWith('Stone')) node.material = stone;
         });
         const { pivot, translation, yaw } = playable.castle;
         castle.rotation.y = yaw;
@@ -380,6 +409,14 @@ export function createWawel(scene: THREE.Scene) {
           group.add(roof);
         }
       }
+      model.traverse((node) => {
+        if (
+          node instanceof THREE.Mesh &&
+          node.name.startsWith('Bazylika') &&
+          !node.name.endsWith('roof')
+        )
+          node.material = stone;
+      });
       group.add(model);
       const idle = textures?.get('dragon-idle'),
         fire = textures?.get('dragon-fire');

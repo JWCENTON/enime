@@ -26,13 +26,15 @@ test('menu and map remain interactive while mission models are held', async ({ p
     await expect(page.locator('.campaign-pin.active')).toHaveText('01');
     await page.click('#close-map');
     await page.click('#start');
-    await page.click('#start');
+    await expect(page.locator('#sector-intro')).toBeVisible();
+    await page.locator('#start').dispatchEvent('click');
     await expect(page.locator('#loading')).toBeVisible();
     await expect(page.locator('#selection')).toBeVisible();
     await expect(page.locator('#game canvas')).toHaveCount(0);
     expect(requested.some((url) => /watcher|gatekeeper|barbican|sukiennice/.test(url))).toBe(false);
-    release();
     await page.click('#skip-intro');
+    await expect(page.locator('#sector-intro')).toBeVisible();
+    release();
     await page.waitForFunction(() =>
       document.querySelector('#distance-label').textContent.match(/DYSTANS [1-9]/),
     );

@@ -26,3 +26,57 @@ test('replay map retains active campaign and returns to it', async ({ page }) =>
   await page.waitForFunction((t) => window.enime.time > t, time);
   expect(await page.evaluate(() => localStorage.getItem('enime-mech-v1'))).toBe(checkpoint);
 });
+
+test('menu replay restart and defeat preserve later campaign checkpoint', async ({ page }) => {
+  const saved = {
+    version: 2,
+    hp: 67,
+    shield: 12,
+    pilot: 'nova',
+    level: 7,
+    lives: 2,
+    progression: {
+      evolutionStage: 1,
+      physicalHeight: 1.7,
+      weaponType: 'Pistolet energ.',
+      weaponLevel: 1,
+      fireRate: 1.5,
+      projectileDamage: 10.5,
+      projectileCount: 1,
+      armorLevel: 0,
+      maxHealth: 100,
+      shieldLevel: 0,
+      technologyLevel: 0,
+      flightUnlocked: false,
+      unlockedAbilities: ['wawel-first-clear'],
+    },
+    lost: false,
+    seed: 667024213,
+  };
+  const checkpoint = JSON.stringify(saved);
+  await page.goto('/');
+  await page.evaluate((value) => localStorage.setItem('enime-mech-v1', value), checkpoint);
+  await page.reload();
+  await page.click('#menu-map');
+  await page.click('.campaign-action');
+  await expect(page.locator('.campaign-pin.active')).toHaveText('07');
+  await page.locator('.campaign-paging button').nth(1).click();
+  await page.locator('.campaign-pin.done').first().click();
+  await page.click('.campaign-action');
+  await page.waitForFunction(() => window.enime?.level === 1);
+  if (await page.locator('#skip-intro').isVisible()) await page.click('#skip-intro');
+  await page.click('#pause');
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.click('#restart-sector');
+  await page.waitForFunction(() => window.enime?.time > 0);
+  await page.evaluate(() => window.enimeTestScenario('death'));
+  await expect(page.locator('#defeat')).toBeVisible();
+  await page.click('#retry');
+  await expect(page.locator('#campaign-map')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('enime-mech-v1'))).toBe(checkpoint);
+  await page.click('.campaign-action');
+  await expect(page.locator('.campaign-pin.active')).toHaveText('07');
+  await page.click('.campaign-action');
+  await page.waitForFunction(() => window.enime?.level === 7);
+  expect(await page.evaluate(() => localStorage.getItem('enime-mech-v1'))).toBe(checkpoint);
+});

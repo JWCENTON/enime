@@ -40,5 +40,7 @@ test('first sector cannot complete before physical guardian defeat', async ({ pa
   await expect(page.locator('#boss-name')).toHaveText('ISKRA PANCERNA');
   await expect(page.locator('#complete')).toBeVisible({ timeout: 40000 });
   await expect(page.locator('#sector-reward')).toBeVisible();
-  await expect(page.locator('#sector-reward')).toContainText('+5% OBRAŻEŃ NA STAŁE');
+  await expect(page.locator('#sector-reward')).toContainText(
+    'Obrażenia pocisku +5% na stałe · 1000.00 → 1050.00',
+  );
 });

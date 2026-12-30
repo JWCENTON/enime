@@ -27,7 +27,9 @@ export class SectorTransitionCoordinator {
       this.onAdvance(battle);
     }
   }
-  update(battle: Ascension) {
+  update(battle: Ascension, finaleFinished = false) {
+    // Keep shader compilation and GPU uploads outside the guardian destruction animation.
+    if (battle.guardianDefeat && !finaleFinished) return;
     if (
       battle.level < campaignRegistry.lastLevel &&
       (battle.level === 1

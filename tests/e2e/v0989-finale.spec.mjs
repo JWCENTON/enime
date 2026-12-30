@@ -72,6 +72,9 @@ test('guardian defeat drives transient effect before compact result', async ({ p
   await page.evaluate(() => window.enimeTestScenario('finish'));
   await page.waitForFunction(() => window.enime?.guardianDefeat);
   await expect(page.locator('#complete')).toBeHidden();
+  expect(
+    await page.evaluate(() => performance.getEntriesByName('sector-2-assets-start').length),
+  ).toBe(0);
   const result = await page.evaluate(() => ({
     origin: window.enime.guardianDefeat,
     burst: window.enime.projectilePresentation.finale.burst,

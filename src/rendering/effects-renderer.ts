@@ -80,6 +80,9 @@ export class EffectsRenderer {
   get finalePending() {
     return this.finale.pending;
   }
+  get finaleFinished() {
+    return this.finale.active && !this.finale.pending;
+  }
   update(battle: GameplayView, diagnostics: boolean, dt = 0) {
     this.finale.advance(battle, dt);
     this.updateProjectiles(battle, diagnostics, this.finale.active ? 0 : battle.bolts.length);

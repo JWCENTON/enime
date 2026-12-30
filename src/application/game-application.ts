@@ -316,7 +316,7 @@ export function startApplication() {
     });
     const simulationMs = performance.now() - simulationStarted;
     const renderingStarted = performance.now();
-    transitions.update(battle);
+    transitions.update(battle, effectsRenderer.finaleFinished);
     worldManager.current.update(battle.routeDistanceMeters);
     if ('setVisualTime' in worldManager.current) worldManager.current.setVisualTime(battle.time);
     if ('setDragonFire' in worldManager.current)

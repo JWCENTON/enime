@@ -9,7 +9,12 @@ const browser = await chromium.launch({
   headless: true,
   args: ['--use-angle=d3d11'],
 });
-const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+const recordReplay = process.env.ENIME_RECORD_REPLAY === '1';
+const page = await browser.newPage({
+  viewport: { width: 390, height: 844 },
+  deviceScaleFactor: 1,
+  ...(recordReplay && { recordVideo: { dir: directory, size: { width: 390, height: 844 } } }),
+});
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 try {
@@ -206,6 +211,28 @@ try {
     await page.click('.campaign-action');
     await page.waitForFunction(() => window.enime?.level === 2, {}, { timeout: 30000 });
     await page.screenshot({ path: 'artifacts/v0.9.8.4/screenshots/flow-sector-2.png' });
+    if (recordReplay) {
+      const checkpoint = await page.evaluate(() => localStorage.getItem('enime-mech-v1'));
+      await page.click('#pause');
+      await page.click('#pause-map');
+      await page.click('.campaign-action');
+      await page.locator('.campaign-pin.done').first().click();
+      await page.click('.campaign-action');
+      await page.waitForFunction(() => window.enime?.level === 1);
+      await page.waitForTimeout(2000);
+      await page.screenshot({ path: 'artifacts/v0.9.8.4/screenshots/real-campaign-replay.png' });
+      await page.click('#pause');
+      await page.click('#exit-game');
+      await page.locator('#campaign-map').waitFor();
+      const restored = await page.evaluate(() => localStorage.getItem('enime-mech-v1'));
+      if (restored !== checkpoint) throw Error('Replay changed the active campaign checkpoint');
+      fs.writeFileSync(
+        directory + '/' + tag + '-replay.json',
+        JSON.stringify({ checkpoint, restored }),
+      );
+      await page.click('#close-map');
+      await page.click('#resume-game');
+    }
     await page.click('#pause');
     await page.click('#exit-game');
     await page.screenshot({ path: 'artifacts/v0.9.8.4/screenshots/flow-exit.png' });
@@ -226,5 +253,10 @@ try {
     errors,
   });
 } finally {
+  const video = page.video();
+  if (video) {
+    await page.close();
+    await video.saveAs(directory + '/' + tag + '-ui.webm');
+  }
   await browser.close();
 }

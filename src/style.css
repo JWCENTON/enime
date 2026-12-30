@@ -480,7 +480,7 @@ button {
 }
 #temporary-boosts {
   grid-column: span 2;
-  color: var(--accent) !important;
+  color: #79dfff !important;
   font-weight: 800;
 }
 #temporary-boosts:empty {
@@ -709,9 +709,6 @@ button {
 #selection[data-mission-loading='true'] #pilot-turntable,
 #selection[data-mission-loading='true'] .pick {
   visibility: hidden;
-}
-#temporary-boosts {
-  color: #79dfff;
 }
 #reward-tutorial {
   z-index: 20;

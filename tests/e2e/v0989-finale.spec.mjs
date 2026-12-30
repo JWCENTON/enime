@@ -69,20 +69,38 @@ for (const pilot of ['kai', 'nova']) {
 test('guardian defeat drives transient effect before compact result', async ({ page }) => {
   await page.goto('/');
   await page.waitForFunction(() => typeof window.enimeTestScenario === 'function');
+  // Sample the rendered frame in the browser, rather than issuing several round trips
+  // during a one-second effect on a software-rendered CI runner.
+  await page.evaluate(() => {
+    function observe() {
+      const m = window.enime;
+      if (m?.guardianDefeat && m.projectilePresentation.finale.burst) {
+        const hidden = document.getElementById('complete').hidden;
+        const preparation = performance.getEntriesByName('sector-2-assets-start').length;
+        document.getElementById('map').click();
+        window.finaleObservation = {
+          origin: m.guardianDefeat,
+          burst: m.projectilePresentation.finale.burst,
+          hp: m.hp,
+          hidden,
+          preparation,
+          mapHidden: document.getElementById('campaign-map').hidden,
+        };
+        return;
+      }
+      requestAnimationFrame(observe);
+    }
+    requestAnimationFrame(observe);
+  });
   await page.evaluate(() => window.enimeTestScenario('finish'));
-  await page.waitForFunction(() => window.enime?.guardianDefeat);
-  await expect(page.locator('#complete')).toBeHidden();
-  expect(
-    await page.evaluate(() => performance.getEntriesByName('sector-2-assets-start').length),
-  ).toBe(0);
-  const result = await page.evaluate(() => ({
-    origin: window.enime.guardianDefeat,
-    burst: window.enime.projectilePresentation.finale.burst,
-    hp: window.enime.hp,
-  }));
+  await page.waitForFunction(() => window.finaleObservation);
+  const result = await page.evaluate(() => window.finaleObservation);
+  expect(result.hidden).toBe(true);
+  expect(result.preparation).toBe(0);
   expect(result.burst.x).toBe(result.origin.x);
-  await page.locator('#map').evaluate((e) => e.click());
-  await expect(page.locator('#campaign-map')).toBeHidden();
+  expect(result.burst.y).toBe(result.origin.y);
+  expect(result.burst.z).toBe(result.origin.z);
+  expect(result.mapHidden).toBe(true);
   await expect(page.locator('#complete')).toBeVisible();
   await expect(page.locator('#chapter-title')).toHaveText('Gratulacje!');
   await expect(page.locator('#sector-medal')).toBeHidden();

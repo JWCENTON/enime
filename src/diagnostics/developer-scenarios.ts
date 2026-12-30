@@ -12,11 +12,23 @@ export function installDeveloperScenarios(host: ScenarioHost) {
   let shotTestTarget: Threat | undefined,
     shotTestDistance = 0;
   const create = (pilot: Pilot = 'nova') => createDiagnosticSimulation(pilot);
+  const activeScenarios = new Map<string, () => void | Promise<void>>([
+    ['death', () => diagnosticAccess(host.current()).configureScenario({ hp: 0 })],
+    [
+      'finish-replay',
+      () => {
+        const battle = host.current();
+        const diagnostics = diagnosticAccess(battle);
+        diagnostics.configureScenario({ threats: [], bolts: [] });
+        stageFinalEncounter(battle, 'finish');
+        diagnostics.resetAim();
+        return host.activate(battle, false, false);
+      },
+    ],
+  ]);
   function testScenario(kind: string, value?: string | number) {
-    if (kind === 'death') {
-      diagnosticAccess(host.current()).configureScenario({ hp: 0 });
-      return;
-    }
+    const active = activeScenarios.get(kind);
+    if (active) return active();
     const battle = create();
     if (kind === 'boundary') {
       return prepareBoundary(battle, value);

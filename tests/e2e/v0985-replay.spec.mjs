@@ -25,6 +25,23 @@ test('replay map retains active campaign and returns to it', async ({ page }) =>
   const time = await page.evaluate(() => window.enime.time);
   await page.waitForFunction((t) => window.enime.time > t, time);
   expect(await page.evaluate(() => localStorage.getItem('enime-mech-v1'))).toBe(checkpoint);
+  await page.click('#pause');
+  await page.click('#pause-map');
+  await page.click('.campaign-action');
+  await page.locator('.campaign-pin.done').first().click();
+  await page.click('.campaign-action');
+  await page.waitForFunction(() => window.enime?.level === 1);
+  if (await page.locator('#skip-intro').isVisible()) await page.click('#skip-intro');
+  await page.evaluate(() => window.enimeTestScenario('finish-replay'));
+  await expect(page.locator('#complete')).toBeVisible({ timeout: 40000 });
+  await expect(page.locator('#sector-reward')).toBeHidden();
+  await expect(page.locator('#next')).toHaveText('Wróć do kampanii');
+  await page.click('#next');
+  await expect(page.locator('#campaign-map')).toBeVisible();
+  await page.click('.campaign-action');
+  await expect(page.locator('.campaign-pin.active')).toHaveText('02');
+  await expect(page.locator('.campaign-pin.locked').first()).toHaveText('03');
+  expect(await page.evaluate(() => localStorage.getItem('enime-mech-v1'))).toBe(checkpoint);
 });
 
 test('menu replay restart and defeat preserve later campaign checkpoint', async ({ page }) => {

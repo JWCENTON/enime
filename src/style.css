@@ -772,3 +772,41 @@ button {
     grid-template-rows: minmax(0, 1fr) 32px;
   }
 }
+
+/* Keep the menu inside the dynamic viewport, including browser toolbar changes.
+   The initial 100vh minimum in index.html can exceed the visible area. */
+#game:has(#selection:not([hidden])) {
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+}
+
+@media (display-mode: standalone) and (pointer: coarse),
+  (display-mode: fullscreen) and (pointer: coarse) {
+  #game:has(#selection:not([hidden])) {
+    --menu-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  #selection {
+    padding-top: max(18px, env(safe-area-inset-top, 0px));
+    padding-bottom: calc(40px + var(--menu-bottom, 0px));
+  }
+
+  #selection .actions {
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #selection .actions button {
+    min-height: 44px;
+  }
+
+  #game:has(#selection:not([hidden])) > #attribution {
+    bottom: calc(5px + var(--menu-bottom));
+  }
+
+  #game:has(#selection:not([hidden])) > #gugik {
+    bottom: calc(18px + var(--menu-bottom));
+  }
+}

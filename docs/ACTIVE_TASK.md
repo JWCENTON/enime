@@ -1,3 +1,9 @@
+# Active task — iPhone installed menu hotfix (base 0a89090)
+
+- [x] Check and apply `references/IPHONE-MENU.patch`, with menu-only dynamic viewport sizing extended to normal browser mode.
+- [x] Cover installed-mode CSS, safe-area insets, dynamic screen heights, existing checkpoint, and clickable campaign map in browser regression tests.
+- [x] Local quality and 11/11 relevant E2E scenarios, including Chromium and WebKit, passed; screenshots inspected. Commit/push and CI verification complete the delivery workflow.
+
 # Active task — V0.9.8.10 (base 79f77a5)
 
 - [x] Read owner package and apply checked WAWEL-09810.patch.

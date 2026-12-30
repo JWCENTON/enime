@@ -8,7 +8,7 @@ for (const pilot of ['kai', 'nova']) {
     await page.goto('/');
     await page.click('#' + pilot);
     await page.click('#start');
-    await page.click('#skip-intro');
+    await page.locator('#sector-intro').waitFor({ state: 'hidden', timeout: 60000 });
     await page.waitForFunction(() => window.enime?.time > 0.1);
     const cdp = await page.context().newCDPSession(page);
     const touch = (type, x) =>

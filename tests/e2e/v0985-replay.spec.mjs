@@ -13,7 +13,7 @@ test('replay map retains active campaign and returns to it', async ({ page }) =>
   await page.locator('.campaign-pin.done').first().click();
   await page.click('.campaign-action');
   await page.waitForFunction(() => window.enime?.level === 1);
-  if (await page.locator('#skip-intro').isVisible()) await page.click('#skip-intro');
+  await page.locator('#sector-intro').waitFor({ state: 'hidden', timeout: 60000 });
   await page.click('#pause');
   await page.click('#pause-map');
   await page.click('.campaign-action');
@@ -31,7 +31,7 @@ test('replay map retains active campaign and returns to it', async ({ page }) =>
   await page.locator('.campaign-pin.done').first().click();
   await page.click('.campaign-action');
   await page.waitForFunction(() => window.enime?.level === 1);
-  if (await page.locator('#skip-intro').isVisible()) await page.click('#skip-intro');
+  await page.locator('#sector-intro').waitFor({ state: 'hidden', timeout: 60000 });
   await page.evaluate(() => window.enimeTestScenario('finish-replay'));
   await expect(page.locator('#complete')).toBeVisible({ timeout: 40000 });
   await expect(page.locator('#sector-reward')).toBeHidden();
@@ -81,7 +81,7 @@ test('menu replay restart and defeat preserve later campaign checkpoint', async 
   await page.locator('.campaign-pin.done').first().click();
   await page.click('.campaign-action');
   await page.waitForFunction(() => window.enime?.level === 1);
-  if (await page.locator('#skip-intro').isVisible()) await page.click('#skip-intro');
+  await page.locator('#sector-intro').waitFor({ state: 'hidden', timeout: 60000 });
   await page.click('#pause');
   page.once('dialog', (dialog) => dialog.accept());
   await page.click('#restart-sector');

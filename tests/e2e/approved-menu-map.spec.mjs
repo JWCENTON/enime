@@ -18,7 +18,7 @@ test('approved turntable uses eight exact views and real campaign map starts sel
   await expect(page.locator('.campaign-pin.active')).toHaveText('01');
   await expect(page.locator('.campaign-pin.locked')).toHaveCount(3);
   await page.click('.campaign-action');
-  await page.click('#skip-intro');
+  await page.locator('#sector-intro').waitFor({ state: 'hidden', timeout: 60000 });
   await page.waitForFunction(() => window.enime?.distance > 0.1);
   expect(await page.evaluate(() => window.enime.pilot)).toBe('nova');
   await page.click('#map');

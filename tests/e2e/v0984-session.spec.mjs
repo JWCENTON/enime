@@ -52,7 +52,7 @@ test('first choice tutorial freezes simulation and persists acknowledgement', as
 test('early aligned shots pause the tutorial before either shield opens', async ({ page }) => {
   await page.goto('/');
   await page.click('#start');
-  await page.click('#skip-intro');
+  await page.locator('#sector-intro').waitFor({ state: 'hidden', timeout: 60000 });
   await page.waitForFunction(() => window.enime?.time > 0.1);
   await page.mouse.move(195, 700);
   await page.mouse.down();

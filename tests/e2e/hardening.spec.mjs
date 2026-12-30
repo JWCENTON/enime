@@ -7,7 +7,7 @@ const begin = async (page) => {
   await ready(page);
   await page.click('#nova');
   await page.click('#start');
-  await page.click('#skip-intro');
+  await page.locator('#sector-intro').waitFor({ state: 'hidden', timeout: 60000 });
   await page.waitForFunction(() => window.enime?.distance > 0.1);
 };
 const scenario = async (page, kind, value) => {

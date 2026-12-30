@@ -175,7 +175,10 @@ try {
     await page.waitForTimeout(100);
   }
   if (prior) await page.keyboard.up(prior);
-  await page.waitForTimeout(1600);
+  if (await page.evaluate(() => window.enime?.sessionState === 'SECTOR_COMPLETED')) {
+    await page.locator('#complete').waitFor({ state: 'visible', timeout: 15000 });
+    await page.waitForTimeout(500);
+  }
   const result = await page.evaluate(async () => {
     const c = window.sliceCapture;
     c.stop();

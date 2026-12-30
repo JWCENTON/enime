@@ -31,7 +31,7 @@ import { CameraController } from '../rendering/camera-controller';
 import { CharacterRenderer } from '../rendering/character-renderer';
 import { IllustratedCampaignMap } from '../ui/illustrated-campaign-map';
 import { PilotTurntable } from '../ui/pilot-turntable';
-import { presentPilotSelection } from '../ui/pilot-selection';
+import { presentPilotSelection, presentResume } from '../ui/pilot-selection';
 import { HUDController } from '../ui/hud-controller';
 import { bindSessionMenu } from '../ui/session-menu-controller';
 import { InputController } from '../input/input-controller';
@@ -107,19 +107,12 @@ export function startApplication() {
       const checkpoint = battle.persistent();
       saves.store(checkpoint);
       replayHistory.capture(checkpoint);
-      updateResume();
+      presentResume(saves.resumable, selected);
     } catch (error) {
       console.error('Save failed', error);
       el('notice').hidden = false;
       el('notice').textContent = 'Nie udało się zapisać kampanii';
     }
-  }
-  function updateResume() {
-    const checkpoint = saves.resumable;
-    el('continue').hidden = !checkpoint;
-    if (checkpoint)
-      el('continue').textContent =
-        `Wznów · Sektor ${checkpoint.level}${checkpoint.pilot === selected ? '' : ` · ${checkpoint.pilot.toUpperCase()}`}`;
   }
   const replay = new ReplaySession(
     {
@@ -183,7 +176,7 @@ export function startApplication() {
     session.select();
     pilotTurntable.select(selected);
     presentPilotSelection(game, selected);
-    updateResume();
+    presentResume(saves.resumable, selected);
   }
   onClick('kai', () => selectPilot('kai'));
   onClick('nova', () => selectPilot('nova'));
@@ -194,7 +187,7 @@ export function startApplication() {
   presentPilotSelection(game, selected);
   el('loading').hidden = !saveWarning;
   if (saveWarning) el('loading').textContent = saveWarning;
-  updateResume();
+  presentResume(saves.resumable, selected);
   onClick('retry', () => {
     if (replay.active) {
       replay.finish();
@@ -348,7 +341,11 @@ export function startApplication() {
       controls.overview,
       !session.paused || tutorial.pending,
     );
-    effectsRenderer.update(battle, controls.showDiagnostics, session.paused ? 0 : dt);
+    effectsRenderer.update(
+      battle,
+      controls.showDiagnostics,
+      session.paused ? 0 : clock.rawFrameMs / 1000,
+    );
     goldenEffects.update(battle, camera);
     hud.update(battle, controls.previewArmor, replay.active, effectsRenderer.finalePending);
     session.synchronize(battle.ended, battle.completed, !!battle.bossName);

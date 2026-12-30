@@ -14,7 +14,7 @@ export class GuardianFinale {
       this.elapsed = 0;
       return;
     }
-    if (this.origin) this.elapsed += Math.min(0.1, Math.max(0, dt));
+    if (this.origin) this.elapsed += Math.max(0, dt);
   }
   get active() {
     return this.origin !== undefined;

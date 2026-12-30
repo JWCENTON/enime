@@ -11,6 +11,7 @@ import { projectileLift } from '../../src/rendering/projectile-presentation.ts';
 import { selectQuality, technicalQuality } from '../../src/rendering/graphics-quality.ts';
 import { Route } from '../../src/navigation.ts';
 import { WorldSpace } from '../../src/world/world-space.ts';
+import { environmentalEvents } from '../../src/config/environmental-events.ts';
 
 for (const fps of [15, 30, 60, 120]) {
   const dt = 1 / fps;
@@ -128,6 +129,18 @@ for (const lane of [-3.6, 0, 3.6, 'switch']) {
     const point = new Vector3(cue.point.x, cue.point.y, cue.point.z).project(camera.camera);
     const data = camera.diagnostics(battle);
     assert.ok(Math.abs(point.x) < 0.85 && Math.abs(point.y) < 1, `${lane}: ${distance}`);
+    const { destination, formation } = environmentalEvents['krk-01'][0];
+    for (const offset of formation) {
+      const target = realWorld.toView(
+        distance,
+        realWorld.at(destination.distance, destination.lane + offset, destination.height),
+      );
+      const fireTarget = new Vector3(target.x, target.y, target.z).project(camera.camera);
+      assert.ok(
+        Math.abs(fireTarget.x) < 0.95 && Math.abs(fireTarget.y) < 1,
+        `${lane}: fire target`,
+      );
+    }
     assert.ok(data.pilotX > 0.1 && data.pilotX < 0.9 && data.occupancy < 0.15);
   }
 }

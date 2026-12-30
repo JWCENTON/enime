@@ -13,6 +13,7 @@ interface LandmarkCue {
   liftPitch?: number;
   nearFade?: readonly [number, number];
   lateralOffsetScale?: number;
+  lateralYawResponse?: number;
 }
 const dragon = pois.find((poi) => poi.name === 'Smok Wawelski');
 const cathedral = sector.buildings.find((b) => b.name === 'Wieża Zygmuntowska');
@@ -44,6 +45,7 @@ const cues: readonly LandmarkCue[] = dragon
         height: 3,
         nearFade: [2, 9],
         lateralOffsetScale: 0.2,
+        lateralYawResponse: 0.14,
       },
       ...castleCue,
     ]
@@ -64,9 +66,14 @@ export function landmarkFraming(battle: GameplayView) {
     z: cue.z,
     y: battle.world.ground(cue.x, cue.z) + cue.height,
   });
+  const side = Math.sign(point.x);
+  const lane = battle.world.toView(distance, battle.playerFoot).x;
+  const yawWeight =
+    side * Math.max(0.5, Math.min(1, 1 - side * lane * (cue.lateralYawResponse ?? 0)));
   return {
     point,
     weight,
+    yawWeight,
     liftPitch: cue.liftPitch ?? 0,
     nearFade: cue.nearFade ?? [18, 30],
     lateralOffsetScale: cue.lateralOffsetScale ?? 0.55,

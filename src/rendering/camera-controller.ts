@@ -102,7 +102,7 @@ export class CameraController {
     this.landmarkWeight = weight;
     const ahead = world.toView(distance, world.at(distance + 14.5));
     const routeYaw = Math.atan2(THREE.MathUtils.clamp(ahead.x * 0.35, -2, 2), COMBAT.lookDistance);
-    const cueYaw = Math.sign(cue?.point.x ?? 0) * COMBAT.landmarkYaw * weight;
+    const cueYaw = (cue?.yawWeight ?? 0) * COMBAT.landmarkYaw * weight;
     const targetYaw = THREE.MathUtils.clamp(
       routeYaw + cueYaw,
       -COMBAT.landmarkYaw,

@@ -55,3 +55,7 @@ The real geography remains the design foundation. Owner-approved artistic route 
 ## V0.9.8.2 owner corrections
 
 Movement-only props such as low promenade railings must not block ballistic XZ shots. Use the shared footprint eligibility and earliest collision rule, retain physical player/drone obstacles, and preserve the original launch vector. Plan reward offers at sector entry using known checkpoint HP; verify both options with ordinary weapon and legal steering. For the Wawel pilot, use the authored WalkFire grip and position-derived gait. Guardian rendering and collision must share the authoritative heading independent from velocity. Maintain readable, locked laser warnings and one damage decision, with no Wawel missile payload. Production art uses the owner-approved assets and preserves source geography.
+
+## V0.9.8.3 owner corrections
+
+Wawel ISKRA recognizability and direct/splash/laser eligibility share the same world-altitude predicate. High approach drones use distant point presentation. Reserve a visible reward decision window, including reaction, lateral movement, worst first-shot delay and projectile travel, without modifying ordinary weapon aim or capsule HP. Keep resume validity in one checkpoint policy and clear world overlays on exit. Do not prepare heavyweight next-sector resources during the Wawel reward-to-Dragon fight. Record raw rAF intervals independently of fixed-step simulation. Preserve the existing open-mouth Dragon image, physical fire event, and offline geometry provenance.

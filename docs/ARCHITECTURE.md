@@ -103,3 +103,7 @@ The existing domain systems own laser lock timing, XZ eye collision, near-miss r
 ## V0.9.8.2
 
 World footprint metadata now distinguishes ballistic and movement collision. The actual stopping blocker is exposed only through the development diagnostic capability. The reward planner handles entry health and uses the independent forward reachability calculation. Wawel prop configuration is shared by presentation and simulation. Character walk and upper-body action layers consume physical displacement and the existing shot event count. Menu background preload is deferred until the first portrait is ready. `V0982_RELEASE.md` documents the intentional behavior digest updates.
+
+## V0.9.8.3 boundaries
+
+The shared ISKRA altitude predicate is owned by configuration and consumed by the physics, laser and rendering modules. The renderer uses instanced approach points without creating new threats. Wawel reward positions reside in stage-one configuration and receive entry-time geometric validation. SaveCoordinator owns the resumable predicate. EntityRenderer owns the lifetime of screen-space reward overlays. WorldManager reports preparation phase timings; SectorTransitionCoordinator defers Wawel preparation until the sector completion state. The offline glow texture is shared across category-specific sprite materials. Wawel promenade geometry and rail placements share one route and width profile.

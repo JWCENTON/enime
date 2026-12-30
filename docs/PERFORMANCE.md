@@ -321,3 +321,8 @@ Follow-up `cf2db30`: 58.33 FPS, 60.0161 s, 3501 intervals, p50/p95/p99 16.7/16.8
 ## V0.9.8.2
 
 Four measured 60 s sustained 12-drone runs on Intel UHD 620: 58.47, 58.47, 23.08, 58.03 FPS (fourth after restarting Vite). p95/p99 of normal runs 16.8/16.8–17.0 ms; degraded third 66.8/100.2 ms. Long maximum frames remain. Final verified transition 316.5 ms maximum and 6.9 ms to first new-sector diagnostic. Dragon active 120 sampled intervals, maximum 16.8 ms. Cold menu 3.528 MB/1497 ms, mission 20.985 MB/8449.6 ms. See `V0982_RELEASE.md` for method and limitations.
+
+## V0.9.8.3
+The corrected full recording achieved p95/p99 16.8/16.9 ms and 33.3 ms maximum in the reward-to-fire window. The staged 12-run matrix reports p95 16.8 ms, p99 16.8–16.9 ms and maxima 38.6–83.4 ms; cold activation has separate 1.2–3.1 s startup gaps. Sustained hardware repetitions: 29.75, 31.11, 41.47 and 59.92 FPS after restarting the Vite server. All raw data are retained and no graphics settings were lowered. The origin of the restart-sensitive slowdown is not established. See V0983_RELEASE.md.
+
+Final-code sustained repetitions 33.69 / 60.00 / 60.00 FPS, latter two after Vite restart. Clean 60 s runs each measured 3601 callbacks; max 17.3/17.4 ms, 0 intervals above 33 ms. Final full recorded critical window p95/p99 16.8/16.9 ms, max 17.3 ms, 194 decoded 100 ms video samples all differ consecutively. Complete recording p95/p99 33.3/63.6 ms and max 168.4 ms. Completion-screen transition first next-sector frame 1.49 s, max 566.6 ms. Production cold menu 3.542 MB, cumulative mission 20.987 MB. Exact results and artifact locations in V0983_RELEASE.md.

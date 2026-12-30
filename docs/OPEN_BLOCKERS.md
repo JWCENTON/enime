@@ -62,3 +62,6 @@ Four named ZIPs were absent from the reference inventory. Exact approved pilot a
 ## V0.9.8.2
 
 Open: strict geographical sector gaps, physical-phone measurements, intermittent workstation slowdown and transition/preparation long frames, incremental transfer budget, exact animation-phase muzzle agreement, remaining fine environment details (including baked lamp glow and additional shoreline modules). Owner visual acceptance is pending. See `V0982_RELEASE.md` for actual evidence.
+
+## V0.9.8.3
+Wawel active combat no longer prepares the next sector concurrently; completion may wait for the next scene. The owner recording was not available locally. Corrected actual and staged recordings show the former multi-hundred-ms late preparation stalls removed from active combat, but the 50 ms maximum is missed in some cold/recorded cases. The commercial art benchmark, physical phone checks, geographical boundary gaps and restart-sensitive performance remain open. See V0983_RELEASE.md.

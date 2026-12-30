@@ -73,3 +73,6 @@ Source commit 49b5baf was pushed to develop, matched remote SHA and passed local
 
 Full actual Wawel recording passed, six portrait/desktop pilot checks passed, 36/36 local browser tests, and four sustained 12-drone measurements (including the degraded third run). Detailed verified results, startup and transition timing are in `V0982_RELEASE.md`. Source CI for 505c299 passed both jobs; final follow-up CI 52651925614 passed both quality and e2e.
 
+
+## V0.9.8.3
+Source commit 3b9eab2 is on develop. Full quality passed, 37/37 browser tests and 2/2 additional touch/keyboard cases passed. All eight rewards accessible from both starting sides across eight firing phases. Corrected full Wawel run completed with 100 HP and three lives; the 12-case pre-Dragon matrix and four sustained benchmark logs are retained. The final visual iteration, final full recording, 194 decoded frame samples and source CI are verified; both GitHub jobs succeeded on 3b9eab2. See V0983_RELEASE.md.

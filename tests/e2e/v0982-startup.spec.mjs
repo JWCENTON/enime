@@ -20,6 +20,8 @@ test('first portrait controls readiness before mission GLBs', async ({ page }) =
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await expect.poll(() => waiting).toBe(true);
     await expect(page.locator('#start')).toBeHidden();
+    await expect(page.locator('#selection .brand')).toBeHidden();
+    await expect(page.locator('#selection .dragon-crest')).toBeHidden();
     expect(requests).toHaveLength(0);
     release();
     await expect(page.locator('#pilot-turntable')).toHaveAttribute('data-portrait-ready', 'true');

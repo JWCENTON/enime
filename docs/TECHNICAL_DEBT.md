@@ -62,3 +62,6 @@ Environment events are generic but the flyby currently supports a fixed world-sp
 
 ## V0.9.8
 The offline playable route variant intentionally differs from the original survey. Both datasets and transformation provenance are maintained. The strict chapter audit continues to report pre-existing geographic boundary gaps; addressing these requires an authorized wider route revision. Wawel facade/skyline detailing, shoreline and foliage realism remain below the supplied illustrative reference. Supplied boulevard assets share cached GLB geometry and bounded instance chunks. Future production asset compression and mobile-device verification remain outstanding.
+
+## V0.9.8.3
+Keep the shared capsule/ISKRA presentation and collision contract. The observed performance instability may involve browser/graphics/scheduling state; isolate with hardware tracing instead of assuming a scope-based optimization. Deferred Wawel scene preparation prevents active-combat interference at the expense of completion-screen wait. Rendered terrain now samples the longitudinal profile, but fine terrain clipping and architectural detail remain a visual backlog.

@@ -42,3 +42,6 @@ The owner supplied the ISKRA, armored ISKRA, Wawel and Vistula visual modules, D
 ## V0.9.8.2 owner-provided assets
 
 EnimeStage1, Heroes and EnimeReview0982 packages were provided by the owner for the ENIME game. Used production files are under `assets/models/stage1-v0982`, `assets/models/*-walk.glb`, `assets/textures/stage1-v0982` and `assets/menu/wawel-start-v0982.webp`. Original source scripts and manifest are versioned in `tools/blender/stage1-v0982` and `tools/blender/heroes-v0982`. The owner's authorization covers ENIME production use. No new external asset library was used. The reference HTML and sample renderer are excluded from the build.
+
+## V0.9.8.3 asset addition
+- assets/textures/capsule-glow-v0983.json — original ENIME procedural 32×32 RGBA radial alpha texture, generated offline; shared/tinted at runtime. No external source or license obligation.

@@ -82,3 +82,11 @@ Refined geographically anchored architecture, foliage, promenade, warm sector li
 - Spherical reward protection, safe label strip and Dragon clearance; textured laser warnings, pulse and fade, independent guardian heading, elevated scout approach.
 - Owner-supplied WalkFire models, right-hand weapon attachment and measured shared muzzle, compact startup and portrait gradient.
 - Selected Stage1 scenery, final tower and continuous paved approach, extend stone rail along the finale.
+
+## V0.9.8.3
+- Shared ISKRA engagement altitude and distant point presentation.
+- Relocated Wawel reward pairs; 128 physical reaction/position/firing-phase trials.
+- Stable lateral walk cadence and preserved directional control.
+- Unified checkpoint resume, clean menu overlay lifetime and critical startup CSS.
+- Shared capsule glow, open-mouth Dragon telegraph, narrower flame and aligned promenade rails.
+- Raw frame timing and deferred next-sector preparation at Wawel completion.

@@ -1,3 +1,18 @@
+# Active task — V0.9.8.3
+
+Baseline 21b55cb, develop; authoritative ENIME-V0983-LOCAL.md read, original references 01–03 reviewed. No V0.9.9.
+
+- [x] Frame timing: final full recording max 17.3 ms in reward-to-fire window; 12 cold/warm and recording/no-recording staged cases completed. Six miss the 50 ms target; raw evidence retained, exact owner video absent.
+- [x] Shared ISKRA engagement eligibility and approach presentation; slope/threshold/occlusion test passed.
+- [x] Capsule locations 57/91/123/155 m; 128 physical reaction/position/firing-phase trials passed, all eight offers accessible.
+- [x] Startup, resume and overlay lifetime; actual sector 2 exit/reload and browser regressions pass.
+- [x] Shared category glow, narrower Dragon stream, shared promenade edge, terrain/foundations and soft tree shadows; comparisons and actual 390/430 visual inspection completed. Art gaps documented.
+- [x] Quality and 39 browser tests passed (37+2); final full recording, decoded sample inspection, seven sustained benchmark runs and strict route audit collected. Source commit 3b9eab2 pushed; CI 52725462193 quality and e2e succeeded.
+- [x] Final evidence package prepared; source SHA and both source CI jobs confirmed. The evidence follow-up is subject to the same develop workflow.
+
+Open acceptance gaps: some staged maximum frames exceed 50 ms; long-running hardware slowdown remains restart-sensitive; completion transition waits for prepared resources; physical phone performance, visual reference fidelity and the inherited 14 sector geography gaps remain unaccepted. See V0983_RELEASE.md.
+
+## Prior release record
 # Active task — V0.9.8.2
 
 Baseline develop 9d1a75e. Read authoritative EnimeReview0982/LOCAL_TASK.md and Stage1/Heroes LOCAL_TASK.md. No V0.9.9.
@@ -59,4 +74,3 @@ V0.9.8.2: local quality passed on first implementation; eight actual reward tria
 
 
 Final V0.9.8.2 source 59e33a2: quality, 36/36 local browser tests, all 14 transitions, two full recordings, four sustained benchmarks and GitHub Actions run 52651925614 both jobs passed. Final evidence is documented in V0982_RELEASE.md and docs/evidence/v0.9.8.2. Open quality deviations remain explicit in OPEN_BLOCKERS.md: exact animation-phase muzzle agreement, fine Wawel art details and lamp-specific baked glow, long frame spikes/transfer, GPU cache eviction, physical mobile measurement and prior geographical gaps. No V0.9.9.
-

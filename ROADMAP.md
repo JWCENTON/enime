@@ -47,3 +47,6 @@ Integrated owner-provided ISKRA and armored ISKRA models, visible laser attacks,
 ## V0.9.8.2
 
 Wawel review implementation: fair ballistic line, reachable rewards, guardian eye and laser presentation, natural pilot gait, latest Stage1 decor, and intro/menu startup. Verification and deviations are documented in `docs/V0982_RELEASE.md`.
+
+## V0.9.8.3
+The owner reference direction remains active. Prioritize residual facade, water, terrain-foundation and vegetation detail after the V0.9.8.3 verification. Preserve the approved Wawel mechanics, explicit 2.5D XZ collisions, data-driven events, checkpoint identity and the independent sector architecture.

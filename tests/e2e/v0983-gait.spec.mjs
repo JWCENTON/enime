@@ -3,6 +3,8 @@ import { test, expect } from '@playwright/test';
 test.use({ viewport: { width: 430, height: 932 }, hasTouch: true, isMobile: true });
 for (const pilot of ['kai', 'nova']) {
   test(pilot + ' walks diagonally with touch and keyboard', async ({ page }) => {
+    // The movement scenario starts after the separate first-choice tutorial.
+    await page.addInitScript(() => localStorage.setItem('enime-reward-tutorial-v1', 'yes'));
     await page.goto('/');
     await page.click('#' + pilot);
     await page.click('#start');

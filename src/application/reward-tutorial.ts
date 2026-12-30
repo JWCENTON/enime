@@ -2,6 +2,7 @@ import type { GameplayView } from '../rendering/gameplay-view';
 import type { GameSessionController } from '../core/game-session-controller';
 import type { InputController } from '../input/input-controller';
 import { rewardLabels, rewardDetails } from '../progression';
+import { stageOne } from '../config/stage-one';
 
 export class RewardTutorial {
   pending = false;
@@ -40,8 +41,10 @@ export class RewardTutorial {
     if (replay || this.pending || this.session.paused || battle.level !== 1 || this.acknowledged)
       return;
     const first = battle.barriers[0];
-    if (!first || battle.claimedPairs.size) return;
+    if (!first || first.distanceMeters !== stageOne.rewardDistances[0] || battle.claimedPairs.size)
+      return;
     const offers = battle.barriers.filter((barrier) => barrier.pair === first.pair);
+    if (offers.length !== 2) return;
     // Long straight shots can reach the pair before its usual label window.
     const underFire = offers.some((offer) => offer.hp < offer.max);
     if (!underFire && battle.routeDistanceMeters < first.distanceMeters - 29) return;

@@ -1,6 +1,6 @@
 # ENIME — Mech Ascension
 
-Current development version: V0.9.8.9 (npm 0.9.8+9). Original science-fiction arcade shooter, set in Krakow in 2087.
+Current development version: V0.9.8.10 (npm 0.9.8+10). Original science-fiction arcade shooter, set in Krakow in 2087.
 
 ## Local development
 

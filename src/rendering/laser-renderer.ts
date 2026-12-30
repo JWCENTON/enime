@@ -1,3 +1,4 @@
+import { guardianLights, lightPosition } from '../config/guardian-lights';
 import * as THREE from 'three';
 import type { GameplayView } from './gameplay-view';
 import beamUrl from '../../assets/textures/stage1-v0982/beam.webp?url';
@@ -23,7 +24,15 @@ export class LaserRenderer {
   private readonly pulse = this.batch(0xff5b24, 0.9, this.beam, 32);
   private readonly core = this.batch(0xfffde0, 1, this.beam, 32);
   private readonly glows = this.batch(0xff933b, 0.9, this.flare, 64);
+  private readonly hitLights = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(1, 12, 8),
+    new THREE.MeshBasicMaterial({ color: 0xff0710, toneMapped: false }),
+    guardianLights.length,
+  );
   constructor(scene: THREE.Scene) {
+    this.hitLights.count = 0;
+    this.hitLights.frustumCulled = false;
+    scene.add(this.hitLights);
     scene.add(this.warning, this.pulse, this.core, this.glows);
   }
   private batch(color: number, opacity: number, map: THREE.Texture, count: number) {
@@ -67,8 +76,34 @@ export class LaserRenderer {
     this.transform.updateMatrix();
     this.glows.setMatrixAt(this.glows.count++, this.transform.matrix);
   }
+  private flashLights(
+    battle: GameplayView,
+    origin: { x: number; y: number; z: number },
+    yaw: number,
+    hover = 0,
+  ) {
+    if (this.hitLights.count) return;
+    for (const light of guardianLights) {
+      const center = lightPosition(origin, yaw, light);
+      const point = battle.world.toView(battle.routeDistanceMeters, center);
+      this.transform.position.set(point.x, point.y + hover, point.z);
+      this.transform.rotation.set(
+        0,
+        yaw + battle.world.route.viewAngle(battle.routeDistanceMeters),
+        0,
+      );
+      if (light.id === 'eye') this.transform.scale.setScalar(light.radius * 1.12);
+      else this.transform.scale.set(light.radius * 1.16, 0.062, 0.073);
+      this.transform.updateMatrix();
+      this.hitLights.setMatrixAt(this.hitLights.count++, this.transform.matrix);
+    }
+    this.hitLights.instanceMatrix.needsUpdate = true;
+  }
   private positionGlow(battle: GameplayView, threat: GameplayView['threats'][number]) {
     if (battle.level !== 1 || threat.arrivalRemaining) return;
+    if (threat.bossPart === 'guardian' && (threat.guardianFlashUntil ?? 0) > threat.age) {
+      return;
+    }
     const eye = iskraAnchor(threat, threat.headingYaw ?? 0, threat.kind === 'heavy', 'Eye');
     const p = battle.world.toView(battle.routeDistanceMeters, eye);
     this.glow(
@@ -76,9 +111,13 @@ export class LaserRenderer {
       threat.laser?.phase === 'WARNING' ? 0.26 + 0.1 * Math.sin(threat.age * 18) : 0.15,
     );
   }
-  update(battle: GameplayView) {
+  update(battle: GameplayView, finishingHit = false) {
+    this.hitLights.count = 0;
     for (const mesh of [this.warning, this.pulse, this.core, this.glows]) mesh.count = 0;
-    if (battle.completed && battle.guardianDefeat) return;
+    if (battle.completed && battle.guardianDefeat) {
+      this.finalFlash(battle, finishingHit);
+      return;
+    }
     for (const threat of battle.threats) {
       const laser = threat.laser;
       if (threat.hp <= 0 || threat.resolution) continue;
@@ -110,6 +149,11 @@ export class LaserRenderer {
     for (const mesh of [this.warning, this.pulse, this.core, this.glows])
       mesh.instanceMatrix.needsUpdate = true;
   }
+  private finalFlash(battle: GameplayView, finishingHit: boolean) {
+    const dead = battle.guardianDefeat;
+    if (dead && finishingHit)
+      this.flashLights(battle, dead, Math.atan2(dead.eye.x - dead.x, dead.eye.z - dead.z));
+  }
   private scenicSalvo(battle: GameplayView) {
     const event = battle.environmentEvents.find(
       (e) => e.phase === 'TELEGRAPH' && e.elapsed < (e.salvoSeconds ?? 0),
@@ -132,6 +176,10 @@ export class LaserRenderer {
     }
   }
   dispose() {
+    this.hitLights.removeFromParent();
+    this.hitLights.material.dispose();
+    this.hitLights.geometry.dispose();
+    this.hitLights.dispose();
     for (const mesh of [this.warning, this.pulse, this.core, this.glows]) {
       mesh.removeFromParent();
       mesh.material.dispose();

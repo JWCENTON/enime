@@ -1,3 +1,12 @@
+# Active task — V0.9.8.10 (base 79f77a5)
+
+- [x] Read owner package and apply checked WAWEL-09810.patch.
+- [x] Regenerated full-material GLB via Blender 5.3.1; raycast isolated the actual roof on footprint 295381707; corrected the wall cap and compared 30 exact views.
+- [x] Dragon timing and fairness regression; normal KAI run shows telegraph 186.12 m, fire 190.96 m, 3 scenic kills, complete 195.36 m.
+- [x] Five separate direct collisions 240 -> 230 at four frame rates, armor stays 240, material flash all five arcs across LOD. Browser diagnostics show the actual red LED geometry.
+- [ ] Quality, E2E, full normal-speed recording, GPU benchmark, visual inspection.
+- [ ] Documentation, commit/push develop, matching SHA and both CI jobs. No sector 2 expansion.
+
 # Active task — V0.9.8.9 (base 1a421ac)
 
 - [x] Read LOCAL-WAWEL-0989.md, check and apply WAWEL-0989.patch.
@@ -140,12 +149,3 @@ V0.9.8.2: local quality passed on first implementation; eight actual reward tria
 
 
 Final V0.9.8.2 source 59e33a2: quality, 36/36 local browser tests, all 14 transitions, two full recordings, four sustained benchmarks and GitHub Actions run 52651925614 both jobs passed. Final evidence is documented in V0982_RELEASE.md and docs/evidence/v0.9.8.2. Open quality deviations remain explicit in OPEN_BLOCKERS.md: exact animation-phase muzzle agreement, fine Wawel art details and lamp-specific baked glow, long frame spikes/transfer, GPU cache eviction, physical mobile measurement and prior geographical gaps. No V0.9.9.
-
-
-
-
-
-
-
-
-

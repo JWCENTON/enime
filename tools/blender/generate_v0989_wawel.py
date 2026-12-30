@@ -133,8 +133,13 @@ for b in data['buildings']:
  if 'Zygmuntowska' in name:h=35
  # Owner-approved local silhouette correction; source footprint and ground remain fixed.
  if b['id']=='25516318':h=16
+ # Give the short return actual thickness at both abutments instead of
+ # relying on two exact, touching edges beside the tower. Render mesh only.
+ if b['id']=='399921635':
+  pts=[(cx+(x-cx)*1.18,cz+(z-cz)*1.18) for x,z in pts]
+  h=38.30-base
  # Partition the exterior vertically: adjoining masonry changes material without coplanar faces.
- body_bottom=base+.8;body_top=base+h-.30;body_mat=brick if tower else limestone
+ body_bottom=base+.8;body_top=base+h-.30;body_mat=brick if tower or b['id'] in ('399921635','295381707') else limestone
  if tower:
   band=base+h*.72
   slab(name or b['id'],pts,body_bottom,band-body_bottom,body_mat)
@@ -147,7 +152,7 @@ for b in data['buildings']:
  slab('Tower foundation' if tower else 'Limestone foundation',pts,base-1,1.8,foundation if tower else limestone)
  if b['id']=='25516318':closed_tower_roof(pts,base+h,4.5)
  # The mapped narrow connector is a retaining wall; its existing stone cornice is the cap.
- elif b['id']!='399921635':roof('Historic roof',pts,base+h,min(8,max(2,math.sqrt(n)*1.5)),patina if 'Wieża' in name else tiles,tower)
+ elif b['id'] not in ('399921635','295381707'):roof('Historic roof',pts,base+h,min(8,max(2,math.sqrt(n)*1.5)),patina if 'Wieża' in name else tiles,tower)
  for i in range(n):
   a,bp=pts[i],pts[(i+1)%n];length=math.dist(a,bp)
   if length<3:continue
@@ -176,7 +181,7 @@ for mat in (brick,limestone,foundation,tiles,tower_tiles,patina,glass):
   o.select_set(False)
  for o in meshes:o.select_set(True)
  bpy.context.view_layer.objects.active=meshes[0];bpy.ops.object.join()
-bpy.ops.export_scene.gltf(filepath=str(MODELS/'wawel-v0989.glb'),export_format='GLB')
+bpy.ops.export_scene.gltf(filepath=str(MODELS/'wawel-v09810.glb'),export_format='GLB')
 # Existing mapped building IDs stay unchanged.
 print('Mapped building IDs',selected,'wall segments',wall_count)
 

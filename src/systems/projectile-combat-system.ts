@@ -1,9 +1,5 @@
-import {
-  armoredGuardian,
-  guardianEyeRadius,
-  iskraCombatActive,
-  iskraAnchor,
-} from '../config/iskra.ts';
+import { guardianLights, lightPosition, lightFlashSeconds } from '../config/guardian-lights.ts';
+import { armoredGuardian, iskraCombatActive } from '../config/iskra.ts';
 import { projectileHull } from '../config/projectile-hulls.ts';
 import { combatConfig } from '../config/combat.ts';
 import type { Threat, Barrier, CombatEffectKind } from '../ascension.ts';
@@ -39,6 +35,59 @@ export class ProjectileCombatSystem {
     RANGE_EXPIRED: 0,
     PIERCING_CONTINUE: 0,
   };
+  private addGuardianColliders(
+    colliders: Collider[],
+    t: Threat,
+    previous: Vec,
+    yaw: number,
+    alive: () => boolean,
+    clear: (point: Vec) => boolean,
+    frame: ProjectileFrame,
+  ) {
+    const oldYaw = (previous as Vec & { headingYaw?: number }).headingYaw ?? yaw;
+    for (const light of guardianLights) {
+      const position = lightPosition(t, yaw, light);
+      const r = light.radius;
+      colliders.push({
+        id: t.id,
+        kind: 'DRONE_HIT',
+        planar: true,
+        stopOnHit: true,
+        position,
+        previous: lightPosition(previous, oldYaw, light),
+        radius: { x: r, y: r, z: r },
+        alive,
+        acceptsImpact: (point) =>
+          clear(point) &&
+          (light.id !== 'eye' ||
+            (point.x - t.x) * Math.sin(yaw) + (point.z - t.z) * Math.cos(yaw) > 0),
+        hit: (power, point) => {
+          if (power <= 0) return;
+          t.hp = Math.max(0, t.hp - power);
+          t.guardianFlashUntil = t.age + lightFlashSeconds;
+          frame.effect(point, 0.15, 'guardian-eye');
+        },
+      });
+    }
+    // Keep the wings solid behind the LEDs. A single enclosing ellipsoid
+    // would intercept a forward shot before it could reach the rear pair.
+    for (const side of [-1, 1]) {
+      const guard = { id: 'wing', x: side * 1.22, y: 0, z: -0.68, radius: 0 };
+      colliders.push({
+        id: t.id,
+        kind: 'DRONE_HIT',
+        planar: true,
+        stopOnHit: true,
+        position: lightPosition(t, yaw, guard),
+        previous: lightPosition(previous, oldYaw, guard),
+        radius: { x: 0.59, y: 0.4, z: 0.32 },
+        yaw,
+        alive,
+        acceptsImpact: clear,
+        hit: (_power, point) => frame.effect(point, 0.1, 'guardian-armor'),
+      });
+    }
+  }
   advance(bolts: Projectile[], dt: number, frame: ProjectileFrame) {
     if (!bolts.length) return bolts;
     const colliders: Collider[] = [];
@@ -54,31 +103,7 @@ export class ProjectileCombatSystem {
           t.kind === 'missile' ||
           iskraCombatActive(t, frame.world.surfaceHeight(t.x, t.z)));
       const clear = (point: Vec) => frame.world.ballisticClear(point, t);
-      if (guarded) {
-        const eye = iskraAnchor(t, yaw, true, 'Eye');
-        const oldEye = iskraAnchor(
-          previous,
-          (previous as Vec & { headingYaw?: number }).headingYaw ?? yaw,
-          true,
-          'Eye',
-        );
-        colliders.push({
-          id: t.id,
-          kind: 'DRONE_HIT',
-          planar: true,
-          stopOnHit: true,
-          position: eye,
-          previous: oldEye,
-          radius: { x: guardianEyeRadius, y: guardianEyeRadius, z: guardianEyeRadius },
-          alive,
-          acceptsImpact: (point) =>
-            clear(point) && (point.x - t.x) * Math.sin(yaw) + (point.z - t.z) * Math.cos(yaw) > 0,
-          hit: (power, point) => {
-            t.hp -= power;
-            if (power > 0) frame.effect(point, 0.15, 'guardian-eye');
-          },
-        });
-      }
+      if (guarded) this.addGuardianColliders(colliders, t, previous, yaw, alive, clear, frame);
       colliders.push({
         id: t.id,
         kind: 'DRONE_HIT',
@@ -86,7 +111,7 @@ export class ProjectileCombatSystem {
         position: t,
         previous,
         radius: guarded
-          ? { x: 1.805, y: 0.65, z: 1.04 }
+          ? { x: 0.83, y: 0.65, z: 1.04 }
           : frame.wawel && t.kind === 'scout'
             ? { x: 0.605, y: 0.32, z: 0.48 }
             : projectileHull(t.kind, t.archetype),

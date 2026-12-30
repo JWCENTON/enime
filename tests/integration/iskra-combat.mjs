@@ -52,7 +52,7 @@ for (const fps of [15, 30, 60, 120]) {
     ];
     for (let n = 0; n < fps * 2 && shots.length; n++) shots = system.advance(shots, 1 / fps, frame);
   };
-  for (let n = 0; n < 5; n++) fire(1);
+  for (let n = 0; n < 5; n++) fire(0.55);
   assert.equal(t.hp, 130, 'armor cannot lose health');
   fire(0);
   assert.equal(t.hp, 120, 'front eye is exposed');

@@ -3,12 +3,14 @@ import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { WorldSpace } from '../world/world-space.ts';
 import type { Vec } from '../steering.ts';
+import { guardianLightMaterial, updateGuardianFlash } from './guardian-light-material';
 
 export interface RenderInstance extends Vec {
   scale: number;
   angle?: number;
   bank?: number;
   animationPhase?: number;
+  guardianFlash?: boolean;
 }
 
 /** Owns merged GPU geometry; asset materials are borrowed from the asset repository. */
@@ -64,7 +66,11 @@ export class BatchRenderer {
       const geometry = mergeGeometries(geometries, false);
       geometries.forEach((g) => g.dispose());
       if (!geometry) continue;
-      const mesh = new THREE.InstancedMesh(geometry, material, capacity);
+      const mesh = new THREE.InstancedMesh(
+        geometry,
+        guardianLightMaterial(name, material, geometry, capacity),
+        capacity,
+      );
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       mesh.count = 0;
       mesh.frustumCulled = false;
@@ -118,6 +124,7 @@ export class BatchRenderer {
       mesh.instanceMatrix.needsUpdate = true;
     }
     for (const mesh of meshes) {
+      updateGuardianFlash(mesh, items, count);
       // Upload only the matrices that will actually be rendered.
       mesh.instanceMatrix.clearUpdateRanges();
       mesh.instanceMatrix.addUpdateRange(0, count * 16);
@@ -139,6 +146,8 @@ export class BatchRenderer {
     for (const meshes of this.meshes.values())
       for (const mesh of meshes) {
         this.scene.remove(mesh);
+        if (mesh.geometry.hasAttribute('guardianFlash') && !Array.isArray(mesh.material))
+          mesh.material.dispose();
         mesh.geometry.dispose();
         mesh.dispose();
       }

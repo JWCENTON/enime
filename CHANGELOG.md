@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.8.10 — Wawel junction and five guardian lights
+
+- Regenerate the masonry connector and remove the erroneous pitched roof on the narrow wall beside Baszta Sandomierska.
+- Advance the Dragon encounter by 4.4 metres, retaining the existing fire timing and scenic kills.
+- Resolve single direct impacts to five guardian weak points and flash their authored LED geometry red for 180 ms.
+- See `docs/V09810_RELEASE.md`.
+
 ## 0.9.8.9 — Wawel finale and campaign UI
 
 - Make the near tower roof visible and regenerate its closed hipped roof and wall cap.

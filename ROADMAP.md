@@ -1,5 +1,9 @@
 # Roadmap
 
+## V0.9.8.10
+
+Final first-sector masonry, Dragon timing and five guardian weak points. No new sector development. Owner visual acceptance and physical-phone performance remain open.
+
 ## V0.9.8.9
 
 Wawel tower, final defeat presentation and campaign menu corrections. Owner visual acceptance and physical-device profiling remain open. No V0.9.9 implementation.

@@ -88,7 +88,7 @@ export class EffectsRenderer {
     this.updateProjectiles(battle, diagnostics, this.finale.active ? 0 : battle.bolts.length);
     this.updateExplosions(battle);
     this.environmental.update(battle);
-    this.lasers.update(battle);
+    this.lasers.update(battle, !!this.finale.eyeFlash);
   }
   dispose() {
     this.environmental.dispose();

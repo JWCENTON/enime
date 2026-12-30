@@ -7,6 +7,8 @@ const markers = [
   'enimeBenchmark',
   'enimeShotScenario',
   'enimeTerrainScenario',
+  'enimeGuardianLightScenario',
+  'enimeInspectWorld',
   'Simulation was not created with diagnostic access',
 ];
 for (const name of bundles) {

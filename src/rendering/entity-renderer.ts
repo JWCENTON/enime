@@ -231,6 +231,7 @@ export class EntityRenderer {
       angle: t.headingYaw ?? Math.atan2(t.vx, t.vz),
       bank: t.laser || t.bossPart ? 0 : -t.vx * 0.12,
       animationPhase: (time * 0.001 + t.id * 0.137) % 1,
+      guardianFlash: t.bossPart === 'guardian' && (t.guardianFlashUntil ?? 0) > t.age,
     };
   }
   private projectedInside(margin: number) {

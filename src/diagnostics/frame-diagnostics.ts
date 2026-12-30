@@ -1,4 +1,5 @@
 import type { WebGLRenderer } from 'three';
+import { Raycaster, Vector2, type Camera } from 'three';
 import type { Ascension } from '../ascension';
 import type { WorldManager } from '../rendering/world-manager';
 import type { SimulationClock } from '../core/simulation-clock';
@@ -8,6 +9,7 @@ import type { GameSessionController } from '../core/game-session-controller';
 interface FrameDiagnosticContext {
   battle: Ascension;
   renderer: WebGLRenderer;
+  camera: Camera;
   worldManager: WorldManager;
   clock: SimulationClock;
   character: CharacterRenderer;
@@ -112,6 +114,22 @@ export function publishFrameDiagnostics(context: FrameDiagnosticContext) {
     worldPosition: battle.playerFoot,
   };
   Object.assign(window, { enime: metrics });
+  Object.assign(window, {
+    enimeInspectWorld: (x: number, y: number) => {
+      const ray = new Raycaster();
+      ray.setFromCamera(new Vector2(x, y), context.camera);
+      return ray
+        .intersectObject(worldManager.current.group, true)
+        .slice(0, 5)
+        .map((hit) => ({
+          name: hit.object.name,
+          parent: hit.object.parent?.name,
+          point: hit.point.toArray(),
+          local: hit.object.worldToLocal(hit.point.clone()).toArray(),
+          group: worldManager.current.group.worldToLocal(hit.point.clone()).toArray(),
+        }));
+    },
+  });
   panel.hidden = !showDiagnostics;
   if (showDiagnostics)
     panel.textContent = `${metrics.webgl}\n${metrics.distance.toFixed(1)} m | ${metrics.enemies} drones | ${metrics.projectiles} bolts\n${timing.p50.toFixed(1)}/${timing.p95.toFixed(1)}/${timing.p99.toFixed(1)} ms | ${metrics.drawCalls} calls`;

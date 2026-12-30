@@ -367,6 +367,7 @@ export function startApplication() {
       publishFrameDiagnostics({
         battle,
         renderer,
+        camera,
         worldManager,
         clock,
         character,

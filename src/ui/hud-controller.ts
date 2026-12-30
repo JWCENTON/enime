@@ -83,7 +83,7 @@ export class HUDController {
     this.text(
       'radio',
       guardianTip
-        ? 'Celuj w świecące oko'
+        ? 'Celuj w oko lub światła wirników'
         : choiceTip
           ? 'Wybierz jedną'
           : tutorial

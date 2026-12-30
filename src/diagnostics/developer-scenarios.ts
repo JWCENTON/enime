@@ -2,6 +2,7 @@ import { diagnosticAccess, createDiagnosticSimulation } from './simulation-acces
 import { type Ascension, type Pilot, type Threat } from '../ascension.ts';
 import { type Reward } from '../progression.ts';
 import { configureBenchmark } from './benchmark-population.ts';
+import { stageGuardianLight } from './guardian-light-scenario.ts';
 interface ScenarioHost {
   current(): Ascension;
   selected(): Pilot;
@@ -175,6 +176,11 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       };
     },
     enimeTestScenario: testScenario,
+    enimeGuardianLightScenario: (selection: string, hit: boolean) => {
+      const battle = create(host.selected());
+      stageGuardianLight(battle, selection, hit);
+      return host.activate(battle, true, false);
+    },
     enimeBenchmark: (population: number, variant = 'scout') => {
       if (variant === 'boss') {
         return testScenario('boss');

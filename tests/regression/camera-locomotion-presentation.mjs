@@ -125,7 +125,7 @@ for (const lane of [-3.6, 0, 3.6, 'switch']) {
     };
     camera.prepare(battle, 1 / 60);
     camera.fit(battle, () => false, 1 / 60);
-    if (distance < 190.5) continue;
+    if (distance < environmentalEvents['krk-01'][0].triggerDistance) continue;
     const cue = landmarkFraming(battle);
     const point = new Vector3(cue.point.x, cue.point.y, cue.point.z).project(camera.camera);
     const data = camera.diagnostics(battle);

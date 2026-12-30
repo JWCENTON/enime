@@ -11,8 +11,9 @@ export const environmentalEvents: Readonly<
     ? [
         {
           id: 'wawel-dragon-fire',
-          prepareDistance: 175.5,
-          triggerDistance: 190.5,
+          // Move the entire formation and salvo forward by 2 s at 2.2 m/s.
+          prepareDistance: 171.1,
+          triggerDistance: 186.1,
           warmup: 2.2,
           salvoSeconds: 0.85,
           duration: 2,

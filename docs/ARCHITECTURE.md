@@ -131,3 +131,7 @@ The shared court definition owns terminal dimensions and route-relative projecti
 ## V0.9.8.9
 
 The Wawel finale uses an immutable simulation-owned defeat snapshot, the shared eye anchor and a separate visual time lifecycle. The gameplay clock remains fixed-step. Replay destination and saved pilot selection are explicit presentation responsibilities. See `V0989_RELEASE.md`.
+
+## V0.9.9
+
+`SectorRuntime` owns StarAvenue state, resetting it at sector entry; configuration lives in `config/star-avenue.ts`. The collision check uses swept route-relative player coordinates only; independent projectiles and drones retain their world-space rules. Combat receives a pulse flag, cancels eligible ordinary attack state and suppresses movement and contact damage for the duration. `StarAvenueRenderer` consumes a read-only view, using five instanced layers and one marker. The specialized Aleja world uses the existing WorldManager, AssetManager and shared static module batches, court, river, terrain and lamp components. Existing save schemas remain intact.

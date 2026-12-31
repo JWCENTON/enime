@@ -398,3 +398,9 @@ After deferring next-sector preparation out of the guardian finale, final sustai
 ## V0.9.8.10
 
 Two post-record sustained 12-drone measurements: 59.83 and 59.22 FPS, p50/p95/p99 16.7/16.8/17.0 and 16.7/16.8/17.9 ms, maxima 83.1 and 116.6 ms. MEDIUM, Intel UHD 620 D3D11, 390×844 DPR 1, 5-second warm-up, 60.016 s each. Mean render geometry remains approximately 248k triangles and 106.6 calls. Sporadic long frames remain an open performance variance compared with the V0989 clean result; phone measurements remain unverified. Full raw sample paths and comparison in `V09810_RELEASE.md`.
+
+## V0.9.9
+
+Stage 2 uses 12-drone sustained actual elapsed frame benchmarks at 390×844, MEDIUM, DPR 1, Intel UHD 620 D3D11. Initial run: 58.30 FPS, 16.7/16.8/16.9/900 ms p50/p95/p99/max; optimized run: 58.38 FPS, 16.7/16.8/16.8/733.3 ms. Concurrent local verification contributed to variance, and long frames remain unresolved. Asset selection reduces fresh Stage 2 transfer from 38.03 MB to 22.77 MB, with an estimated 5.55 MB incremental transfer from Stage 1. See V099_RELEASE.md and artifacts/v0.9.9 for raw evidence.
+
+The isolated final run confirms 58.45 FPS with p50/p95/p99/max 16.7/16.8/16.8/716.7 ms (3508 frames, 60.0163 s). Average active population 11.98; actual frame times are independent of fixed simulation dt. The final p99 target passes but the maximum and average 60 FPS targets remain unmet. Raw `benchmark-clean` evidence is retained locally.

@@ -1,3 +1,15 @@
+# Active task — V0.9.9 Stage 2 / Aleja Gwiazd (base a5d0328)
+
+- [x] Read LOCAL-ALEJA-01.md, inspect approved reference, check and apply ALEJA-01.patch. Preserve krk-02 and Stage 1.
+- [x] Separate Cloudflare preview config commit fa3a787, build and Wrangler dry-run passed after workspace-cache/esbuild permission recovery. No manual deployment or merge to main.
+- [x] Offline geographical candidate: 217.57 m from exact Wawel endpoint, shared OSM/NMT coordinates, zero route validator issues across three lanes. Route data and original geographic inputs retained.
+- [x] Integrate independent terrain/promenade/plaza, existing reusable modules, river, scenery and blue-hour lighting. Confirm actual geographic continuity, collision and visual quality.
+- [x] Five stars and optional three-second pulse, all ten combinations, no duplicate activation, no damage from stopped drones, safe resume, pause/retry/replay, and a physically approaching wave for early/late activation. Preserve existing guardian.
+- [x] Local quality and production build; all ten physical steering combinations, normal Stage 1 -> 2 and Stage 2 footage at 390/430 without invulnerability; inspected video frames. Sustained hardware benchmark recorded.
+- [x] Full browser run 58/59, isolated failing startup and all 18 relevant scenarios passed on final source (19/19). Final production transfer and quality verified. Source commit 2a48f23 pushed.
+- [x] Isolated final 12-drone benchmark 58.45 FPS, decoded final recordings reviewed, final release report and evidence prepared. Source Quality CI successful.
+- [x] Release source, documentation and compact evidence are prepared for final develop synchronization. Final remote SHA and CI result are verified in the delivery report.
+
 # Active task — iPhone installed menu hotfix (base 0a89090)
 
 - [x] Check and apply `references/IPHONE-MENU.patch`, with menu-only dynamic viewport sizing extended to normal browser mode.

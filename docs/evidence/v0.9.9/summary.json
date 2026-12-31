@@ -1,0 +1,142 @@
+{
+  "source": "2a48f231d1b3748ae7de4f2c1ba478a6f9e3bda0",
+  "routeMeters": 217.5710790559219,
+  "benchmark": {
+    "name": "BENCHMARK_012-MEDIUM",
+    "population": 12,
+    "profile": "MEDIUM",
+    "variant": "aleja",
+    "warmupMs": 5000,
+    "durationMs": 60016.3,
+    "frames": 3508,
+    "p50": 16.69999999999709,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "max": 716.7000000000044,
+    "fps": 58.4507875360527,
+    "onePercentLow": 16.67284179325643,
+    "long33": 9,
+    "long50": 5,
+    "long100": 3,
+    "enemies": {
+      "min": 10,
+      "max": 12,
+      "mean": 11.98261117445838
+    },
+    "visible": {
+      "min": 5,
+      "max": 12,
+      "mean": 10.322405929304447
+    },
+    "simulation": {
+      "min": 0,
+      "max": 8,
+      "mean": 0.6409064993950429
+    },
+    "rendering": {
+      "min": 3.5999999940395355,
+      "max": 180.79999999701977,
+      "mean": 6.246892816373312
+    },
+    "drawCalls": {
+      "min": 56,
+      "max": 126,
+      "mean": 88.5872291904219
+    },
+    "triangles": {
+      "min": 160292,
+      "max": 255685,
+      "mean": 198082.56328392247
+    },
+    "geometry": {
+      "min": 231,
+      "max": 489,
+      "mean": 312.82924743443556
+    },
+    "textures": {
+      "min": 24,
+      "max": 33,
+      "mean": 27.265963511972632
+    },
+    "projectiles": {
+      "min": 0,
+      "max": 4,
+      "mean": 1.129133409350057
+    },
+    "explosions": {
+      "min": 0,
+      "max": 3,
+      "mean": 0.5413340935005702
+    },
+    "heap": 144434278,
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dpr": 1
+  },
+  "transfer": [
+    {
+      "level": 1,
+      "total": 22527074,
+      "glb": 12111216,
+      "heap": 63523785
+    },
+    {
+      "level": 2,
+      "total": 22765898,
+      "glb": 15000080,
+      "heap": 72134806
+    }
+  ],
+  "incrementalBytes": 5549968,
+  "recordings": [
+    {
+      "width": 390,
+      "frames": 5964,
+      "elapsed": 102963.5,
+      "minimumHp": 89.12,
+      "final": {
+        "elapsed": 102753.80000000595,
+        "time": 101.73333333332884,
+        "distance": 217.5710790559219,
+        "hp": 100,
+        "lives": 3,
+        "stars": {
+          "count": 3,
+          "next": -1,
+          "remaining": 0
+        },
+        "enemies": 0,
+        "visible": 0,
+        "frameMs": 16.59999999999127,
+        "drawCalls": 41,
+        "triangles": 127836,
+        "state": "SECTOR_COMPLETED"
+      },
+      "errors": []
+    },
+    {
+      "width": 430,
+      "frames": 5975,
+      "elapsed": 101772.79999999702,
+      "minimumHp": 86.74000000000001,
+      "final": {
+        "elapsed": 101632.79999999702,
+        "time": 101.73333333332884,
+        "distance": 217.5710790559219,
+        "hp": 100,
+        "lives": 3,
+        "stars": {
+          "count": 3,
+          "next": -1,
+          "remaining": 0
+        },
+        "enemies": 0,
+        "visible": 0,
+        "frameMs": 33.39999999999418,
+        "drawCalls": 41,
+        "triangles": 127836,
+        "state": "SECTOR_COMPLETED"
+      },
+      "errors": []
+    }
+  ]
+}

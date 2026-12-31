@@ -1,5 +1,9 @@
 # Roadmap
 
+## V0.9.9
+
+Aleja Gwiazd, the second sector of Krakow. Optional three-of-five star pulse, riverside geographical continuity, existing guardian and checkpoints. Owner visual acceptance, physical-phone performance and the remaining thirteen geographical connections are open. Further sectors remain outside this release.
+
 ## V0.9.8.10
 
 Final first-sector masonry, Dragon timing and five guardian weak points. No new sector development. Owner visual acceptance and physical-phone performance remain open.

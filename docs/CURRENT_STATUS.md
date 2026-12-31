@@ -90,3 +90,7 @@ Shared production intro, isolated replay with explicit campaign return, three ac
 ## V0.9.8.7
 
 See V0987_RELEASE.md for actual Wawel geometry, gameplay, performance and verification evidence. Current implementation retains the V0986 accepted Crisp menu, save schema, ordinary weapon and reward parameters, and all other sectors.
+
+## V0.9.9
+
+Aleja Gwiazd has a validated continuous entry from Wawel, original offline architecture, dedicated terrain, shared riverside modules, and optional three-of-five star pulse. Full normal-speed Wawel and Aleja gameplay was recorded. Local quality and targeted browser regression passed. See V099_RELEASE.md for actual evidence, performance variance, remaining art fidelity and CI details.

@@ -75,3 +75,7 @@ Use the exact original V0.9.8.5 Crisp pilot images for all eight angles per pilo
 ## V0.9.8.7 Wawel polish
 
 Keep the final court dimensions and terminal route frame shared by geometry and promenade collisions. The earlier Wawel Dragon event is configured at 190.5 m, with physical damage owned by the existing environment event. Preserve original geographic inputs and the offline river mask provenance. Masonry bands must use non-overlapping exterior surfaces. Decorative foliage must not intersect mapped structures; retain bounded scene detail and the accepted Crisp menu.
+
+## V0.9.9 Aleja Gwiazd
+
+Stage 2 uses the same metric origin as Wawel and starts at its exact endpoint. Preserve route ID krk-02, the original checkpoint schema, existing RAVEN guardian and approved Stage 1 behavior. Five route-keyed stars permit an optional three-second freeze after any three are collected. Only ordinary eligible drones are suspended, including attack eligibility; player firing continues and the freeze grants no immunity from unrelated threats. The sector can be cleared without stars. Use shared world, rendering and asset components and offline generation; the reference image is design guidance, not a runtime texture.

@@ -87,3 +87,7 @@ The overlapping exterior masonry and visible vegetation penetration were correct
 ## V0.9.8.8
 
 The active tower asset has explicit upward roof faces and outward gable winding. Runtime shared local fill keeps the shaded tower facade readable. Distant path/architecture, foliage silhouettes, finer terrain contacts and physical-device profiling remain art/performance debt. No new gameplay or campaign architecture is necessary for these improvements.
+
+## V0.9.9
+
+The second sector reuses the established WorldManager and AssetManager. The offline buildings are grouped by material; detailed static architecture, plant LOD and quay geometries remain candidates for further art polish. The new stage-specific asset list avoids loading unrelated legacy models. Remaining global resource eviction, thirteen geographic gaps, exact GPU bytes and physical mobile profiling are inherited debt.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.9 — Aleja Gwiazd
+
+- Continue physically from Wawel along a 217.57 m riverside route through mapped and artistically graded terrain.
+- Add reusable architectural modules, warm-to-blue-hour lighting, five optional star plates and a three-second drone freeze.
+- Preserve the existing RAVEN guardian, checkpoint schema and Stage 1 behavior.
+- See `docs/V099_RELEASE.md`.
+
 ## 0.9.8.10 — Wawel junction and five guardian lights
 
 - Regenerate the masonry connector and remove the erroneous pitched roof on the narrow wall beside Baszta Sandomierska.

@@ -4,7 +4,9 @@ import { exitFlight } from '../ai/drone-ai.ts';
 import { add, distance, dot, scale, subtract } from '../physics/vector.ts';
 import { sweptContact, type Vec, type Resolution } from '../steering.ts';
 
+import { affectedByPulse } from './star-avenue.ts';
 export interface ContactContext {
+  pulse?: boolean;
   player: Vec;
   previousPlayer: Vec;
   forward: Vec;
@@ -25,6 +27,7 @@ export class CombatResolutionSystem {
     for (const threat of threats) {
       if (threat.hp <= 0 && !threat.resolution) onDeath(threat);
       if (threat.resolution || threat.environmentFlight || threat.arrivalRemaining) continue;
+      if (context.pulse && affectedByPulse(threat)) continue;
       if (this.contacts(threat, context)) {
         threat.state = 'EXPLODE';
         threat.resolution = 'PLAYER_IMPACT';

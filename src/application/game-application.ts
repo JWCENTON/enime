@@ -317,7 +317,7 @@ export function startApplication() {
     const simulationMs = performance.now() - simulationStarted;
     const renderingStarted = performance.now();
     transitions.update(battle, effectsRenderer.finaleFinished);
-    worldManager.current.update(battle.routeDistanceMeters);
+    worldManager.update(battle.routeDistanceMeters);
     if ('setVisualTime' in worldManager.current) worldManager.current.setVisualTime(battle.time);
     if ('setDragonFire' in worldManager.current)
       worldManager.current.setDragonFire(
@@ -484,9 +484,11 @@ export function startApplication() {
     requestAnimationFrame(() =>
       setTimeout(() => {
         if (lifecycle.signal.aborted) return;
-        void loadMission(1, selected).catch((error) =>
-          console.warn('Mission preload will retry on start', error),
-        );
+        const resume = saves.resumable;
+        void loadMission(
+          resume?.level === 2 ? 2 : 1,
+          resume?.level === 2 ? resume.pilot : selected,
+        ).catch((error) => console.warn('Mission preload will retry on start', error));
       }, 0),
     ),
   );

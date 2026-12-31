@@ -1,4 +1,9 @@
 export type Difficulty = 'NORMAL' | 'HARD' | 'NIGHTMARE';
+export const difficultyMultiplier: Readonly<Record<Difficulty, number>> = Object.freeze({
+  NORMAL: 0.78,
+  HARD: 1,
+  NIGHTMARE: 1.25,
+});
 export type SegmentType =
   | 'RECRUITMENT'
   | 'COMBAT'

@@ -4,9 +4,9 @@ import poolUrl from '../../assets/environment/golden-hour/pool.png?url';
 import { wawelProps } from '../world/wawel-props';
 import type { WorldSpace } from '../world/world-space';
 /** Static instanced lamp glow and ground pools; no per-lamp lights. */
-export function goldenLampGlows(world: WorldSpace) {
+export function goldenLampGlows(world: WorldSpace, placements = wawelProps) {
   const group = new THREE.Group(),
-    lamps = wawelProps.filter((p) => p.kind === 'lamp');
+    lamps = placements.filter((p) => p.kind === 'lamp');
   const create = (url: string, opacity: number) => {
     const map = new THREE.TextureLoader().load(url);
     map.colorSpace = THREE.SRGBColorSpace;

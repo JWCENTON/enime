@@ -25,12 +25,16 @@ const report = [];
 let end;
 for (let level = 1; level <= chapters.length; level++) {
   const first = level === 1;
+  const activeAleja = level === 2 && !argument('--chapter');
   const row = chapters[level - 1];
-  const offset = first ? WAWEL_ORIGIN : { x: 0, z: 0 };
+  const offset = first || activeAleja ? WAWEL_ORIGIN : { x: 0, z: 0 };
   const point = ([x, z]) => ({ x: x - offset.x, z: z - offset.z });
-  const points = (first ? wawel.points : row.route).map(point);
-  const world =
-    first && !argument('--wawel') && !argument('--chapter')
+  const points = activeAleja
+    ? geographicWorld(2).route.points
+    : (first ? wawel.points : row.route).map(point);
+  const world = activeAleja
+    ? geographicWorld(2)
+    : first && !argument('--wawel') && !argument('--chapter')
       ? geographicWorld(1)
       : new WorldSpace(
           new Route(points),
@@ -41,9 +45,11 @@ for (let level = 1; level <= chapters.length; level++) {
           first ? 1.45 : 5.4,
           first ? 0.12 : 0.04,
         );
-  const origin = first ? sector.origin : row.origin;
+  const origin = first || activeAleja ? sector.origin : row.origin;
   const translate = (p) =>
-    first ? global({ x: -(p.z + offset.z), z: p.x + offset.x }, origin) : global(p, origin);
+    first || activeAleja
+      ? global({ x: -(p.z + offset.z), z: p.x + offset.x }, origin)
+      : global(p, origin);
   const issues = validator.inspect(
     points,
     (d, prior) =>

@@ -1,4 +1,4 @@
-import { isWawelSlice } from '../config/stage-one';
+import { usesWalkingPilot } from '../config/pilot-presentation';
 import { RouteOrientationController } from './route-orientation-controller';
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
@@ -59,7 +59,7 @@ export class CharacterRenderer {
   }
   update(battle: GameplayView, previewArmor: number, dt: number, paused: boolean) {
     this.select(
-      isWawelSlice(battle.sector)
+      usesWalkingPilot(battle.sector)
         ? battle.pilot + '-walk'
         : battle.sector
           ? battle.pilot

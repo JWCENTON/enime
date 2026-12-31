@@ -11,7 +11,7 @@ import {
 import { planRewardPairs } from '../../src/systems/reward-planner.ts';
 import assert from 'node:assert/strict';
 const snapshots = [];
-for (const level of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]) {
+for (const level of [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]) {
   const p = initialProgression();
   for (const reward of Object.keys(rewardLabels).filter((r) => !r.startsWith('boost-'))) {
     const next = structuredClone(p);
@@ -51,5 +51,7 @@ for (const level of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]) {
   }
 }
 const digest = createHash('sha256').update(JSON.stringify(snapshots)).digest('hex');
-assert.equal(digest, '78049847b942bbcb3128899b9d106e95f6ed15f6e65410eebe79cc0035574703');
-console.log('PASS: V0.9.8.2 isolated sectors 2–16, full-health reward substitution baseline');
+assert.equal(digest, '7a9da8fa524b9a7db1a27586ec83060cdd052eb41c3fe73bbb127d707452a7fc');
+console.log(
+  'PASS: V0.9.9 isolates the approved sector 2 change; baseline sectors 3–16, full-health reward substitution baseline',
+);

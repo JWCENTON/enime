@@ -20,6 +20,7 @@ interface PendingSector {
   cancelled: boolean;
 }
 const yieldTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const blueHourLight = new THREE.Color(0x9ab8ed);
 export class WorldManager {
   private level = 1;
   private pending?: PendingSector;
@@ -38,7 +39,7 @@ export class WorldManager {
     this.current =
       level === 1
         ? createWawel(scene)
-        : createChapterSector(scene, level, (name) => this.assets.clone(name));
+        : createChapterSector(scene, level, (name) => this.assets.clone(name), this.assets.models);
     this.applyLighting(scene, level);
   }
   attachLandmarks() {
@@ -92,7 +93,12 @@ export class WorldManager {
     mark('assets-end');
     if (job.cancelled) return;
     mark('geometry-start');
-    const builder = buildChapterSector(job.scene, job.level, (name) => this.assets.clone(name));
+    const builder = buildChapterSector(
+      job.scene,
+      job.level,
+      (name) => this.assets.clone(name),
+      this.assets.models,
+    );
     let next = builder.next();
     while (!next.done) {
       await yieldTask();
@@ -203,7 +209,12 @@ export class WorldManager {
       this.current =
         level === 1
           ? createWawel(this.scene)
-          : createChapterSector(this.scene, level, (name) => this.assets.clone(name));
+          : createChapterSector(
+              this.scene,
+              level,
+              (name) => this.assets.clone(name),
+              this.assets.models,
+            );
     }
     this.level = level;
     this.applyLighting(this.scene, level);
@@ -218,12 +229,18 @@ export class WorldManager {
     }
     this.transitionMs = performance.now() - start;
   }
-  private applyLighting(scene: THREE.Scene, level: number) {
+  update(distance: number) {
+    this.current.update(distance);
+    if (this.level === 2) this.applyLighting(this.scene, 2, distance / this.current.route.length);
+  }
+  private applyLighting(scene: THREE.Scene, level: number, progress = 0) {
     for (const light of scene.children) {
-      if (light instanceof THREE.HemisphereLight) light.intensity = level === 1 ? 0.72 : 1.05;
+      if (light instanceof THREE.HemisphereLight)
+        light.intensity = level === 1 ? 0.72 : level === 2 ? 0.85 - progress * 0.24 : 1.05;
       if (light instanceof THREE.DirectionalLight) {
-        light.color.set(level === 1 ? 0xffbd80 : 0xffe6bc);
-        light.intensity = level === 1 ? 2.8 : 3.5;
+        light.color.set(level === 1 ? 0xffbd80 : level === 2 ? 0xffbd80 : 0xffe6bc);
+        if (level === 2) light.color.lerp(blueHourLight, progress);
+        light.intensity = level === 1 ? 2.8 : level === 2 ? 2.8 - progress * 0.9 : 3.5;
       }
     }
   }

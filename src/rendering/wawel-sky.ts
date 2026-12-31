@@ -7,14 +7,14 @@ export function createWawelSky() {
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.wrapS = THREE.RepeatWrapping;
   const material = new THREE.ShaderMaterial({
-    uniforms: { skyMap: { value: texture } },
+    uniforms: { skyMap: { value: texture }, blueHour: { value: 0 } },
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
     vertexShader:
       'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: `
-      uniform sampler2D skyMap; varying vec3 d;
+      uniform sampler2D skyMap; uniform float blueHour; varying vec3 d;
       void main(){
        vec3 ray=normalize(d);float h=max(0.,ray.y);
        vec3 color=mix(vec3(.71,.81,.82),vec3(.16,.43,.65),smoothstep(0.,.48,h));
@@ -28,7 +28,7 @@ export function createWawelSky() {
        vec2 uv=vec2(atan(ray.z,ray.x)/6.2831853+.25,asin(clamp(ray.y,0.,1.))/1.570796);
        vec3 sunset=texture2D(skyMap,uv).rgb;
        vec3 twilight=mix(sunset,vec3(.39,.55,.72),smoothstep(.12,.48,h));
-       gl_FragColor=vec4(mix(color,twilight,.48)+cloud*vec3(.10,.035,.01),1.);
+       vec3 warm=mix(color,twilight,.48)+cloud*vec3(.10,.035,.01); gl_FragColor=vec4(mix(warm,warm*vec3(.46,.64,.98)+vec3(.03,.055,.10),blueHour),1.);
       }
     `,
   });

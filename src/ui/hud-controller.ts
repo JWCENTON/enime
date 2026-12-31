@@ -1,3 +1,4 @@
+import { avenue } from '../config/star-avenue.ts';
 import { isWawelSlice } from '../config/stage-one';
 import type { GameplayView } from '../rendering/gameplay-view.ts';
 import { stageNames } from './stage-labels.ts';
@@ -77,6 +78,7 @@ export class HUDController {
         ),
     );
     const choiceTip = openPairs.length > 0;
+    if (!choiceTip && this.updateStarRadio(battle)) return;
     const guardianTip =
       isWawelSlice(battle.sector) &&
       battle.threats.some((t) => t.bossPart === 'guardian' && t.hp === t.max);
@@ -91,6 +93,21 @@ export class HUDController {
             : (battle.sector?.radio ?? ''),
     );
     this.hidden('radio', battle.time > 5 && !tutorial && !guardianTip && !choiceTip);
+  }
+  private updateStarRadio(battle: GameplayView) {
+    const stars = battle.stars;
+    if (!stars) return false;
+    const plate = avenue.plates[stars.next];
+    const gap = plate ? plate.distance - battle.routeDistanceMeters : Infinity;
+    if (stars.remaining <= 0 && (gap > avenue.preview || gap < -avenue.radius)) return false;
+    this.text(
+      'radio',
+      stars.remaining > 0
+        ? 'Impuls • Drony zatrzymane ' + Math.ceil(stars.remaining) + ' s'
+        : 'Przejdź po gwiazdach  ★ ' + stars.count + ' / ' + avenue.required,
+    );
+    this.hidden('radio', false);
+    return true;
   }
   private updateBoosts(battle: GameplayView) {
     const boost = battle.temporaryBoosts;

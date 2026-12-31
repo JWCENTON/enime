@@ -5,8 +5,10 @@ import { stageOne } from '../config/stage-one.ts';
 import { LaserCycle } from '../physics/iskra-combat.ts';
 import { add, dot, scale, subtract } from '../physics/vector.ts';
 import type { WorldSpace } from '../world/world-space.ts';
+import { affectedByPulse } from './star-avenue.ts';
 
 interface LaserFrame {
+  pulse?: boolean;
   playerCenter: Vec;
   forward: Vec;
   world: WorldSpace;
@@ -27,6 +29,11 @@ export class IskraLaserSystem {
       (t) => t.hp > 0 && !t.resolution && t.laser?.phase === 'WARNING',
     );
     for (const threat of frame.threats) {
+      if (frame.pulse && affectedByPulse(threat)) {
+        threat.laser = undefined;
+        this.cycles.delete(threat);
+        continue;
+      }
       if (threat.kind === 'missile' || threat.environmentFlight) continue;
       if (charging && charging !== threat && !threat.laser) continue;
       this.advanceThreat(threat, frame, onHit);

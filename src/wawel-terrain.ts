@@ -13,7 +13,12 @@ import {
   localToGrid,
 } from './world/terrain-height';
 export { gridToLocal, groundHeight, localToGrid };
-export function terrainMesh(originX: number, originZ: number, world: WorldSpace) {
+export function terrainMesh(
+  originX: number,
+  originZ: number,
+  world: WorldSpace,
+  sectorGround = false,
+) {
   const end = world.route.frame(world.route.length);
   const cap = courtTerrainCap(
     world.route,
@@ -33,7 +38,9 @@ export function terrainMesh(originX: number, originZ: number, world: WorldSpace)
         p.x - originX,
         terrain.water[i]
           ? Math.min(0.18, terrain.values[i])
-          : cap({ x: p.x - originX, z: p.z - originZ }, groundHeight(p.x, p.z)),
+          : sectorGround
+            ? world.ground(p.x - originX, p.z - originZ)
+            : cap({ x: p.x - originX, z: p.z - originZ }, groundHeight(p.x, p.z)),
         p.z - originZ,
       );
       uv.push((e - 566550) / 700, (n - 243000) / 550);
@@ -110,7 +117,7 @@ export function riverMesh(originX: number, originZ: number) {
   const material = new THREE.ShaderMaterial({
     side: THREE.DoubleSide,
     transparent: false,
-    uniforms: { time: { value: 0 }, normalMap: { value: normalMap } },
+    uniforms: { time: { value: 0 }, normalMap: { value: normalMap }, twilight: { value: 0 } },
     vertexShader: `
        varying vec3 p, viewPoint, worldPoint, axisX, axisZ;
        void main(){
@@ -121,7 +128,7 @@ export function riverMesh(originX: number, originZ: number) {
          gl_Position=projectionMatrix*view;
        }`,
     fragmentShader: `
-       varying vec3 p,viewPoint,worldPoint,axisX,axisZ;uniform float time; uniform sampler2D normalMap;
+       varying vec3 p,viewPoint,worldPoint,axisX,axisZ;uniform float time; uniform float twilight; uniform sampler2D normalMap;
        void main(){
          float ripples=sin(p.x*.31+p.z*.17+time*.34);
          float a=p.x*1.35+p.z*.43+time*.7+ripples*.8;
@@ -140,7 +147,7 @@ export function riverMesh(originX: number, originZ: number) {
          vec3 base=mix(vec3(.09,.23,.26),vec3(.16,.36,.38),current);
          float broad=sin(p.x*.22+p.z*.11+time*.62)*.041 + sin(a+b)*.030*attenuation;
          vec3 color=mix(base,sky,fresnel)+sun*vec3(.32,.23,.12)+broad;
-         gl_FragColor=vec4(mix(color,vec3(.76,.72,.69),smoothstep(100.,355.,length(viewPoint))),1.);
+         color=mix(color,color*vec3(.55,.74,1.08)+vec3(.01,.02,.04),twilight); gl_FragColor=vec4(mix(color,vec3(.76,.72,.69),smoothstep(100.,355.,length(viewPoint))),1.);
        }`,
   });
   material.userData.ownedTextures = [normalMap];

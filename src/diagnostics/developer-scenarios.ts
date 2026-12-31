@@ -59,9 +59,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
         break;
       case 'route':
       case 'route-hold': {
-        const [distance, lane = '0'] = String(value).split(':');
-        diagnosticAccess(battle).configureScenario({ distance: Number(distance), x: Number(lane) });
-        diagnosticAccess(battle).configureScenario({ barriers: [] });
+        stageRoute(battle, value);
         break;
       }
       case 'finish':
@@ -74,6 +72,16 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     }
     diagnosticAccess(battle).resetAim();
     return host.activate(battle, kind === 'route-hold', false);
+  }
+  function stageRoute(battle: Ascension, value?: string | number) {
+    const [distance, lane = '0', level = '1'] = String(value).split(':');
+    const diagnostics = diagnosticAccess(battle);
+    if (Number(level) !== battle.level) {
+      diagnostics.configureScenario({ level: Number(level) });
+      diagnostics.startLevel();
+      diagnostics.configureScenario({ threats: [], bolts: [] });
+    }
+    diagnostics.configureScenario({ distance: Number(distance), x: Number(lane), barriers: [] });
   }
   function stageFinalEncounter(battle: Ascension, kind: string) {
     const gap = kind.startsWith('boss') ? 5.1 : 0.1;
@@ -190,8 +198,10 @@ export function installDeveloperScenarios(host: ScenarioHost) {
       }
       const battle = create();
       // Wawel has an authored limit of twelve. Higher sustained loads use an existing city sector.
-      if (variant === 'dense' || population > 12) {
-        diagnosticAccess(battle).configureScenario({ level: variant === 'dense' ? 8 : 2 });
+      if (variant === 'aleja' || variant === 'dense' || population > 12) {
+        diagnosticAccess(battle).configureScenario({
+          level: variant === 'dense' ? 8 : variant === 'aleja' ? 2 : 3,
+        });
         diagnosticAccess(battle).startLevel();
       }
       diagnosticAccess(battle).configureScenario({

@@ -6,6 +6,9 @@ import { straightWorld, type WorldFactory, type WorldSpace } from '../world/worl
 import { EnvironmentalEventSystem } from '../systems/environmental-event-system.ts';
 import { environmentalEvents } from '../config/environmental-events.ts';
 import type { SpawnThreat } from './boss-controller.ts';
+import { StarAvenue, type StarView } from '../systems/star-avenue.ts';
+import { isStarAvenue, avenue } from '../config/star-avenue.ts';
+import { isWawelSlice, stageOne } from '../config/stage-one.ts';
 /** Owns sector world creation, deterministic random stream and encounter lifecycle. */
 export class SectorRuntime {
   readonly environment = new EnvironmentalEventSystem();
@@ -19,6 +22,8 @@ export class SectorRuntime {
   private encounterSource?: () => void;
   private configLevel = 0;
   private configValue?: Readonly<ReturnType<typeof levelConfig>>;
+  private readonly avenue = new StarAvenue();
+  private activeLevel = 1;
   constructor(seed: number, registry: CampaignRegistry, factory?: WorldFactory) {
     this.registry = registry;
     this.seed = seed;
@@ -46,8 +51,25 @@ export class SectorRuntime {
     this.seed = seed;
   }
   begin(level: number) {
+    this.activeLevel = level;
+    this.avenue.reset();
     this.entrySeedValue = this.seed;
     this.worldValue = this.factory(level);
+  }
+  get stars(): StarView | undefined {
+    return isStarAvenue(this.registry.sector(this.activeLevel)) ? this.avenue : undefined;
+  }
+  advanceRoute(
+    dt: number,
+    distance: number,
+    lane: number,
+    position: { distance: number; lane: number },
+  ) {
+    if (this.stars) this.avenue.advance(dt, distance, lane, position.distance, position.lane);
+  }
+  get population() {
+    const sector = this.registry.sector(this.activeLevel);
+    return isWawelSlice(sector) ? stageOne : isStarAvenue(sector) ? avenue : undefined;
   }
   resetEncounters(level: number) {
     this.encounters.reset(level);

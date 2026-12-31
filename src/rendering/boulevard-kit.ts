@@ -9,7 +9,7 @@ const LAMP_DETAIL_METERS = 84;
 export class BoulevardKit {
   readonly group = new THREE.Group();
   private readonly instances: THREE.InstancedMesh[] = [];
-  constructor(assets: ReadonlyMap<string, GLTF>) {
+  constructor(assets: ReadonlyMap<string, GLTF>, placements: readonly Placement[] = wawelProps) {
     // The two authored lamp LODs share the same luminous glass response.
     for (const name of ['golden-lamp', 'golden-lamp-low']) {
       assets.get(name)?.scene.traverse((node) => {
@@ -23,9 +23,15 @@ export class BoulevardKit {
       });
     }
     const cells = new Map<string, Placement[]>();
-    for (const p of wawelProps) {
-      if (assets.has('wawel02') && p.kind === 'brick-watchtower') continue;
-      if (assets.has('green04') && ['linden', 'maple', 'poplar'].includes(p.kind)) continue;
+    for (const p of placements) {
+      if (placements === wawelProps && assets.has('wawel02') && p.kind === 'brick-watchtower')
+        continue;
+      if (
+        placements === wawelProps &&
+        assets.has('green04') &&
+        ['linden', 'maple', 'poplar'].includes(p.kind)
+      )
+        continue;
       const key = p.kind + ':' + Math.floor(p.distance / CHUNK_METERS);
       const list = cells.get(key) ?? [];
       list.push(p);

@@ -6,7 +6,9 @@ import { updateFlight } from './drone-ai.ts';
 import { AttackSlots } from './attack-slots.ts';
 import { distance, dot, scale, subtract } from '../physics/vector.ts';
 import type { Vec } from '../steering.ts';
+import { affectedByPulse } from '../systems/star-avenue.ts';
 export interface DroneFrame {
+  pulse?: boolean;
   player: Vec;
   previousPlayer: Vec;
   forward: Vec;
@@ -30,58 +32,90 @@ export class DroneMovementSystem {
     frame: DroneFrame,
     effect: (point: Vec, size: number) => void,
   ) {
-    const { player, previousPlayer, forward, world } = frame;
+    const { player, previousPlayer, world } = frame;
     const velocity = scale(subtract(player, previousPlayer), 1 / dt);
     const previous = new Map<number, Vec & { headingYaw?: number }>();
     const slots = new AttackSlots(frame.activeLimit, threats);
     for (const t of threats) {
       if (!this.isActive(t)) continue;
       previous.set(t.id, { x: t.x, y: t.y, z: t.z, headingYaw: t.headingYaw });
-      const delta = subtract(t, player),
-        ahead = dot(delta, forward),
-        gap = distance(t, player);
-      const readable = this.readable(t, frame, ahead, gap);
-      if (t.arrivalRemaining && t.arrivalRemaining > 0) {
-        t.arrivalRemaining = Math.max(0, t.arrivalRemaining - dt);
-        continue;
-      }
-      if (t.environmentFlight) {
-        t.age += dt;
-        t.x += t.environmentFlight.x * dt;
-        t.y += t.environmentFlight.y * dt;
-        t.z += t.environmentFlight.z * dt;
-        continue;
-      }
-      if (this.holdLaser(t, frame, readable, dt)) continue;
-      if (t.bossPart) {
-        t.age += dt;
-        t.readable = readable ? t.readable + dt : 0;
-        moveGuardian(t, world, dt);
-        continue;
-      }
-      const wasApproaching = t.state === 'APPROACH' || t.state === 'REPOSITION';
-      updateFlight(t, dt, {
-        player,
-        velocity,
-        forward,
-        readable,
-        speedScale: frame.speedScale,
-        trackAfter: frame.trackAfter,
-        mayTrack: slots.available(t),
-        lockedCharge: frame.lockedCharge,
-      });
-      if (wasApproaching && t.state === 'TRACK') slots.reserve(t);
+      this.advanceThreat(t, dt, frame, velocity, slots);
     }
     this.grid.separate(
-      frame.lockedCharge
-        ? threats.filter((t) => !t.environmentFlight && !t.arrivalRemaining)
-        : threats,
+      frame.pulse
+        ? threats.filter((t) => !affectedByPulse(t))
+        : frame.lockedCharge
+          ? threats.filter((t) => !t.environmentFlight && !t.arrivalRemaining)
+          : threats,
       dt,
     );
     for (const t of threats)
-      this.resolveEnvironment(t, world, previous.get(t.id), dt, effect, frame.lockedCharge);
+      if (!(frame.pulse && affectedByPulse(t)))
+        this.resolveEnvironment(t, world, previous.get(t.id), dt, effect, frame.lockedCharge);
     this.grid.rebuild(threats);
     return previous;
+  }
+  private advanceThreat(
+    t: Threat,
+    dt: number,
+    frame: DroneFrame,
+    velocity: Vec,
+    slots: AttackSlots,
+  ) {
+    const { player, forward, world } = frame;
+    const readable = this.readable(
+      t,
+      frame,
+      dot(subtract(t, player), forward),
+      distance(t, player),
+    );
+    if (frame.pulse && affectedByPulse(t)) {
+      this.suspendAttack(t);
+      return;
+    }
+    if (t.pulseSuspended) {
+      t.pulseSuspended = undefined;
+      t.headingYaw = undefined;
+    }
+    if (t.arrivalRemaining && t.arrivalRemaining > 0) {
+      t.arrivalRemaining = Math.max(0, t.arrivalRemaining - dt);
+      return;
+    }
+    if (t.environmentFlight) {
+      t.age += dt;
+      t.x += t.environmentFlight.x * dt;
+      t.y += t.environmentFlight.y * dt;
+      t.z += t.environmentFlight.z * dt;
+      return;
+    }
+    if (this.holdLaser(t, frame, readable, dt)) return;
+    if (t.bossPart) {
+      t.age += dt;
+      t.readable = readable ? t.readable + dt : 0;
+      moveGuardian(t, world, dt);
+      return;
+    }
+    const wasApproaching = t.state === 'APPROACH' || t.state === 'REPOSITION';
+    updateFlight(t, dt, {
+      player,
+      velocity,
+      forward,
+      readable,
+      speedScale: frame.speedScale,
+      trackAfter: frame.trackAfter,
+      mayTrack: slots.available(t),
+      lockedCharge: frame.lockedCharge,
+    });
+    if (wasApproaching && t.state === 'TRACK') slots.reserve(t);
+  }
+  private suspendAttack(t: Threat) {
+    t.readable = t.telegraph = 0;
+    t.headingYaw ??= Math.atan2(t.vx, t.vz);
+    t.vx = t.vy = t.vz = 0;
+    t.pulseSuspended = true;
+    t.committedDirection = undefined;
+    t.laser = undefined;
+    if (t.state === 'INTERCEPT' || t.state === 'ATTACK_TELEGRAPH') t.state = 'TRACK';
   }
   private holdLaser(t: Threat, frame: DroneFrame, readable: boolean, dt: number) {
     if (!frame.lockedCharge) return false;

@@ -1,6 +1,8 @@
 import type { Boss, Event, Formation, Sector, Upgrade } from './encounter-types.ts';
 import { isWawelSlice } from '../config/stage-one.ts';
 import { combatConfig } from '../config/combat.ts';
+import { isStarAvenue } from '../config/star-avenue.ts';
+import { TRAVEL_SPEED_METERS_PER_SECOND } from '../route-metrics.ts';
 
 const parts: Record<Boss, readonly string[]> = {
   watcher: ['sensorL', 'sensorR'],
@@ -49,7 +51,37 @@ function wawelSchedule(sector: Sector): Event[] {
 }
 
 export function encounterSchedule(sector: Sector): Event[] {
-  return isWawelSlice(sector) ? wawelSchedule(sector) : standardSchedule(sector);
+  return isWawelSlice(sector)
+    ? wawelSchedule(sector)
+    : isStarAvenue(sector)
+      ? alejaSchedule(sector)
+      : standardSchedule(sector);
+}
+function alejaSchedule(sector: Sector): Event[] {
+  const speed = TRAVEL_SPEED_METERS_PER_SECOND;
+  const choices: readonly [number, Upgrade, Upgrade][] = [
+    [28, sector.left, 'repair'],
+    [57, 'rate', 'repair'],
+    [173, 'damage', 'shield'],
+  ];
+  const events: Event[] = choices.map(([d, left, right], i) => ({
+    at: (d - 12.5) / speed,
+    kind: 'choice',
+    id: sector.routeId + '-' + i,
+    offers: [left, right],
+  }));
+  // Waves approach physically from 34 m ahead. The staggered groups cover both
+  // the earliest third-plate acquisition and the latest possible acquisition.
+  for (const [index, distance] of [5, 23, 42, 60, 78, 94, 111, 124, 145, 164, 188].entries())
+    events.push({
+      at: distance / speed,
+      kind: 'wave',
+      formation: formations[index % formations.length],
+      count: index < 3 ? 3 : 4,
+      spacing: 1.55,
+    });
+  events.push({ at: 155 / speed, kind: 'heavy' });
+  return events.sort((a, b) => a.at - b.at);
 }
 function standardSchedule(sector: Sector): Event[] {
   const { level, duration } = sector;

@@ -1,5 +1,5 @@
 import { campaignSnapshot } from './persistence/campaign-snapshot.ts';
-import { isWawelSlice, stageOne, stageOneImpactScale } from './config/stage-one.ts';
+import { isWawelSlice, stageOneImpactScale } from './config/stage-one.ts';
 import { CombatCoordinator } from './systems/combat-coordinator.ts';
 import { PlayerVitality } from './systems/player-vitality.ts';
 import { RewardSystem } from './systems/reward-system.ts';
@@ -21,7 +21,7 @@ import { type ProgressionView } from './progression.ts';
 import { loadEntryProgression } from './persistence/entry-progression.ts';
 import { PlayerEquipment } from './systems/player-equipment.ts';
 import { type Vec } from './steering.ts';
-import { type Difficulty } from './config/difficulty.ts';
+import { difficultyMultiplier, type Difficulty } from './config/difficulty.ts';
 export type * from './ascension-types.ts';
 import type {
   Pilot,
@@ -66,6 +66,9 @@ export class Ascension {
   #routeDistanceMetersValue = 0;
   get routeDistanceMeters(): number {
     return this.#routeDistanceMetersValue;
+  }
+  get stars() {
+    return this.#runtime.stars;
   }
   #time = 0;
   get time() {
@@ -274,7 +277,7 @@ export class Ascension {
     spawnInitialFormation(
       this.#spawnThreat.bind(this),
       () => this.#runtime.random(),
-      isWawelSlice(this.sector) ? stageOne.initialScouts : undefined,
+      this.#runtime.population?.initialScouts,
     );
     this.#barriersValue = createSectorRewards(
       this.level,
@@ -305,7 +308,7 @@ export class Ascension {
         level: this.level,
         healthScale: this.config.health,
         population: this.#threatsValue.length,
-        limit: isWawelSlice(this.sector) ? stageOne.maxThreats : undefined,
+        limit: this.#runtime.population?.maxThreats,
         oneHitScouts: isWawelSlice(this.sector),
         id: () => this.#runtime.nextId(),
       },
@@ -386,6 +389,7 @@ export class Ascension {
       this.flying,
       this.physicalHeight,
     );
+    this.#runtime.advanceRoute(dt, this.routeDistanceMeters, this.x, position);
     this.#routeDistanceMetersValue = position.distance;
     this.#x = position.lane;
     this.#y = position.altitude;
@@ -397,6 +401,7 @@ export class Ascension {
   }
   private combatFrame() {
     return {
+      pulse: (this.stars?.remaining ?? 0) > 0,
       playerCenter: this.playerCenter,
       playerFoot: this.playerFoot,
       forward: this.forward,
@@ -445,8 +450,7 @@ export class Ascension {
         Math.min(this.#equipment.value.shieldLevel, this.shield + 2 * dt),
       );
     const previousPlayer = this.advancePlayer(dt, targetX, targetY);
-    const difficulty =
-      this.difficulty === 'NORMAL' ? 0.78 : this.difficulty === 'NIGHTMARE' ? 1.25 : 1;
+    const difficulty = difficultyMultiplier[this.difficulty];
     this.#runtime.advance(this.time, dt, difficulty, this.#spawnThreat.bind(this));
     const frame = this.combatFrame();
     this.#runtime.environment.advance(frame, dt, this.#spawnThreat.bind(this));

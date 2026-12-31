@@ -1,4 +1,5 @@
 import { isWawelSlice, stageOne } from '../config/stage-one.ts';
+import { usesWalkingPilot } from '../config/pilot-presentation.ts';
 import { exitFlight } from '../ai/drone-ai.ts';
 import { IskraLaserSystem } from './iskra-laser-system.ts';
 import { CombatResolutionSystem } from './combat-resolution-system.ts';
@@ -18,6 +19,7 @@ import { dispatchDronePayloads } from '../ai/drone-payload.ts';
 import { prepareAimTargets } from '../physics/aim-targets.ts';
 import { terrainSlopeDirection } from '../physics/terrain-slope-sampler.ts';
 export interface CombatFrame {
+  pulse?: boolean;
   playerCenter: Vec;
   playerFoot: Vec;
   forward: Vec;
@@ -76,6 +78,7 @@ export class CombatCoordinator {
       {
         player: frame.playerCenter,
         previousPlayer,
+        pulse: frame.pulse,
         forward: frame.forward,
         world: frame.world,
         speedScale: frame.config.speed * difficulty,
@@ -100,7 +103,7 @@ export class CombatCoordinator {
     );
   }
   releaseDronePayloads(frame: CombatFrame) {
-    if (isWawelSlice(frame.sector)) return;
+    if (isWawelSlice(frame.sector) || frame.pulse) return;
     dispatchDronePayloads(
       frame.threats,
       {
@@ -130,7 +133,7 @@ export class CombatCoordinator {
         frame.progression,
         frame.level,
         targets,
-        isWawelSlice(frame.sector),
+        usesWalkingPilot(frame.sector),
       ),
     );
   }
@@ -203,6 +206,7 @@ export class CombatCoordinator {
       {
         player: frame.playerCenter,
         previousPlayer,
+        pulse: frame.pulse,
         forward: frame.forward,
         height: frame.height,
         previous,

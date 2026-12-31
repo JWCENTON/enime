@@ -6,9 +6,9 @@ import { court, courtCoordinates } from '../world/wawel-court';
 import layout from '../../assets/environment/golden-hour/terrace-layout.json';
 import { wawelProps } from '../world/wawel-props';
 import { WAWEL_ORIGIN } from '../world/geography';
-import { topSurfaceUvBounds } from './top-surface-uv';
+import { createCourtSurface } from './court-surface';
+import { StaticModuleBatches, type ModulePlacement as Placement } from './static-module-batches';
 
-type Placement = { x: number; y: number; z: number; yaw: number; scale: THREE.Vector3 };
 const unit = new THREE.Vector3(1, 1, 1);
 export function courtFootprint(world: WorldSpace, padding = -0.3) {
   const project = courtCoordinates(world.route);
@@ -22,71 +22,18 @@ export function courtFootprint(world: WorldSpace, padding = -0.3) {
 /** Named module selection and shared static batches. The library scene is never attached. */
 export class GoldenHourKit {
   readonly group = new THREE.Group();
-  private readonly batches: THREE.InstancedMesh[] = [];
+  private readonly modules: StaticModuleBatches;
   private courtMesh?: THREE.Mesh;
   constructor(
     private readonly assets: ReadonlyMap<string, GLTF>,
     private readonly world: WorldSpace,
   ) {
+    this.modules = new StaticModuleBatches(assets, this.group);
     this.walls();
     this.panorama();
     this.vegetation();
     this.terrace();
     this.riverVessels();
-  }
-  private batch(
-    library: string,
-    name: string,
-    placements: Placement[],
-    host: THREE.Group = this.group,
-  ) {
-    const source = this.assets.get(library)?.scene.getObjectByName(name);
-    if (!source || !placements.length) return;
-    source.updateWorldMatrix(true, true);
-    source.traverse((node) => {
-      if (!(node instanceof THREE.Mesh)) return;
-      const mesh = new THREE.InstancedMesh(node.geometry, node.material, placements.length);
-      const dummy = new THREE.Object3D();
-      placements.forEach((p, i) => {
-        dummy.position.set(p.x, p.y, p.z);
-        dummy.rotation.set(0, p.yaw, 0);
-        dummy.scale.copy(p.scale);
-        dummy.updateMatrix();
-        dummy.matrix.multiply(node.matrixWorld);
-        mesh.setMatrixAt(i, dummy.matrix);
-      });
-      mesh.computeBoundingSphere();
-      mesh.userData.sharedAsset = true;
-      this.batches.push(mesh);
-      host.add(mesh);
-    });
-  }
-  private detailBatches(library: string, name: string, placements: Placement[]) {
-    const chunks = new Map<string, Placement[]>();
-    for (const p of placements) {
-      const key = Math.floor(p.x / 24) + ':' + Math.floor(p.z / 24);
-      const list = chunks.get(key) ?? [];
-      list.push(p);
-      chunks.set(key, list);
-    }
-    for (const points of chunks.values()) {
-      const center = points[0];
-      const lod = new THREE.LOD();
-      lod.position.set(center.x, center.y, center.z);
-      const local = points.map((p) => ({
-        ...p,
-        x: p.x - center.x,
-        y: p.y - center.y,
-        z: p.z - center.z,
-      }));
-      const high = new THREE.Group(),
-        low = new THREE.Group();
-      this.batch(library, name, local, high);
-      this.batch(library, name + 'Low', local, low);
-      lod.addLevel(high, 0);
-      lod.addLevel(low, 48, 0.15);
-      this.group.add(lod);
-    }
   }
   private walls() {
     const positions: Placement[] = [];
@@ -104,7 +51,7 @@ export class GoldenHourKit {
         });
       }
     }
-    this.detailBatches('wawel02', 'Wall6', positions);
+    this.modules.detailBatches('wawel02', 'Wall6', positions);
     const footings = positions
       .filter((p) => p.y - this.world.ground(p.x, p.z) > 1)
       .map((p) => ({
@@ -116,15 +63,15 @@ export class GoldenHourKit {
           p.scale.z,
         ),
       }));
-    this.batch('wawel02', 'Footing6', footings);
-    this.batch(
+    this.modules.batch('wawel02', 'Footing6', footings);
+    this.modules.batch(
       'wawel02',
       'Buttress',
       positions.filter((p, i) => i % 3 === 0 && p.scale.x > 0.75),
     );
     const tower = wawelProps.find((p) => p.kind === 'brick-watchtower');
     if (tower)
-      this.detailBatches('wawel02', 'GateTower', [
+      this.modules.detailBatches('wawel02', 'GateTower', [
         {
           ...tower,
           yaw: tower.angle,
@@ -143,7 +90,7 @@ export class GoldenHourKit {
     ] as const;
     for (const [name, distance, lane] of sites) {
       const p = this.world.at(distance, lane);
-      this.detailBatches('wawel03', name, [
+      this.modules.detailBatches('wawel03', name, [
         {
           ...p,
           y: this.world.ground(p.x, p.z),
@@ -156,7 +103,7 @@ export class GoldenHourKit {
   private vegetation() {
     const trees = wawelProps.filter((p) => ['linden', 'maple', 'poplar'].includes(p.kind));
     for (const kind of ['Linden', 'Chestnut']) {
-      this.detailBatches(
+      this.modules.detailBatches(
         'green04',
         kind,
         trees
@@ -195,9 +142,9 @@ export class GoldenHourKit {
         };
       })
       .filter((p) => p.y > 0.8 && clear(p));
-    this.detailBatches('green04', 'Chestnut', skyline);
-    this.batch('green04', 'Shrub', clearPlants);
-    this.batch(
+    this.modules.detailBatches('green04', 'Chestnut', skyline);
+    this.modules.batch('green04', 'Shrub', clearPlants);
+    this.modules.batch(
       'green04',
       'Shrub',
       Array.from({ length: 8 }, (_, i) => {
@@ -207,7 +154,7 @@ export class GoldenHourKit {
         return { ...p, yaw: i * 1.6, scale: new THREE.Vector3(1.6, 1.3, 1.6) };
       }).filter(clear),
     );
-    this.batch(
+    this.modules.batch(
       'green04',
       'Grass',
       clearPlants
@@ -220,14 +167,14 @@ export class GoldenHourKit {
         }))
         .filter(clear),
     );
-    this.batch(
+    this.modules.batch(
       'green04',
       'Groundcover',
       clearPlants
         .filter((_, i) => i % 3 === 0)
         .map((p) => ({ ...p, scale: new THREE.Vector3(0.85, 0.85, 0.85) })),
     );
-    this.batch(
+    this.modules.batch(
       'green04',
       'Daisy',
       clearPlants.filter((_, i) => i % 4 === 0).map((p) => ({ ...p, x: p.x - 0.5, z: p.z - 0.5 })),
@@ -264,12 +211,13 @@ export class GoldenHourKit {
         ),
       });
     }
-    this.batch('river-launch', 'river-launch', placements);
+    this.modules.batch('river-launch', 'river-launch', placements);
   }
   private terrace() {
     const center = this.world.offset(this.world.route.length, 0, 0, court.forward);
     const yaw = -this.world.route.frame(this.world.route.length).angle;
-    this.court(center, yaw);
+    this.courtMesh = createCourtSurface(this.assets, this.world, center, yaw);
+    if (this.courtMesh) this.group.add(this.courtMesh);
     for (const name of ['FlagPL', 'Planter', 'StoneRail3', 'Quay3']) {
       const positions = layout
         .filter((p) => p.mesh === name)
@@ -287,42 +235,18 @@ export class GoldenHourKit {
             scale: unit,
           };
         });
-      this.batch('plac05', name, positions);
+      this.modules.batch('plac05', name, positions);
       if (name === 'Planter')
-        this.batch(
+        this.modules.batch(
           'green04',
           'Marigold',
           positions.map((p) => ({ ...p, y: p.y + 0.65, scale: new THREE.Vector3(0.7, 0.7, 0.7) })),
         );
     }
   }
-  private court(center: { x: number; y: number; z: number }, yaw: number) {
-    const source = this.assets.get('plac05')?.scene.getObjectByName('Court18x24');
-    if (!(source instanceof THREE.Mesh)) return;
-    const geometry = new THREE.PlaneGeometry(court.width, court.depth, 24, 32).rotateX(
-      -Math.PI / 2,
-    );
-    const positions = geometry.attributes.position,
-      uv = geometry.attributes.uv;
-    const { u0, v0, u1, v1 } = topSurfaceUvBounds(source.geometry);
-    for (let i = 0; i < positions.count; i++) {
-      const x = positions.getX(i),
-        z = positions.getZ(i);
-      const wx = center.x + Math.cos(yaw) * x + Math.sin(yaw) * z,
-        wz = center.z - Math.sin(yaw) * x + Math.cos(yaw) * z;
-      positions.setXYZ(i, wx, this.world.ground(wx, wz) + 0.345, wz);
-      uv.setXY(i, u0 + (u1 - u0) * uv.getX(i), v0 + (v1 - v0) * (1 - uv.getY(i)));
-    }
-    geometry.computeVertexNormals();
-    const material = Array.isArray(source.material) ? source.material[0] : source.material;
-    const copy = material.clone();
-    const mesh = new THREE.Mesh(geometry, copy);
-    this.group.add(mesh);
-    this.courtMesh = mesh;
-  }
   dispose() {
     this.group.removeFromParent();
-    for (const mesh of this.batches) mesh.dispose();
+    this.modules.dispose();
     if (this.courtMesh) {
       this.courtMesh.geometry.dispose();
       (this.courtMesh.material as THREE.Material).dispose();

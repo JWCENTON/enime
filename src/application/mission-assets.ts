@@ -8,8 +8,10 @@ export function missionAssets(urls: Record<string, string>, level: number, pilot
       const boulevard =
         /\/(bulwary-v098|capsules-v0981|wawel-modules-v0981|stage1-v0982|golden-hour)\//.test(path);
       if (level === 1) return stageOneAsset(boulevard, name, pilot);
+      if (level === 2) return alejaAsset(boulevard, name, pilot);
       return (
         !boulevard &&
+        name !== 'aleja-architecture-v099' &&
         !name.startsWith('wawel-') &&
         !name.startsWith('iskra') &&
         !name.endsWith('-v097') &&
@@ -31,5 +33,21 @@ function stageOneAsset(boulevard: boolean, name: string, pilot: Pilot) {
     name === `${pilot}-armor-kit` ||
     ['weapon-pistol', 'weapon-reinforced-pistol', 'weapon-dual-pistol'].includes(name) ||
     name.startsWith('missile')
+  );
+}
+
+function alejaAsset(boulevard: boolean, name: string, pilot: Pilot) {
+  return (
+    name === 'aleja-architecture-v099' ||
+    name === 'wawel-v09810' ||
+    name === pilot + '-walk' ||
+    name === pilot + '-armor-kit' ||
+    /^(iskra|heavy-drone|drone-flanker|missile)(-lod[12])?$/.test(name) ||
+    name.startsWith('weapon-') ||
+    name === 'choice-capsule' ||
+    (boulevard &&
+      /^(bench|bin|golden-lamp|flower-trough|river-launch|wisla-post|wisla-balustrade-240|green04|plac05|wawel02)(-low)?$/.test(
+        name,
+      ))
   );
 }

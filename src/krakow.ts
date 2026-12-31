@@ -15,14 +15,7 @@ const rows: readonly ChapterRow[] = [
     'rate',
     'armor',
   ],
-  [
-    'Smocza Jama',
-    'Cień pod skałą',
-    'Czerwone oko oznacza przygotowanie do szarży.',
-    'left',
-    'double',
-    'armor',
-  ],
+  ['Aleja Gwiazd', 'Impuls nad Wisłą', 'Dotrzyj do placu przy Powiślu.', 'left', 'double', 'armor'],
   [
     'Podzamcze',
     'Brama zamku',

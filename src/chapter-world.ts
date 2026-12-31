@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { buildAlejaSector } from './aleja-world';
 import chapterData from '../assets/world/krakow/chapter-sectors.json';
 import { geographicWorld } from './world/geography';
 import { applyWorldView, disposeOwnedWorld } from './rendering/world-view';
@@ -8,7 +10,9 @@ export function* buildChapterSector(
   scene: THREE.Scene,
   level: number,
   model: (name: string) => THREE.Object3D | undefined,
+  assets: ReadonlyMap<string, GLTF> = new Map(),
 ) {
+  if (level === 2) return yield* buildAlejaSector(scene, model, assets);
   const data = chapterData[level - 1] ?? {
     name: 'Arena treningowa NEXUS',
     buildings: [],
@@ -243,8 +247,9 @@ export function createChapterSector(
   scene: THREE.Scene,
   level: number,
   model: (name: string) => THREE.Object3D | undefined,
+  assets: ReadonlyMap<string, GLTF> = new Map(),
 ) {
-  const builder = buildChapterSector(scene, level, model);
+  const builder = buildChapterSector(scene, level, model, assets);
   let step = builder.next();
   while (!step.done) step = builder.next();
   return step.value;

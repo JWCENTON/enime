@@ -1,5 +1,6 @@
 import { iskraCombatActive, iskraArrivalSeconds } from '../config/iskra';
 import { isWawelSlice } from '../config/stage-one';
+import { isStarAvenue } from '../config/star-avenue';
 import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
@@ -285,9 +286,16 @@ export class EntityRenderer {
       if (t.bossPart && t.bossPart !== 'guardian') continue;
       const detail = this.droneDetail(t.id, pixels, override);
       if (t.kind === 'scout') scoutCounts[detail]++;
-      const name = droneRenderName(t, detail, isWawelSlice(battle.sector));
+      const aleja = isStarAvenue(battle.sector);
+      const name = droneRenderName(t, detail, isWawelSlice(battle.sector), aleja);
       const instances = groups.get(name) ?? [];
-      instances.push(this.instance(t, time, this.threatScale(t, isWawelSlice(battle.sector))));
+      instances.push(
+        this.instance(
+          t,
+          this.threatAnimationTime(t, aleja, time),
+          this.threatScale(t, isWawelSlice(battle.sector)),
+        ),
+      );
       groups.set(name, instances);
     }
     for (const id of this.droneLod.keys()) if (!active.has(id)) this.droneLod.delete(id);
@@ -297,6 +305,9 @@ export class EntityRenderer {
     this.approachPoints.instanceMatrix.needsUpdate = true;
     this.boss.update(battle, time);
     return scoutCounts;
+  }
+  private threatAnimationTime(t: Threat, aleja: boolean, time: number) {
+    return aleja ? t.age * 1000 : time;
   }
   private arrivalHeight(t: Threat) {
     return (12 * (t.arrivalRemaining ?? 0)) / iskraArrivalSeconds;

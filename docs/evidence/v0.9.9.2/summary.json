@@ -1220,5 +1220,160 @@
     "matchingTriangleMeshNodeCounts": true,
     "identicalBinary": false,
     "productionFilesExact": true
+  },
+  "finalQuietBenchmark": {
+    "host": "OneDrive processes dropped to 0.20 CPU-seconds in five seconds immediately before this run; current code 735afb1, same benchmark workload.",
+    "scenarios": [
+      {
+        "name": "BENCHMARK_012-MEDIUM",
+        "population": 12,
+        "profile": "MEDIUM",
+        "variant": "aleja",
+        "warmupMs": 5000,
+        "durationMs": 60016.3,
+        "frames": 3533,
+        "p50": 16.69999999999709,
+        "p95": 16.900000000001455,
+        "p99": 17.099999999998545,
+        "max": 533.2999999999956,
+        "fps": 58.86734103901773,
+        "onePercentLow": 20.533880903491113,
+        "long33": 6,
+        "long50": 4,
+        "long100": 3,
+        "enemies": {
+          "min": 10,
+          "max": 12,
+          "mean": 11.975658080951034
+        },
+        "visible": {
+          "min": 6,
+          "max": 12,
+          "mean": 10.925842060571751
+        },
+        "simulation": {
+          "min": 0,
+          "max": 3.800000011920929,
+          "mean": 0.6629776397744759
+        },
+        "rendering": {
+          "min": 3.100000023841858,
+          "max": 226.4000000357628,
+          "mean": 6.060486838613797
+        },
+        "drawCalls": {
+          "min": 51,
+          "max": 124,
+          "mean": 83.88763090857628
+        },
+        "triangles": {
+          "min": 166052,
+          "max": 257433,
+          "mean": 203967.81545428815
+        },
+        "geometry": {
+          "min": 153,
+          "max": 523,
+          "mean": 277.11123690914235
+        },
+        "textures": {
+          "min": 24,
+          "max": 33,
+          "mean": 27.434757996037362
+        },
+        "projectiles": {
+          "min": 0,
+          "max": 4,
+          "mean": 1.503821115199547
+        },
+        "explosions": {
+          "min": 0,
+          "max": 4,
+          "mean": 0.7800735918482876
+        },
+        "heap": 147634462,
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 1,
+        "buffer": [
+          390,
+          844
+        ]
+      },
+      {
+        "name": "BENCHMARK_014-MEDIUM",
+        "population": 14,
+        "profile": "MEDIUM",
+        "variant": "aleja",
+        "warmupMs": 5000,
+        "durationMs": 60016.3,
+        "frames": 3490,
+        "p50": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "p99": 33.299999999995634,
+        "max": 366.59999999999854,
+        "fps": 58.150869013917884,
+        "onePercentLow": 14.728780036190834,
+        "long33": 38,
+        "long50": 15,
+        "long100": 4,
+        "enemies": {
+          "min": 12,
+          "max": 14,
+          "mean": 13.975358166189112
+        },
+        "visible": {
+          "min": 8,
+          "max": 14,
+          "mean": 12.263896848137536
+        },
+        "simulation": {
+          "min": 0,
+          "max": 14.900000035762787,
+          "mean": 0.8136389678733739
+        },
+        "rendering": {
+          "min": 2.900000035762787,
+          "max": 154.10000002384186,
+          "mean": 6.796905444532547
+        },
+        "drawCalls": {
+          "min": 46,
+          "max": 124,
+          "mean": 82.87449856733524
+        },
+        "triangles": {
+          "min": 164400,
+          "max": 262546,
+          "mean": 206019.2088825215
+        },
+        "geometry": {
+          "min": 153,
+          "max": 523,
+          "mean": 283.4369627507163
+        },
+        "textures": {
+          "min": 24,
+          "max": 33,
+          "mean": 27.60859598853868
+        },
+        "projectiles": {
+          "min": 0,
+          "max": 4,
+          "mean": 1.2911174785100286
+        },
+        "explosions": {
+          "min": 0,
+          "max": 5,
+          "mean": 0.8243553008595988
+        },
+        "heap": 153376855,
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 1,
+        "buffer": [
+          390,
+          844
+        ]
+      }
+    ]
   }
 }

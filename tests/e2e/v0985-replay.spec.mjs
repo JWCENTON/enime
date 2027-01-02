@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 test('replay map retains active campaign and returns to it', async ({ page }) => {
+  // Multiple mission loads and two intros share this end-to-end budget on software-rendered CI.
+  // Individual action and readiness deadlines below stay bounded.
+  test.setTimeout(240000);
   await page.goto('/');
   await page.waitForFunction(() => typeof window.enimeTestScenario === 'function');
   await page.evaluate(() => window.enimeTestScenario('finish'));

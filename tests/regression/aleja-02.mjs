@@ -7,7 +7,7 @@ for (const route of ['012', '013', '014', '023', '024', '034', '123', '124', '13
   const b = scenarioSimulation('kai', 42, 'HARD', { ...first.save(), level: 2 }, geographicWorld);
   assert.deepEqual(
     b.barriers.map((t) => t.reward),
-    ['rate', 'armor', 'damage', 'health', 'double', 'shield'],
+    ['rate', 'armor', 'damage', 'boost-shield', 'double', 'shield'],
   );
   const laserPorts = [];
   let max = 0,
@@ -28,7 +28,10 @@ for (const route of ['012', '013', '014', '023', '024', '034', '123', '124', '13
     if (guard) {
       assert.equal(b.bossName, 'ŻĄDŁO');
       assert.ok(!b.threats.some((t) => t.kind === 'missile'));
-      const v = b.world.toView(b.routeDistanceMeters, guard);
+      const escort = b.threats.find(
+        (t) => t.escortGuardianId === guard.id && !t.arrivalRemaining && t.hp > 0,
+      );
+      const v = b.world.toView(b.routeDistanceMeters, escort ?? guard);
       x = v.x;
       const phase = guard.laser?.phase;
       if (phase === 'WARNING') laser++;

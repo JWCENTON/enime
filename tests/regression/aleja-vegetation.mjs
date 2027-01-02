@@ -69,3 +69,33 @@ for (const lane of [-2.4, 2.4]) {
 console.log(
   'PASS: atlas UVs, disposal ownership, deterministic placement, straight collection windows and both physical reward routes',
 );
+for (const distance of avenue.rewardDistances)
+  for (const initialLane of [-3.7, 3.7])
+    for (const chosenLane of [-2.4, 2.4]) {
+      const run = scenarioSimulation('kai', 42, 'HARD', { ...b.save(), level: 2 }, geographicWorld);
+      const access = scenario(run);
+      access.setEncounterSource(() => {});
+      const pair = run.barriers.filter((p) => Math.abs(p.distanceMeters - distance) < 0.01);
+      assert.equal(pair.length, 2);
+      access.configureScenario({
+        distance: distance - 12.5,
+        x: initialLane,
+        barriers: pair,
+        threats: [],
+        bolts: [],
+      });
+      const target = pair.find((p) => Math.sign(p.lane) === Math.sign(chosenLane));
+      for (let t = 0; t < 60 * 8 && !run.claimedPairs.size; t++) {
+        const gap = target.distanceMeters - run.routeDistanceMeters;
+        const steer =
+          target.unlocked || gap < 3
+            ? target.lane
+            : run.x -
+              0.214 +
+              run.world.toView(run.routeDistanceMeters, target).x -
+              run.world.toView(run.routeDistanceMeters, run.playerFoot).x;
+        run.step(1 / 60, steer);
+      }
+      assert.equal(run.claimedPairs.size, 1, `${distance}, ${initialLane} -> ${chosenLane}`);
+    }
+console.log('PASS: all twelve choice/initial-lane combinations from the 12.5 m decision boundary');

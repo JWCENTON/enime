@@ -14,6 +14,7 @@ for (const pilot of ['kai', 'nova']) {
     shield = false,
     broken = false;
   const escorts = new Set();
+  let protectedFrames = 0;
   for (let i = 0; i < 60 * 155 && !b.ended && !b.completed; i++) {
     const h = b.threats.find((t) => t.kind === 'heavy' && !t.bossPart);
     if (h && !heavy) {
@@ -31,17 +32,29 @@ for (const pilot of ['kai', 'nova']) {
       assert.ok(shield);
       broken = true;
     }
+    if (boss?.escortRemaining) assert.equal(boss.hp, boss.max);
     for (const t of b.threats)
       if (t.guardianEscort) {
         assert.ok(broken);
         escorts.add(t.id);
       }
-    const target = boss ?? h;
+    const target =
+      (boss?.escortRemaining && protectedFrames++ < 60 ? boss : undefined) ??
+      b.threats.find(
+        (t) =>
+          t.escortGuardianId === boss?.id &&
+          t.escortGuardianId !== undefined &&
+          !t.arrivalRemaining &&
+          t.hp > 0,
+      ) ??
+      boss ??
+      h;
     b.step(1 / 60, target ? b.world.toView(b.routeDistanceMeters, target).x : 0);
   }
   assert.equal(heavy?.resolution, 'SHOT_DOWN');
   assert.ok(shield && broken);
   assert.equal(escorts.size, 2);
+  assert.ok(protectedFrames >= 60);
   assert.ok(b.completed);
   console.log(pilot, heavy.resolution, escorts.size, b.hp, b.completed);
 }

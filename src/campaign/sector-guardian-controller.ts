@@ -100,16 +100,22 @@ export class SectorGuardianController {
     spawn('missile', -28, 0, 1.2);
   }
   private advanceAvenueEscort(threat: Threat, spawn: SpawnThreat) {
-    if (!this.escortsLaunched && threat.hp > 0 && threat.barrierHp === 0) {
-      this.escortsLaunched = true;
+    if (threat.hp <= 0 || threat.barrierHp !== 0 || threat.escortRemaining === undefined) return;
+    if (!this.escortsLaunched) {
       for (const lane of [-2.7, 2.7]) {
+        if (this.escortThreats.some((escort) => escort.escortLane === lane)) continue;
         const scout = spawn('scout', -15.5, lane, 2.1, 'scout');
         if (scout) {
           scout.guardianEscort = true;
+          scout.escortGuardianId = threat.id;
+          scout.escortLane = lane;
           scout.arrivalRemaining = street.arrivalSeconds;
+          this.escortThreats.push(scout);
         }
       }
+      this.escortsLaunched = this.escortThreats.length === 2;
     }
+    threat.escortRemaining = 2 - this.escortThreats.filter((escort) => escort.hp <= 0).length;
   }
   private advanceWawelEscort(spawn: SpawnThreat) {
     const t = this.threat;
@@ -129,6 +135,25 @@ export class SectorGuardianController {
     this.defeated = true;
     return true;
   }
+}
+
+/** A linked support drone holds a reachable, forward arena lane until destroyed. */
+export function moveAvenueEscort(threat: Threat, world: WorldSpace, dt: number) {
+  const distanceMeters = world.route.length;
+  const target = world.offset(distanceMeters, threat.escortLane ?? 0, 0, 11.5);
+  target.y = world.surfaceHeight(target.x, target.z) + 1.8;
+  const delta = subtract(target, threat);
+  const velocity = scale(normalize(delta), Math.min(4, distance(target, threat) * 2));
+  const next = add(threat, scale(velocity, dt));
+  if (!world.solid(next, threat.radius)) Object.assign(threat, next);
+  else threat.y += 2.5 * dt;
+  Object.assign(threat, { vx: velocity.x, vy: velocity.y, vz: velocity.z });
+  threat.age += dt;
+  threat.headingYaw = Math.atan2(
+    -world.forward(distanceMeters).x,
+    -world.forward(distanceMeters).z,
+  );
+  threat.state = 'TRACK';
 }
 
 export function moveGuardian(threat: Threat, world: WorldSpace, dt: number) {

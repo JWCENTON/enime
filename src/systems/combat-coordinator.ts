@@ -45,7 +45,7 @@ interface ContactFrame extends CombatFrame {
   destroyPart(part: string): boolean;
   onBossDefeated(threat: Threat): void;
   onKill(): void;
-  takeDamage(impact: number): { health: number; shield: number };
+  takeDamage(impact: number, source?: Vec): { health: number; shield: number };
 }
 export class CombatCoordinator {
   private readonly lasers = new IskraLaserSystem();
@@ -190,6 +190,7 @@ export class CombatCoordinator {
           !other.arrivalRemaining &&
           distance(other, t) < 3 &&
           !other.barrierHp &&
+          !other.escortRemaining &&
           !(frame.level === 1 && other.bossPart === 'guardian')
         )
           other.hp -= 35;
@@ -202,7 +203,7 @@ export class CombatCoordinator {
   ) {
     if (isWawelSlice(frame.sector) || isStarAvenue(frame.sector))
       this.lasers.advance(frame, (t) => {
-        const damage = frame.takeDamage((t.bossPart ? 10 : 4) * difficulty);
+        const damage = frame.takeDamage((t.bossPart ? 10 : 4) * difficulty, t.laser?.origin ?? t);
         this.stats.impact(t, damage.health, damage.shield);
         frame.effect(frame.playerCenter, 0.6, true);
       });
@@ -234,7 +235,7 @@ export class CombatCoordinator {
       (t) => {
         const impact =
           droneProfile(t.kind, t.archetype, t.definition).impact * frame.damageScale * difficulty;
-        const damage = frame.takeDamage(impact);
+        const damage = frame.takeDamage(impact, previous.get(t.id) ?? t);
         this.stats.impact(t, damage.health, damage.shield);
         frame.effect(t, t.kind === 'scout' ? 1 : 2.4, true);
       },

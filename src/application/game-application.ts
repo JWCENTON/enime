@@ -10,6 +10,7 @@ import dragonIdle from '../../assets/environment/dragon-v0981/idle.png?url';
 import dragonFire from '../../assets/environment/dragon-v0981/fire.png?url';
 import alejaTrees from '../../assets/environment/aleja-05/trees.webp?url';
 import alejaUnderstory from '../../assets/environment/aleja-05/understory.webp?url';
+import { loadCampaignSurfaces } from '../rendering/wawel-surfaces';
 import { missionAssets } from './mission-assets';
 import { WorldManager } from '../rendering/world-manager';
 
@@ -311,8 +312,7 @@ export function startApplication() {
     const simulationMs = performance.now() - simulationStarted;
     const renderingStarted = performance.now();
     transitions.update(battle, effectsRenderer.finaleFinished);
-    worldManager.update(battle.routeDistanceMeters);
-    if ('setVisualTime' in worldManager.current) worldManager.current.setVisualTime(battle.time);
+    worldManager.update(battle.routeDistanceMeters, battle.time);
     if ('setDragonFire' in worldManager.current)
       worldManager.current.setDragonFire(
         battle.environmentEvents.some(
@@ -398,10 +398,11 @@ export function startApplication() {
         assetManager.loadTexture('dragon-idle', dragonIdle),
         assetManager.loadTexture('dragon-fire', dragonFire),
       ]);
-    if (level === 2)
+    if (level <= 2)
       await Promise.all([
         assetManager.loadTexture('aleja-05-trees', alejaTrees),
         assetManager.loadTexture('aleja-05-understory', alejaUnderstory),
+        loadCampaignSurfaces(assetManager),
       ]);
     if (batchRenderer) prepareBatches();
   }

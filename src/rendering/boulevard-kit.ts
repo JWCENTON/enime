@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { wawelProps, type WawelProp } from '../world/wawel-props';
+import { campaignObjects } from '../world/campaign-object-catalog';
 type Placement = WawelProp;
 const CHUNK_METERS = 24;
 const FAR_METERS = 36;
-const LAMP_DETAIL_METERS = 84;
 /** Static world-space instancing with one LOD decision per kind and route chunk. */
 export class BoulevardKit {
   readonly group = new THREE.Group();
@@ -24,13 +24,8 @@ export class BoulevardKit {
     }
     const cells = new Map<string, Placement[]>();
     for (const p of placements) {
+      if (p.kind === 'river-launch' || ['linden', 'maple', 'poplar'].includes(p.kind)) continue;
       if (placements === wawelProps && assets.has('wawel02') && p.kind === 'brick-watchtower')
-        continue;
-      if (
-        placements === wawelProps &&
-        assets.has('green04') &&
-        ['linden', 'maple', 'poplar'].includes(p.kind)
-      )
         continue;
       const key = p.kind + ':' + Math.floor(p.distance / CHUNK_METERS);
       const list = cells.get(key) ?? [];
@@ -40,17 +35,17 @@ export class BoulevardKit {
     for (const list of cells.values()) this.addChunk(list, assets);
   }
   private addChunk(points: Placement[], assets: ReadonlyMap<string, GLTF>) {
-    const kind =
-        points[0].kind === 'lamp' && assets.has('golden-lamp') ? 'golden-lamp' : points[0].kind,
-      high = assets.get(kind),
-      low = assets.get(kind + '-low') ?? high;
+    const definition = campaignObjects[points[0].kind];
+    const kind = definition?.model ?? points[0].kind;
+    const high = assets.get(kind),
+      low = assets.get(definition?.low ?? kind + '-low') ?? high;
     if (!high || !low) return;
     const center = points[0];
     const lod = new THREE.LOD();
     lod.position.set(center.x, center.y, center.z);
     lod.addLevel(this.batch(high, points, center), 0);
     if (low !== high) {
-      const limit = center.kind === 'lamp' ? LAMP_DETAIL_METERS : FAR_METERS;
+      const limit = definition?.lodDistance ?? FAR_METERS;
       lod.addLevel(this.batch(low, points, center), limit, 0.12);
     }
     this.group.add(lod);

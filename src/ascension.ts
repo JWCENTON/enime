@@ -1,7 +1,8 @@
 import { campaignSnapshot } from './persistence/campaign-snapshot.ts';
 import { isWawelSlice, stageOneImpactScale } from './config/stage-one.ts';
+import { isStarAvenue } from './config/star-avenue.ts';
 import { CombatCoordinator } from './systems/combat-coordinator.ts';
-import { PlayerVitality } from './systems/player-vitality.ts';
+import { PlayerVitality, createPlayerImpactResolver } from './systems/player-vitality.ts';
 import { RewardSystem } from './systems/reward-system.ts';
 import { PlayerMovementSystem } from './systems/player-movement-system.ts';
 import { type Archetype } from './config/enemy-archetypes.ts';
@@ -324,7 +325,8 @@ export class Ascension {
     });
     if (!result) return false;
     this.#equipment.changed();
-    if (isWawelSlice(this.sector)) this.#equipment.boosts.collect(b.reward, b.activation);
+    if (isWawelSlice(this.sector) || isStarAvenue(this.sector))
+      this.#equipment.boosts.collect(b.reward, b.activation);
     this.#vitality.restore(result.hp, result.shield);
     this.#rewardNotice = b.reward;
     this.#transform = 2;
@@ -474,11 +476,7 @@ export class Ascension {
           this.#transform = 2;
         },
         onKill: () => this.#killsValue++,
-        takeDamage: (impact) =>
-          this.#equipment.boosts.blockImpact()
-            ? (this.effect(this.playerCenter, 0.1, false, 'shield-block'),
-              { health: 0, shield: impact })
-            : this.#vitality.takeDamage(this.#equipment.value.armorLevel, impact),
+        takeDamage: createPlayerImpactResolver(this.#vitality, this.#equipment, frame),
       },
       previous,
       previousPlayer,

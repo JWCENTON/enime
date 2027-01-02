@@ -6,6 +6,7 @@ export type ModulePlacement = {
   y: number;
   z: number;
   yaw: number;
+  pitch?: number;
   scale: THREE.Vector3;
 };
 /** Named modules share asset geometry/materials and own only instance buffers. */
@@ -30,7 +31,7 @@ export class StaticModuleBatches {
       const dummy = new THREE.Object3D();
       placements.forEach((p, i) => {
         dummy.position.set(p.x, p.y, p.z);
-        dummy.rotation.set(0, p.yaw, 0);
+        dummy.rotation.set(0, p.yaw, p.pitch ?? 0, 'YXZ');
         dummy.scale.copy(p.scale);
         dummy.updateMatrix();
         dummy.matrix.multiply(node.matrixWorld);

@@ -33,7 +33,7 @@ export function planRewardPairs(
       if (event.kind !== 'choice') continue;
       const pair = validPair(
         isStarAvenue(sector) && entryHealth !== undefined && entryHealth < progression.maxHealth
-          ? event.offers.map((reward) => (reward === 'health' ? 'repair' : reward))
+          ? event.offers.map((reward) => (reward === 'damage' ? 'repair' : reward))
           : event.offers,
         (r) =>
           (r !== 'repair' || entryHealth === undefined || entryHealth < progression.maxHealth) &&

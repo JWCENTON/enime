@@ -7,6 +7,8 @@ export interface StarView {
   readonly count: number;
   readonly remaining: number;
   readonly next: number;
+  readonly extensionSeconds: number;
+  readonly activationFlash: number;
   collected(index: number): boolean;
 }
 
@@ -16,6 +18,14 @@ export class StarAvenue implements StarView {
   private hits = 0;
   private timer = 0;
   private current = 0;
+  private notice = 0;
+  private flash = 0;
+  get extensionSeconds() {
+    return this.notice;
+  }
+  get activationFlash() {
+    return this.flash;
+  }
   get count() {
     return this.hits;
   }
@@ -33,10 +43,14 @@ export class StarAvenue implements StarView {
     this.mask = 0;
     this.hits = 0;
     this.timer = 0;
+    this.notice = this.flash = 0;
   }
   advance(dt: number, from: number, lane: number, to: number, endLane: number) {
     if (dt <= 0) return;
+    const before = this.timer;
     this.timer = this.timer <= dt + 1e-9 ? 0 : this.timer - dt;
+    this.notice = Math.max(0, this.notice - dt);
+    this.flash = Math.max(0, this.flash - dt);
     if (this.current < 0) return;
     const dx = to - from,
       dy = endLane - lane;
@@ -51,8 +65,10 @@ export class StarAvenue implements StarView {
         this.hits++;
         if (this.hits === avenue.required) {
           this.timer = avenue.seconds;
-          this.current = -1;
-          return;
+          this.flash = 0.7;
+        } else if (this.hits > avenue.required && (this.timer > 0 || before > dt * t)) {
+          this.timer = this.timer > 0 ? this.timer + 1 : Math.max(0, before + 1 - dt);
+          this.notice = 1.1;
         }
       } else if (to <= p.distance + avenue.radius) return;
       this.current++;
@@ -62,5 +78,11 @@ export class StarAvenue implements StarView {
 }
 
 export function affectedByPulse(t: Threat) {
-  return !t.bossPart && t.kind !== 'missile' && !t.environmentFlight && t.state !== 'EXIT';
+  return (
+    !t.bossPart &&
+    t.escortGuardianId === undefined &&
+    t.kind !== 'missile' &&
+    !t.environmentFlight &&
+    t.state !== 'EXIT'
+  );
 }

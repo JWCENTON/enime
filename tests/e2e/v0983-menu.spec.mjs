@@ -6,7 +6,8 @@ test('resume label and world overlays do not survive exit to pilot menu', async 
   await expect(page.locator('#complete')).toBeVisible({ timeout: 30000 });
   await page.click('#next');
   await page.waitForFunction(() => window.enime?.level === 2);
-  await expect(page.locator('.reward-card').first()).toBeVisible();
+  await expect(page.locator('.reward-card')).toHaveCount(0);
+  await expect(page.locator('.reward-card').first()).toBeVisible({ timeout: 45000 });
   await page.click('#pause');
   await page.click('#exit-game');
   await expect(page.locator('#selection')).toBeVisible();

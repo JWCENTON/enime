@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import playable from '../assets/world/krakow/wawel-playable-v0981.json';
-import { courtCoordinates } from './world/wawel-court';
-import { wawelPavement, pavementHalfWidth, wawelProps } from './world/wawel-props';
+import { wawelPavement, pavementHalfWidth } from './world/wawel-props';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { buildWawelWalls } from './rendering/wawel-walls';
 import { goldenLampGlows } from './rendering/golden-lamp-glows';
@@ -13,18 +12,13 @@ import { geographicWorld, WAWEL_ORIGIN } from './world/geography';
 import { applyWorldView, disposeOwnedWorld } from './rendering/world-view';
 import { createWawelSky } from './rendering/wawel-sky';
 import { treeShadows } from './rendering/wawel-tree-shadows';
-import {
-  applyCameraFoliageFade,
-  buildFoliage,
-  type FoliagePlacement,
-} from './rendering/wawel-foliage';
+import { CampaignVegetation } from './rendering/campaign-vegetation';
+import { wawelPlantLayout } from './rendering/wawel-plant-layout';
 import { finishTowerFoundation, towerFoundationMaterial } from './rendering/tower-foundation';
 import { wawelSurface } from './rendering/wawel-surfaces';
 import { surfaceTexture } from './surfaces';
-import { buildStreetProps } from './street-props';
 import { terrainMesh, groundHeight, riverMesh } from './wawel-terrain';
 import { inspectWawelMasonry } from './diagnostics/wawel-masonry-inspection';
-import pois from '../assets/world/krakow/wawel-poi.json';
 import detailedBuildingIds from '../assets/world/krakow/wawel-v0971-buildings.json';
 import landmarkNames from '../assets/world/krakow/wawel-landmarks.json';
 import sector from '../assets/world/krakow/sector.json';
@@ -32,11 +26,14 @@ type Feature = { id: string; points: number[][]; name: string; height?: number; 
 const originX = WAWEL_ORIGIN.x,
   originZ = WAWEL_ORIGIN.z;
 const transform = (p: number[]) => new THREE.Vector2(p[0] - originX, -(p[1] - originZ));
-export function createWawel(scene: THREE.Scene) {
+export function createWawel(
+  scene: THREE.Scene,
+  sharedTextures?: ReadonlyMap<string, THREE.Texture>,
+) {
   scene.background = new THREE.Color(0x8db5cb);
   scene.fog = new THREE.Fog(0xc3b9b0, 100, 355);
   const material = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.82 });
-  const facadeSurface = wawelSurface('concrete_pavement_02');
+  const facadeSurface = wawelSurface('concrete_pavement_02', sharedTextures);
   const masonry = new THREE.MeshStandardMaterial({
       ...facadeSurface,
       color: 0xbfb1a0,
@@ -44,13 +41,13 @@ export function createWawel(scene: THREE.Scene) {
     }),
     roof = material(0x803e35),
     stone = new THREE.MeshStandardMaterial({
-      ...wawelSurface('brick_wall_006'),
+      ...wawelSurface('brick_wall_006', sharedTextures),
       color: 0xc3a891,
       roughness: 0.92,
     }),
     waterMat = material(0x267d91);
   const pavingMat = new THREE.MeshStandardMaterial({
-    ...wawelSurface('concrete_pavement_02'),
+    ...wawelSurface('concrete_pavement_02', sharedTextures),
     color: 0xbfc9ce,
     normalScale: new THREE.Vector2(0.55, 0.55),
     roughness: 0.9,
@@ -64,8 +61,8 @@ export function createWawel(scene: THREE.Scene) {
   scene.add(group);
   const world = geographicWorld(1),
     route = world.route;
-  group.add(terrainMesh(originX, originZ, world));
-  const originalWalls = buildWawelWalls();
+  group.add(terrainMesh(originX, originZ, world, false, sharedTextures));
+  const originalWalls = buildWawelWalls(sharedTextures);
   group.add(originalWalls);
 
   const river = riverMesh(originX, originZ);
@@ -98,7 +95,6 @@ export function createWawel(scene: THREE.Scene) {
   }
   addWaterFootprints();
   const boxGeo = new THREE.BoxGeometry(1, 1, 1),
-    cylinder = new THREE.CylinderGeometry(0.5, 0.5, 1, 12),
     cone = new THREE.ConeGeometry(0.5, 1, 12);
   function object(
     geo: THREE.BufferGeometry,
@@ -271,108 +267,31 @@ export function createWawel(scene: THREE.Scene) {
   pathGeometry.computeVertexNormals();
   pavingMat.side = THREE.DoubleSide;
   group.add(new THREE.Mesh(pathGeometry, pavingMat));
-  const foliage: FoliagePlacement[] = [];
-  const trunks = new THREE.InstancedMesh(
-      new THREE.CylinderGeometry(0.28, 0.65, 1, 10),
-      material(0x5e4937),
-      pois.length,
-    ),
-    branches = new THREE.InstancedMesh(cylinder, material(0x65513c), pois.length * 3),
-    dummy = new THREE.Object3D();
-  applyCameraFoliageFade(trunks.material);
-  applyCameraFoliageFade(branches.material);
-  const treeShadowPoints = wawelProps
-    .filter((p) => ['linden', 'maple', 'poplar'].includes(p.kind))
-    .map((p) => ({ x: p.x, z: p.z, height: 5 * p.scaleY }));
-  let trees = 0,
-    branchCount = 0;
   let boulevardKit: BoulevardKit | undefined;
   let goldenKit: GoldenHourKit | undefined;
+  let vegetation: CampaignVegetation | undefined;
   let dragonPresentation: DragonPresentation | undefined;
   let dragonBurning = false;
-  const streets: Parameters<typeof buildStreetProps>[0] = [];
-  const routeSamples = Array.from({ length: Math.ceil(route.length / 5) + 1 }, (_, i) =>
-    route.at(Math.min(route.length, i * 5)),
-  );
-  const courtView = courtCoordinates(route);
-  function addTree(p: (typeof pois)[number], x: number, y: number, z: number, distance: number) {
-    if (distance < 4.2 || distance > 125) return;
-    const h = 4.7 + Math.abs(Math.sin(p.x * 7 + p.z)) * 4;
-    const groundPoint = { x, y, z };
-    if (world.sweepFootprints(groundPoint, groundPoint, h * 0.4, true) !== Infinity) return;
-    const { forward, lateral } = courtView({ x, z });
-    const skyline = forward > 12 && forward < 90 && Math.abs(lateral) < 15;
-    const detail = distance < 55 || skyline;
-    const species = Math.floor(Math.abs(Math.sin(p.x * 12.7 + p.z * 4.3)) * 3);
-    treeShadowPoints.push({ x, z, height: h });
-    dummy.position.set(x, y + h * 0.35, z);
-    dummy.scale.set(0.27, h * 0.7, 0.27);
-    dummy.updateMatrix();
-    trunks.setMatrixAt(trees, dummy.matrix);
-    for (let k = 0; k < (detail ? 3 : 0); k++) {
-      const a = k * 2.094 + p.x * 0.13;
-      dummy.position.set(x + Math.cos(a) * h * 0.12, y + h * 0.63, z + Math.sin(a) * h * 0.12);
-      dummy.rotation.set(Math.sin(a) * 0.55, 0, -Math.cos(a) * 0.55);
-      dummy.scale.set(0.09, h * 0.42, 0.09);
-      dummy.updateMatrix();
-      branches.setMatrixAt(branchCount++, dummy.matrix);
-    }
-    dummy.rotation.set(0, 0, 0);
-    for (let k = 0; k < (detail ? 5 : 1); k++) {
-      const a = k * 1.57 + p.z;
-      const top = !detail || k === 4;
-      const spread = top ? 0 : 0.19;
-      const crownHeight = top ? 0.94 : 0.73;
-      dummy.position.set(
-        x + Math.cos(a) * h * spread,
-        y + h * crownHeight,
-        z + Math.sin(a) * h * spread,
-      );
-      dummy.scale.set(
-        h * [0.4, 0.26, 0.32][species],
-        h * [0.42, 0.6, 0.49][species],
-        h * [0.38, 0.25, 0.3][species],
-      );
-      dummy.updateMatrix();
-      foliage.push({
-        matrix: dummy.matrix.clone(),
-        color: new THREE.Color().setHSL(0.24 + (k % 3) * 0.035, 0.22, 0.68 + (k % 2) * 0.1),
-        detail: distance < 28 || skyline,
-      });
-    }
-    trees++;
-  }
-  function populateStreetScenery() {
-    for (const p of pois) {
-      const x = p.x - originX,
-        z = p.z - originZ,
-        y = groundHeight(p.x, p.z);
-      const distance = Math.min(...routeSamples.map((q) => Math.hypot(x - q.x, z - q.z)));
-      if (p.kind === 'tree') {
-        if (
-          playable.props.some(
-            (prop) => prop.kind === 'linden' && Math.hypot(prop.x - x, prop.z - z) < 0.1,
-          )
-        )
-          continue;
-        if (distance < 6 || Math.hypot(playable.dragon.x - x, playable.dragon.z - z) < 5) continue;
-        addTree(p, x, y, z, distance);
+  function attachScenery(
+    assets?: ReadonlyMap<string, GLTF>,
+    textures?: ReadonlyMap<string, THREE.Texture>,
+  ) {
+    if (assets && !boulevardKit) {
+      const trees = textures?.get('aleja-05-trees'),
+        understory = textures?.get('aleja-05-understory');
+      if (trees && understory) {
+        vegetation = new CampaignVegetation([trees, understory], wawelPlantLayout(world));
+        group.add(vegetation.group, treeShadows(world, vegetation.shadows));
+      }
+      boulevardKit = new BoulevardKit(assets);
+      group.add(boulevardKit.group);
+      if (assets.has('wawel02')) {
+        goldenKit = new GoldenHourKit(assets, world);
+        group.add(goldenKit.group, goldenLampGlows(world));
+        originalWalls.visible = false;
       }
     }
   }
-  populateStreetScenery();
-  trunks.count = trees;
-  branches.count = branchCount;
-  trunks.computeBoundingSphere();
-  branches.computeBoundingSphere();
-  group.add(
-    trunks,
-    branches,
-    buildFoliage(foliage),
-    buildStreetProps(streets, true),
-    treeShadows(world, treeShadowPoints),
-  );
-
   return {
     group,
     cameraBlocked(x: number, y: number, z: number, r: number) {
@@ -397,15 +316,7 @@ export function createWawel(scene: THREE.Scene) {
       assets?: ReadonlyMap<string, GLTF>,
       textures?: ReadonlyMap<string, THREE.Texture>,
     ) {
-      if (assets && !boulevardKit) {
-        boulevardKit = new BoulevardKit(assets);
-        group.add(boulevardKit.group);
-        if (assets.has('wawel02')) {
-          goldenKit = new GoldenHourKit(assets, world);
-          group.add(goldenKit.group, goldenLampGlows(world));
-          originalWalls.visible = false;
-        }
-      }
+      attachScenery(assets, textures);
       if (castle) {
         castle.traverse((node) => {
           if (!(node instanceof THREE.Mesh)) return;
@@ -472,6 +383,7 @@ export function createWawel(scene: THREE.Scene) {
       towerMasonry.dispose();
       boulevardKit?.dispose();
       goldenKit?.dispose();
+      vegetation?.dispose();
       disposeOwnedWorld(scene, group, deferred);
     },
   };

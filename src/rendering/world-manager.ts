@@ -38,7 +38,7 @@ export class WorldManager {
     this.level = level;
     this.current =
       level === 1
-        ? createWawel(scene)
+        ? createWawel(scene, this.assets.textures)
         : createChapterSector(
             scene,
             level,
@@ -215,7 +215,7 @@ export class WorldManager {
       this.cancelPreparation();
       this.current =
         level === 1
-          ? createWawel(this.scene)
+          ? createWawel(this.scene, this.assets.textures)
           : createChapterSector(
               this.scene,
               level,
@@ -237,8 +237,9 @@ export class WorldManager {
     }
     this.transitionMs = performance.now() - start;
   }
-  update(distance: number) {
+  update(distance: number, time?: number) {
     this.current.update(distance);
+    if (time !== undefined && 'setVisualTime' in this.current) this.current.setVisualTime(time);
     if (this.level === 2) this.applyLighting(this.scene, 2, distance / this.current.route.length);
   }
   private applyLighting(scene: THREE.Scene, level: number, progress = 0) {

@@ -22,7 +22,9 @@ export function disposeOwnedWorld(_scene: THREE.Scene, group: THREE.Group, defer
       for (const value of Object.values(material))
         if (value instanceof THREE.Texture && !value.userData.sharedAsset) textures.add(value);
       const owned = material.userData.ownedTextures as THREE.Texture[] | undefined;
-      owned?.forEach((texture) => textures.add(texture));
+      owned?.forEach((texture) => {
+        if (!texture.userData.sharedAsset) textures.add(texture);
+      });
     }
     if (object instanceof THREE.InstancedMesh) instances.add(object);
   });

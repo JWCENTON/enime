@@ -2,10 +2,10 @@ import * as THREE from 'three';
 import playable from '../../assets/world/krakow/wawel-playable-v0981.json';
 import { wawelSurface } from './wawel-surfaces';
 /** The same offline wall data defines static rendering and collision footprints. */
-export function buildWawelWalls() {
+export function buildWawelWalls(textures?: ReadonlyMap<string, THREE.Texture>) {
   const group = new THREE.Group(),
     geometry = new THREE.BoxGeometry(1, 1, 1);
-  const brick = new THREE.MeshStandardMaterial({ ...wawelSurface('brick_wall_006') });
+  const brick = new THREE.MeshStandardMaterial({ ...wawelSurface('brick_wall_006', textures) });
   const stone = new THREE.MeshStandardMaterial({ color: 0xb8a38b, roughness: 0.92 });
   const walls = new THREE.InstancedMesh(geometry, brick, playable.walls.length),
     caps = new THREE.InstancedMesh(geometry, stone, playable.walls.length);

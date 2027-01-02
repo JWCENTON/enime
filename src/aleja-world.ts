@@ -7,17 +7,20 @@ import {
   alejaRoadHalfWidth,
   alejaRoadRise,
 } from './world/aleja-geography';
+import { alejaWallModules } from './world/aleja-wall-layout';
 import { WAWEL_ORIGIN } from './world/wawel-origin';
 import { court } from './world/wawel-court';
 import layout from '../assets/environment/golden-hour/terrace-layout.json';
 import { terrainMesh, riverMesh } from './wawel-terrain';
 import { wawelSurface } from './rendering/wawel-surfaces';
 import { createWawelSky } from './rendering/wawel-sky';
+import { VesselKit } from './rendering/vessel-kit';
 import { BoulevardKit } from './rendering/boulevard-kit';
 import { StaticModuleBatches, type ModulePlacement } from './rendering/static-module-batches';
 import { createCourtSurface } from './rendering/court-surface';
 import { goldenLampGlows } from './rendering/golden-lamp-glows';
-import { AlejaVegetation } from './rendering/aleja-vegetation';
+import { CampaignVegetation } from './rendering/campaign-vegetation';
+import { AlejaPlantLayout } from './rendering/aleja-plant-layout';
 import { treeShadows } from './rendering/wawel-tree-shadows';
 import { applyWorldView, disposeOwnedWorld } from './rendering/world-view';
 import type { WorldSpace } from './world/world-space';
@@ -29,13 +32,13 @@ function smoothstep(a: number, b: number, x: number) {
 }
 
 /** A continuous stone surface shares the same graded terrain as simulation. */
-function promenade(world: WorldSpace) {
+function promenade(world: WorldSpace, textures: ReadonlyMap<string, THREE.Texture>) {
   const positions: number[] = [],
     lighting: number[] = [],
     uv: number[] = [],
     indices: number[] = [];
   const start = court.forward + court.depth / 2 - 0.38,
-    end = world.route.length + 24,
+    end = world.route.length + 32,
     rows = Math.ceil((end - start) / 0.65),
     columns = 8;
   const shades: number[] = [];
@@ -82,7 +85,7 @@ function promenade(world: WorldSpace) {
     emissive: 0xffffff,
     emissiveMap: baked,
     emissiveIntensity: 0.84,
-    ...wawelSurface('concrete_pavement_02'),
+    ...wawelSurface('concrete_pavement_02', textures),
     vertexColors: true,
     color: 0xb6bdc9,
     roughness: 0.72,
@@ -131,11 +134,11 @@ function entryCourt(
   }
   return paving;
 }
-function architecture(modules: StaticModuleBatches) {
+function architecture(world: WorldSpace, modules: StaticModuleBatches) {
   modules.detailBatches(
     'wawel02',
     'Wall6',
-    alejaProps.filter((p) => p.kind === 'retaining-wall').map(placement),
+    alejaWallModules(world).map((p) => ({ ...placement(p), pitch: p.pitch })),
   );
   modules.detailBatches(
     'wawel02',
@@ -147,12 +150,12 @@ function architecture(modules: StaticModuleBatches) {
 }
 
 /** Pitched brick parapet segments stay seated on the riverbank grade. */
-function parapet(world: WorldSpace) {
+function parapet(world: WorldSpace, textures: ReadonlyMap<string, THREE.Texture>) {
   const props = alejaProps.filter((p) => p.kind === 'low-quay');
   const base = new THREE.InstancedMesh(
     new THREE.BoxGeometry(2.95, 0.74, 0.43),
     new THREE.MeshStandardMaterial({
-      ...wawelSurface('brick_wall_006'),
+      ...wawelSurface('brick_wall_006', textures),
       color: 0xb67857,
       roughness: 0.9,
     }),
@@ -193,7 +196,10 @@ export function* buildAlejaSector(
   scene.add(group);
   scene.background = new THREE.Color(0x9e9db5);
   scene.fog = new THREE.Fog(0x9ca9bd, 85, 270);
-  group.add(terrainMesh(WAWEL_ORIGIN.x, WAWEL_ORIGIN.z, world, true), promenade(world));
+  group.add(
+    terrainMesh(WAWEL_ORIGIN.x, WAWEL_ORIGIN.z, world, true, textures),
+    promenade(world, textures),
+  );
   const river = riverMesh(WAWEL_ORIGIN.x, WAWEL_ORIGIN.z),
     sky = createWawelSky();
   group.add(river.mesh, sky);
@@ -209,6 +215,15 @@ export function* buildAlejaSector(
     skyline.position.set(center.x, center.y, center.z);
     skyline.rotation.y = -world.route.frame(d).angle;
     group.add(skyline);
+  }
+  const background = model('aleja-horizon');
+  if (background) {
+    const d = 185,
+      p = world.at(d, -65);
+    background.position.set(p.x, world.ground(p.x, p.z), p.z);
+    background.rotation.y = -world.route.frame(d).angle;
+    background.scale.setScalar(0.52);
+    group.add(background);
   }
   const boulevard = new BoulevardKit(
     assets,
@@ -228,13 +243,17 @@ export function* buildAlejaSector(
   yield;
   const modules = new StaticModuleBatches(assets, group);
   const entryPaving = entryCourt(world, assets, modules, group);
-  architecture(modules);
+  architecture(world, modules);
+  const vessels = new VesselKit(
+    modules,
+    alejaProps.filter((p) => p.kind === 'river-launch').map(placement),
+  );
   const trees = textures.get('aleja-05-trees'),
     understory = textures.get('aleja-05-understory');
   if (!trees || !understory) throw new Error('Aleja vegetation atlases are not prepared');
-  const vegetation = new AlejaVegetation(world, modules, [trees, understory]);
-  group.add(treeShadows(world, vegetation.shadows));
-  group.add(...parapet(world));
+  const vegetation = new CampaignVegetation([trees, understory], new AlejaPlantLayout(world).all());
+  group.add(vegetation.group, treeShadows(world, vegetation.shadows));
+  group.add(...parapet(world, textures));
   return {
     kind: 'Aleja Gwiazd',
     group,
@@ -256,6 +275,7 @@ export function* buildAlejaSector(
     dispose(deferred = false) {
       boulevard.dispose();
       vegetation.dispose();
+      vessels.dispose();
       modules.dispose();
       if (entryPaving) {
         entryPaving.removeFromParent();

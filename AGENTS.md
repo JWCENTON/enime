@@ -95,3 +95,7 @@ Preserve Wawel, accepted menus and checkpoints. Use the owner-supplied HUSARZ pi
 ## V0.9.9.4 Aleja vegetation and collection direction
 
 Use the exact owner package 05 atlases with shared AssetManager lifetime and static spatial batches. Keep near-camera authored tree geometry, matching far silhouettes, and stable cutout orientation. No vegetation or geometry changes in Wawel. The Stage 2 magnetic shield is a directional visual field ahead of the pilot; gameplay damage and prior one-hit shield rules are unchanged. Plan all collectible stars and capsules on straight route windows before or after turns, preserving physical pickup and forward fire.
+
+## Shared campaign object policy (V0.9.9.5)
+
+Reuse the campaign street-object catalog, vegetation renderer, material cache, vessel modules and static batches across sectors. Sector definitions own placement and lighting; landmark geometry may remain unique. Preserve source geography and accepted Stage 1 simulation. Avoid group-wide vegetation LOD swaps and release shared resources only after their final consumer.

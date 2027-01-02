@@ -122,8 +122,8 @@ export class StarAvenueRenderer {
     }
     for (const mesh of this.layers) mesh.instanceMatrix.needsUpdate = true;
     if (this.stars.instanceColor) this.stars.instanceColor.needsUpdate = true;
-    if (state.remaining > avenue.seconds - 0.7) {
-      const t = (avenue.seconds - state.remaining) / 0.7;
+    if (state.activationFlash > 0) {
+      const t = 1 - state.activationFlash / 0.7;
       const v = b.world.toView(d, b.playerFoot);
       this.ring.visible = true;
       this.ring.rotation.set(-Math.PI / 2, 0, 0);

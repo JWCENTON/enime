@@ -11,7 +11,7 @@ for (const skip of [false, true]) {
     });
     expect(await page.evaluate(() => window.enime.shots)).toBe(1);
     if (skip) await page.keyboard.down('ArrowRight');
-    await page.waitForFunction(() => window.enime.distance > 72, {}, { timeout: 15000 });
+    await page.waitForFunction(() => window.enime.distance > 100, {}, { timeout: 15000 });
     if (skip) await page.keyboard.up('ArrowRight');
     expect(await page.evaluate(() => window.enime.shots)).toBe(skip ? 1 : 2);
     expect(await page.evaluate(() => window.enime.claimedCount)).toBe(skip ? 0 : 1);

@@ -9,6 +9,8 @@ export interface Plant05 {
   yaw: number;
   height?: number;
   tint?: number;
+  cropBottom?: number;
+  secondary?: boolean;
 }
 type Entry = {
   atlas: number;
@@ -39,6 +41,7 @@ export class Vegetation05 extends THREE.Group {
       const positions: number[] = [],
         colors: number[] = [],
         uv: number[] = [],
+        secondary: number[] = [],
         indices: number[] = [];
       const width = index === 0 ? 2048 : 1024,
         height = index === 0 ? 1536 : 1024;
@@ -52,12 +55,14 @@ export class Vegetation05 extends THREE.Group {
           color = new THREE.Color(p.tint ?? 0xffffff);
         const c = Math.cos(p.yaw),
           s = Math.sin(p.yaw);
-        for (const [a, b] of [
+        const bottom = p.cropBottom ?? 0;
+        for (const [a, row] of [
           [0, 0],
           [1, 0],
           [1, 1],
           [0, 1],
         ]) {
+          const b = bottom + row * (1 - bottom);
           const x = ((a - ax) * scale * w) / h,
             y = (b - ay) * scale;
           const z = e.mode === 'floor' ? -y : 0;
@@ -67,6 +72,7 @@ export class Vegetation05 extends THREE.Group {
             p.z - s * x + c * z,
           );
           colors.push(color.r, color.g, color.b);
+          secondary.push(p.secondary ? 1 : 0);
           uv.push((u + 0.5 + a * (w - 1)) / width, 1 - (v + 0.5 + (1 - b) * (h - 1)) / height);
         }
         indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
@@ -76,7 +82,9 @@ export class Vegetation05 extends THREE.Group {
       geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
       geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
       geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      geometry.setAttribute('secondary', new THREE.Float32BufferAttribute(secondary, 1));
       geometry.setIndex(indices);
+      geometry.computeVertexNormals();
       geometry.computeBoundingSphere();
       const mesh = new THREE.Mesh(
         geometry,
@@ -89,7 +97,22 @@ export class Vegetation05 extends THREE.Group {
           toneMapped: false,
         }),
       );
-      mesh.name = index ? 'Aleja05.Understory' : 'Aleja05.Trees';
+      if (index === 0)
+        mesh.material.onBeforeCompile = (shader) => {
+          shader.vertexShader =
+            'attribute float secondary; varying float crownSecondary; varying float crownDistance; varying float crownFacing;\n' +
+            shader.vertexShader.replace(
+              '#include <project_vertex>',
+              '#include <project_vertex>\ncrownSecondary=secondary;crownDistance=length(mvPosition.xyz);crownFacing=abs(dot(normalize(normalMatrix*normal),normalize(-mvPosition.xyz)));',
+            );
+          shader.fragmentShader =
+            'varying float crownSecondary; varying float crownDistance; varying float crownFacing;\n' +
+            shader.fragmentShader.replace(
+              '#include <alphatest_fragment>',
+              '#include <alphatest_fragment>\nfloat fade=max(1.-smoothstep(.055,.20,crownFacing),1.-smoothstep(2.5,4.,crownDistance));if(crownSecondary>.5)fade=max(fade,smoothstep(36.,52.,crownDistance));if(fade>fract(dot(floor(gl_FragCoord.xy),vec2(.754877,.56984))))discard;',
+            );
+        };
+      mesh.name = index ? 'Campaign.Understory' : 'Campaign.TreeAtlas';
       this.batches.push(mesh);
       this.add(mesh);
     });

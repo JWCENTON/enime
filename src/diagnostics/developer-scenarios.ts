@@ -130,10 +130,15 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     );
     if (!original) throw Error('Missing scenario reward');
     const target = { ...original };
-    const distance = final ? target.distanceMeters - 16 : 60;
+    const authored = battle.level === 2;
+    const distance = final
+      ? target.distanceMeters - 16
+      : authored
+        ? target.distanceMeters - 12.5
+        : 60;
     diagnosticAccess(battle).configureScenario({ distance });
     if (final) diagnosticAccess(battle).prepareScenarioTime(distance / 2.2);
-    else target.distanceMeters = 70;
+    else if (!authored) target.distanceMeters = 70;
     Object.assign(target, battle.world.at(target.distanceMeters, target.lane, 1.08));
     diagnosticAccess(battle).configureScenario({ barriers: [target], x: target.lane });
   }

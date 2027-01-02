@@ -1,7 +1,7 @@
 import type { Threat } from '../ascension.ts';
 import type { WorldSpace } from '../world/world-space.ts';
 import { DroneGrid } from '../drone-grid.ts';
-import { moveGuardian } from '../campaign/sector-guardian-controller.ts';
+import { moveGuardian, moveAvenueEscort } from '../campaign/sector-guardian-controller.ts';
 import { updateFlight } from './drone-ai.ts';
 import { AttackSlots } from './attack-slots.ts';
 import { distance, dot, scale, subtract } from '../physics/vector.ts';
@@ -83,6 +83,10 @@ export class DroneMovementSystem {
       distance(t, player),
     );
     if (frame.guardianLaser && this.advanceArrival(t, dt)) return;
+    if (t.escortGuardianId !== undefined) {
+      moveAvenueEscort(t, world, dt);
+      return;
+    }
     if (frame.pulse && affectedByPulse(t)) {
       this.suspendAttack(t);
       return;
@@ -163,7 +167,14 @@ export class DroneMovementSystem {
     effect: (point: Vec, size: number) => void,
     swept = false,
   ) {
-    if (t.resolution || t.bossPart || t.environmentFlight || t.arrivalRemaining) return;
+    if (
+      t.resolution ||
+      t.bossPart ||
+      t.escortGuardianId !== undefined ||
+      t.environmentFlight ||
+      t.arrivalRemaining
+    )
+      return;
     t.y = Math.max(t.y, world.surfaceHeight(t.x, t.z) + t.radius + 0.06);
     if (
       !world.solid(t, t.radius) &&

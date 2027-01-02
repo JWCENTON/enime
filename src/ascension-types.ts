@@ -15,6 +15,9 @@ export interface Threat extends FlightThreat {
   guardianFlashUntil?: number;
   pulseSuspended?: boolean;
   guardianEscort?: boolean;
+  escortRemaining?: number;
+  escortGuardianId?: number;
+  escortLane?: number;
   headingYaw?: number;
   laser?: Readonly<{
     phase: 'WARNING' | 'PULSE' | 'FADE';

@@ -382,7 +382,7 @@ export class EntityRenderer {
         this.scene.remove(model);
         this.rewards.delete(id);
       }
-    this.rewardOverlay.update(cards, !overview && !battle.ended && !battle.completed);
+    this.rewardOverlay.update(cards, !overview && !battle.ended && !battle.completed, battle.level);
   }
   private rewardCard(battle: GameplayView, t: GameplayView['barriers'][number], gap: number) {
     const labelY = isWawelSlice(battle.sector)

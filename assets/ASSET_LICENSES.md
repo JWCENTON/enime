@@ -94,3 +94,7 @@ The eleven original owner-supplied GLBs originate in `references/ENIME-Stage2-04
 ## V0.9.9.4 — Aleja vegetation 05
 
 Source: owner-supplied local package references/ENIME-Stage2-05/ENIME-Stage2-05/runtime. Author: ENIME owner-supplied original generated graphics. Commercial integration authorized by the owner; no third-party source declared. trees.webp, understory.webp and plants.json are exact verified copies in assets/environment/aleja-05. Source PNGs and preview sheets remain reference material. Adapted runtime geometry is in src/rendering/vegetation-05.ts. No external assets were downloaded.
+
+## V0.9.9.5 — Shared campaign environment
+
+The owner-approved vegetation atlases are reused unchanged by both Wawel and Aleja. The original ENIME `assets/models/campaign-vessels.glb` is generated offline by `tools/blender/campaign/vessels.py` using Blender 5.3.1; `WaterTram` and `MooredBarge` share original materials. No external assets were added. Existing CC0 surface maps and owner-provided architectural and furniture modules retain their previous attribution.

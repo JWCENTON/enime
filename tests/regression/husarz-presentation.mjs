@@ -5,7 +5,7 @@ import { PilotShieldPresentation } from '../../src/rendering/pilot-shield-presen
 import { missionAssets } from '../../src/application/mission-assets.ts';
 const scene = new THREE.Scene();
 const shield = new PilotShieldPresentation(scene);
-const [shell, ring] = scene.children;
+const [shell, ring, panel] = scene.children;
 const cases = [
   { level: 1, barrier: 0, boost: true, visible: true, tint: [0.3, 0.85, 1], ring: 0x71dfff },
   { level: 2, barrier: 30, boost: false, visible: true, tint: [0.68, 0.3, 1], ring: 0xb272ff },
@@ -25,14 +25,16 @@ for (const c of cases) {
     playerFoot: { x: 0, y: 0, z: 0 },
     routeDistanceMeters: 0,
   });
-  assert.equal(shell.visible, c.visible);
+  assert.equal(shell.visible, c.boost);
+  assert.equal(panel.visible, c.barrier > 0);
   assert.equal(ring.visible, c.visible);
-  assert.deepEqual(shell.material.uniforms.tint.value.toArray(), c.tint);
+  assert.deepEqual(shell.material.uniforms.tint.value.toArray(), [0.3, 0.85, 1]);
+  assert.deepEqual(panel.material.uniforms.tint.value.toArray(), [0.68, 0.3, 1]);
   assert.equal(ring.material.color.getHex(), c.ring);
   if (c.barrier) {
-    assert.equal(shell.material.uniforms.frontal.value, 1);
-    shell.updateMatrixWorld(true);
-    const bounds = new THREE.Box3().setFromObject(shell);
+    assert.equal(panel.material.uniforms.frontal.value, 1);
+    panel.updateMatrixWorld(true);
+    const bounds = new THREE.Box3().setFromObject(panel);
     assert(bounds.max.z < -0.85, 'Magnetic shield must be entirely ahead of the pilot');
   }
 }
@@ -47,7 +49,7 @@ for (const pilot of ['kai', 'nova']) {
   const selected = Object.values(missionAssets(urls, 2, pilot));
   assert(selected.includes(`aleja-${pilot}-plates.glb`));
   assert(!selected.includes(`aleja-${pilot === 'kai' ? 'nova' : 'kai'}-plates.glb`));
-  assert(selected.includes('aleja-trees.glb'));
+  assert(!selected.includes('aleja-trees.glb'));
   for (const name of ['pistol', 'reinforced-pistol', 'dual-pistol', 'triple-pistol']) {
     assert(selected.includes(`aleja-${pilot === 'nova' ? 'nova-' : ''}weapon-${name}.glb`));
     assert(!selected.includes(`aleja-${pilot === 'nova' ? '' : 'nova-'}weapon-${name}.glb`));

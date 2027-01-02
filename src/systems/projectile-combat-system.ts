@@ -124,7 +124,7 @@ export class ProjectileCombatSystem {
         radius: this.hull(t, frame, guarded),
         yaw,
         alive,
-        stopOnHit: guarded || (t.barrierHp ?? 0) > 0,
+        stopOnHit: guarded || (t.barrierHp ?? 0) > 0 || (t.escortRemaining ?? 0) > 0,
         acceptsImpact: clear,
         hit: (power, point, projectile) =>
           guarded
@@ -187,11 +187,7 @@ export class ProjectileCombatSystem {
     projectile: Projectile,
   ) {
     if (frame.avenue && t.bossPart === 'guardian') t.guardianFlashUntil = t.age + lightFlashSeconds;
-    if ((t.barrierHp ?? 0) > 0) {
-      t.barrierHp = Math.max(0, (t.barrierHp ?? 0) - power);
-      frame.effect(point, t.barrierHp === 0 ? 1.05 : 0.23, 'shield-block');
-      return;
-    }
+    if (this.blockProtection(t, power, point, frame)) return;
     t.hp -= power;
     frame.effect(point);
     const protectedByShield = frame
@@ -205,6 +201,19 @@ export class ProjectileCombatSystem {
     if (t.kind !== 'scout' || t.hp > 0 || projectile.explosive || projectile.electric) return;
     this.scoutSplash(t, power, frame);
   }
+  private blockProtection(t: Threat, power: number, point: Vec, frame: ProjectileFrame) {
+    if ((t.barrierHp ?? 0) > 0) {
+      t.barrierHp = Math.max(0, (t.barrierHp ?? 0) - power);
+      if (frame.avenue && t.bossPart === 'guardian' && t.barrierHp === 0) t.escortRemaining = 2;
+      frame.effect(point, t.barrierHp === 0 ? 1.05 : 0.23, 'shield-block');
+      return true;
+    }
+    if ((t.escortRemaining ?? 0) > 0) {
+      frame.effect(point, 0.23, 'shield-block');
+      return true;
+    }
+    return false;
+  }
   private specialSplash(t: Threat, power: number, frame: ProjectileFrame, projectile: Projectile) {
     if (projectile.explosive || projectile.electric) {
       const candidates = frame
@@ -214,6 +223,7 @@ export class ProjectileCombatSystem {
             other !== t &&
             other.hp > 0 &&
             !other.barrierHp &&
+            !other.escortRemaining &&
             !other.resolution &&
             !other.environmentFlight &&
             (!frame.avenue || !other.arrivalRemaining) &&
@@ -238,6 +248,7 @@ export class ProjectileCombatSystem {
           other !== t &&
           other.kind === 'scout' &&
           !other.barrierHp &&
+          !other.escortRemaining &&
           other.hp > 0 &&
           !other.resolution &&
           !other.environmentFlight &&

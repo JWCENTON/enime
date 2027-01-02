@@ -52,6 +52,16 @@ for (const fps of [15, 30, 60, 120]) {
   assert.equal(guardian.hp, 170, 'no overkill damage through shield');
   assert.equal(rear.hp, 10, 'shield stops piercing, including the breaking shot');
   fire(0, 10);
+  assert.equal(guardian.hp, 170);
+  assert.equal(guardian.escortRemaining, 2);
+  scout.hp = 10;
+  fire(2.4, 10, { explosive: true, electric: true });
+  assert.equal(guardian.hp, 170, 'escort lock also prevents adjacent splash and arc');
+  guardian.escortRemaining = 1;
+  fire(0, 10, { explosive: true, penetration: 2 });
+  assert.equal(guardian.hp, 170);
+  guardian.escortRemaining = 0;
+  fire(0, 10);
   assert.equal(guardian.hp, 160);
 }
 for (const aligned of [true, false]) {

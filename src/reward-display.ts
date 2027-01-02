@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { category, rewardDetails, rewardLabels, type Reward } from './progression';
+import { category, rewardPresentation, type Reward } from './progression';
 function rewardColor(r: Reward) {
   const kind = category(r);
   if (r === 'repair' || r === 'health') return 0x45d98b;
@@ -72,6 +72,14 @@ export function rewardModel(r: Reward) {
 export class RewardOverlay {
   private nodes = new Map<number, { root: HTMLElement; hp: HTMLElement; previous: string }>();
   constructor(private root: HTMLElement) {}
+  private inBounds(item: { x: number; y: number }) {
+    return (
+      item.x >= 0 &&
+      item.x <= this.root.clientWidth &&
+      item.y >= 145 &&
+      item.y <= this.root.clientHeight - 85
+    );
+  }
   update(
     items: {
       id: number;
@@ -85,18 +93,12 @@ export class RewardOverlay {
       depth: number;
     }[],
     enabled: boolean,
+    level = 1,
   ) {
     const active = new Set<number>(),
       rects: DOMRect[] = [];
     for (const item of items.sort((a, b) => a.depth - b.depth)) {
-      if (
-        !enabled ||
-        item.x < 0 ||
-        item.x > this.root.clientWidth ||
-        item.y < 145 ||
-        item.y > this.root.clientHeight - 85
-      )
-        continue;
+      if (!enabled || !this.inBounds(item)) continue;
       let entry = this.nodes.get(item.id);
       if (!entry) {
         const root = document.createElement('div'),
@@ -105,8 +107,9 @@ export class RewardOverlay {
           hp = document.createElement('small');
         root.className = 'reward-card';
         root.dataset.category = category(item.reward);
-        title.textContent = rewardLabels[item.reward];
-        details.textContent = rewardDetails[item.reward];
+        const presentation = rewardPresentation(item.reward, level);
+        title.textContent = presentation.label;
+        details.textContent = presentation.detail;
         root.append(title, details, hp);
         this.root.append(root);
         entry = { root, hp, previous: '' };

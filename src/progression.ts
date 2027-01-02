@@ -142,7 +142,8 @@ export const rewardRegistry = new RewardRegistry<Reward>({
   'boost-shield': {
     category: 'defense',
     reserve: false,
-    available: (_p, l, campaign) => campaign.sector(l)?.routeId === 'krk-01',
+    available: (_p, l, campaign) =>
+      ['krk-01', 'krk-02'].includes(campaign.sector(l)?.routeId ?? ''),
     apply: () => {},
   },
   'boost-rate': {
@@ -261,3 +262,9 @@ export const rewardDetails: Record<Reward, string> = {
   mech: 'Lekki mech',
   flight: 'Odblokowanie lotu',
 };
+
+export function rewardPresentation(reward: Reward, level: number) {
+  return level === 2 && reward === 'shield'
+    ? { label: 'TARCZA MAGNETYCZNA', detail: 'Pochłania 30 obrażeń z przodu' }
+    : { label: rewardLabels[reward], detail: rewardDetails[reward] };
+}

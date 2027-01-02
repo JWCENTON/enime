@@ -8,9 +8,9 @@ import { CombatResolutionSystem } from '../../src/systems/combat-resolution-syst
 import { IskraLaserSystem } from '../../src/systems/iskra-laser-system.ts';
 import { straightWorld } from '../../src/world/world-space.ts';
 const s = new StarAvenue();
-s.advance(1, 75, 3, 80, 3);
+s.advance(1, avenue.plates[0].distance - 2, 3, avenue.plates[0].distance + 2, 3);
 assert.equal(s.next, 1);
-s.advance(1, 80, 3, 95, 3);
+s.advance(1, avenue.plates[1].distance - 2, 3, avenue.plates[1].distance + 2, 3);
 assert.equal(s.next, 2);
 for (const p of avenue.plates.slice(2))
   s.advance(0.1, p.distance - 2, p.lane, p.distance + 2, p.lane);
@@ -33,7 +33,13 @@ for (const fps of [15, 30, 60, 120]) {
   const b = scenarioSimulation('kai', 42, 'HARD', { ...first.save(), level: 2 }, geographicWorld);
   const d = scenario(b);
   d.setEncounterSource(() => {});
-  d.configureScenario({ distance: 70, barriers: [], threats: [], bolts: [], x: -1.85 });
+  d.configureScenario({
+    distance: avenue.plates[0].distance - 8,
+    barriers: [],
+    threats: [],
+    bolts: [],
+    x: -1.85,
+  });
   const scene = new THREE.Scene(),
     renderer = new StarAvenueRenderer(scene);
   renderer.update(b);
@@ -55,14 +61,14 @@ for (const fps of [15, 30, 60, 120]) {
     if (b.stars.next >= 0 && marker.visible) check();
   }
   assert.equal(b.stars.count, 3);
-  assert.equal(marker.visible, false);
+  assert.equal(marker.visible, true);
   assert.equal(b.stars.remaining, 6);
   const t = d.spawnThreat('scout', -12, -3, 1.8);
   assert.ok(t);
   const pos = [t.x, t.y, t.z];
-  b.step(1 / fps, 0);
+  b.step(1 / fps, 3.7);
   assert.deepEqual([t.x, t.y, t.z], pos);
-  for (let i = 0; i < fps * 6 - 1; i++) b.step(1 / fps, 0);
+  for (let i = 0; i < fps * 6 - 1; i++) b.step(1 / fps, 3.7);
   assert.equal(b.stars.remaining, 0);
   assert.equal(b.restart(), true);
   assert.equal(b.lives, 2);
@@ -106,7 +112,13 @@ for (let a = 0; a < 3; a++)
       );
       const diagnostics = scenario(pilot);
       diagnostics.setEncounterSource(() => {});
-      diagnostics.configureScenario({ distance: 70, barriers: [], threats: [], bolts: [], x: 0 });
+      diagnostics.configureScenario({
+        distance: avenue.plates[0].distance - 8,
+        barriers: [],
+        threats: [],
+        bolts: [],
+        x: 0,
+      });
       for (let i = 0; i < 60 * 34 && pilot.stars.next >= 0; i++) {
         const index = pilot.stars.next,
           p = avenue.plates[index];

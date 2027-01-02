@@ -18,6 +18,7 @@ export function terrainMesh(
   originZ: number,
   world: WorldSpace,
   sectorGround = false,
+  textures?: ReadonlyMap<string, THREE.Texture>,
 ) {
   const end = world.route.frame(world.route.length);
   const cap = courtTerrainCap(
@@ -62,8 +63,8 @@ export function terrainMesh(
     roughness: 0.92,
     side: THREE.DoubleSide,
   });
-  const grass = wawelSurface('leafy_grass'),
-    stone = wawelSurface('concrete_pavement_02');
+  const grass = wawelSurface('leafy_grass', textures),
+    stone = wawelSurface('concrete_pavement_02', textures);
   const riverMask = new THREE.TextureLoader().load(riverMaskUrl);
   riverMask.generateMipmaps = false;
   riverMask.minFilter = THREE.LinearFilter;

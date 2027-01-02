@@ -7,6 +7,8 @@ export function missionAssets(urls: Record<string, string>, level: number, pilot
       const name = path.split('/').pop()!.replace('.glb', '');
       const boulevard =
         /\/(bulwary-v098|capsules-v0981|wawel-modules-v0981|stage1-v0982|golden-hour)\//.test(path);
+      if (level <= 2 && name === 'campaign-vessels') return true;
+      if (level <= 2 && /^(aleja-trees|green04|river-launch)(-low)?$/.test(name)) return false;
       if (level === 1) return stageOneAsset(boulevard, name, pilot);
       if (level === 2) return alejaAsset(boulevard, name, pilot);
       return (

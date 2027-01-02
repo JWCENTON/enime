@@ -7,6 +7,7 @@ import layout from '../../assets/environment/golden-hour/terrace-layout.json';
 import { wawelProps } from '../world/wawel-props';
 import { WAWEL_ORIGIN } from '../world/geography';
 import { createCourtSurface } from './court-surface';
+import { VesselKit } from './vessel-kit';
 import { StaticModuleBatches, type ModulePlacement as Placement } from './static-module-batches';
 
 const unit = new THREE.Vector3(1, 1, 1);
@@ -24,6 +25,7 @@ export class GoldenHourKit {
   readonly group = new THREE.Group();
   private readonly modules: StaticModuleBatches;
   private courtMesh?: THREE.Mesh;
+  private vessels?: VesselKit;
   constructor(
     private readonly assets: ReadonlyMap<string, GLTF>,
     private readonly world: WorldSpace,
@@ -31,7 +33,6 @@ export class GoldenHourKit {
     this.modules = new StaticModuleBatches(assets, this.group);
     this.walls();
     this.panorama();
-    this.vegetation();
     this.terrace();
     this.riverVessels();
   }
@@ -100,86 +101,6 @@ export class GoldenHourKit {
       ]);
     }
   }
-  private vegetation() {
-    const trees = wawelProps.filter((p) => ['linden', 'maple', 'poplar'].includes(p.kind));
-    for (const kind of ['Linden', 'Chestnut']) {
-      this.modules.detailBatches(
-        'green04',
-        kind,
-        trees
-          .filter((p) => (kind === 'Linden' ? p.kind === 'linden' : p.kind !== 'linden'))
-          .map((p) => ({
-            ...p,
-            yaw: p.angle,
-            scale: new THREE.Vector3(p.scaleX, p.scaleY, p.scaleZ),
-          })),
-      );
-    }
-    const plants: Placement[] = [];
-    for (let distance = 12; distance < 250; distance += 5.5) {
-      if (distance > 202 && distance < 226) continue;
-      const p = this.world.at(distance, 7.2 + 1.8 * Math.sin(distance * 0.9));
-      p.y = this.world.ground(p.x, p.z);
-      plants.push({ ...p, yaw: distance * 0.81, scale: new THREE.Vector3(0.7, 0.7, 0.7) });
-    }
-    const nearCourt = courtFootprint(this.world, 1.5);
-    const clear = (p: Placement) =>
-      !nearCourt(p) && this.world.sweepFootprints(p, p, p.scale.x, true) === Infinity;
-    const clearPlants = plants.filter(clear);
-    // Frame the court with smaller, varied crowns on solid land behind the arena.
-    const skyline = [
-      [5.8, 24, 0.62],
-      [8.4, 30, 0.82],
-      [4.1, 35, 0.55],
-    ]
-      .map(([lane, forward, size], i) => {
-        const p = this.world.offset(this.world.route.length, lane, 0, forward);
-        p.y = this.world.ground(p.x, p.z);
-        return {
-          ...p,
-          yaw: i * 1.7,
-          scale: new THREE.Vector3(size, size * (1.1 + i * 0.12), size),
-        };
-      })
-      .filter((p) => p.y > 0.8 && clear(p));
-    this.modules.detailBatches('green04', 'Chestnut', skyline);
-    this.modules.batch('green04', 'Shrub', clearPlants);
-    this.modules.batch(
-      'green04',
-      'Shrub',
-      Array.from({ length: 8 }, (_, i) => {
-        const d = 166 + i * 4.5;
-        const p = this.world.at(d, 10 + Math.sin(i * 2.7) * 1.5);
-        p.y = this.world.ground(p.x, p.z);
-        return { ...p, yaw: i * 1.6, scale: new THREE.Vector3(1.6, 1.3, 1.6) };
-      }).filter(clear),
-    );
-    this.modules.batch(
-      'green04',
-      'Grass',
-      clearPlants
-        .filter((_, i) => i % 2 === 0)
-        .map((p) => ({
-          ...p,
-          x: p.x + 0.65,
-          z: p.z + 0.5,
-          scale: new THREE.Vector3(0.65, 0.65, 0.65),
-        }))
-        .filter(clear),
-    );
-    this.modules.batch(
-      'green04',
-      'Groundcover',
-      clearPlants
-        .filter((_, i) => i % 3 === 0)
-        .map((p) => ({ ...p, scale: new THREE.Vector3(0.85, 0.85, 0.85) })),
-    );
-    this.modules.batch(
-      'green04',
-      'Daisy',
-      clearPlants.filter((_, i) => i % 4 === 0).map((p) => ({ ...p, x: p.x - 0.5, z: p.z - 0.5 })),
-    );
-  }
   private riverVessels() {
     const placements: Placement[] = [];
     for (const boat of playable.buildings.filter((b) => b.kind === 'boat')) {
@@ -211,7 +132,7 @@ export class GoldenHourKit {
         ),
       });
     }
-    this.modules.batch('river-launch', 'river-launch', placements);
+    this.vessels = new VesselKit(this.modules, placements);
   }
   private terrace() {
     const center = this.world.offset(this.world.route.length, 0, 0, court.forward);
@@ -236,16 +157,11 @@ export class GoldenHourKit {
           };
         });
       this.modules.batch('plac05', name, positions);
-      if (name === 'Planter')
-        this.modules.batch(
-          'green04',
-          'Marigold',
-          positions.map((p) => ({ ...p, y: p.y + 0.65, scale: new THREE.Vector3(0.7, 0.7, 0.7) })),
-        );
     }
   }
   dispose() {
     this.group.removeFromParent();
+    this.vessels?.dispose();
     this.modules.dispose();
     if (this.courtMesh) {
       this.courtMesh.geometry.dispose();

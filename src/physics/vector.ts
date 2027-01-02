@@ -33,3 +33,10 @@ export function approach(current: Vec, target: Vec, maxDelta: number): Vec {
     length = magnitude(delta);
   return length <= maxDelta ? target : add(current, scale(delta, maxDelta / length));
 }
+
+/** The forward magnetic panel covers a sixty-degree half-angle. */
+export function isFrontalSource(source: Vec, center: Vec, forward: Vec) {
+  const dx = source.x - center.x,
+    dz = source.z - center.z;
+  return dx * forward.x + dz * forward.z >= Math.hypot(dx, dz) * 0.5;
+}

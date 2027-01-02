@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.9.5 — Shared campaign library
+
+- Reuse the campaign scenery catalog, vegetation atlases, surface materials and vessel modules across Wawel and Aleja.
+- Relocate Aleja reward and star windows; extend the six-second pulse once per additional collected star while active.
+- Link both guardian escorts to the protected hull and support independent directional and one-hit pilot shields.
+
 ## 0.9.9.4 — Aleja vegetation 05
 
 - Integrate the supplied tree and understory atlases as static alpha-tested batches with spatial LOD and shared texture ownership.

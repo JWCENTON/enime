@@ -7,7 +7,7 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await page.goto('/');
     await page.waitForFunction(() => typeof window.enimeTestScenario === 'function');
-    await page.evaluate(() => window.enimeTestScenario('route', '72:-1.85:2'));
+    await page.evaluate(() => window.enimeTestScenario('route', '105:-1.85:2'));
     await page.waitForFunction(() => window.enime?.stars?.count === 1, undefined, {
       timeout: 15000,
     });

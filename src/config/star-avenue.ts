@@ -17,13 +17,13 @@ export const avenue = Object.freeze({
   shieldHp: 100,
   guardianHp: 170,
   // Collection windows deliberately avoid the sharp descent and final turn.
-  rewardDistances: [10.5, 70, 203],
+  rewardDistances: [72, 85, 98],
   plates: [
-    { distance: 78, lane: -1.85 },
-    { distance: 92, lane: -0.55 },
-    { distance: 114, lane: 1.75 },
-    { distance: 120, lane: 0.65 },
-    { distance: 125, lane: -1.45 },
+    { distance: 111, lane: -1.85 },
+    { distance: 114.3, lane: -0.55 },
+    { distance: 117.6, lane: 1.75 },
+    { distance: 120.9, lane: 0.65 },
+    { distance: 124.2, lane: -1.45 },
   ],
 } as const);
 export const isStarAvenue = (sector?: Sector) => sector?.routeId === avenue.routeId;

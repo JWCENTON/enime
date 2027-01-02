@@ -114,10 +114,14 @@ export class WawelCapsuleRenderer {
     sprite.scale.set(1.2, 1.2, 1);
     icon.add(sprite);
   }
-  private create(barrier: Readonly<Barrier>) {
+  private create(barrier: Readonly<Barrier>, level: number) {
     const group = new THREE.Group(),
       glass = new THREE.Mesh(this.bubbleGeometry, this.bubbleMaterial),
-      icon = this.part(icons[barrier.reward] ?? 'shield');
+      icon = this.part(
+        level === 2 && barrier.reward === 'boost-shield'
+          ? 'aleja-shield'
+          : (icons[barrier.reward] ?? 'shield'),
+      );
     const cracks = [1, 2, 3].map((n) => this.part('crack-' + n));
     glass.traverse((node) => {
       if (node instanceof THREE.Mesh && !Array.isArray(node.material)) {
@@ -154,7 +158,7 @@ export class WawelCapsuleRenderer {
     for (const barrier of battle.barriers) {
       if (!icons[barrier.reward]) continue;
       active.add(barrier.id);
-      const model = this.modelFor(barrier);
+      const model = this.modelFor(barrier, battle.level);
       if (barrier.unlocked && !model.opened) {
         this.fractures.breakAt({ x: barrier.x, y: barrier.y, z: barrier.z }, battle.time);
         model.opened = true;
@@ -179,11 +183,11 @@ export class WawelCapsuleRenderer {
       }
     this.fractures.update(battle);
   }
-  private modelFor(barrier: Readonly<Barrier>) {
+  private modelFor(barrier: Readonly<Barrier>, level: number) {
     const prior = this.models.get(barrier.id);
     if (prior?.barrier === barrier) return prior;
     prior?.group.removeFromParent();
-    const model = this.create(barrier);
+    const model = this.create(barrier, level);
     this.models.set(barrier.id, model);
     return model;
   }

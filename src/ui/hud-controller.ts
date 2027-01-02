@@ -4,7 +4,7 @@ import { isWawelSlice } from '../config/stage-one';
 import type { GameplayView } from '../rendering/gameplay-view.ts';
 import { stageNames } from './stage-labels.ts';
 import { campaignRegistry } from '../campaign/campaign-registry';
-import { rewardLabels, rewardDetails } from '../progression';
+import { rewardLabels, rewardPresentation } from '../progression';
 
 export class HUDController {
   private readonly nodes = new Map<string, HTMLElement>();
@@ -31,22 +31,7 @@ export class HUDController {
   }
   update(battle: GameplayView, previewArmor: number, replay = false, finalePending = false) {
     this.element('hud').classList.toggle('wawel-hud', isWawelSlice(battle.sector));
-    const parts = battle.threats.filter((t) => t.bossPart);
-    this.hidden('boss-hud', !parts.length);
-    const shield = parts.find((t) => t.barrierHp)?.barrierHp ?? 0;
-    this.text(
-      'boss-name',
-      battle.bossName.toUpperCase() + (shield > 0 ? ' · OSŁONA ' + Math.ceil(shield) : ''),
-    );
-    this.element('boss-hud').classList.toggle('protected', shield > 0);
-    this.width(
-      'boss-health',
-      shield > 0
-        ? (100 * shield) / avenue.shieldHp
-        : parts.length
-          ? (100 * parts.reduce((a, t) => a + t.hp, 0)) / parts.reduce((a, t) => a + t.max, 0)
-          : 0,
-    );
+    this.updateBoss(battle);
     this.text(
       'level',
       'SEKTOR ' + battle.level + ' · ' + (battle.sector?.location ?? 'TRYB NIESKOŃCZONY'),
@@ -71,6 +56,32 @@ export class HUDController {
     this.text('stage', battle.pilot.toUpperCase());
     this.updateBoosts(battle);
     this.updateStats(battle, previewArmor, replay, finalePending);
+  }
+  private updateBoss(battle: GameplayView) {
+    const parts = battle.threats.filter((t) => t.bossPart);
+    this.hidden('boss-hud', !parts.length);
+    const shield = parts.find((t) => t.barrierHp)?.barrierHp ?? 0;
+    const escorts = parts.find((t) => t.escortRemaining)?.escortRemaining ?? 0;
+    this.text(
+      'boss-name',
+      battle.bossName.toUpperCase() +
+        (shield > 0
+          ? ' · OSŁONA ' + Math.ceil(shield)
+          : escorts
+            ? ` · Zniszcz eskortę ${escorts}/2`
+            : ''),
+    );
+    this.element('boss-hud').classList.toggle('protected', shield > 0 || escorts > 0);
+    this.width(
+      'boss-health',
+      shield > 0
+        ? (100 * shield) / avenue.shieldHp
+        : escorts
+          ? 50 * escorts
+          : parts.length
+            ? (100 * parts.reduce((a, t) => a + t.hp, 0)) / parts.reduce((a, t) => a + t.max, 0)
+            : 0,
+    );
   }
   private updateRadio(battle: GameplayView) {
     const tutorial = isWawelSlice(battle.sector) && battle.time >= 12 && battle.time < 20;
@@ -111,7 +122,10 @@ export class HUDController {
     this.text(
       'radio',
       stars.remaining > 0
-        ? 'Impuls • Drony zatrzymane ' + Math.ceil(stars.remaining) + ' s'
+        ? 'Impuls • Drony zatrzymane ' +
+            Math.ceil(stars.remaining) +
+            ' s' +
+            (stars.extensionSeconds > 0 ? ' · +1 s' : '')
         : 'Przejdź po gwiazdach  ★ ' + stars.count + ' / ' + avenue.required,
     );
     this.hidden('radio', false);
@@ -156,7 +170,7 @@ export class HUDController {
       'hp-label',
       `ZDROWIE ${Math.ceil(battle.hp)}/${battle.maxHp}` +
         (battle.progression.shieldLevel > 0
-          ? ` · Bariera ${Math.ceil(battle.shield)}/${battle.progression.shieldLevel}`
+          ? ` · ${battle.level === 2 ? '🧲' : 'Bariera'} ${Math.ceil(battle.shield)}/${battle.progression.shieldLevel}`
           : ''),
     );
     this.text(
@@ -204,6 +218,7 @@ export class HUDController {
       if (reward === 'double' || reward === 'triple')
         return rewardLabels[reward] + ' · ' + battle.progression.projectileCount + '×';
     }
-    return rewardLabels[reward] + ' · ' + rewardDetails[reward];
+    const presentation = rewardPresentation(reward, battle.level);
+    return presentation.label + ' · ' + presentation.detail;
   }
 }

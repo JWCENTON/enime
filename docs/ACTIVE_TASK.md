@@ -1,3 +1,11 @@
+# Active task — V0.9.9.5 / 05B (baseline d196fc4)
+
+- [x] Read ENIME-Stage2-05B.md and owner override permitting Wawel visual improvements.
+- [x] Shared campaign object catalog and hybrid vegetation in both sectors; vessels, wall and scenery.
+- [x] Straight pickup windows, five unique stars and bounded pulse extensions; all 32 subsets, 12 choice/lane combinations.
+- [x] Guardian escort lock, shared shield visuals and directional protection; both normal runs completed with all five stars.
+- [ ] Quality, regression, E2E, gameplay recordings, visual and performance verification.
+- [ ] Documentation, develop synchronization and CI.
 # Active task — V0.9.9.4 Aleja vegetation 05 (baseline 22f7bf3)
 
 - [x] Read package instructions, verify atlas hashes and package geometry test, inspect both reference sheets, capture 48 baseline views.

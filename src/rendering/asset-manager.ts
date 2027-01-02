@@ -39,7 +39,7 @@ export class AssetManager {
       }),
     );
   }
-  async loadTexture(name: string, url: string) {
+  async loadTexture(name: string, url: string, configure?: (texture: THREE.Texture) => void) {
     if (this.textures.has(name)) return;
     let pending = this.texturePending.get(name);
     if (!pending) {
@@ -50,6 +50,7 @@ export class AssetManager {
           texture.flipY = true;
           texture.generateMipmaps = true;
           texture.minFilter = THREE.LinearMipmapLinearFilter;
+          configure?.(texture);
           texture.userData.sharedAsset = true;
           this.textures.set(name, texture);
         })

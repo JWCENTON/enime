@@ -403,7 +403,9 @@ export class EntityRenderer {
       x: pickupPrompt
         ? (1 + this.projection.x) * this.viewportWidth * 0.5
         : this.viewportWidth * (t.lane < 0 ? 0.25 : 0.75),
-      y: pickupPrompt ? (1 - this.projection.y) * this.viewportHeight * 0.5 - 24 : labelY,
+      y: pickupPrompt
+        ? Math.max(labelY + 68, (1 - this.projection.y) * this.viewportHeight * 0.5 - 12)
+        : labelY,
       depth: gap,
     };
   }

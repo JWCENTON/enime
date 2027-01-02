@@ -1,3 +1,4 @@
+import { rewardConfig } from '../config/combat.ts';
 import { avenue, isStarAvenue } from '../config/star-avenue.ts';
 import { isWawelSlice } from '../config/stage-one';
 import type { GameplayView } from '../rendering/gameplay-view.ts';
@@ -166,19 +167,7 @@ export class HUDController {
       'notice',
       battle.transform <= 0 || (isWawelSlice(battle.sector) && battle.completed),
     );
-    this.text(
-      'notice',
-      battle.rewardNotice
-        ? isStarAvenue(battle.sector) && ['double', 'triple'].includes(battle.rewardNotice)
-          ? rewardLabels[battle.rewardNotice as keyof typeof rewardLabels] +
-            ' · ' +
-            battle.progression.projectileCount +
-            '×'
-          : rewardLabels[battle.rewardNotice as keyof typeof rewardLabels] +
-            ' · ' +
-            rewardDetails[battle.rewardNotice as keyof typeof rewardDetails]
-        : 'EWOLUCJA • ' + stageNames[Math.min(9, battle.stage - 1)],
-    );
+    this.text('notice', this.noticeText(battle));
     this.hidden('defeat', !battle.ended);
     this.text('retry', battle.lives ? 'Ponów sektor' : 'Nowa kampania');
     const compact = isWawelSlice(battle.sector);
@@ -202,5 +191,16 @@ export class HUDController {
         `${result.reward ? '✓' : '○'} Zdobądź 2 ulepszenia · ${result.vitality ? '✓' : '○'} Zachowaj 60% zdrowia`,
       );
     }
+  }
+  private noticeText(battle: GameplayView) {
+    if (!battle.rewardNotice) return 'EWOLUCJA • ' + stageNames[Math.min(9, battle.stage - 1)];
+    const reward = battle.rewardNotice as keyof typeof rewardLabels;
+    if (isStarAvenue(battle.sector)) {
+      if (reward === 'repair' && battle.guardianDefeat)
+        return 'NAPRAWA ZA STRAŻNIKA · do +' + rewardConfig.guardianHeal + ' HP';
+      if (reward === 'double' || reward === 'triple')
+        return rewardLabels[reward] + ' · ' + battle.progression.projectileCount + '×';
+    }
+    return rewardLabels[reward] + ' · ' + rewardDetails[reward];
   }
 }

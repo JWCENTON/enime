@@ -15,6 +15,7 @@ for (const skip of [false, true]) {
     if (skip) await page.keyboard.up('ArrowRight');
     expect(await page.evaluate(() => window.enime.shots)).toBe(skip ? 1 : 2);
     expect(await page.evaluate(() => window.enime.claimedCount)).toBe(skip ? 0 : 1);
+    if (!skip) await expect(page.locator('#notice')).toHaveText('PODWÓJNY STRZAŁ · 2×');
     await expect(page.getByText('WEJDŹ, BY ZEBRAĆ', { exact: true })).toHaveCount(0);
   });
 }

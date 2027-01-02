@@ -2,3 +2,23 @@
 ## V0.9.6 asset changes
 
 See `v096-model-inventory.json` for actual asset metadata. KAI/NOVA retain original designs with articulated ankle joints and independent running/firing layers. Eighteen drone LOD variants are generated from the existing ENIME meshes. Source: local Blender scripts, original ENIME project assets; no external model or image sources were added. The OSM connector sources are documented separately under `docs/DATA_SOURCES_AND_LICENSES.md`.
+
+## V0.9.9.2 — Aleja package 03
+
+All files are exact owner-supplied originals under `assets/models/`. Procedural PBR materials, no external texture files; weapon modules use Grip/muzzle anchors, fitted plates use WalkFire joint anchors, and Wing/Bastion rotor nodes animate through the existing instanced renderer. LODs preserve hull dimensions. Source and commercial authorization are recorded in ASSET_LICENSES.md; SHA-256 values are in `docs/evidence/v0.9.9.2/summary.json`.
+
+| Model | Triangles | GLB bytes |
+| --- | ---: | ---: |
+| aleja-bastion | 1424 | 106196 |
+| aleja-bastion-lod1 | 928 | 72108 |
+| aleja-bastion-lod2 | 560 | 44472 |
+| aleja-wing | 1120 | 87376 |
+| aleja-wing-lod1 | 752 | 60980 |
+| aleja-wing-lod2 | 448 | 37164 |
+| aleja-horizon | 5358 | 412660 |
+| aleja-kai-plates | 396 | 35416 |
+| aleja-nova-plates | 396 | 35424 |
+| aleja-weapon-pistol | 396 | 32004 |
+| aleja-weapon-reinforced-pistol | 420 | 33884 |
+| aleja-weapon-dual-pistol | 528 | 41128 |
+| aleja-weapon-triple-pistol | 636 | 48340 |

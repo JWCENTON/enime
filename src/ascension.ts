@@ -5,7 +5,7 @@ import { PlayerVitality } from './systems/player-vitality.ts';
 import { RewardSystem } from './systems/reward-system.ts';
 import { PlayerMovementSystem } from './systems/player-movement-system.ts';
 import { type Archetype } from './config/enemy-archetypes.ts';
-import { combatConfig } from './config/combat.ts';
+import { combatConfig, rewardConfig } from './config/combat.ts';
 import { CombatEffectsBuffer } from './systems/combat-effects-buffer.ts';
 import { sectorObjectives } from './campaign/sector-objectives.ts';
 import { SectorRuntime } from './campaign/sector-runtime.ts';
@@ -469,7 +469,7 @@ export class Ascension {
           this.#runtime.encounters.destroyPart(part, this.#spawnThreat.bind(this)),
         onBossDefeated: (threat) => {
           this.#effects.recordGuardianDefeat(threat);
-          this.#vitality.heal(25, this.maxHp);
+          this.#vitality.heal(rewardConfig.guardianHeal, this.maxHp);
           this.#rewardNotice = 'repair';
           this.#transform = 2;
         },

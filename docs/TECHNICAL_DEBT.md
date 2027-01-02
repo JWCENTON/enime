@@ -95,3 +95,7 @@ The second sector reuses the established WorldManager and AssetManager. The offl
 ## V0.9.9.1
 
 Stage 2 new presentation uses shared lifetime ownership and no new dynamic light sources. Map and simulation remain separate. Remaining art and performance debt includes distant scene fidelity, renderer preparation spikes, global cache eviction and physical-device profiling. The first rear armor variant remains only the existing human scale and should be expanded by configuration in future releases.
+
+## V0.9.9.2
+
+The authored enemy silhouettes and shield share the measured XZ hull dimensions, pilot armor uses existing joint attachments, and the skyline is static and batched. Long frame spikes and distant architecture simplification remain debt; physical-phone performance and the inherited thirteen route boundary gaps remain unverified. No new chapter development is in scope.

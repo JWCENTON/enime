@@ -1,6 +1,6 @@
 # Current status
 
-V0.9.8.10 source and release evidence are tracked in `V09810_RELEASE.md` and `ACTIVE_TASK.md`. Scope remains Wawel and the existing campaign, with original Crisp menu images, pending guardian reward effects and revised environmental and pilot presentation.
+V0.9.9.2 source and release evidence are tracked in `V0992_RELEASE.md` and `ACTIVE_TASK.md`. Aleja Gwiazd package 03 extends the existing second sector while retaining Wawel, the original Crisp menu images and the campaign save format.
 
 The V0.9.4.1 material below is historical; current release evidence and scope are tracked in ACTIVE_TASK.md.
 
@@ -98,3 +98,7 @@ Aleja Gwiazd has a validated continuous entry from Wawel, original offline archi
 ## V0.9.9.1
 
 Stage 2 package 02 is integrated and physically playable with the new six-second event, reward/weapon models, visible V armor, laser-only Zadlo, and offline court bake. All ten combinations and no-star route tested. Normal portrait recordings and hardware benchmark evidence are in V0991_RELEASE.md. Existing Stage 1 characterization and sectors 3–16 match baseline.
+
+## V0.9.9.2
+
+The Aleja package 03 combat and visual implementation is documented in V0992_RELEASE.md, with measured results and evidence in `evidence/v0.9.9.2/summary.json`. The two pilots' normal-speed runs completed, including touch-based control, physical reward pickups and the new shielded guardian. Stage 1 characterization and existing authored sectors remain intact.

@@ -97,3 +97,9 @@ Remaining limitations: the painted Aleja reference has richer glazing, reflected
 ## V0.9.9.1
 
 Aleja visual art still has simplified distant facades, foliage/horizon and glass reflections compared with the owner reference. Fresh production loading increased to 23.56 MB (3.51% above V0.9.9); long rendering spikes persist on Intel UHD 620 despite p99 near 16.8 ms. Physical-phone and GPU byte-level memory measurements remain unverified. Inherited thirteen geographic boundary gaps are outside this release.
+
+## V0.9.9.2
+
+The package integration has no known blocking gameplay defect from the completed deterministic trials and two real-time browser runs. The visual benchmark remains subject to owner approval. Actual phone hardware measurements are unavailable; desktop results include intermittent long frames. Distant landscape and facade quality remain less detailed than the owner art. The final browser suite and synchronized CI result are tracked in release evidence and the delivery report.
+
+Final-code repeat benchmarks showed substantial host-load sensitivity during OneDrive synchronization, with 18–34 FPS despite the earlier 58.85–59.23 FPS quiet run. A repeat outside the synchronized directory did not restore quiet-host performance. Further isolated device measurements remain necessary for a reliable performance acceptance.

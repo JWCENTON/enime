@@ -44,3 +44,31 @@ for (const pilot of ['kai', 'nova']) {
   assert.ok(b.completed);
   console.log(pilot, heavy.resolution, escorts.size, b.hp, b.completed);
 }
+import { scenario } from '../fixtures-simulation.mjs';
+const retry = scenarioSimulation('kai', 42, 'HARD', { ...start.save(), level: 2 }, geographicWorld);
+function advanceToEscort(battle) {
+  for (let i = 0; i < 60 * 155 && !battle.ended && !battle.completed; i++) {
+    const target =
+      battle.threats.find((t) => t.bossPart === 'guardian') ??
+      battle.threats.find((t) => t.kind === 'heavy');
+    battle.step(1 / 60, target ? battle.world.toView(battle.routeDistanceMeters, target).x : 0);
+    if (battle.threats.filter((t) => t.guardianEscort).length === 2) return;
+  }
+  assert.fail('Guardian did not release its escort pair');
+}
+advanceToEscort(retry);
+scenario(retry).configureScenario({ hp: 0 });
+retry.step(1 / 60, 0);
+assert.equal(retry.lives, 2);
+assert.ok(retry.ended);
+assert.ok(retry.retry());
+assert.equal(retry.lives, 2);
+assert.ok(retry.threats.every((t) => !t.guardianEscort && !t.barrierHp));
+advanceToEscort(retry);
+assert.equal(retry.threats.filter((t) => t.guardianEscort).length, 2);
+assert.ok(retry.restart());
+assert.equal(retry.lives, 1);
+assert.ok(retry.threats.every((t) => !t.guardianEscort && !t.barrierHp));
+console.log(
+  'PASS: shield-break escorts reset on death, retry and explicit restart without restoring lives',
+);

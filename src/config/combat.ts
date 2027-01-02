@@ -43,6 +43,7 @@ export const rewardConfig = Object.freeze({
   maxArmorReduction: 0.5,
   shieldStrength: 30,
   repairHealth: 35,
+  guardianHeal: 25,
 });
 export const droneProfiles = Object.freeze({
   scout: Object.freeze({

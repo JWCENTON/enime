@@ -2,9 +2,9 @@
 
 - [x] Clean baseline; read package instructions; patch check passed.
 - [x] Integrate patch, 13 byte-identical GLBs, asset loading and reward pickup feedback.
-- [ ] Validate combat, shield, escorts, reward choices, armor, weapons and LODs. Node shield/overkill at four frame rates, both WalkFire rigs, 11 star paths and pickup/skip browser tests pass; visual LOD coverage pending.
-- [ ] Quality, regression, browser, visual comparisons, recordings, 12/14 drone benchmarks and transfer.
-- [ ] Release documentation, commits, develop push, SHA and CI.
+- [x] Combat shield and overkill at four frame rates; both rigs and all four weapons, six fitted parts per pilot, all three enemy LODs inspected, eleven star paths and 24 further full probes completed. Browser pickup and skip pass; final prompt layout inspected at both portrait sizes.
+- [x] Local full quality PASS and baseline digests intact; 61/61 browser tests including all 14 transitions. Both normal pilot recordings complete (KAI keyboard, NOVA touch), 12/14 hardware benchmark, production requests for all 13 GLBs, decoded review and comparison done. Final notice correction passed the full quality gate and focused browser tests; isolated Blender generator check passed with matching model topology counts. Two final-code benchmark repeats completed; host contention and the missed sustained target are documented with raw data.
+- [x] Release source and compact evidence prepared; source SHA synchronized and both CI jobs succeeded. Final follow-up SHA and both CI results are verified in the delivery report.
 
 # Active task — V0.9.9.1 Aleja Gwiazd (baseline 674472c)
 

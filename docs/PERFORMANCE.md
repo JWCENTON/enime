@@ -408,3 +408,9 @@ The isolated final run confirms 58.45 FPS with p50/p95/p99/max 16.7/16.8/16.8/71
 ## V0.9.9.1
 
 Sustained 12/14 drone hardware measurements: 58.20/59.07 FPS, p95 16.8/16.8 ms, p99 16.8/16.9 ms, max 733.4/383.2 ms. Mean active 11.98/13.98. Same Intel UHD 620 D3D11 configuration as V0.9.9. New Stage 2 production transfer 23.56 MB versus 22.77 MB, with unchanged Stage 1 GLB transfer. Replay geometry/texture counts held at 289/52 in three samples. See V0991_RELEASE.md for methods, raw paths and limitations.
+
+## V0.9.9.2
+
+Sustained desktop Intel UHD 620 measurements in Aleja: 58.85 FPS (12 scouts), 59.23 FPS (14), p95 16.8 ms, p99 17.0 ms. Both scenarios use real requestAnimationFrame elapsed time, 60.016 s and 5 s warmup, MEDIUM, 390×844 DPR 1. Max 533.4 and 416.7 ms. Stage 2 transfer 23.619 MB. See V0992_RELEASE.md and compact machine-readable results; raw samples are retained locally under artifacts/v0.9.9.2/benchmark.
+
+Final-code repeats under measured background OneDrive CPU contention: 18.04/33.69 FPS and 24.96/33.49 FPS (12/14 scouts). All three benchmark sets are retained; reliable sustained 60 FPS under concurrent load is unverified. No quality, resolution, simulation workload or system synchronization settings were altered.

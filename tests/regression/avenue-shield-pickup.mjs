@@ -77,3 +77,60 @@ for (const aligned of [true, false]) {
 console.log(
   'PASS: shield splash, piercing/overkill, direct hull damage at 15/30/60/120 FPS; aligned pickup and skipped open capsule',
 );
+import { createThreat } from '../../src/ai/threat-factory.ts';
+for (const damage of [10, 10.5]) {
+  for (const [kind, archetype, expectedHp, hits] of [
+    ['scout', 'scout', 10, 1],
+    ['scout', 'flanker', 15, 2],
+    ['heavy', 'heavy', 50, 5],
+  ]) {
+    for (const lane of [-3.7, 0, 3.7]) {
+      const player = world.at(0, lane, 1);
+      const threat = createThreat(
+        kind,
+        -27,
+        lane,
+        1.9,
+        {
+          world,
+          routeDistance: 0,
+          player,
+          forward: world.forward(0),
+          level: 2,
+          avenue: true,
+          healthScale: 3,
+          population: 0,
+          id: () => 1,
+        },
+        archetype,
+      );
+      assert.equal(threat.hp, expectedHp);
+      Object.assign(threat, world.at(20, lane, 2));
+      const system = new ProjectileCombatSystem();
+      const frame = {
+        player,
+        world,
+        previous: new Map(),
+        threats: [threat],
+        barriers: [],
+        level: 2,
+        avenue: true,
+        nearby: () => [threat],
+        effect: () => {},
+      };
+      for (let i = 0; i < hits; i++) {
+        assert.ok(threat.hp > 0);
+        const bolts = system.advance(
+          [{ ...player, vx: 0, vy: 0, vz: -30, power: damage, remainingRange: 40 }],
+          1,
+          frame,
+        );
+        assert.equal(bolts.length, 0);
+      }
+      assert.ok(threat.hp <= 0);
+    }
+  }
+}
+console.log(
+  'PASS: 10/10.5 damage needs 1/2/5 direct shots on scout/Wing/Bastion from all three lanes',
+);

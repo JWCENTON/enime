@@ -1,0 +1,1224 @@
+{
+  "source": "2fccf5f (final combat); final pickup layout adjusted afterward",
+  "benchmarks": [
+    {
+      "name": "BENCHMARK_012-MEDIUM",
+      "population": 12,
+      "profile": "MEDIUM",
+      "variant": "aleja",
+      "warmupMs": 5000,
+      "durationMs": 60016.2,
+      "frames": 3532,
+      "p50": 16.69999999999709,
+      "p95": 16.80000000000291,
+      "p99": 17,
+      "max": 533.4000000000015,
+      "fps": 58.85077695688831,
+      "onePercentLow": 20.40932025625038,
+      "long33": 7,
+      "long50": 3,
+      "long100": 3,
+      "enemies": {
+        "min": 11,
+        "max": 12,
+        "mean": 11.977349943374858
+      },
+      "visible": {
+        "min": 6,
+        "max": 12,
+        "mean": 10.927802944507361
+      },
+      "simulation": {
+        "min": 0,
+        "max": 4.5,
+        "mean": 0.6308890144559022
+      },
+      "rendering": {
+        "min": 2.599999964237213,
+        "max": 249.4000000357628,
+        "mean": 5.545838052290887
+      },
+      "drawCalls": {
+        "min": 52,
+        "max": 124,
+        "mean": 84.64552661381653
+      },
+      "triangles": {
+        "min": 166052,
+        "max": 257433,
+        "mean": 204489.67157417894
+      },
+      "geometry": {
+        "min": 153,
+        "max": 523,
+        "mean": 272.74263873159686
+      },
+      "textures": {
+        "min": 24,
+        "max": 33,
+        "mean": 27.326160815402037
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 1.5067950169875424
+      },
+      "explosions": {
+        "min": 0,
+        "max": 4,
+        "mean": 0.7919026047565119
+      },
+      "heap": 162214425,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "BENCHMARK_014-MEDIUM",
+      "population": 14,
+      "profile": "MEDIUM",
+      "variant": "aleja",
+      "warmupMs": 5000,
+      "durationMs": 60016.2,
+      "frames": 3555,
+      "p50": 16.69999999999709,
+      "p95": 16.80000000000291,
+      "p99": 17,
+      "max": 416.70000000000437,
+      "fps": 59.2340068181591,
+      "onePercentLow": 26.09262883235536,
+      "long33": 8,
+      "long50": 4,
+      "long100": 2,
+      "enemies": {
+        "min": 12,
+        "max": 14,
+        "mean": 13.976090014064697
+      },
+      "visible": {
+        "min": 8,
+        "max": 14,
+        "mean": 12.266104078762307
+      },
+      "simulation": {
+        "min": 0,
+        "max": 7.199999988079071,
+        "mean": 0.690407875536531
+      },
+      "rendering": {
+        "min": 2.899999976158142,
+        "max": 114.89999997615814,
+        "mean": 5.422531645811056
+      },
+      "drawCalls": {
+        "min": 46,
+        "max": 124,
+        "mean": 83.38846694796062
+      },
+      "triangles": {
+        "min": 164400,
+        "max": 262546,
+        "mean": 206128.29198312236
+      },
+      "geometry": {
+        "min": 153,
+        "max": 523,
+        "mean": 281.7507735583685
+      },
+      "textures": {
+        "min": 24,
+        "max": 33,
+        "mean": 27.556962025316455
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 1.3085794655414908
+      },
+      "explosions": {
+        "min": 0,
+        "max": 5,
+        "mean": 0.8182841068917018
+      },
+      "heap": 164423326,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "width": 390,
+      "height": 844,
+      "pilot": "kai",
+      "input": "keyboard",
+      "elapsedMs": 107676.60000002384,
+      "frames": 6330,
+      "time": 105.03333333332866,
+      "health": 120,
+      "lives": 3,
+      "claimed": 3,
+      "weapon": "aleja-weapon-dual-pistol",
+      "projectileResolutions": {
+        "DRONE_HIT": 77,
+        "CAPSULE_HIT": 13,
+        "BUILDING_HIT": 71,
+        "TERRAIN_HIT": 0,
+        "RANGE_EXPIRED": 37,
+        "PIERCING_CONTINUE": 0
+      },
+      "guardSeconds": 6.133333333332985,
+      "completion": "SECTOR_COMPLETED",
+      "heap": 174233262,
+      "errors": [],
+      "video": "artifacts/v0.9.9.2/final/videos/finale-390.webm"
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "pilot": "nova",
+      "input": "CDP touch",
+      "elapsedMs": 107302.10000002384,
+      "frames": 6353,
+      "time": 104.88333333332866,
+      "health": 120,
+      "lives": 3,
+      "claimed": 3,
+      "weapon": "aleja-weapon-dual-pistol",
+      "projectileResolutions": {
+        "DRONE_HIT": 82,
+        "CAPSULE_HIT": 14,
+        "BUILDING_HIT": 85,
+        "TERRAIN_HIT": 0,
+        "RANGE_EXPIRED": 55,
+        "PIERCING_CONTINUE": 0
+      },
+      "guardSeconds": 5.983333333332993,
+      "completion": "SECTOR_COMPLETED",
+      "heap": 161734027,
+      "errors": [],
+      "video": "artifacts/v0.9.9.2/final/videos/finale-430.webm"
+    }
+  ],
+  "transfer": [
+    {
+      "level": 1,
+      "heap": 62008241,
+      "total": 22531339,
+      "glb": 12111216,
+      "package03": []
+    },
+    {
+      "level": 2,
+      "heap": 77291191,
+      "total": 23619080,
+      "glb": 15676140,
+      "package03": [
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-bastion-lod1-CMDKmHAx.glb",
+          "encoded": 72108,
+          "transfer": 72408,
+          "decoded": 72108
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-bastion-lod2-BbLUlJwo.glb",
+          "encoded": 44472,
+          "transfer": 44772,
+          "decoded": 44472
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-bastion-CLm3ZgRl.glb",
+          "encoded": 106196,
+          "transfer": 106496,
+          "decoded": 106196
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-horizon-7n9NJ_7W.glb",
+          "encoded": 412660,
+          "transfer": 412960,
+          "decoded": 412660
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-kai-plates-BrDI6w3w.glb",
+          "encoded": 35416,
+          "transfer": 35716,
+          "decoded": 35416
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-nova-plates-DzzVjCaJ.glb",
+          "encoded": 35424,
+          "transfer": 35724,
+          "decoded": 35424
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-weapon-dual-pistol-BNs0j2tN.glb",
+          "encoded": 41128,
+          "transfer": 41428,
+          "decoded": 41128
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-weapon-pistol-Ir0n9war.glb",
+          "encoded": 32004,
+          "transfer": 32304,
+          "decoded": 32004
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-weapon-reinforced-pistol-Dq5R8vKP.glb",
+          "encoded": 33884,
+          "transfer": 34184,
+          "decoded": 33884
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-weapon-triple-pistol-AMLTq_tF.glb",
+          "encoded": 48340,
+          "transfer": 48640,
+          "decoded": 48340
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-wing-lod1-Bt44hyJj.glb",
+          "encoded": 60980,
+          "transfer": 61280,
+          "decoded": 60980
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-wing-lod2-C3To4We7.glb",
+          "encoded": 37164,
+          "transfer": 37464,
+          "decoded": 37164
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-wing-gzoUKMbW.glb",
+          "encoded": 87376,
+          "transfer": 87676,
+          "decoded": 87376
+        }
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "pilot": "kai",
+      "seed": 42,
+      "stars": false,
+      "rewards": false,
+      "completed": true,
+      "hp": 80.72000000000003,
+      "lives": 3,
+      "shots": 172,
+      "claim": [],
+      "pulse": 0,
+      "heavySeen": true,
+      "max": 8,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 101.74999999999551,
+      "guardDuration": 15.516666666665785,
+      "time": 114.41666666666146,
+      "damageStart": 5.833333333333318
+    },
+    {
+      "pilot": "kai",
+      "seed": 42,
+      "stars": false,
+      "rewards": true,
+      "completed": true,
+      "hp": 114.79400000000004,
+      "lives": 3,
+      "shots": 158,
+      "claim": [
+        "armor",
+        "damage",
+        "double"
+      ],
+      "pulse": 0,
+      "heavySeen": true,
+      "max": 8,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 100.41666666666225,
+      "guardDuration": 6.133333333332985,
+      "time": 105.03333333332866,
+      "damageStart": 6.083333333333317
+    },
+    {
+      "pilot": "kai",
+      "seed": 42,
+      "stars": true,
+      "rewards": false,
+      "completed": true,
+      "hp": 85.48000000000002,
+      "lives": 3,
+      "shots": 172,
+      "claim": [],
+      "pulse": 360,
+      "heavySeen": true,
+      "max": 14,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 101.74999999999551,
+      "guardDuration": 15.516666666665785,
+      "time": 114.41666666666146,
+      "damageStart": 5.833333333333318
+    },
+    {
+      "pilot": "kai",
+      "seed": 42,
+      "stars": true,
+      "rewards": true,
+      "completed": true,
+      "hp": 119.31600000000003,
+      "lives": 3,
+      "shots": 158,
+      "claim": [
+        "armor",
+        "damage",
+        "double"
+      ],
+      "pulse": 360,
+      "heavySeen": true,
+      "max": 14,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 100.41666666666225,
+      "guardDuration": 6.133333333332985,
+      "time": 105.03333333332866,
+      "damageStart": 6.083333333333317
+    },
+    {
+      "pilot": "kai",
+      "seed": 12345,
+      "stars": false,
+      "rewards": false,
+      "completed": true,
+      "hp": 80.72000000000003,
+      "lives": 3,
+      "shots": 172,
+      "claim": [],
+      "pulse": 0,
+      "heavySeen": true,
+      "max": 8,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 101.74999999999551,
+      "guardDuration": 15.516666666665785,
+      "time": 114.41666666666146,
+      "damageStart": 5.833333333333318
+    },
+    {
+      "pilot": "kai",
+      "seed": 12345,
+      "stars": false,
+      "rewards": true,
+      "completed": true,
+      "hp": 114.79400000000004,
+      "lives": 3,
+      "shots": 158,
+      "claim": [
+        "armor",
+        "damage",
+        "double"
+      ],
+      "pulse": 0,
+      "heavySeen": true,
+      "max": 8,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 100.41666666666225,
+      "guardDuration": 6.133333333332985,
+      "time": 105.03333333332866,
+      "damageStart": 6.083333333333317
+    },
+    {
+      "pilot": "kai",
+      "seed": 12345,
+      "stars": true,
+      "rewards": false,
+      "completed": true,
+      "hp": 85.48000000000002,
+      "lives": 3,
+      "shots": 172,
+      "claim": [],
+      "pulse": 360,
+      "heavySeen": true,
+      "max": 14,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 101.74999999999551,
+      "guardDuration": 15.516666666665785,
+      "time": 114.41666666666146,
+      "damageStart": 5.833333333333318
+    },
+    {
+      "pilot": "kai",
+      "seed": 12345,
+      "stars": true,
+      "rewards": true,
+      "completed": true,
+      "hp": 119.31600000000003,
+      "lives": 3,
+      "shots": 158,
+      "claim": [
+        "armor",
+        "damage",
+        "double"
+      ],
+      "pulse": 360,
+      "heavySeen": true,
+      "max": 14,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 100.41666666666225,
+      "guardDuration": 6.133333333332985,
+      "time": 105.03333333332866,
+      "damageStart": 6.083333333333317
+    },
+    {
+      "pilot": "kai",
+      "seed": 2027,
+      "stars": false,
+      "rewards": false,
+      "completed": true,
+      "hp": 80.72000000000003,
+      "lives": 3,
+      "shots": 172,
+      "claim": [],
+      "pulse": 0,
+      "heavySeen": true,
+      "max": 8,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 101.74999999999551,
+      "guardDuration": 15.516666666665785,
+      "time": 114.41666666666146,
+      "damageStart": 5.833333333333318
+    },
+    {
+      "pilot": "kai",
+      "seed": 2027,
+      "stars": false,
+      "rewards": true,
+      "completed": true,
+      "hp": 114.79400000000004,
+      "lives": 3,
+      "shots": 158,
+      "claim": [
+        "armor",
+        "damage",
+        "double"
+      ],
+      "pulse": 0,
+      "heavySeen": true,
+      "max": 8,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 100.41666666666225,
+      "guardDuration": 6.133333333332985,
+      "time": 105.03333333332866,
+      "damageStart": 6.083333333333317
+    },
+    {
+      "pilot": "kai",
+      "seed": 2027,
+      "stars": true,
+      "rewards": false,
+      "completed": true,
+      "hp": 85.48000000000002,
+      "lives": 3,
+      "shots": 172,
+      "claim": [],
+      "pulse": 360,
+      "heavySeen": true,
+      "max": 14,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 101.74999999999551,
+      "guardDuration": 15.516666666665785,
+      "time": 114.41666666666146,
+      "damageStart": 5.833333333333318
+    },
+    {
+      "pilot": "kai",
+      "seed": 2027,
+      "stars": true,
+      "rewards": true,
+      "completed": true,
+      "hp": 119.31600000000003,
+      "lives": 3,
+      "shots": 158,
+      "claim": [
+        "armor",
+        "damage",
+        "double"
+      ],
+      "pulse": 360,
+      "heavySeen": true,
+      "max": 14,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 100.41666666666225,
+      "guardDuration": 6.133333333332985,
+      "time": 105.03333333332866,
+      "damageStart": 6.083333333333317
+    },
+    {
+      "pilot": "nova",
+      "seed": 42,
+      "stars": false,
+      "rewards": false,
+      "completed": true,
+      "hp": 80.72000000000003,
+      "lives": 3,
+      "shots": 172,
+      "claim": [],
+      "pulse": 0,
+      "heavySeen": true,
+      "max": 8,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 101.74999999999551,
+      "guardDuration": 15.516666666665785,
+      "time": 114.41666666666146,
+      "damageStart": 5.833333333333318
+    },
+    {
+      "pilot": "nova",
+      "seed": 42,
+      "stars": false,
+      "rewards": true,
+      "completed": true,
+      "hp": 114.79400000000004,
+      "lives": 3,
+      "shots": 158,
+      "claim": [
+        "armor",
+        "damage",
+        "double"
+      ],
+      "pulse": 0,
+      "heavySeen": true,
+      "max": 8,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 100.41666666666225,
+      "guardDuration": 6.133333333332985,
+      "time": 105.03333333332866,
+      "damageStart": 6.083333333333317
+    },
+    {
+      "pilot": "nova",
+      "seed": 42,
+      "stars": true,
+      "rewards": false,
+      "completed": true,
+      "hp": 85.48000000000002,
+      "lives": 3,
+      "shots": 172,
+      "claim": [],
+      "pulse": 360,
+      "heavySeen": true,
+      "max": 14,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 101.74999999999551,
+      "guardDuration": 15.516666666665785,
+      "time": 114.41666666666146,
+      "damageStart": 5.833333333333318
+    },
+    {
+      "pilot": "nova",
+      "seed": 42,
+      "stars": true,
+      "rewards": true,
+      "completed": true,
+      "hp": 119.31600000000003,
+      "lives": 3,
+      "shots": 158,
+      "claim": [
+        "armor",
+        "damage",
+        "double"
+      ],
+      "pulse": 360,
+      "heavySeen": true,
+      "max": 14,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 100.41666666666225,
+      "guardDuration": 6.133333333332985,
+      "time": 105.03333333332866,
+      "damageStart": 6.083333333333317
+    },
+    {
+      "pilot": "nova",
+      "seed": 12345,
+      "stars": false,
+      "rewards": false,
+      "completed": true,
+      "hp": 80.72000000000003,
+      "lives": 3,
+      "shots": 172,
+      "claim": [],
+      "pulse": 0,
+      "heavySeen": true,
+      "max": 8,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 101.74999999999551,
+      "guardDuration": 15.516666666665785,
+      "time": 114.41666666666146,
+      "damageStart": 5.833333333333318
+    },
+    {
+      "pilot": "nova",
+      "seed": 12345,
+      "stars": false,
+      "rewards": true,
+      "completed": true,
+      "hp": 114.79400000000004,
+      "lives": 3,
+      "shots": 158,
+      "claim": [
+        "armor",
+        "damage",
+        "double"
+      ],
+      "pulse": 0,
+      "heavySeen": true,
+      "max": 8,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 100.41666666666225,
+      "guardDuration": 6.133333333332985,
+      "time": 105.03333333332866,
+      "damageStart": 6.083333333333317
+    },
+    {
+      "pilot": "nova",
+      "seed": 12345,
+      "stars": true,
+      "rewards": false,
+      "completed": true,
+      "hp": 85.48000000000002,
+      "lives": 3,
+      "shots": 172,
+      "claim": [],
+      "pulse": 360,
+      "heavySeen": true,
+      "max": 14,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 101.74999999999551,
+      "guardDuration": 15.516666666665785,
+      "time": 114.41666666666146,
+      "damageStart": 5.833333333333318
+    },
+    {
+      "pilot": "nova",
+      "seed": 12345,
+      "stars": true,
+      "rewards": true,
+      "completed": true,
+      "hp": 119.31600000000003,
+      "lives": 3,
+      "shots": 158,
+      "claim": [
+        "armor",
+        "damage",
+        "double"
+      ],
+      "pulse": 360,
+      "heavySeen": true,
+      "max": 14,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 100.41666666666225,
+      "guardDuration": 6.133333333332985,
+      "time": 105.03333333332866,
+      "damageStart": 6.083333333333317
+    },
+    {
+      "pilot": "nova",
+      "seed": 2027,
+      "stars": false,
+      "rewards": false,
+      "completed": true,
+      "hp": 80.72000000000003,
+      "lives": 3,
+      "shots": 172,
+      "claim": [],
+      "pulse": 0,
+      "heavySeen": true,
+      "max": 8,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 101.74999999999551,
+      "guardDuration": 15.516666666665785,
+      "time": 114.41666666666146,
+      "damageStart": 5.833333333333318
+    },
+    {
+      "pilot": "nova",
+      "seed": 2027,
+      "stars": false,
+      "rewards": true,
+      "completed": true,
+      "hp": 114.79400000000004,
+      "lives": 3,
+      "shots": 158,
+      "claim": [
+        "armor",
+        "damage",
+        "double"
+      ],
+      "pulse": 0,
+      "heavySeen": true,
+      "max": 8,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 100.41666666666225,
+      "guardDuration": 6.133333333332985,
+      "time": 105.03333333332866,
+      "damageStart": 6.083333333333317
+    },
+    {
+      "pilot": "nova",
+      "seed": 2027,
+      "stars": true,
+      "rewards": false,
+      "completed": true,
+      "hp": 85.48000000000002,
+      "lives": 3,
+      "shots": 172,
+      "claim": [],
+      "pulse": 360,
+      "heavySeen": true,
+      "max": 14,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 101.74999999999551,
+      "guardDuration": 15.516666666665785,
+      "time": 114.41666666666146,
+      "damageStart": 5.833333333333318
+    },
+    {
+      "pilot": "nova",
+      "seed": 2027,
+      "stars": true,
+      "rewards": true,
+      "completed": true,
+      "hp": 119.31600000000003,
+      "lives": 3,
+      "shots": 158,
+      "claim": [
+        "armor",
+        "damage",
+        "double"
+      ],
+      "pulse": 360,
+      "heavySeen": true,
+      "max": 14,
+      "guardTime": 98.89999999999567,
+      "shieldTime": 100.41666666666225,
+      "guardDuration": 6.133333333332985,
+      "time": 105.03333333332866,
+      "damageStart": 6.083333333333317
+    }
+  ],
+  "assets": [
+    {
+      "name": "aleja-bastion-lod1.glb",
+      "bytes": 72108,
+      "sha256": "693473D98CFF6FC30BA0794DFEF47D10D0D37EF3F7BD6FDA07A2D5725FB94799",
+      "exact": true
+    },
+    {
+      "name": "aleja-bastion-lod2.glb",
+      "bytes": 44472,
+      "sha256": "A9AC85C7B7884DC115AD3430ACEDBAD7568CBC9ACC8A72DE23331A5DBDCDE0EB",
+      "exact": true
+    },
+    {
+      "name": "aleja-bastion.glb",
+      "bytes": 106196,
+      "sha256": "CF39B388F25E1A1A70F99752334695050E4E1B69D15BADC129FE531834FDEA0D",
+      "exact": true
+    },
+    {
+      "name": "aleja-horizon.glb",
+      "bytes": 412660,
+      "sha256": "A016B8AF6458A1896FA7A4758A27FBAEA8442DB83CCD8C667F197CB7AA7F6640",
+      "exact": true
+    },
+    {
+      "name": "aleja-kai-plates.glb",
+      "bytes": 35416,
+      "sha256": "28980007D614BA7123EA1EB4FC5680AFE1F7F8284E780701563BF941F0C4AD71",
+      "exact": true
+    },
+    {
+      "name": "aleja-nova-plates.glb",
+      "bytes": 35424,
+      "sha256": "8DBE8BFD7B626C6A76F286700DFC3A7C474BE1016E72B42882711DA40BFF5CC4",
+      "exact": true
+    },
+    {
+      "name": "aleja-weapon-dual-pistol.glb",
+      "bytes": 41128,
+      "sha256": "B57CEC3594B298526A72A3DCC57D7B1434877039773B256424846D0389B9FBC8",
+      "exact": true
+    },
+    {
+      "name": "aleja-weapon-pistol.glb",
+      "bytes": 32004,
+      "sha256": "23EFD005F1CC8014C2809321F6CD58D521CFA83159C51464B8B5E188745E0A80",
+      "exact": true
+    },
+    {
+      "name": "aleja-weapon-reinforced-pistol.glb",
+      "bytes": 33884,
+      "sha256": "9894018ED64300050922B89EE26D635067B91309AEE1D51DB406397C3BC5998C",
+      "exact": true
+    },
+    {
+      "name": "aleja-weapon-triple-pistol.glb",
+      "bytes": 48340,
+      "sha256": "964AD242A35C63A1869EE60BAD0E418FE357D0C03ACED30B296B07C41B9E51D4",
+      "exact": true
+    },
+    {
+      "name": "aleja-wing-lod1.glb",
+      "bytes": 60980,
+      "sha256": "348A534C6A4501868CA0C8E73D3B0F8AC447FDCA06B9F2CB1766DC052575548D",
+      "exact": true
+    },
+    {
+      "name": "aleja-wing-lod2.glb",
+      "bytes": 37164,
+      "sha256": "F0F9F11B014974D16ED4DC42F705C95A0FD1DCA7682A41F45525E2E653B9C5FA",
+      "exact": true
+    },
+    {
+      "name": "aleja-wing.glb",
+      "bytes": 87376,
+      "sha256": "ED09D4A078346DD3A305C5E2B0445E42667F98038A48DFEC693D6807510C0068",
+      "exact": true
+    }
+  ],
+  "repeatBenchmarks": [
+    {
+      "folder": "benchmark-final",
+      "hostContention": "OneDrive and OneDrive.Sync.Service concurrently active; 10.82 CPU-seconds/5s during first repeat and 4.86 CPU-seconds/5s during recheck.",
+      "scenarios": [
+        {
+          "name": "BENCHMARK_012-MEDIUM",
+          "population": 12,
+          "profile": "MEDIUM",
+          "variant": "aleja",
+          "warmupMs": 5000,
+          "durationMs": 60032.9,
+          "frames": 1083,
+          "p50": 50,
+          "p95": 99.89999999999782,
+          "p99": 116.80000000000291,
+          "max": 1916.7000000000044,
+          "fps": 18.040108007442583,
+          "onePercentLow": 1.755393846546661,
+          "long33": 962,
+          "long50": 433,
+          "long100": 30,
+          "enemies": {
+            "min": 11,
+            "max": 12,
+            "mean": 11.97876269621422
+          },
+          "visible": {
+            "min": 7,
+            "max": 12,
+            "mean": 11.204986149584487
+          },
+          "simulation": {
+            "min": 0,
+            "max": 75.5,
+            "mean": 4.353647276029912
+          },
+          "rendering": {
+            "min": 6.800000011920929,
+            "max": 827.2999999523163,
+            "mean": 18.399907664358892
+          },
+          "drawCalls": {
+            "min": 52,
+            "max": 124,
+            "mean": 90.42843951985226
+          },
+          "triangles": {
+            "min": 172448,
+            "max": 257353,
+            "mean": 207690.88550323175
+          },
+          "geometry": {
+            "min": 152,
+            "max": 523,
+            "mean": 241.59741458910435
+          },
+          "textures": {
+            "min": 24,
+            "max": 33,
+            "mean": 26.53185595567867
+          },
+          "projectiles": {
+            "min": 0,
+            "max": 4,
+            "mean": 1.559556786703601
+          },
+          "explosions": {
+            "min": 0,
+            "max": 4,
+            "mean": 0.7349953831948292
+          },
+          "heap": 157815437,
+          "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "dpr": 1,
+          "buffer": [
+            390,
+            844
+          ]
+        },
+        {
+          "name": "BENCHMARK_014-MEDIUM",
+          "population": 14,
+          "profile": "MEDIUM",
+          "variant": "aleja",
+          "warmupMs": 5000,
+          "durationMs": 60016.2,
+          "frames": 2022,
+          "p50": 16.69999999999709,
+          "p95": 66.79999999999563,
+          "p99": 100,
+          "max": 483.3000000000029,
+          "fps": 33.69090345606686,
+          "onePercentLow": 6.267721235636479,
+          "long33": 650,
+          "long50": 293,
+          "long100": 20,
+          "enemies": {
+            "min": 13,
+            "max": 14,
+            "mean": 13.974282888229476
+          },
+          "visible": {
+            "min": 8,
+            "max": 14,
+            "mean": 11.806132542037586
+          },
+          "simulation": {
+            "min": 0,
+            "max": 32.89999997615814,
+            "mean": 2.3850148360877785
+          },
+          "rendering": {
+            "min": 5.799999952316284,
+            "max": 290.60000002384186,
+            "mean": 11.743471810389696
+          },
+          "drawCalls": {
+            "min": 46,
+            "max": 124,
+            "mean": 74.66419386745797
+          },
+          "triangles": {
+            "min": 167372,
+            "max": 262546,
+            "mean": 204146.6231454006
+          },
+          "geometry": {
+            "min": 153,
+            "max": 523,
+            "mean": 348.284371909001
+          },
+          "textures": {
+            "min": 24,
+            "max": 33,
+            "mean": 29.305637982195847
+          },
+          "projectiles": {
+            "min": 0,
+            "max": 4,
+            "mean": 1.2833827893175074
+          },
+          "explosions": {
+            "min": 0,
+            "max": 5,
+            "mean": 0.8333333333333334
+          },
+          "heap": 139375269,
+          "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "dpr": 1,
+          "buffer": [
+            390,
+            844
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "benchmark-recheck",
+      "hostContention": "OneDrive and OneDrive.Sync.Service concurrently active; 10.82 CPU-seconds/5s during first repeat and 4.86 CPU-seconds/5s during recheck.",
+      "scenarios": [
+        {
+          "name": "BENCHMARK_012-MEDIUM",
+          "population": 12,
+          "profile": "MEDIUM",
+          "variant": "aleja",
+          "warmupMs": 5000,
+          "durationMs": 60016.1,
+          "frames": 1498,
+          "p50": 33.30000000000291,
+          "p95": 83.19999999999709,
+          "p99": 116.70000000000437,
+          "max": 2016.7000000000044,
+          "fps": 24.959969074964885,
+          "onePercentLow": 2.1614144296027242,
+          "long33": 968,
+          "long50": 273,
+          "long100": 29,
+          "enemies": {
+            "min": 10,
+            "max": 12,
+            "mean": 11.979973297730307
+          },
+          "visible": {
+            "min": 7,
+            "max": 12,
+            "mean": 11.108144192256342
+          },
+          "simulation": {
+            "min": 0,
+            "max": 108,
+            "mean": 3.3085447269304096
+          },
+          "rendering": {
+            "min": 5.800000011920929,
+            "max": 960.3000000119209,
+            "mean": 17.476301734613003
+          },
+          "drawCalls": {
+            "min": 52,
+            "max": 124,
+            "mean": 88.55607476635514
+          },
+          "triangles": {
+            "min": 172448,
+            "max": 257433,
+            "mean": 205588.2142857143
+          },
+          "geometry": {
+            "min": 152,
+            "max": 523,
+            "mean": 240.4218958611482
+          },
+          "textures": {
+            "min": 24,
+            "max": 33,
+            "mean": 26.48531375166889
+          },
+          "projectiles": {
+            "min": 0,
+            "max": 4,
+            "mean": 1.5120160213618157
+          },
+          "explosions": {
+            "min": 0,
+            "max": 4,
+            "mean": 0.7510013351134847
+          },
+          "heap": 125690246,
+          "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "dpr": 1,
+          "buffer": [
+            390,
+            844
+          ]
+        },
+        {
+          "name": "BENCHMARK_014-MEDIUM",
+          "population": 14,
+          "profile": "MEDIUM",
+          "variant": "aleja",
+          "warmupMs": 5000,
+          "durationMs": 60016.100000000006,
+          "frames": 2010,
+          "p50": 16.700000000000728,
+          "p95": 66.70000000000437,
+          "p99": 100,
+          "max": 616.5999999999985,
+          "fps": 33.49101324477932,
+          "onePercentLow": 5.832523260658277,
+          "long33": 714,
+          "long50": 249,
+          "long100": 19,
+          "enemies": {
+            "min": 12,
+            "max": 14,
+            "mean": 13.975621890547263
+          },
+          "visible": {
+            "min": 8,
+            "max": 14,
+            "mean": 12.017412935323383
+          },
+          "simulation": {
+            "min": 0,
+            "max": 66.29999995231628,
+            "mean": 2.5737313429218025
+          },
+          "rendering": {
+            "min": 6.800000011920929,
+            "max": 346.5999999642372,
+            "mean": 13.226965174123423
+          },
+          "drawCalls": {
+            "min": 46,
+            "max": 124,
+            "mean": 78.29054726368159
+          },
+          "triangles": {
+            "min": 169540,
+            "max": 262546,
+            "mean": 201456.8208955224
+          },
+          "geometry": {
+            "min": 153,
+            "max": 523,
+            "mean": 340.6174129353234
+          },
+          "textures": {
+            "min": 24,
+            "max": 33,
+            "mean": 28.907462686567165
+          },
+          "projectiles": {
+            "min": 0,
+            "max": 4,
+            "mean": 1.317412935323383
+          },
+          "explosions": {
+            "min": 0,
+            "max": 5,
+            "mean": 0.8721393034825871
+          },
+          "heap": 142950091,
+          "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "dpr": 1,
+          "buffer": [
+            390,
+            844
+          ]
+        }
+      ]
+    }
+  ],
+  "localPlaywright": {
+    "full": {
+      "passed": 61,
+      "failed": 0,
+      "minutes": 9
+    },
+    "focusedFinal": {
+      "passed": 2,
+      "failed": 0
+    },
+    "boundaries": 14
+  },
+  "generator": {
+    "blender": "5.3.1",
+    "outputs": 22,
+    "packageAssets": 13,
+    "matchingTriangleMeshNodeCounts": true,
+    "identicalBinary": false,
+    "productionFilesExact": true
+  }
+}

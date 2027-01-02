@@ -5,7 +5,7 @@
 - [x] Straight pickup windows, five unique stars and bounded pulse extensions; all 32 subsets, 12 choice/lane combinations.
 - [x] Guardian escort lock, shared shield visuals and directional protection; both normal runs completed with all five stars.
 - [x] Quality, regression, E2E initial plus targeted retests, both pilot recordings, Wawel completion/replay, matched visual comparisons, 12/14 GPU benchmark, five resource cycles and cold transfer.
-- [ ] Documentation and final source synchronization prepared; verify final develop SHA and CI jobs.
+- [x] Documentation and final source synchronization completed. Final remote SHA and both CI job results are verified in the delivery report.
 # Active task — V0.9.9.4 Aleja vegetation 05 (baseline 22f7bf3)
 
 - [x] Read package instructions, verify atlas hashes and package geometry test, inspect both reference sheets, capture 48 baseline views.

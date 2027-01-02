@@ -3,8 +3,8 @@
 - [x] Read package instructions, verify atlas hashes and package geometry test, inspect both reference sheets, capture 48 baseline views.
 - [x] Integrate shared atlas loading, deterministic placements, static batches and spatial tree LOD; isolate Stage 2.
 - [x] Owner corrections: frontal magnetic shield, entry terrace overlap and relocate pickup locations out of bends; verify all paths.
-- [ ] Complete comparison, gameplay, replay memory, transfer, benchmark and full quality/E2E.
-- [ ] Documentation and develop synchronization.
+- [x] 48 matched visual pairs, both real-time gameplay completions, five scene-switching cycles, production transfer, 12/14 sustained hardware benchmark, local quality and source CI Quality.
+- [x] Release report and compact evidence prepared; source synchronized. Final SHA and CI verified in the delivery report.
 
 # Active task — V0.9.9.3 HUSARZ 01 (baseline 5e9f06c)
 

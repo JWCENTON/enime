@@ -1,0 +1,544 @@
+{
+  "source": "fb8e28643e2a0caedea0e2ae8a314cdf882b71df",
+  "baseline": "22f7bf3495822c83f91d593097206026c3166a66",
+  "benchmarks": [
+    {
+      "before": {
+        "name": "BENCHMARK_012-MEDIUM",
+        "population": 12,
+        "profile": "MEDIUM",
+        "variant": "aleja",
+        "warmupMs": 5000,
+        "durationMs": 60016.299999999996,
+        "frames": 3492,
+        "p50": 16.69999999999709,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000291,
+        "max": 733.3000000000029,
+        "fps": 58.184193294155094,
+        "onePercentLow": 14.557251590899313,
+        "long33": 11,
+        "long50": 4,
+        "long100": 3,
+        "enemies": {
+          "min": 10,
+          "max": 12,
+          "mean": 11.97709049255441
+        },
+        "visible": {
+          "min": 6,
+          "max": 12,
+          "mean": 10.95103092783505
+        },
+        "simulation": {
+          "min": 0,
+          "max": 6.5,
+          "mean": 0.6792955326187379
+        },
+        "rendering": {
+          "min": 3.199999988079071,
+          "max": 333.60000002384186,
+          "mean": 6.549942726241627
+        },
+        "drawCalls": {
+          "min": 50,
+          "max": 125,
+          "mean": 85.08018327605957
+        },
+        "triangles": {
+          "min": 168252,
+          "max": 293677,
+          "mean": 225390.66008018327
+        },
+        "geometry": {
+          "min": 154,
+          "max": 527,
+          "mean": 269.7832187857961
+        },
+        "textures": {
+          "min": 24,
+          "max": 33,
+          "mean": 27.168384879725085
+        },
+        "projectiles": {
+          "min": 0,
+          "max": 4,
+          "mean": 1.5103092783505154
+        },
+        "explosions": {
+          "min": 0,
+          "max": 4,
+          "mean": 0.7889461626575028
+        },
+        "heap": 157357920,
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 1,
+        "buffer": [
+          390,
+          844
+        ]
+      },
+      "after": {
+        "name": "BENCHMARK_012-MEDIUM",
+        "population": 12,
+        "profile": "MEDIUM",
+        "variant": "aleja",
+        "warmupMs": 5000,
+        "durationMs": 60016.4,
+        "frames": 3529,
+        "p50": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "p99": 17,
+        "max": 533.3999999999942,
+        "fps": 58.800594504168856,
+        "onePercentLow": 19.81724099966945,
+        "long33": 8,
+        "long50": 4,
+        "long100": 3,
+        "enemies": {
+          "min": 10,
+          "max": 12,
+          "mean": 11.976763955794842
+        },
+        "visible": {
+          "min": 6,
+          "max": 12,
+          "mean": 10.937376027203173
+        },
+        "simulation": {
+          "min": 0,
+          "max": 3.600000023841858,
+          "mean": 0.6865117601410597
+        },
+        "rendering": {
+          "min": 2.899999976158142,
+          "max": 221.5999999642372,
+          "mean": 6.625474638136969
+        },
+        "drawCalls": {
+          "min": 51,
+          "max": 130,
+          "mean": 85.99858316803628
+        },
+        "triangles": {
+          "min": 165636,
+          "max": 272752,
+          "mean": 211504.27061490508
+        },
+        "geometry": {
+          "min": 168,
+          "max": 546,
+          "mean": 291.6030036837631
+        },
+        "textures": {
+          "min": 27,
+          "max": 36,
+          "mean": 30.26523094361009
+        },
+        "projectiles": {
+          "min": 0,
+          "max": 4,
+          "mean": 1.5165769339756305
+        },
+        "explosions": {
+          "min": 0,
+          "max": 4,
+          "mean": 0.7874752054406348
+        },
+        "heap": 146535482,
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 1,
+        "buffer": [
+          390,
+          844
+        ]
+      }
+    },
+    {
+      "before": {
+        "name": "BENCHMARK_014-MEDIUM",
+        "population": 14,
+        "profile": "MEDIUM",
+        "variant": "aleja",
+        "warmupMs": 5000,
+        "durationMs": 60016.2,
+        "frames": 3557,
+        "p50": 16.69999999999709,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000291,
+        "max": 333.40000000000146,
+        "fps": 59.26733115392178,
+        "onePercentLow": 26.84163435729054,
+        "long33": 6,
+        "long50": 4,
+        "long100": 3,
+        "enemies": {
+          "min": 12,
+          "max": 14,
+          "mean": 13.975822322181614
+        },
+        "visible": {
+          "min": 8,
+          "max": 14,
+          "mean": 12.247118358166995
+        },
+        "simulation": {
+          "min": 0,
+          "max": 4.599999964237213,
+          "mean": 0.6959797583974946
+        },
+        "rendering": {
+          "min": 2.900000035762787,
+          "max": 126.90000003576279,
+          "mean": 6.229547371397134
+        },
+        "drawCalls": {
+          "min": 47,
+          "max": 125,
+          "mean": 82.61400056227157
+        },
+        "triangles": {
+          "min": 164120,
+          "max": 296833,
+          "mean": 225228.16980601632
+        },
+        "geometry": {
+          "min": 155,
+          "max": 527,
+          "mean": 286.77790272701714
+        },
+        "textures": {
+          "min": 24,
+          "max": 33,
+          "mean": 27.59207197076188
+        },
+        "projectiles": {
+          "min": 0,
+          "max": 4,
+          "mean": 1.3061568737700309
+        },
+        "explosions": {
+          "min": 0,
+          "max": 5,
+          "mean": 0.8147315153219005
+        },
+        "heap": 155094944,
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 1,
+        "buffer": [
+          390,
+          844
+        ]
+      },
+      "after": {
+        "name": "BENCHMARK_014-MEDIUM",
+        "population": 14,
+        "profile": "MEDIUM",
+        "variant": "aleja",
+        "warmupMs": 5000,
+        "durationMs": 60016.3,
+        "frames": 3569,
+        "p50": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "p99": 17,
+        "max": 333.40000000000146,
+        "fps": 59.46717808328737,
+        "onePercentLow": 31.468531468531467,
+        "long33": 5,
+        "long50": 2,
+        "long100": 2,
+        "enemies": {
+          "min": 12,
+          "max": 14,
+          "mean": 13.97422247128047
+        },
+        "visible": {
+          "min": 8,
+          "max": 14,
+          "mean": 12.217988231997758
+        },
+        "simulation": {
+          "min": 0,
+          "max": 3.700000047683716,
+          "mean": 0.7464836084164636
+        },
+        "rendering": {
+          "min": 2.699999988079071,
+          "max": 98,
+          "mean": 6.683356682804661
+        },
+        "drawCalls": {
+          "min": 47,
+          "max": 130,
+          "mean": 82.92182684225273
+        },
+        "triangles": {
+          "min": 163860,
+          "max": 276952,
+          "mean": 212078.65844774447
+        },
+        "geometry": {
+          "min": 170,
+          "max": 546,
+          "mean": 310.4768842813113
+        },
+        "textures": {
+          "min": 27,
+          "max": 36,
+          "mean": 30.72373213785374
+        },
+        "projectiles": {
+          "min": 0,
+          "max": 4,
+          "mean": 1.2989632950406276
+        },
+        "explosions": {
+          "min": 0,
+          "max": 5,
+          "mean": 0.8274026337909779
+        },
+        "heap": 144960898,
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "dpr": 1,
+        "buffer": [
+          390,
+          844
+        ]
+      }
+    }
+  ],
+  "transfer": [
+    {
+      "level": 1,
+      "pilot": "kai",
+      "total": 22534747,
+      "glb": 12111216,
+      "heap": 67801831,
+      "atlases": []
+    },
+    {
+      "level": 2,
+      "pilot": "kai",
+      "total": 26887884,
+      "glb": 17565924,
+      "heap": 80355027,
+      "atlases": [
+        {
+          "name": "http://127.0.0.1:4173/assets/trees-D3RvStzB.webp",
+          "encoded": 1082778,
+          "transfer": 1083078,
+          "decoded": 1082778
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/understory-e0E73hFM.webp",
+          "encoded": 292234,
+          "transfer": 292534,
+          "decoded": 292234
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "pilot": "nova",
+      "total": 26949860,
+      "glb": 17586096,
+      "heap": 85394522,
+      "atlases": [
+        {
+          "name": "http://127.0.0.1:4173/assets/trees-D3RvStzB.webp",
+          "encoded": 1082778,
+          "transfer": 1083078,
+          "decoded": 1082778
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/understory-e0E73hFM.webp",
+          "encoded": 292234,
+          "transfer": 292534,
+          "decoded": 292234
+        }
+      ]
+    }
+  ],
+  "memory": {
+    "samples": [
+      {
+        "i": 0,
+        "level": 1,
+        "geometry": 219,
+        "textures": 49,
+        "heap": 106139494
+      },
+      {
+        "i": 0,
+        "level": 3,
+        "geometry": 508,
+        "textures": 83,
+        "heap": 136261648
+      },
+      {
+        "i": 0,
+        "level": 2,
+        "geometry": 527,
+        "textures": 52,
+        "heap": 142726533
+      },
+      {
+        "i": 1,
+        "level": 1,
+        "geometry": 524,
+        "textures": 62,
+        "heap": 151017522
+      },
+      {
+        "i": 1,
+        "level": 3,
+        "geometry": 510,
+        "textures": 83,
+        "heap": 164523986
+      },
+      {
+        "i": 1,
+        "level": 2,
+        "geometry": 527,
+        "textures": 52,
+        "heap": 158635869
+      },
+      {
+        "i": 2,
+        "level": 1,
+        "geometry": 526,
+        "textures": 63,
+        "heap": 178500883
+      },
+      {
+        "i": 2,
+        "level": 3,
+        "geometry": 510,
+        "textures": 83,
+        "heap": 189448647
+      },
+      {
+        "i": 2,
+        "level": 2,
+        "geometry": 527,
+        "textures": 52,
+        "heap": 136872003
+      },
+      {
+        "i": 3,
+        "level": 1,
+        "geometry": 524,
+        "textures": 60,
+        "heap": 158851508
+      },
+      {
+        "i": 3,
+        "level": 3,
+        "geometry": 510,
+        "textures": 83,
+        "heap": 168812389
+      },
+      {
+        "i": 3,
+        "level": 2,
+        "geometry": 527,
+        "textures": 52,
+        "heap": 179689553
+      },
+      {
+        "i": 4,
+        "level": 1,
+        "geometry": 534,
+        "textures": 63,
+        "heap": 183992299
+      },
+      {
+        "i": 4,
+        "level": 3,
+        "geometry": 510,
+        "textures": 83,
+        "heap": 173016555
+      },
+      {
+        "i": 4,
+        "level": 2,
+        "geometry": 532,
+        "textures": 52,
+        "heap": 187884575
+      }
+    ],
+    "errors": []
+  },
+  "recordings": [
+    {
+      "width": 390,
+      "elapsed": 110095.79999995232,
+      "final": {
+        "elapsed": 109799.79999995232,
+        "time": 106.96666666666188,
+        "distance": 217.5710790559219,
+        "hp": 120,
+        "lives": 3,
+        "stars": {
+          "count": 3,
+          "next": -1,
+          "remaining": 0
+        },
+        "enemies": 1,
+        "visible": 1,
+        "frameMs": 66.60000000000582,
+        "drawCalls": 39,
+        "triangles": 138976,
+        "shieldLabel": "ŻĄDŁO",
+        "weapon": "aleja-weapon-dual-pistol",
+        "shots": 2,
+        "claimed": 3,
+        "projectileResolutions": {
+          "DRONE_HIT": 70,
+          "CAPSULE_HIT": 13,
+          "BUILDING_HIT": 65,
+          "TERRAIN_HIT": 0,
+          "RANGE_EXPIRED": 36,
+          "PIERCING_CONTINUE": 0
+        },
+        "state": "SECTOR_COMPLETED"
+      },
+      "errors": []
+    },
+    {
+      "width": 430,
+      "elapsed": 119935.89999997616,
+      "final": {
+        "elapsed": 119811.39999998808,
+        "time": 115.08333333332808,
+        "distance": 217.5710790559219,
+        "hp": 120,
+        "lives": 3,
+        "stars": {
+          "count": 3,
+          "next": -1,
+          "remaining": 0
+        },
+        "enemies": 0,
+        "visible": 0,
+        "frameMs": 16.59999999999127,
+        "drawCalls": 33,
+        "triangles": 136348,
+        "shieldLabel": "ŻĄDŁO",
+        "weapon": "aleja-nova-weapon-reinforced-pistol",
+        "shots": 1,
+        "claimed": 3,
+        "projectileResolutions": {
+          "DRONE_HIT": 80,
+          "CAPSULE_HIT": 15,
+          "BUILDING_HIT": 53,
+          "TERRAIN_HIT": 0,
+          "RANGE_EXPIRED": 60,
+          "PIERCING_CONTINUE": 0
+        },
+        "state": "SECTOR_COMPLETED"
+      },
+      "errors": []
+    }
+  ]
+}

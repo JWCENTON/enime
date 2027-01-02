@@ -1,5 +1,7 @@
 # Current status
 
+V0.9.9.4 Aleja vegetation 05 is documented in V0994_RELEASE.md. Owner-approved atlases, frontal magnetic shield, straight pickup windows and pavement/plate presentation corrections are integrated. Both pilots completed Stage 2, five scene switching cycles were sampled, and comparable 12/14 drone hardware measurements completed.
+
 V0.9.9.3 HUSARZ 01 source and release evidence are tracked in `V0993_RELEASE.md` and `ACTIVE_TASK.md`. Package 04 adds pilot-specific armor and weapons, instanced tree LOD, the two-phase guardian, pulse destruction and checkpoint-preserving replay chains. Local quality and 64/64 browser cases passed; both pilots completed Stage 2 in normal-speed recordings. Wawel and the save format remain compatible.
 
 The V0.9.4.1 material below is historical; current release evidence and scope are tracked in ACTIVE_TASK.md.

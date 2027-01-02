@@ -60,9 +60,9 @@ export function encounterSchedule(sector: Sector): Event[] {
 function alejaSchedule(sector: Sector): Event[] {
   const speed = TRAVEL_SPEED_METERS_PER_SECOND;
   const choices: readonly [number, Upgrade, Upgrade][] = [
-    [28, 'rate', 'armor'],
-    [57, 'damage', 'health'],
-    [173, 'double', 'shield'],
+    [avenue.rewardDistances[0], 'rate', 'armor'],
+    [avenue.rewardDistances[1], 'damage', 'health'],
+    [avenue.rewardDistances[2], 'double', 'shield'],
   ];
   const events: Event[] = choices.map(([d, left, right], i) => ({
     at: (d - 12.5) / speed,

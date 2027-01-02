@@ -94,3 +94,7 @@ Wawel source masonry correction, shoreline/vegetation cleanup, earlier Dragon en
 ## V0.9.9.3 HUSARZ 01
 
 Use owner-provided pilot-specific weapons and fitted armor, shared instanced tree LODs and the graded entry court. Pulse release, shield state and guardian attack presentation use existing simulation and lifecycle boundaries. Replay navigation supports direct Krakow entry and completed-sector chains without altering the originating campaign.
+
+## V0.9.9.4
+
+Aleja package 05 vegetation, straight collection windows and frontal shield presentation. Preserve Wawel and all existing campaign data. Future sector development remains separate.

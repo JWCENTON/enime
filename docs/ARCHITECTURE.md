@@ -148,3 +148,7 @@ The threat factory selects its sector-specific durability policy, while the enco
 ## V0.9.9.3 HUSARZ 01
 
 The presentation layer uses pilot-specific weapon selection and socket-driven flashes in WeaponAssemblySystem. StaticModuleBatches owns the tree instance buffers and reuses both authored LODs. DroneMovementSystem sets surviving frozen threats to zero HP on pulse release; the established combat resolution owns the only death, explosion and kill events. Guardian material state reads the shared hit timestamp and shield HUD reads the authoritative barrier HP. ReplaySession retains the original campaign reference and serializes preparation with its loading guard. The pure campaign-map-state helper maps validated saved progress for both menu and replay. No new combat engine or save format was introduced.
+
+## V0.9.9.4
+
+AlejaPlantLayout owns stable route-keyed placement and atlas orientation. AlejaVegetation groups cutouts and tree LODs in 24 m cells, reuses StaticModuleBatches and owns only generated geometry/materials. AssetManager loads both atlases once on Stage 2 mission preparation and owns their lifetime. WorldManager passes shared textures through chapter construction. The existing StarAvenueRenderer caches surface slopes by world; the simulation retains physical route distance and reward ownership. PilotShieldPresentation uses a forward curved panel for the magnetic shield while retaining the existing bubble for Wawel.

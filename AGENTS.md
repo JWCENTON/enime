@@ -91,3 +91,7 @@ Preserve Stage 1 and existing campaign saves. Aleja uses owner-supplied Wing and
 ## V0.9.9.3 — HUSARZ 01 Aleja direction
 
 Preserve Wawel, accepted menus and checkpoints. Use the owner-supplied HUSARZ pilot-specific fitted kits and weapons, instanced tree library and gradual court/promenade join. Shielded Zadlo has 100 shield HP and 170 hull HP; LED flash follows the simulation hit event. Surviving suspended drones resolve once through the common death lifecycle when the six-second pulse expires. The map permits direct Krakow entry and completed-sector replay chains while retaining the original campaign state. No Stage 3 development.
+
+## V0.9.9.4 Aleja vegetation and collection direction
+
+Use the exact owner package 05 atlases with shared AssetManager lifetime and static spatial batches. Keep near-camera authored tree geometry, matching far silhouettes, and stable cutout orientation. No vegetation or geometry changes in Wawel. The Stage 2 magnetic shield is a directional visual field ahead of the pilot; gameplay damage and prior one-hit shield rules are unchanged. Plan all collectible stars and capsules on straight route windows before or after turns, preserving physical pickup and forward fire.

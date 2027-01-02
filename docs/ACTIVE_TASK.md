@@ -1,3 +1,11 @@
+# Active task — V0.9.9.4 Aleja vegetation 05 (baseline 22f7bf3)
+
+- [x] Read package instructions, verify atlas hashes and package geometry test, inspect both reference sheets, capture 48 baseline views.
+- [x] Integrate shared atlas loading, deterministic placements, static batches and spatial tree LOD; isolate Stage 2.
+- [x] Owner corrections: frontal magnetic shield, entry terrace overlap and relocate pickup locations out of bends; verify all paths.
+- [ ] Complete comparison, gameplay, replay memory, transfer, benchmark and full quality/E2E.
+- [ ] Documentation and develop synchronization.
+
 # Active task — V0.9.9.3 HUSARZ 01 (baseline 5e9f06c)
 
 - [x] Clean develop; read LOCAL, inspect reference renders and patch check passed.

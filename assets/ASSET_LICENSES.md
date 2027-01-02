@@ -90,3 +90,7 @@ All 13 owner-supplied GLBs originate from `references/ENIME-Stage2-03/ENIME-Stag
 ## V0.9.9.3 — HUSARZ 01
 
 The eleven original owner-supplied GLBs originate in `references/ENIME-Stage2-04/ENIME-Stage2-04/models/`, supplied for ENIME commercial integration. Author: owner-supplied original asset team; no external source or license declared. The approved files are byte-identical copies. Two fitted pilot armor kits, eight pilot-specific weapon variants, and one tree library containing four species and two LODs each. Source Blender generator: `tools/blender/husarz/build.py`, run after `aleja02/build.py` when regenerating. Reference renders remain outside the game bundle.
+
+## V0.9.9.4 — Aleja vegetation 05
+
+Source: owner-supplied local package references/ENIME-Stage2-05/ENIME-Stage2-05/runtime. Author: ENIME owner-supplied original generated graphics. Commercial integration authorized by the owner; no third-party source declared. trees.webp, understory.webp and plants.json are exact verified copies in assets/environment/aleja-05. Source PNGs and preview sheets remain reference material. Adapted runtime geometry is in src/rendering/vegetation-05.ts. No external assets were downloaded.

@@ -46,6 +46,8 @@ export class StarAvenueRenderer {
   private readonly layers = [this.base, this.tile, this.stars];
   private readonly transform = new THREE.Object3D();
   private readonly tint = new THREE.Color();
+  private readonly pitches: number[] = [];
+  private surfaceWorld?: GameplayView['world'];
   private readonly arrow = new THREE.Group();
   private readonly core = new THREE.Mesh(marker(), paint(0xdbffff));
   private readonly rim = new THREE.Mesh(this.core.geometry, paint(0x15cedc));
@@ -69,6 +71,16 @@ export class StarAvenueRenderer {
     this.root.add(...this.layers, this.arrow, this.ring);
     scene.add(this.root);
   }
+  private prepareSurface(world: GameplayView['world']) {
+    if (this.surfaceWorld === world) return;
+    this.surfaceWorld = world;
+    this.pitches.length = 0;
+    for (const plate of avenue.plates) {
+      const ahead = world.at(plate.distance + 0.73, plate.lane);
+      const behind = world.at(plate.distance - 0.73, plate.lane);
+      this.pitches.push(Math.atan2(ahead.y - behind.y, 1.46));
+    }
+  }
   update(b: GameplayView) {
     const state = b.stars,
       d = b.routeDistanceMeters;
@@ -77,6 +89,7 @@ export class StarAvenueRenderer {
       d >= avenue.plates[0].distance - 55 &&
       d <= avenue.plates[avenue.plates.length - 1].distance + 15;
     if (!state || !this.root.visible) return;
+    this.prepareSurface(b.world);
     const beat = 0.5 + 0.5 * Math.sin(b.time * 5);
     this.arrow.visible = false;
     this.ring.visible = false;
@@ -84,7 +97,7 @@ export class StarAvenueRenderer {
       const v = b.world.toView(d, b.world.at(p.distance, p.lane, 0.085));
       const f = b.world.vectorToView(d, b.world.forward(p.distance));
       const o = this.transform;
-      o.rotation.set(-Math.PI / 2, Math.atan2(-f.x, -f.z), 0, 'YXZ');
+      o.rotation.set(-Math.PI / 2 + this.pitches[i], Math.atan2(-f.x, -f.z), 0, 'YXZ');
       this.layers.forEach((mesh, k) => {
         o.position.set(v.x, v.y + 0.007 * k, v.z);
         o.updateMatrix();
@@ -102,6 +115,7 @@ export class StarAvenueRenderer {
       this.arrow.scale.setScalar(0.68 + Math.max(0, p.distance - d) * 0.035);
       this.glow.material.opacity = 0.2 + 0.42 * beat;
       this.ring.visible = true;
+      this.ring.rotation.copy(o.rotation);
       this.ring.position.set(v.x, v.y + 0.03, v.z);
       this.ring.scale.setScalar(0.77 + 0.06 * beat);
       this.ring.material.opacity = 0.54 + 0.42 * beat;
@@ -112,6 +126,7 @@ export class StarAvenueRenderer {
       const t = (avenue.seconds - state.remaining) / 0.7;
       const v = b.world.toView(d, b.playerFoot);
       this.ring.visible = true;
+      this.ring.rotation.set(-Math.PI / 2, 0, 0);
       this.ring.position.set(v.x, v.y + 0.12, v.z);
       this.ring.scale.setScalar(1 + 7 * t);
       this.ring.material.opacity = 1 - t;

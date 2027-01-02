@@ -11,8 +11,9 @@ export function* buildChapterSector(
   level: number,
   model: (name: string) => THREE.Object3D | undefined,
   assets: ReadonlyMap<string, GLTF> = new Map(),
+  textures: ReadonlyMap<string, THREE.Texture> = new Map(),
 ) {
-  if (level === 2) return yield* buildAlejaSector(scene, model, assets);
+  if (level === 2) return yield* buildAlejaSector(scene, model, assets, textures);
   const data = chapterData[level - 1] ?? {
     name: 'Arena treningowa NEXUS',
     buildings: [],
@@ -248,8 +249,9 @@ export function createChapterSector(
   level: number,
   model: (name: string) => THREE.Object3D | undefined,
   assets: ReadonlyMap<string, GLTF> = new Map(),
+  textures: ReadonlyMap<string, THREE.Texture> = new Map(),
 ) {
-  const builder = buildChapterSector(scene, level, model, assets);
+  const builder = buildChapterSector(scene, level, model, assets, textures);
   let step = builder.next();
   while (!step.done) step = builder.next();
   return step.value;

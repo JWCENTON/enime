@@ -8,6 +8,8 @@ import { Ascension, type Pilot, type Save, type LegacySave, type Threat } from '
 import { AssetManager } from '../rendering/asset-manager';
 import dragonIdle from '../../assets/environment/dragon-v0981/idle.png?url';
 import dragonFire from '../../assets/environment/dragon-v0981/fire.png?url';
+import alejaTrees from '../../assets/environment/aleja-05/trees.webp?url';
+import alejaUnderstory from '../../assets/environment/aleja-05/understory.webp?url';
 import { missionAssets } from './mission-assets';
 import { WorldManager } from '../rendering/world-manager';
 
@@ -395,6 +397,11 @@ export function startApplication() {
       await Promise.all([
         assetManager.loadTexture('dragon-idle', dragonIdle),
         assetManager.loadTexture('dragon-fire', dragonFire),
+      ]);
+    if (level === 2)
+      await Promise.all([
+        assetManager.loadTexture('aleja-05-trees', alejaTrees),
+        assetManager.loadTexture('aleja-05-understory', alejaUnderstory),
       ]);
     if (batchRenderer) prepareBatches();
   }

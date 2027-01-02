@@ -17,6 +17,7 @@ import { BoulevardKit } from './rendering/boulevard-kit';
 import { StaticModuleBatches, type ModulePlacement } from './rendering/static-module-batches';
 import { createCourtSurface } from './rendering/court-surface';
 import { goldenLampGlows } from './rendering/golden-lamp-glows';
+import { AlejaVegetation } from './rendering/aleja-vegetation';
 import { treeShadows } from './rendering/wawel-tree-shadows';
 import { applyWorldView, disposeOwnedWorld } from './rendering/world-view';
 import type { WorldSpace } from './world/world-space';
@@ -54,7 +55,8 @@ function promenade(world: WorldSpace) {
       };
       const warm = 1 - smoothstep(start, start + 6, d);
       shades.push(1 + 0.36 * warm, 1 + 0.12 * warm, 1 - 0.08 * warm);
-      const rise = THREE.MathUtils.lerp(0.345, alejaRoadRise + 0.04, along);
+      // Keep the entire overlap below the entry court, including the second row.
+      const rise = alejaRoadRise + 0.04;
       positions.push(p.x, world.ground(p.x, p.z) + rise - (i === 0 ? 0.025 : 0), p.z);
       uv.push(p.x / 4.2, p.z / 4.2);
       lighting.push(0.5 + (half * ((2 * j) / columns - 1)) / 20, d / 256);
@@ -129,8 +131,7 @@ function entryCourt(
   }
   return paving;
 }
-function landscape(world: WorldSpace, modules: StaticModuleBatches) {
-  const shrubs: ModulePlacement[] = [];
+function architecture(modules: StaticModuleBatches) {
   modules.detailBatches(
     'wawel02',
     'Wall6',
@@ -142,34 +143,6 @@ function landscape(world: WorldSpace, modules: StaticModuleBatches) {
     alejaProps
       .filter((p) => p.kind === 'brick-watchtower')
       .map((p) => ({ ...placement(p), scale: new THREE.Vector3(1.18, 1.08, 1.18) })),
-  );
-  const trees = alejaProps.filter((p) => ['linden', 'maple', 'poplar'].includes(p.kind));
-  const varieties = ['Lipa', 'Klon', 'Topola', 'Kasztan'];
-  const names = trees.map((p, i) =>
-    p.kind === 'poplar' ? 'Topola' : p.kind === 'maple' ? 'Klon' : i % 3 === 0 ? 'Kasztan' : 'Lipa',
-  );
-  for (const name of varieties)
-    modules.detailBatches(
-      'aleja-trees',
-      name,
-      trees.flatMap((p, i) => {
-        if (names[i] !== name) return [];
-        const item = placement(p);
-        item.yaw += i * 2.4;
-        item.scale.multiplyScalar(0.87 + (0.16 * (i % 5)) / 4);
-        return [item];
-      }),
-    );
-  for (let d = 31; d < world.route.length - 25; d += 4.5) {
-    const p = world.at(d, 7.8 + 1.2 * Math.sin(d * 0.7));
-    p.y = world.ground(p.x, p.z);
-    shrubs.push({ ...p, yaw: d * 0.81, scale: new THREE.Vector3(0.82, 0.74, 0.82) });
-  }
-  modules.batch('green04', 'Shrub', shrubs);
-  modules.batch(
-    'green04',
-    'Groundcover',
-    shrubs.filter((_, i) => i % 2 === 0),
   );
 }
 
@@ -213,6 +186,7 @@ export function* buildAlejaSector(
   scene: THREE.Scene,
   model: (name: string) => THREE.Object3D | undefined,
   assets: ReadonlyMap<string, GLTF>,
+  textures: ReadonlyMap<string, THREE.Texture>,
 ) {
   const world = createAlejaWorld(),
     group = new THREE.Group();
@@ -250,20 +224,16 @@ export function* buildAlejaSector(
       ].includes(p.kind),
     ),
   );
-  group.add(
-    boulevard.group,
-    goldenLampGlows(world, alejaProps, true),
-    treeShadows(
-      world,
-      alejaProps
-        .filter((p) => ['linden', 'maple', 'poplar'].includes(p.kind))
-        .map((p) => ({ x: p.x, z: p.z, height: 5 * p.scaleY })),
-    ),
-  );
+  group.add(boulevard.group, goldenLampGlows(world, alejaProps, true));
   yield;
   const modules = new StaticModuleBatches(assets, group);
   const entryPaving = entryCourt(world, assets, modules, group);
-  landscape(world, modules);
+  architecture(modules);
+  const trees = textures.get('aleja-05-trees'),
+    understory = textures.get('aleja-05-understory');
+  if (!trees || !understory) throw new Error('Aleja vegetation atlases are not prepared');
+  const vegetation = new AlejaVegetation(world, modules, [trees, understory]);
+  group.add(treeShadows(world, vegetation.shadows));
   group.add(...parapet(world));
   return {
     kind: 'Aleja Gwiazd',
@@ -285,6 +255,7 @@ export function* buildAlejaSector(
     },
     dispose(deferred = false) {
       boulevard.dispose();
+      vegetation.dispose();
       modules.dispose();
       if (entryPaving) {
         entryPaving.removeFromParent();

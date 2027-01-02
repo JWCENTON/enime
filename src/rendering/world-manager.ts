@@ -39,7 +39,13 @@ export class WorldManager {
     this.current =
       level === 1
         ? createWawel(scene)
-        : createChapterSector(scene, level, (name) => this.assets.clone(name), this.assets.models);
+        : createChapterSector(
+            scene,
+            level,
+            (name) => this.assets.clone(name),
+            this.assets.models,
+            this.assets.textures,
+          );
     this.applyLighting(scene, level);
   }
   attachLandmarks() {
@@ -98,6 +104,7 @@ export class WorldManager {
       job.level,
       (name) => this.assets.clone(name),
       this.assets.models,
+      this.assets.textures,
     );
     let next = builder.next();
     while (!next.done) {
@@ -214,6 +221,7 @@ export class WorldManager {
               level,
               (name) => this.assets.clone(name),
               this.assets.models,
+              this.assets.textures,
             );
     }
     this.level = level;

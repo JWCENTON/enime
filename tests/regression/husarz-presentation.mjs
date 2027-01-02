@@ -17,7 +17,11 @@ for (const c of cases) {
     level: c.level,
     shield: c.barrier,
     temporaryBoosts: { shield: c.boost },
-    world: { toView: () => ({ x: 0, y: 0, z: 0 }) },
+    world: {
+      toView: () => ({ x: 0, y: 0, z: 0 }),
+      forward: () => ({ x: 0, y: 0, z: -1 }),
+      vectorToView: (_, v) => v,
+    },
     playerFoot: { x: 0, y: 0, z: 0 },
     routeDistanceMeters: 0,
   });
@@ -25,6 +29,12 @@ for (const c of cases) {
   assert.equal(ring.visible, c.visible);
   assert.deepEqual(shell.material.uniforms.tint.value.toArray(), c.tint);
   assert.equal(ring.material.color.getHex(), c.ring);
+  if (c.barrier) {
+    assert.equal(shell.material.uniforms.frontal.value, 1);
+    shell.updateMatrixWorld(true);
+    const bounds = new THREE.Box3().setFromObject(shell);
+    assert(bounds.max.z < -0.85, 'Magnetic shield must be entirely ahead of the pilot');
+  }
 }
 shield.dispose();
 assert.equal(scene.children.length, 0);

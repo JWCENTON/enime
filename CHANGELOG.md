@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.9.4 — Aleja vegetation 05
+
+- Integrate the supplied tree and understory atlases as static alpha-tested batches with spatial LOD and shared texture ownership.
+- Present the magnetic shield as a frontal curved field; preserve one-hit Wawel presentation and damage rules.
+- Move Aleja pickups to straighter route windows; keep star plates aligned to local slope and separate the terrace overlap heights.
+
 ## 0.9.9.3 — HUSARZ 01
 
 - Integrate package 04 pilot-specific weapons and fitted armor, four tree species with LOD, and graded Aleja entry.

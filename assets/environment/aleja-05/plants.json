@@ -1,0 +1,392 @@
+{
+  "lipa": {
+    "atlas": 0,
+    "rect": [
+      62,
+      10,
+      387,
+      748
+    ],
+    "pivot": [
+      0.4109,
+      0
+    ],
+    "meters": 9,
+    "mode": "tree"
+  },
+  "brzoza": {
+    "atlas": 0,
+    "rect": [
+      586,
+      10,
+      364,
+      748
+    ],
+    "pivot": [
+      0.4582,
+      0
+    ],
+    "meters": 8,
+    "mode": "tree"
+  },
+  "topola": {
+    "atlas": 0,
+    "rect": [
+      1180,
+      10,
+      200,
+      748
+    ],
+    "pivot": [
+      0.4267,
+      0
+    ],
+    "meters": 13,
+    "mode": "tree"
+  },
+  "kasztanowiec": {
+    "atlas": 0,
+    "rect": [
+      1546,
+      103,
+      492,
+      561
+    ],
+    "pivot": [
+      0.5021,
+      0
+    ],
+    "meters": 8,
+    "mode": "tree"
+  },
+  "klon": {
+    "atlas": 0,
+    "rect": [
+      20,
+      778,
+      471,
+      748
+    ],
+    "pivot": [
+      0.4586,
+      0
+    ],
+    "meters": 5,
+    "mode": "tree"
+  },
+  "dab": {
+    "atlas": 0,
+    "rect": [
+      522,
+      803,
+      492,
+      697
+    ],
+    "pivot": [
+      0.3882,
+      0
+    ],
+    "meters": 11,
+    "mode": "tree"
+  },
+  "wierzba": {
+    "atlas": 0,
+    "rect": [
+      1034,
+      858,
+      492,
+      587
+    ],
+    "pivot": [
+      0.3161,
+      0
+    ],
+    "meters": 8,
+    "mode": "tree"
+  },
+  "grab": {
+    "atlas": 0,
+    "rect": [
+      1640,
+      778,
+      303,
+      748
+    ],
+    "pivot": [
+      0.5257,
+      0
+    ],
+    "meters": 7,
+    "mode": "tree"
+  },
+  "bukszpan": {
+    "atlas": 1,
+    "rect": [
+      10,
+      31,
+      236,
+      193
+    ],
+    "pivot": [
+      0.5,
+      0
+    ],
+    "meters": 1,
+    "mode": "plant"
+  },
+  "tawula": {
+    "atlas": 1,
+    "rect": [
+      266,
+      39,
+      236,
+      178
+    ],
+    "pivot": [
+      0.5,
+      0
+    ],
+    "meters": 1.15,
+    "mode": "plant"
+  },
+  "berberys": {
+    "atlas": 1,
+    "rect": [
+      522,
+      30,
+      236,
+      196
+    ],
+    "pivot": [
+      0.5,
+      0
+    ],
+    "meters": 0.85,
+    "mode": "plant"
+  },
+  "kostrzewa": {
+    "atlas": 1,
+    "rect": [
+      778,
+      50,
+      236,
+      155
+    ],
+    "pivot": [
+      0.5,
+      0
+    ],
+    "meters": 0.39,
+    "mode": "plant"
+  },
+  "rozplenica": {
+    "atlas": 1,
+    "rect": [
+      10,
+      280,
+      236,
+      207
+    ],
+    "pivot": [
+      0.5,
+      0
+    ],
+    "meters": 0.85,
+    "mode": "plant"
+  },
+  "trawa": {
+    "atlas": 1,
+    "rect": [
+      266,
+      277,
+      236,
+      214
+    ],
+    "pivot": [
+      0.5,
+      0
+    ],
+    "meters": 0.6,
+    "mode": "plant"
+  },
+  "pelargonia": {
+    "atlas": 1,
+    "rect": [
+      522,
+      290,
+      236,
+      187
+    ],
+    "pivot": [
+      0.5,
+      0
+    ],
+    "meters": 0.44,
+    "mode": "plant"
+  },
+  "margerytki": {
+    "atlas": 1,
+    "rect": [
+      778,
+      300,
+      236,
+      168
+    ],
+    "pivot": [
+      0.5,
+      0
+    ],
+    "meters": 0.47,
+    "mode": "plant"
+  },
+  "lawenda": {
+    "atlas": 1,
+    "rect": [
+      10,
+      539,
+      236,
+      201
+    ],
+    "pivot": [
+      0.5,
+      0
+    ],
+    "meters": 0.54,
+    "mode": "plant"
+  },
+  "bluszcz-zwis": {
+    "atlas": 1,
+    "rect": [
+      273,
+      522,
+      221,
+      236
+    ],
+    "pivot": [
+      0.5,
+      1
+    ],
+    "meters": 1.65,
+    "mode": "wall"
+  },
+  "bluszcz-pnacze": {
+    "atlas": 1,
+    "rect": [
+      567,
+      522,
+      145,
+      236
+    ],
+    "pivot": [
+      0.5,
+      0
+    ],
+    "meters": 2,
+    "mode": "wall"
+  },
+  "bluszcz-fryz": {
+    "atlas": 1,
+    "rect": [
+      778,
+      590,
+      236,
+      100
+    ],
+    "pivot": [
+      0.5,
+      1
+    ],
+    "meters": 0.64,
+    "mode": "wall"
+  },
+  "lisc-klon": {
+    "atlas": 1,
+    "rect": [
+      12,
+      778,
+      103,
+      108
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "meters": 0.19,
+    "mode": "floor"
+  },
+  "lisc-klon-czerwony": {
+    "atlas": 1,
+    "rect": [
+      138,
+      778,
+      108,
+      107
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "meters": 0.16,
+    "mode": "floor"
+  },
+  "lisc-lipa": {
+    "atlas": 1,
+    "rect": [
+      271,
+      778,
+      98,
+      108
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "meters": 0.12,
+    "mode": "floor"
+  },
+  "lisc-dab": {
+    "atlas": 1,
+    "rect": [
+      397,
+      778,
+      102,
+      108
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "meters": 0.17,
+    "mode": "floor"
+  },
+  "lisc-wierzba": {
+    "atlas": 1,
+    "rect": [
+      522,
+      779,
+      108,
+      106
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "meters": 0.19,
+    "mode": "floor"
+  },
+  "lisc-brzoza": {
+    "atlas": 1,
+    "rect": [
+      657,
+      778,
+      94,
+      108
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "meters": 0.11,
+    "mode": "floor"
+  }
+}

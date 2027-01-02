@@ -47,6 +47,9 @@ export class AssetManager {
         .loadAsync(url)
         .then((texture) => {
           texture.colorSpace = THREE.SRGBColorSpace;
+          texture.flipY = true;
+          texture.generateMipmaps = true;
+          texture.minFilter = THREE.LinearMipmapLinearFilter;
           texture.userData.sharedAsset = true;
           this.textures.set(name, texture);
         })

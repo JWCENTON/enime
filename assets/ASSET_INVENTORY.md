@@ -36,3 +36,7 @@ All eleven production GLBs are exact owner-supplied files. See ASSET_LICENSES.md
 | Lipa, Klon, Topola, Kasztan high detail | 7068 |
 | Each corresponding low detail | 860 |
 | Shared tree library total | 31712 |
+
+## V0.9.9.4 Aleja vegetation 05
+
+- trees.webp, 2048×1536, eight species; understory.webp, 1024×1024, eighteen entries. Combined 1,375,012 bytes; estimated RGBA8 full mip chain 21.3 MiB. Exact source catalog plants.json contains rects, anchors and heights. Each cutout uses two triangles; near trees retain original 04 geometry. Static batches are spatially culled; texture ownership remains in AssetManager.

@@ -1,6 +1,6 @@
 import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
 import assert from 'node:assert/strict';
-import { scoutHealth } from '../../src/ascension.ts';
+import { scoutHealth } from '../../src/ai/threat-factory.ts';
 import { pilotModel } from '../../src/pilot-model.ts';
 import { DroneGrid } from '../../src/drone-grid.ts';
 import { Route, blocked, footprint } from '../../src/navigation.ts';

@@ -1,5 +1,9 @@
 # Roadmap
 
+## V0.9.9.2
+
+Aleja Gwiazd package 03, authored enemy variants, pilot plates, skyline, guardian shield and reinforcement, explicit reward collection feedback. Stage 3 remains outside scope.
+
 ## V0.9.9.1
 
 Aleja Gwiazd package 02, guardian model and laser attacks, authored reward and weapon variants, six-second impulse, baked court lighting and first rear armor silhouette. Further sectors remain outside scope.

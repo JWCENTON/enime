@@ -188,6 +188,7 @@ export class CombatCoordinator {
           !other.environmentFlight &&
           !other.arrivalRemaining &&
           distance(other, t) < 3 &&
+          !other.barrierHp &&
           !(frame.level === 1 && other.bossPart === 'guardian')
         )
           other.hp -= 35;

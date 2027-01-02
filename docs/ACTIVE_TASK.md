@@ -1,3 +1,11 @@
+# Active task — V0.9.9.2 Aleja Gwiazd (baseline d7fee23)
+
+- [x] Clean baseline; read package instructions; patch check passed.
+- [x] Integrate patch, 13 byte-identical GLBs, asset loading and reward pickup feedback.
+- [ ] Validate combat, shield, escorts, reward choices, armor, weapons and LODs. Node shield/overkill at four frame rates, both WalkFire rigs, 11 star paths and pickup/skip browser tests pass; visual LOD coverage pending.
+- [ ] Quality, regression, browser, visual comparisons, recordings, 12/14 drone benchmarks and transfer.
+- [ ] Release documentation, commits, develop push, SHA and CI.
+
 # Active task — V0.9.9.1 Aleja Gwiazd (baseline 674472c)
 
 - [x] Read LOCAL-ALEJA-02.md and PANCERZ.md; clean develop baseline; patch check passes.

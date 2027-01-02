@@ -1,3 +1,4 @@
+import { AvenueShield } from './avenue-shield.ts';
 import { StarAvenueRenderer } from './star-avenue-renderer.ts';
 import { GuardianFinale } from './guardian-finale';
 import { LaserRenderer } from './laser-renderer';
@@ -10,6 +11,7 @@ import { add, scale } from '../physics/vector.ts';
 import { projectileGeometry, projectileLift } from './projectile-presentation.ts';
 
 export class EffectsRenderer {
+  private readonly shield: AvenueShield;
   private readonly lasers: LaserRenderer;
   private readonly environmental: EnvironmentalEffectsRenderer;
   private readonly avenue: StarAvenueRenderer;
@@ -37,6 +39,7 @@ export class EffectsRenderer {
   private readonly debugPositions = new Float32Array(514 * 6);
   constructor(scene: THREE.Scene) {
     this.environmental = new EnvironmentalEffectsRenderer(scene);
+    this.shield = new AvenueShield(scene);
     this.avenue = new StarAvenueRenderer(scene);
     this.lasers = new LaserRenderer(scene);
     const cube = new THREE.BoxGeometry(1, 1, 1),
@@ -92,11 +95,13 @@ export class EffectsRenderer {
     this.updateExplosions(battle);
     this.environmental.update(battle);
     this.avenue.update(battle);
+    this.shield.update(battle);
     this.lasers.update(battle, !!this.finale.eyeFlash);
   }
   dispose() {
     this.environmental.dispose();
     this.avenue.dispose();
+    this.shield.dispose();
     this.lasers.dispose();
   }
   private updateProjectiles(battle: GameplayView, diagnostics: boolean, count: number) {

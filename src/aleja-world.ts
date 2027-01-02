@@ -207,6 +207,14 @@ export function* buildAlejaSector(
     const object = model(name);
     if (object) group.add(object);
   }
+  const skyline = model('aleja-horizon');
+  if (skyline) {
+    const d = world.route.length,
+      center = world.at(d);
+    skyline.position.set(center.x, center.y, center.z);
+    skyline.rotation.y = -world.route.frame(d).angle;
+    group.add(skyline);
+  }
   const boulevard = new BoulevardKit(
     assets,
     alejaProps.filter((p) =>

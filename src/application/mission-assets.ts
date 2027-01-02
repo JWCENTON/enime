@@ -43,7 +43,7 @@ function alejaAsset(boulevard: boolean, name: string, pilot: Pilot) {
     name === 'wawel-v09810' ||
     name === pilot + '-walk' ||
     name === pilot + '-armor-kit' ||
-    /^(iskra|heavy-drone|drone-flanker|missile)(-lod[12])?$/.test(name) ||
+    /^(iskra|missile)(-lod[12])?$/.test(name) ||
     name.startsWith('weapon-') ||
     (boulevard &&
       /^(bench|bin|golden-lamp|flower-trough|river-launch|wisla-post|wisla-balustrade-240|green04|plac05|wawel02)(-low)?$/.test(

@@ -81,3 +81,8 @@ The owner-approved GoldenHour01 `runtime/intro.webp` and GoldenHour04 `runtime/c
 ## V0.9.9.1
 
 The owner-supplied Stage2-02 package supplies 14 original ENIME GLBs (4,825,532 bytes total), including the replacement architecture (62,308 triangles, 4,351,312 bytes), six badge meshes (armor, power, rate, repair, shield, twin), four pistol variants, and three Zadlo LODs (2052/1308/864 triangles). `assets/textures/aleja-court.png` (172,557 bytes) is the supplied original baked RGB texture. Source generators: `tools/blender/aleja02/build.py`, `tools/blender/generate_aleja.py`, `scripts/bake-aleja.mjs`. The bake was reproduced byte-identically. Models and texture were copied from the approved local owner package; no new external assets or third-party licenses. Existing OSM/NMT data and CC0 materials retain documented attribution. Studio renders and reference images remain outside production.
+
+
+## V0.9.9.2 — Aleja package 03
+
+All 13 owner-supplied GLBs originate from `references/ENIME-Stage2-03/ENIME-Stage2-03/models/`, supplied as original ENIME production work with owner authorization for commercial integration. Source: local package, author: ENIME owner-supplied original asset team; no external license or third-party source declared. Exact copies, SHA-256 verified. Four replacement pistols; two pilot-specific plate kits; Bastion and Wing each with three LODs; final-court horizon. The supplied repeatable Blender generator is versioned at `tools/blender/aleja02/build.py`. Reference PNGs are inspection material only.

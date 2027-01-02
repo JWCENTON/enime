@@ -810,3 +810,11 @@ button {
     bottom: calc(18px + var(--menu-bottom));
   }
 }
+
+.reward-card.pickup-ready span {
+  display: none;
+}
+.reward-card.pickup-ready small {
+  color: #a9ffce;
+  background: none;
+}

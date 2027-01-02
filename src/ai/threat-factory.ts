@@ -1,3 +1,4 @@
+import { avenue } from '../config/star-avenue.ts';
 import {
   archetypes,
   droneProfile,
@@ -24,6 +25,7 @@ interface SpawnContext {
   player: Vec;
   forward: Vec;
   level: number;
+  avenue?: boolean;
   healthScale: number;
   population: number;
   limit?: number;
@@ -65,13 +67,7 @@ export function createThreat(
   position = landingPosition(context, kind, position, radius);
   const predicted = world.at(routeDistance + gap * 0.42, 0, 1.3),
     direction = normalize(subtract(predicted, position));
-  const hp =
-    kind === 'scout'
-      ? context.oneHitScouts
-        ? 10
-        : scoutHealth(context.level) *
-          (definition?.health ?? (archetype ? archetypes[archetype].health : 1))
-      : droneProfile(kind, archetype, definition).health * context.healthScale;
+  const hp = threatHealth(kind, context, archetype, definition);
   const threat: Threat = {
     ...position,
     id: context.id(),
@@ -124,4 +120,26 @@ export function activeThreatSpawner(
     if (threat) threat.arrivalRemaining = undefined;
     return threat;
   };
+}
+
+function threatHealth(
+  kind: ThreatKind,
+  context: SpawnContext,
+  archetype?: Archetype,
+  definition?: EnemyDefinition,
+) {
+  const baseHp =
+    kind === 'scout'
+      ? context.oneHitScouts
+        ? 10
+        : scoutHealth(context.level) *
+          (definition?.health ?? (archetype ? archetypes[archetype].health : 1))
+      : droneProfile(kind, archetype, definition).health * context.healthScale;
+  return context.avenue && kind !== 'missile' && !definition
+    ? kind === 'heavy'
+      ? avenue.heavyHp
+      : archetype === 'flanker'
+        ? avenue.flankerHp
+        : avenue.scoutHp
+    : baseHp;
 }

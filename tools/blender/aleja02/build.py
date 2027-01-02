@@ -94,13 +94,25 @@ for n,fn in [('shield',shield),('armor',plate),('twin',twin),('power',bolt),('ra
 for name,length,num in [('pistol',.32,1),('reinforced-pistol',.43,1),('dual-pistol',.4,2),('triple-pistol',.45,3)]:
     q=Mesh();e=Mesh();marker('Grip',(0,0,0))
     q.box(0,0,0,.067,.088,.2,dark,-.23)
-    q.box(0,-.054,.095,.105,.27,.11,gun)
-    q.box(0,-.044,.15,.097,.285,.027,silver)
-    q.box(0,.062,.18,.079,.04,.044,dark)
+    # Tapered slide, top sight and twin ceramic cheek plates. Keep certified sockets.
+    w=.066+(num-1)*.028
+    q.box(0,-.065,.104,w*2,.294,.10,dark)
+    q.box(0,-.058,.151,w*1.9,.27,.021,gun)
+    q.box(0,.086,.102,w*1.6,.049,.079,gun)
     for s in [-1,1]:
-        e.box(.054*s,-.072,.097,.008,.105,.023,blue)
-        for k in range(3):q.box(.054*s,.036-k*.022,.11,.01,.012,.05,gold,.3)
-    if length>.35:q.box(0,-.184,.05,.12,.12,.05,gold)
+        q.box(s*w,.041,.108,.023,.091,.073,silver)
+        q.box(s*w,-.118,.116,.026,.188,.064,'98AEBE',-.08)
+        e.box(s*(w+.014),-.106,.113,.009,.132,.016,blue)
+        q.box(s*(w+.009),-.017,.107,.026,.032,.08,gold,-.15)
+        q.box(s*.042,.049,.181,.019,.053,.056,dark)
+        for k in range(3):q.box(s*w*.65,-.18+k*.032,.17,.029,.012,.013,dark)
+    e.box(0,.081,.166,.057,.012,.027,blue)
+    e.box(0,-.099,.166,.028,.125,.01,blue)
+    q.box(0,-.135,.015,.038,.036,.088,gun)
+    q.box(0,-.075,-.025,.036,.114,.018,gun)
+    if length>.35:
+        q.box(0,-.228,.045,w*1.9,.107,.076,gun)
+        q.box(0,-.251,.039,w*2,.035,.065,gold)
     for k in range(num):
         x=(k-(num-1)/2)*.077
         q.rod((x,-.12,.1),(x,-length,.1),.043,dark,10)
@@ -141,3 +153,93 @@ for lod,n in enumerate([24,14,9]):
             q.rod((.15*s,.02,.16),(.27*s,.42,.42),.037,silver,7,.009)
     q.emit('Zadlo',steel);e.emit('Optics',light);f.emit('Ion',ice)
     save('aleja-zadlo'+('' if not lod else '-lod'+str(lod)))
+
+# Bone-local armour. glTF +Y up, -Z rear, player faces +Z.
+def shell(mesh,points,y,thickness,color):
+    n=len(points)
+    mesh.part([(x,j,z) for j in (y-thickness/2,y+thickness/2) for x,z in points],
+      [list(range(n)),list(reversed(range(n,2*n)))]+[(i,i+n,(i+1)%n+n,(i+1)%n) for i in range(n)],color)
+def face(mesh,points,y,thickness,color):
+    area=sum(x*b-z*a for (x,z),(a,b) in zip(points,points[1:]+points[:1]))
+    shell(mesh,points if area>0 else points[::-1],y,thickness,color)
+for pilot in ['kai','nova']:
+    q=Mesh();e=Mesh()
+    accent=ice if pilot=='kai' else material('Ultraviolet',(.52,.09,1,1))
+    q.box(0,.125,.285,.28,.112,.235,dark)
+    for s in (-1,1):
+        def plate(o,pts,y,d,c):face(o,[(s*x,z) for x,z in pts],y,d,c)
+        plate(q,[(.014,.434),(.156,.422),(.207,.365),(.168,.302),(.036,.235)],.161,.075,gun)
+        plate(q,[(.037,.413),(.16,.396),(.182,.355),(.052,.302)],.203,.024,'A9BBCD')
+        plate(q,[(.12,.315),(.167,.344),(.135,.202),(.055,.147),(.046,.18)],.162,.052,'647B92')
+        plate(e,[(.036,.257),(.148,.32),(.133,.29),(.036,.225)],.205,.01,blue)
+        q.box(s*.106,.177,.212,.031,.03,.044,gold)
+        for j in range(3):
+            q.box(s*.058,.151,.117+j*.033,.091,.066,.023,gun)
+    q.box(0,.198,.332,.075,.05,.175,dark)
+    e.box(0,.229,.338,.025,.014,.101,blue)
+    q.emit('spine_Plate',steel);e.emit('spine_Cell',accent)
+    for s,bone in [(-1,'upperR'),(1,'upperL')]:
+        q=Mesh();e=Mesh()
+        def pad(o,pts,y,d,c):face(o,[(s*x,z) for x,z in pts],y,d,c)
+        pad(q,[(-.07,.043),(.022,.082),(.101,.04),(.122,-.056),(.068,-.093),(-.057,-.048)],0,.184,gun)
+        pad(q,[(-.064,.061),(.013,.085),(.094,.044),(.109,-.018),(.012,.008),(-.065,-.011)],.012,.202,silver)
+        pad(q,[(0,-.053),(.093,-.061),(.086,-.126),(.021,-.15)],0,.161,dark)
+        e.box(s*.045,.098,-.04,.086,.01,.012,blue)
+        q.box(s*.092,.008,-.078,.014,.095,.023,gold)
+        q.emit(bone+'_Pauldron',steel);e.emit(bone+'_Strip',accent)
+    save('aleja-'+pilot+'-plates')
+
+for heavy in [False,True]:
+    for lod,n in enumerate([20,12,8]):
+        q=Mesh();e=Mesh();f=Mesh()
+        width=.71 if heavy else .65
+        q.rod((0,-.43,0),(0,.48,.06),.29 if heavy else .195,dark,n,.16 if heavy else .065)
+        q.rim(0,-.405,0,[(.254,0,gun),(.21,.08,silver),(.18,.1,gold),(.119,.112,dark)],n,True)
+        e.rod((0,-.49,0),(0,-.54,0),.115,amber,n,.081)
+        for s in [-1,1]:
+            def wing(pts,z,d,c):panel(q,[(x*s,y)for x,y in pts[::s]],z,d,c)
+            wing([(.11,-.28),(.42,-.19),(1.05,.34),(.21,.18)],.046,.102,gun)
+            wing([(.12,-.33),(.27,-.23),(.64,.23),(.11,.18)],.142,.074,'ADBCC6')
+            wing([(.18,-.21),(.25,-.17),(.57,.24),(.22,.15)],.191,.025,gold)
+            if heavy:
+                wing([(.21,.08),(.81,.22),(.94,.64),(.25,.42)],.01,.108,dark)
+                q.rod((s*.31,-.42,-.135),(s*.31,.22,-.135),.115,gun,n)
+                e.rod((s*.31,-.44,-.135),(s*.31,-.42,-.135),.063,amber,n)
+            else:
+                wing([(.3,.04),(.84,.24),(1,.73),(.73,.52)],.02,.067,dark)
+            x=s*width;r=.385 if heavy else .29
+            q.rim(x,0,0,[(r,-.097,dark),(r,.076,gun),(r*.9,.14,silver),(r*.74,.139,dark),(r*.74,-.08,dark),(r,-.097,dark)],n)
+            f.rim(x,0,0,[(r,.077,blue),(r*.964,.102,blue)],n)
+            q.rod((x,0,-.06),(x,0,.117),.074,gun,n,.05)
+            if lod<2:
+                rot=Mesh()
+                for k in range(5):
+                    a=m.tau*k/5;rot.rod((0,0,0),(r*.72*m.cos(a),r*.72*m.sin(a),0),.033,dark,4,.02)
+                rot.emit('Rotor_'+str(s),steel,(x,0,.051))
+        q.emit('Frame',steel);e.emit('Lens',light);f.emit('Rings',light if heavy else ice)
+        save(('aleja-bastion' if heavy else 'aleja-wing')+('' if not lod else '-lod'+str(lod)))
+
+# Distant, non-interactive streets beyond the authored arena. Local +Y points up the avenue.
+wall=material('Dusk masonry')
+wall.node_tree.nodes.get('Principled BSDF').inputs['Metallic'].default_value=0
+lanterns=material('Distant rooms',(.42,.17,.035,1))
+q=Mesh();e=Mesh()
+for i in range(-10,11):
+    x=i*7.9;y=51+4*m.cos(i*1.9);h=11+(i*19)%8
+    q.box(x,y,h/2-2,7.86,8,h+4,['96756B','7A8584','AD947A','776573'][i%4])
+    q.box(x,y,h,8.05,8.4,.42,'C3B6A1')
+    q.part([(x+a,y+d,h+.2) for a,d in [(-4,-4.1),(4,-4.1),(4,4.1),(-4,4.1)]]+[(x-2.7,y,h+3.1),(x+2.7,y,h+3.1)],[(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4)],'3E4858')
+    q.box(x+1.6,y-1.6,h+2.3,.54,.67,2.4,'794942')
+    for row in range(1,int(h/3)+1):
+        for j in [-1,0,1]:
+            lit=(i*17+row*7+j)%5==0
+            (e if lit else q).box(x+j*2.15,y-4.04,row*2.76,1.04,.12,1.53,'FFBD75' if lit else '283644')
+    if i%2==0:
+        q.rod((x,33,-2),(x,33,3),.19,'493B35',5)
+        for k in range(3):q.rod((x+k-1,33,1.8),(x+k-1,33,5.5+k%2),1.85,'284447',7,.6)
+for x in [-24,31]:
+    q.box(x,54,10,4.2,5.2,23,'B09883')
+    q.rod((x,54,21.5),(x,54,24),3.22,'28565F',8,.92)
+    q.rod((x,54,24),(x,54,29),1.22,'39746C',8,.04)
+    e.box(x,51.35,19.5,1.23,.17,2.15,'FFD586')
+q.emit('DistantTown',wall);e.emit('Windows',lanterns);save('aleja-horizon')

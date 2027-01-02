@@ -1,3 +1,4 @@
+import { avenue as street } from '../config/star-avenue.ts';
 import { EscortWaves } from '../physics/iskra-combat.ts';
 import { stageOne } from '../config/stage-one.ts';
 import type { Archetype } from '../config/enemy-archetypes.ts';
@@ -34,12 +35,14 @@ export class SectorGuardianController {
   private defeated = false;
   private cooldown = 0;
   private wawel = false;
+  private escortsLaunched = false;
   private avenue = false;
   private escorts = new EscortWaves();
   private escortThreats: Threat[] = [];
   reset(level: number, wawel = false, avenue = false) {
     this.avenue = avenue;
     this.wawel = wawel;
+    this.escortsLaunched = false;
     this.escorts = new EscortWaves();
     this.escortThreats = [];
     this.profile = wawel
@@ -51,7 +54,7 @@ export class SectorGuardianController {
           interval: 8,
         }
       : avenue
-        ? { name: 'ŻĄDŁO', archetype: 'flanker', hp: 195, strafe: 2.15, interval: 8 }
+        ? { name: 'ŻĄDŁO', archetype: 'flanker', hp: street.guardianHp, strafe: 2.15, interval: 8 }
         : profiles[level];
     this.threat = undefined;
     this.defeated = false;
@@ -77,7 +80,10 @@ export class SectorGuardianController {
       threat.bossPart = 'guardian';
       threat.guardianStrafe = this.profile.strafe;
       threat.hp = threat.max = this.profile.hp;
-      if (this.avenue) threat.radius = 1.6;
+      if (this.avenue) {
+        threat.radius = 1.6;
+        threat.barrierHp = street.shieldHp;
+      }
       this.threat = threat;
       this.cooldown = this.profile.interval;
     }
@@ -85,10 +91,25 @@ export class SectorGuardianController {
       this.advanceWawelEscort(spawn);
       return;
     }
-    if (this.avenue) return;
+    if (this.avenue) {
+      this.advanceAvenueEscort(this.threat, spawn);
+      return;
+    }
     if (this.threat.readable < 1.5 || (this.cooldown -= dt) > 0) return;
     this.cooldown = this.profile.interval;
     spawn('missile', -28, 0, 1.2);
+  }
+  private advanceAvenueEscort(threat: Threat, spawn: SpawnThreat) {
+    if (!this.escortsLaunched && threat.hp > 0 && threat.barrierHp === 0) {
+      this.escortsLaunched = true;
+      for (const lane of [-2.7, 2.7]) {
+        const scout = spawn('scout', -15.5, lane, 2.1, 'scout');
+        if (scout) {
+          scout.guardianEscort = true;
+          scout.arrivalRemaining = street.arrivalSeconds;
+        }
+      }
+    }
   }
   private advanceWawelEscort(spawn: SpawnThreat) {
     const t = this.threat;

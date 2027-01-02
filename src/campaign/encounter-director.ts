@@ -1,7 +1,7 @@
 import type { Boss, Event, Formation, Sector, Upgrade } from './encounter-types.ts';
 import { isWawelSlice } from '../config/stage-one.ts';
 import { combatConfig } from '../config/combat.ts';
-import { isStarAvenue } from '../config/star-avenue.ts';
+import { avenue, isStarAvenue } from '../config/star-avenue.ts';
 import { TRAVEL_SPEED_METERS_PER_SECOND } from '../route-metrics.ts';
 
 const parts: Record<Boss, readonly string[]> = {
@@ -72,7 +72,7 @@ function alejaSchedule(sector: Sector): Event[] {
   }));
   // Waves approach physically from 34 m ahead. The staggered groups cover both
   // the earliest third-plate acquisition and the latest possible acquisition.
-  for (const [index, distance] of [5, 23, 42, 60, 78, 94, 101, 124, 149, 164, 188].entries())
+  for (const [index, distance] of [5, 23, 42, 60, 78, 94, 101, 124, 149, 161].entries())
     events.push({
       at: distance / speed,
       kind: 'wave',
@@ -80,7 +80,7 @@ function alejaSchedule(sector: Sector): Event[] {
       count: distance === 124 ? 5 : index < 3 ? 3 : 4,
       spacing: 1.55,
     });
-  events.push({ at: 155 / speed, kind: 'heavy' });
+  events.push({ at: avenue.heavyDistance / speed, kind: 'heavy' });
   return events.sort((a, b) => a.at - b.at);
 }
 function standardSchedule(sector: Sector): Event[] {

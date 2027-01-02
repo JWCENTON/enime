@@ -10,6 +10,12 @@ export const avenue = Object.freeze({
   arrivalSeconds: 0.6,
   initialScouts: 4,
   maxThreats: 14,
+  scoutHp: 10,
+  flankerHp: 15,
+  heavyHp: 50,
+  heavyDistance: 184,
+  shieldHp: 50,
+  guardianHp: 170,
   plates: [
     { distance: 78, lane: -1.85 },
     { distance: 92, lane: -0.55 },

@@ -13,7 +13,6 @@ import { CheckpointService } from './persistence/checkpoint-service.ts';
 import { createSectorRewards, spawnInitialFormation } from './systems/sector-population.ts';
 import type { WorldFactory } from './world/world-space.ts';
 import { createThreat, activeThreatSpawner } from './ai/threat-factory.ts';
-export { scoutHealth } from './ai/threat-factory.ts';
 import { add } from './physics/vector.ts';
 import type { Sector } from './campaign/encounter-types.ts';
 import { campaignRegistry, type CampaignRegistry } from './campaign/campaign-registry.ts';
@@ -306,6 +305,7 @@ export class Ascension {
         player: this.playerCenter,
         forward: this.forward,
         level: this.level,
+        avenue: !!this.stars,
         healthScale: this.config.health,
         population: this.#threatsValue.length,
         limit: this.#runtime.population?.maxThreats,

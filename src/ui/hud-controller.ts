@@ -1,4 +1,4 @@
-import { avenue } from '../config/star-avenue.ts';
+import { avenue, isStarAvenue } from '../config/star-avenue.ts';
 import { isWawelSlice } from '../config/stage-one';
 import type { GameplayView } from '../rendering/gameplay-view.ts';
 import { stageNames } from './stage-labels.ts';
@@ -32,7 +32,11 @@ export class HUDController {
     this.element('hud').classList.toggle('wawel-hud', isWawelSlice(battle.sector));
     const parts = battle.threats.filter((t) => t.bossPart);
     this.hidden('boss-hud', !parts.length);
-    this.text('boss-name', battle.bossName.toUpperCase());
+    const shield = parts.find((t) => t.barrierHp)?.barrierHp ?? 0;
+    this.text(
+      'boss-name',
+      battle.bossName.toUpperCase() + (shield > 0 ? ' · OSŁONA ' + Math.ceil(shield) : ''),
+    );
     this.width(
       'boss-health',
       parts.length
@@ -165,7 +169,12 @@ export class HUDController {
     this.text(
       'notice',
       battle.rewardNotice
-        ? rewardLabels[battle.rewardNotice as keyof typeof rewardLabels] +
+        ? isStarAvenue(battle.sector) && ['double', 'triple'].includes(battle.rewardNotice)
+          ? rewardLabels[battle.rewardNotice as keyof typeof rewardLabels] +
+            ' · ' +
+            battle.progression.projectileCount +
+            '×'
+          : rewardLabels[battle.rewardNotice as keyof typeof rewardLabels] +
             ' · ' +
             rewardDetails[battle.rewardNotice as keyof typeof rewardDetails]
         : 'EWOLUCJA • ' + stageNames[Math.min(9, battle.stage - 1)],

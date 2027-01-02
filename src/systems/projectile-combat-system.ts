@@ -1,6 +1,6 @@
 import { guardianLights, lightPosition, lightFlashSeconds } from '../config/guardian-lights.ts';
 import { armoredGuardian, iskraCombatActive } from '../config/iskra.ts';
-import { projectileHull } from '../config/projectile-hulls.ts';
+import { projectileHull, avenueProjectileHull } from '../config/projectile-hulls.ts';
 import { combatConfig } from '../config/combat.ts';
 import type { Threat, Barrier, CombatEffectKind } from '../ascension.ts';
 import type { WorldSpace } from '../world/world-space.ts';
@@ -89,6 +89,15 @@ export class ProjectileCombatSystem {
       });
     }
   }
+  private hull(t: Threat, frame: ProjectileFrame, guarded: boolean) {
+    return guarded
+      ? { x: 0.83, y: 0.65, z: 1.04 }
+      : frame.wawel && t.kind === 'scout'
+        ? { x: 0.605, y: 0.32, z: 0.48 }
+        : frame.avenue
+          ? avenueProjectileHull(t)
+          : projectileHull(t.kind, t.archetype);
+  }
   advance(bolts: Projectile[], dt: number, frame: ProjectileFrame) {
     if (!bolts.length) return bolts;
     const colliders: Collider[] = [];
@@ -112,16 +121,10 @@ export class ProjectileCombatSystem {
         planar: true,
         position: t,
         previous,
-        radius: guarded
-          ? { x: 0.83, y: 0.65, z: 1.04 }
-          : frame.wawel && t.kind === 'scout'
-            ? { x: 0.605, y: 0.32, z: 0.48 }
-            : frame.avenue && t.bossPart === 'guardian'
-              ? { x: 2.17, y: 0.65, z: 1.48 }
-              : projectileHull(t.kind, t.archetype),
+        radius: this.hull(t, frame, guarded),
         yaw,
         alive,
-        stopOnHit: guarded,
+        stopOnHit: guarded || (t.barrierHp ?? 0) > 0,
         acceptsImpact: clear,
         hit: (power, point, projectile) =>
           guarded
@@ -183,6 +186,11 @@ export class ProjectileCombatSystem {
     frame: ProjectileFrame,
     projectile: Projectile,
   ) {
+    if ((t.barrierHp ?? 0) > 0) {
+      t.barrierHp = Math.max(0, (t.barrierHp ?? 0) - power);
+      frame.effect(point, t.barrierHp === 0 ? 1.05 : 0.23, 'shield-block');
+      return;
+    }
     t.hp -= power;
     frame.effect(point);
     const protectedByShield = frame
@@ -199,6 +207,7 @@ export class ProjectileCombatSystem {
           (other) =>
             other !== t &&
             other.hp > 0 &&
+            !other.barrierHp &&
             !other.resolution &&
             !other.environmentFlight &&
             (!frame.avenue || !other.arrivalRemaining) &&
@@ -215,12 +224,16 @@ export class ProjectileCombatSystem {
       }
     }
     if (t.kind !== 'scout' || t.hp > 0 || projectile.explosive || projectile.electric) return;
+    this.scoutSplash(t, power, frame);
+  }
+  private scoutSplash(t: Threat, power: number, frame: ProjectileFrame) {
     const nearby = frame
       .nearby(t)
       .filter(
         (other) =>
           other !== t &&
           other.kind === 'scout' &&
+          !other.barrierHp &&
           other.hp > 0 &&
           !other.resolution &&
           !other.environmentFlight &&

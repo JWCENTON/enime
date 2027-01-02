@@ -79,6 +79,7 @@ export class RewardOverlay {
       hp: number;
       max: number;
       unlocked: boolean;
+      pickupPrompt?: boolean;
       x: number;
       y: number;
       depth: number;
@@ -112,7 +113,12 @@ export class RewardOverlay {
         this.nodes.set(item.id, entry);
       }
       const node = entry.root,
-        value = item.unlocked ? 'OTWARTA' : 'SZKŁO ' + Math.ceil(item.hp) + ' HP';
+        value = item.unlocked
+          ? item.pickupPrompt
+            ? 'WEJDŹ, BY ZEBRAĆ'
+            : 'OTWARTA'
+          : 'SZKŁO ' + Math.ceil(item.hp) + ' HP';
+      node.classList.toggle('pickup-ready', item.unlocked && !!item.pickupPrompt);
       if (entry.previous !== value) {
         entry.hp.textContent = value;
         entry.previous = value;

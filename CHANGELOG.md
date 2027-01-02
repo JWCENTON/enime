@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.9.2 - Aleja Gwiazd package 03
+
+- Integrate Bastion and Wing LOD sets, pilot-specific fitted plates, four revised pistols and the final-court skyline.
+- Set Aleja scout/flanker/heavy durability to 10/15/50, schedule Bastion at 184 m, and add Zadlo shield (50) and hull (170) with a single escort pair.
+- Show a projected pickup reminder after opening a reward and confirm the actual projectile multiplier upon collection.
+- See `docs/V0992_RELEASE.md`.
+
 ## 0.9.9.1 - Aleja Gwiazd package 02
 
 - Integrate Zadlo, laser-only guardian, four pistols, six reward icons, rear armor plates and baked court lighting.

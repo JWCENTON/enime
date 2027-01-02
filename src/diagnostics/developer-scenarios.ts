@@ -30,6 +30,7 @@ export function installDeveloperScenarios(host: ScenarioHost) {
   function testScenario(kind: string, value?: string | number) {
     const active = activeScenarios.get(kind);
     if (active) return active();
+    if (kind === 'aleja-models') return previewAleja(value);
     const battle = create();
     if (kind === 'boundary') {
       return prepareBoundary(battle, value);
@@ -72,6 +73,29 @@ export function installDeveloperScenarios(host: ScenarioHost) {
     }
     diagnosticAccess(battle).resetAim();
     return host.activate(battle, kind === 'route-hold', false);
+  }
+  function previewAleja(value?: string | number) {
+    const [pilot, tier = '1', count = '1'] = String(value).split(':');
+    const battle = create(pilot === 'kai' ? 'kai' : 'nova');
+    stageRoute(battle, '205:0:2');
+    const diagnostics = diagnosticAccess(battle);
+    diagnostics.configureScenarioEquipment({
+      armorLevel: 1,
+      weaponLevel: Number(tier),
+      projectileCount: Number(count),
+    });
+    for (const [kind, archetype, lane, gap] of [
+      ['scout', 'flanker', -2.5, 8],
+      ['heavy', 'heavy', 2.5, 10],
+    ] as const) {
+      const threat = diagnostics.spawnThreat(kind, -gap, lane, 2, archetype);
+      if (!threat) throw Error('Unable to stage Aleja model');
+      Object.assign(threat, battle.world.offset(battle.routeDistanceMeters, lane, 2, gap));
+      threat.arrivalRemaining = undefined;
+      threat.headingYaw = Math.atan2(-battle.forward.x, -battle.forward.z);
+    }
+    diagnostics.resetAim();
+    return host.activate(battle, true, false);
   }
   function stageRoute(battle: Ascension, value?: string | number) {
     const [distance, lane = '0', level = '1'] = String(value).split(':');

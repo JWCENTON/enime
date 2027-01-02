@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
+import { AvenuePlates } from './avenue-plates';
 import { ArmorAssembly } from '../armor-assembly';
 import { WeaponAssemblySystem } from '../weapon-assembly';
 import { pilotModel } from '../pilot-model';
@@ -14,6 +15,7 @@ import { CharacterLocomotionController } from './character-locomotion-controller
 export class CharacterRenderer {
   private readonly scene: THREE.Scene;
   private readonly assets: Map<string, GLTF>;
+  private readonly plates = new AvenuePlates();
   private readonly armor = new ArmorAssembly();
   private readonly weapon = new WeaponAssemblySystem();
   private mixer?: THREE.AnimationMixer;
@@ -74,14 +76,22 @@ export class CharacterRenderer {
     this.locomotion.prepare(battle, paused ? 0 : dt);
     this.mixer?.update(paused ? 0 : dt);
     this.locomotion.apply(this.player);
+    const fitted = this.plates.update(
+      this.player,
+      this.assets.get('aleja-' + battle.pilot + '-plates'),
+      isStarAvenue(battle.sector) && battle.progression.armorLevel > 0,
+      paused ? 0 : dt,
+    );
     this.armor.update(
-      Math.max(
-        previewArmor,
-        battle.progression.armorLevel,
-        battle.stage === 2 || (isStarAvenue(battle.sector) && battle.progression.armorLevel > 0)
-          ? 2
-          : 0,
-      ),
+      fitted
+        ? 0
+        : Math.max(
+            previewArmor,
+            battle.progression.armorLevel,
+            battle.stage === 2 || (isStarAvenue(battle.sector) && battle.progression.armorLevel > 0)
+              ? 2
+              : 0,
+          ),
       1,
       dt,
       isStarAvenue(battle.sector),
@@ -108,10 +118,10 @@ export class CharacterRenderer {
     return this.weapon.current;
   }
   get armorParts() {
-    return this.armor.visibleCount;
+    return this.armor.visibleCount + this.plates.visibleCount;
   }
   get ready() {
-    return this.armor.ready;
+    return this.armor.ready && this.plates.ready;
   }
   get clip() {
     return this.activeClip;

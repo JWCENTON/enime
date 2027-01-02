@@ -83,3 +83,7 @@ Stage 2 uses the same metric origin as Wawel and starts at its exact endpoint. P
 ## V0.9.9.1
 
 Stage 2 supersedes the earlier three-second pulse: any three plates activate six seconds and one visible approaching reinforcement group after 0.35 s; a separate five-drone formation is scheduled at 124 m. Cap 14. Do not grant contact damage during suspension; arrival presentation gates damage eligibility. Zadlo replaces RAVEN in krk-02 only, using authored alternating laser ports and no missiles. Stage 2 uses the supplied reward and pistol variants and the existing rig/armor-kit modules, with first rear V plates at the first physical armor upgrade. Keep Stage 1 and other sectors unchanged. The court bake is reproduced offline and owned by the sector renderer.
+
+## V0.9.9.2 Aleja production direction
+
+Preserve Stage 1 and existing campaign saves. Aleja uses owner-supplied Wing and Bastion LODs, pilot-specific fitted armor, revised pistols and skyline. Standard shots remain forward-only. A guardian shield absorbs the entire breaking shot and prevents indirect hull damage; one escort pair follows shield collapse. Opening a reward never grants equipment until physical pickup. Present the pickup instruction and confirmed effect from simulation state.

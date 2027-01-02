@@ -6,7 +6,7 @@ import type { GameplayView } from './gameplay-view.ts';
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { BossRenderer } from './boss-renderer';
-import { projectileHull } from '../config/projectile-hulls';
+import { projectileHull, avenueProjectileHull } from '../config/projectile-hulls';
 import type { Threat } from '../ascension.ts';
 import { RewardOverlay } from '../reward-display';
 import { RewardModelCache } from './reward-model-cache';
@@ -182,7 +182,9 @@ export class EntityRenderer {
       ? [
           ...battle.threats.map((t) => ({
             ...t,
-            hull: projectileHull(t.kind, t.archetype),
+            hull: isStarAvenue(battle.sector)
+              ? avenueProjectileHull(t)
+              : projectileHull(t.kind, t.archetype),
             angle: t.headingYaw ?? Math.atan2(t.vx, t.vz),
           })),
           ...battle.barriers.map((t) => ({ ...t, hull: { x: 0.92, y: 1.13, z: 0.92 }, angle: 0 })),
@@ -372,24 +374,8 @@ export class EntityRenderer {
       }
       const gap = t.distanceMeters - battle.routeDistanceMeters;
       this.projection.set(p.x, p.y + 1.15, p.z).project(camera);
-      const labelY = isWawelSlice(battle.sector)
-        ? THREE.MathUtils.clamp(
-            (1 - this.projection.y) * this.viewportHeight * 0.5,
-            this.viewportHeight * 0.33,
-            this.viewportHeight * 0.35,
-          )
-        : this.viewportHeight * 0.36;
       if (this.rewardCardVisible(battle, gap, t.pair, nearest))
-        cards.push({
-          id: t.id,
-          reward: t.reward,
-          hp: t.hp,
-          max: t.max,
-          unlocked: t.unlocked,
-          x: this.viewportWidth * (t.lane < 0 ? 0.25 : 0.75),
-          y: labelY,
-          depth: gap,
-        });
+        cards.push(this.rewardCard(battle, t, gap));
     }
     for (const [id, model] of this.rewards)
       if (!active.has(id)) {
@@ -397,6 +383,29 @@ export class EntityRenderer {
         this.rewards.delete(id);
       }
     this.rewardOverlay.update(cards, !overview && !battle.ended && !battle.completed);
+  }
+  private rewardCard(battle: GameplayView, t: GameplayView['barriers'][number], gap: number) {
+    const labelY = isWawelSlice(battle.sector)
+      ? THREE.MathUtils.clamp(
+          (1 - this.projection.y) * this.viewportHeight * 0.5,
+          this.viewportHeight * 0.33,
+          this.viewportHeight * 0.35,
+        )
+      : this.viewportHeight * 0.36;
+    const pickupPrompt = isStarAvenue(battle.sector) && t.unlocked;
+    return {
+      id: t.id,
+      reward: t.reward,
+      hp: t.hp,
+      max: t.max,
+      unlocked: t.unlocked,
+      pickupPrompt,
+      x: pickupPrompt
+        ? (1 + this.projection.x) * this.viewportWidth * 0.5
+        : this.viewportWidth * (t.lane < 0 ? 0.25 : 0.75),
+      y: pickupPrompt ? (1 - this.projection.y) * this.viewportHeight * 0.5 - 24 : labelY,
+      depth: gap,
+    };
   }
   dispose() {
     this.wawelCapsules.dispose();

@@ -1,4 +1,4 @@
-import { isStarAvenue } from '../config/star-avenue.ts';
+import { avenue, isStarAvenue } from '../config/star-avenue.ts';
 import { isWawelSlice } from '../config/stage-one.ts';
 import { archetypes, campaignWaveArchetype } from '../config/enemy-archetypes.ts';
 import { SectorGuardianController } from './sector-guardian-controller.ts';
@@ -128,9 +128,17 @@ export class CampaignEncounterSystem {
         break;
       case 'heavy':
       case 'missile':
-        spawn(event.kind, -32, event.kind === 'missile' ? -2.5 : 0, 2);
+        this.spawnSpecial(event.kind, spawn);
         break;
     }
+  }
+  private spawnSpecial(kind: 'heavy' | 'missile', spawn: SpawnThreat) {
+    if (kind === 'heavy' && isStarAvenue(this.sector)) {
+      const heavy = spawn('heavy', -27, 0, 1.9, 'heavy');
+      if (heavy) heavy.arrivalRemaining = avenue.arrivalSeconds;
+      return;
+    }
+    spawn(kind, -32, kind === 'missile' ? -2.5 : 0, 2);
   }
   private advanceFallback(time: number, dt: number, difficulty: number, spawn: SpawnThreat) {
     const config = levelConfig(this.level);

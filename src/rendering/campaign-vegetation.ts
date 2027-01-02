@@ -47,7 +47,7 @@ export class CampaignVegetation {
     this.resource = acquire(this.map);
     const chunks = new Map<string, Plant05[]>();
     for (const p of plants) {
-      const key = `${Math.floor(p.x / 24)}:${Math.floor(p.z / 24)}`;
+      const key = `${Math.floor(p.x / 36)}:${Math.floor(p.z / 36)}`;
       const entries = chunks.get(key) ?? [];
       entries.push(p);
       chunks.set(key, entries);

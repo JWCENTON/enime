@@ -66,14 +66,66 @@ const b = second.group.getObjectByName('Campaign.TreeTrunks');
 assert.ok(a && b);
 assert.equal(a.geometry, b.geometry);
 assert.equal(a.material, b.material);
+const crownA = first.group.getObjectByName('Campaign.TreeAtlas');
+const crownB = second.group.getObjectByName('Campaign.TreeAtlas');
+assert.equal(crownA.material, crownB.material);
+let crownDisposed = 0;
+crownA.material.addEventListener('dispose', () => crownDisposed++);
 let disposed = 0;
 a.geometry.addEventListener('dispose', () => disposed++);
 first.dispose();
 assert.equal(disposed, 0);
+assert.equal(crownDisposed, 0);
 second.dispose();
 assert.equal(disposed, 1);
+assert.equal(crownDisposed, 1);
 const walls = alejaWallModules(createAlejaWorld());
 for (let i = 1; i < walls.length; i++) assert.deepEqual(walls[i - 1].end, walls[i].start);
 console.log(
   'PASS: all 32 star subsets, timing boundaries, shield priority, shared vegetation resource lifetime, continuous walls',
+);
+import { PlayerEquipment } from '../../src/systems/player-equipment.ts';
+import { RewardSystem } from '../../src/systems/reward-system.ts';
+import { initialProgression } from '../../src/progression.ts';
+import { createPlayerImpactResolver } from '../../src/systems/player-vitality.ts';
+import { campaignRegistry } from '../../src/campaign/campaign-registry.ts';
+for (const order of [
+  ['shield', 'boost-shield'],
+  ['boost-shield', 'shield'],
+]) {
+  const vitality = new PlayerVitality();
+  const equipment = new PlayerEquipment(initialProgression());
+  const rewardSystem = new RewardSystem();
+  for (const [i, reward] of order.entries()) {
+    const result = rewardSystem.collect(
+      { id: i, pair: i, reward, hp: 0, max: 30, unlocked: true },
+      equipment.value,
+      2,
+      { hp: vitality.hp, shield: vitality.shield },
+    );
+    assert.ok(result);
+    vitality.restore(result.hp, result.shield);
+    equipment.boosts.collect(reward);
+  }
+  assert.equal(vitality.shield, 30);
+  assert.equal(equipment.boosts.status.shield, true);
+  const take = createPlayerImpactResolver(vitality, equipment, {
+    sector: campaignRegistry.sector(2),
+    playerCenter: { x: 0, y: 1, z: 0 },
+    forward: { x: 0, y: 0, z: -1 },
+    effect: () => {},
+  });
+  take(10, { x: 0, y: 1, z: -5 });
+  assert.equal(vitality.shield, 20);
+  assert.equal(equipment.boosts.status.shield, true);
+  take(10, { x: 5, y: 1, z: 0 });
+  assert.equal(vitality.shield, 20);
+  assert.equal(equipment.boosts.status.shield, false);
+  assert.equal(vitality.hp, 100);
+  take(10, { x: 5, y: 1, z: 0 });
+  assert.equal(vitality.hp, 90);
+  assert.equal(vitality.shield, 20);
+}
+console.log(
+  'PASS: both shield pickup orders via actual RewardSystem and front/side damage resolver',
 );

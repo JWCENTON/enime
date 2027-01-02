@@ -20,6 +20,53 @@ type Entry = {
   mode: string;
 };
 
+interface AtlasMaterialResource {
+  material: THREE.MeshBasicMaterial;
+  users: number;
+}
+const atlasMaterials = new WeakMap<THREE.Texture, AtlasMaterialResource>();
+function acquireAtlasMaterial(map: THREE.Texture, index: number) {
+  const existing = atlasMaterials.get(map);
+  if (existing) {
+    existing.users++;
+    return existing.material;
+  }
+  const material = new THREE.MeshBasicMaterial({
+    map,
+    vertexColors: true,
+    side: THREE.DoubleSide,
+    alphaTest: 0.39,
+    depthWrite: true,
+    toneMapped: false,
+  });
+  if (index === 0)
+    material.onBeforeCompile = (shader) => {
+      shader.vertexShader =
+        'attribute float secondary; varying float crownSecondary; varying float crownDistance; varying float crownFacing;\n' +
+        shader.vertexShader.replace(
+          '#include <project_vertex>',
+          '#include <project_vertex>\ncrownSecondary=secondary;crownDistance=length(mvPosition.xyz);crownFacing=abs(dot(normalize(normalMatrix*normal),normalize(-mvPosition.xyz)));',
+        );
+      shader.fragmentShader =
+        'varying float crownSecondary; varying float crownDistance; varying float crownFacing;\n' +
+        shader.fragmentShader.replace(
+          '#include <alphatest_fragment>',
+          '#include <alphatest_fragment>\nfloat fade=max(1.-smoothstep(.055,.20,crownFacing),1.-smoothstep(2.5,4.,crownDistance));if(crownSecondary>.5)fade=max(fade,smoothstep(36.,52.,crownDistance));if(fade>fract(dot(floor(gl_FragCoord.xy),vec2(.754877,.56984))))discard;',
+        );
+    };
+  atlasMaterials.set(map, { material, users: 1 });
+  return material;
+}
+function releaseAtlasMaterial(material: THREE.MeshBasicMaterial) {
+  const map = material.map;
+  if (!map) return;
+  const resource = atlasMaterials.get(map);
+  if (resource && --resource.users === 0) {
+    material.dispose();
+    atlasMaterials.delete(map);
+  }
+}
+
 /** Static, route-oriented quads. The caller owns both textures. */
 export class Vegetation05 extends THREE.Group {
   private readonly batches: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[] = [];
@@ -86,32 +133,7 @@ export class Vegetation05 extends THREE.Group {
       geometry.setIndex(indices);
       geometry.computeVertexNormals();
       geometry.computeBoundingSphere();
-      const mesh = new THREE.Mesh(
-        geometry,
-        new THREE.MeshBasicMaterial({
-          map,
-          vertexColors: true,
-          side: THREE.DoubleSide,
-          alphaTest: 0.39,
-          depthWrite: true,
-          toneMapped: false,
-        }),
-      );
-      if (index === 0)
-        mesh.material.onBeforeCompile = (shader) => {
-          shader.vertexShader =
-            'attribute float secondary; varying float crownSecondary; varying float crownDistance; varying float crownFacing;\n' +
-            shader.vertexShader.replace(
-              '#include <project_vertex>',
-              '#include <project_vertex>\ncrownSecondary=secondary;crownDistance=length(mvPosition.xyz);crownFacing=abs(dot(normalize(normalMatrix*normal),normalize(-mvPosition.xyz)));',
-            );
-          shader.fragmentShader =
-            'varying float crownSecondary; varying float crownDistance; varying float crownFacing;\n' +
-            shader.fragmentShader.replace(
-              '#include <alphatest_fragment>',
-              '#include <alphatest_fragment>\nfloat fade=max(1.-smoothstep(.055,.20,crownFacing),1.-smoothstep(2.5,4.,crownDistance));if(crownSecondary>.5)fade=max(fade,smoothstep(36.,52.,crownDistance));if(fade>fract(dot(floor(gl_FragCoord.xy),vec2(.754877,.56984))))discard;',
-            );
-        };
+      const mesh = new THREE.Mesh(geometry, acquireAtlasMaterial(map, index));
       mesh.name = index ? 'Campaign.Understory' : 'Campaign.TreeAtlas';
       this.batches.push(mesh);
       this.add(mesh);
@@ -121,7 +143,7 @@ export class Vegetation05 extends THREE.Group {
     for (const batch of this.batches) {
       batch.removeFromParent();
       batch.geometry.dispose();
-      batch.material.dispose();
+      releaseAtlasMaterial(batch.material);
     }
     this.batches.length = 0;
     this.removeFromParent();

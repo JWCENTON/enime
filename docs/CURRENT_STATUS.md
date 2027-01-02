@@ -1,5 +1,7 @@
 # Current status
 
+V0.9.9.5 integrates the 05B shared library across Wawel and Aleja, revised reward and star windows, two-link escort protection and directional dual shields. The Stage 1 characterization digest is unchanged. See V0995_RELEASE.md for actual evidence and performance limitations.
+
 V0.9.9.4 Aleja vegetation 05 is documented in V0994_RELEASE.md. Owner-approved atlases, frontal magnetic shield, straight pickup windows and pavement/plate presentation corrections are integrated. Both pilots completed Stage 2, five scene switching cycles were sampled, and comparable 12/14 drone hardware measurements completed.
 
 V0.9.9.3 HUSARZ 01 source and release evidence are tracked in `V0993_RELEASE.md` and `ACTIVE_TASK.md`. Package 04 adds pilot-specific armor and weapons, instanced tree LOD, the two-phase guardian, pulse destruction and checkpoint-preserving replay chains. Local quality and 64/64 browser cases passed; both pilots completed Stage 2 in normal-speed recordings. Wawel and the save format remain compatible.

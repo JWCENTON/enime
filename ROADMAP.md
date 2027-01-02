@@ -1,5 +1,9 @@
 # Roadmap
 
+## V0.9.9.5
+
+Shared campaign scenery and 05B Aleja combat, flexible vegetation placement, shared surface and vessel assets, straight reward windows, bounded five-star pulse extensions, guardian escort lock and independent pilot defenses. Owner visual acceptance and physical phone profiling remain open. See docs/V0995_RELEASE.md. Stage 3 remains outside scope.
+
 ## V0.9.9.2
 
 Aleja Gwiazd package 03, authored enemy variants, pilot plates, skyline, guardian shield and reinforcement, explicit reward collection feedback. Stage 3 remains outside scope.

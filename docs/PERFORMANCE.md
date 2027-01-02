@@ -424,3 +424,7 @@ HUSARZ 01 quiet-host sustained 12/14-drone benchmark: 58.18/59.27 FPS (3492/3557
 ## V0.9.9.4
 
 Aleja package 05, same Intel UHD 620/D3D11, 390×844 DPR 1 MEDIUM and 60.016 s sustained workloads: 12/14 drones 58.80/59.47 FPS versus 58.18/59.27 before. p95 16.8/16.8 ms and p99 17.0/17.0 ms; maximum 533.4/333.4 ms. Mean triangles reduced to 211504/212079. Mean draw calls 86.00/82.92. Five repeated Stage 2 entries stayed at 52 textures and 527–532 geometry buffers. Fresh transfer 26.89/26.95 MB, with unchanged GLB transfer and no new Stage 1 atlas requests. See V0994_RELEASE.md and artifacts/v0.9.9.4/benchmark for raw results.
+
+## V0.9.9.5
+
+Same sustained Intel UHD 620 / ANGLE D3D11 MEDIUM profile, DPR 1 and 390x844 resolution. 12/14 drones measured 56.97/58.87 FPS, p95 16.8/16.8 ms, p99 22.7/16.9 ms, max 933.4/566.7 ms. Measured rendering submission 7.25/6.84 ms, mean draw calls 95.76/92.18, mean triangles 214643/214531. The shared atlas material and 36 m batching lowered submission time relative to the first 05B integration, but peak stalls remain and 60 FPS average has not been reached. See V0995_RELEASE.md and artifacts/v0.9.9.5/benchmark. Physical phone performance is unverified.

@@ -40,3 +40,9 @@ All eleven production GLBs are exact owner-supplied files. See ASSET_LICENSES.md
 ## V0.9.9.4 Aleja vegetation 05
 
 - trees.webp, 2048×1536, eight species; understory.webp, 1024×1024, eighteen entries. Combined 1,375,012 bytes; estimated RGBA8 full mip chain 21.3 MiB. Exact source catalog plants.json contains rects, anchors and heights. Each cutout uses two triangles; near trees retain original 04 geometry. Static batches are spatially culled; texture ownership remains in AssetManager.
+
+## V0.9.9.5 — Shared campaign environment
+
+- `campaign-vessels.glb`: 405,072 bytes, 5,932 indexed triangles, 12 meshes (6 per variant), 6 shared materials, no external textures or animation clips. Generated with Blender 5.3.1 by `tools/blender/campaign/vessels.py`. Named variants: WaterTram and MooredBarge.
+- Both sectors now consume the same two vegetation atlases. Tree crowns use two crossed layers cropped above the 3D trunk; the secondary layer fades independently at distance. Static 36 m spatial cells share two ref-counted atlas materials and one trunk geometry/material per atlas. Existing 04 tree assets remain historical source resources and are excluded from both mission manifests.
+- Shared surfaces: concrete paving (existing promenade WebP, normal and roughness), brick and grass (existing licensed texture channels). Existing lamp, bench, bin, flower trough, post, balustrade and defensive masonry modules are reused.

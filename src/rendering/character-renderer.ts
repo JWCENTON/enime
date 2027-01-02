@@ -54,7 +54,7 @@ export class CharacterRenderer {
       : 'RunningFire';
     this.locomotion.attach(this.mixer, asset.animations);
     this.modelName = name;
-    this.weapon.attach(this.player);
+    this.weapon.attach(this.player, name.startsWith('nova') ? 'nova' : 'kai');
     this.armor.attach(
       this.player,
       this.assets.get(name.startsWith('nova') ? 'nova-armor-kit' : 'kai-armor-kit'),

@@ -38,7 +38,9 @@ function stageOneAsset(boulevard: boolean, name: string, pilot: Pilot) {
 
 function alejaAsset(boulevard: boolean, name: string, pilot: Pilot) {
   return (
-    name.startsWith('aleja-') ||
+    (name.startsWith('aleja-') &&
+      (!name.startsWith('aleja-nova-') || pilot === 'nova') &&
+      (pilot === 'kai' || (!name.startsWith('aleja-weapon-') && name !== 'aleja-kai-plates'))) ||
     /^crack-[123]$/.test(name) ||
     name === 'wawel-v09810' ||
     name === pilot + '-walk' ||

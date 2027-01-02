@@ -1,3 +1,11 @@
+# Active task — V0.9.9.3 HUSARZ 01 (baseline 5e9f06c)
+
+- [x] Clean develop; read LOCAL, inspect reference renders and patch check passed.
+- [x] Integrate all eleven byte-identical GLBs, entry geometry, eight tree modules, pilot-specific weapons and effects; strict/lint/format/build passed on integrated source.
+- [x] Pulse release clears 3–9 frozen units in ten paths without damage; two-phase guardian, 100 shield HP, hit flashes, escorts, both pilot socket fits, shield colors and manifest pass. Three real replay chains pass after correcting the test to compare semantic save state on resume; byte identity during replays verified.
+- [ ] Full quality, regression, Playwright, recordings, benchmark and transfer.
+- [ ] Release documentation, commits, develop push, SHA and CI.
+
 # Active task — V0.9.9.2 Aleja Gwiazd (baseline d7fee23)
 
 - [x] Clean baseline; read package instructions; patch check passed.

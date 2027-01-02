@@ -33,17 +33,29 @@ function promenade(world: WorldSpace) {
     lighting: number[] = [],
     uv: number[] = [],
     indices: number[] = [];
-  const start = 18.5,
+  const start = court.forward + court.depth / 2 - 0.38,
     end = world.route.length + 24,
     rows = Math.ceil((end - start) / 0.65),
     columns = 8;
+  const shades: number[] = [];
   for (let i = 0; i <= rows; i++) {
     const d = start + ((end - start) * i) / rows;
     const half =
       alejaRoadHalfWidth + 4.7 * smoothstep(world.route.length - 36, world.route.length - 12, d);
     for (let j = 0; j <= columns; j++) {
-      const p = world.route.world(d, half * ((2 * j) / columns - 1), 0);
-      positions.push(p.x, world.ground(p.x, p.z) + alejaRoadRise + 0.04, p.z);
+      // Match the flat outer border of the entry terrace, then follow the bend.
+      const along = smoothstep(start + 1.1, start + 7, d);
+      const lane = half * ((2 * j) / columns - 1);
+      const path = world.route.world(d, lane, 0);
+      const edge = world.offset(0, lane * (1 + 0.58 * (1 - along)), 0, d);
+      const p = {
+        x: THREE.MathUtils.lerp(edge.x, path.x, along),
+        z: THREE.MathUtils.lerp(edge.z, path.z, along),
+      };
+      const warm = 1 - smoothstep(start, start + 6, d);
+      shades.push(1 + 0.36 * warm, 1 + 0.12 * warm, 1 - 0.08 * warm);
+      const rise = THREE.MathUtils.lerp(0.345, alejaRoadRise + 0.04, along);
+      positions.push(p.x, world.ground(p.x, p.z) + rise - (i === 0 ? 0.025 : 0), p.z);
       uv.push(p.x / 4.2, p.z / 4.2);
       lighting.push(0.5 + (half * ((2 * j) / columns - 1)) / 20, d / 256);
       if (i < rows && j < columns) {
@@ -56,6 +68,7 @@ function promenade(world: WorldSpace) {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(shades, 3));
   geometry.setAttribute('uv1', new THREE.Float32BufferAttribute(lighting, 2));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
@@ -68,6 +81,7 @@ function promenade(world: WorldSpace) {
     emissiveMap: baked,
     emissiveIntensity: 0.84,
     ...wawelSurface('concrete_pavement_02'),
+    vertexColors: true,
     color: 0xb6bdc9,
     roughness: 0.72,
     side: THREE.DoubleSide,
@@ -129,15 +143,22 @@ function landscape(world: WorldSpace, modules: StaticModuleBatches) {
       .filter((p) => p.kind === 'brick-watchtower')
       .map((p) => ({ ...placement(p), scale: new THREE.Vector3(1.18, 1.08, 1.18) })),
   );
-  for (const name of ['Linden', 'Chestnut'])
+  const trees = alejaProps.filter((p) => ['linden', 'maple', 'poplar'].includes(p.kind));
+  const varieties = ['Lipa', 'Klon', 'Topola', 'Kasztan'];
+  const names = trees.map((p, i) =>
+    p.kind === 'poplar' ? 'Topola' : p.kind === 'maple' ? 'Klon' : i % 3 === 0 ? 'Kasztan' : 'Lipa',
+  );
+  for (const name of varieties)
     modules.detailBatches(
-      'green04',
+      'aleja-trees',
       name,
-      alejaProps
-        .filter((p) =>
-          name === 'Linden' ? p.kind === 'linden' : ['maple', 'poplar'].includes(p.kind),
-        )
-        .map(placement),
+      trees.flatMap((p, i) => {
+        if (names[i] !== name) return [];
+        const item = placement(p);
+        item.yaw += i * 2.4;
+        item.scale.multiplyScalar(0.87 + (0.16 * (i % 5)) / 4);
+        return [item];
+      }),
     );
   for (let d = 31; d < world.route.length - 25; d += 4.5) {
     const p = world.at(d, 7.8 + 1.2 * Math.sin(d * 0.7));

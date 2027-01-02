@@ -1,3 +1,4 @@
+import { savedMapState } from '../ui/campaign-map-state.ts';
 import type { Ascension } from '../ascension';
 import type { Save, LegacySave } from '../ascension-types';
 import type { GameSessionController } from '../core/game-session-controller';
@@ -42,16 +43,26 @@ export class ReplaySession {
   }
   async begin(level: number) {
     const active = this.host.saved();
-    if (!active || this.active || this.loading) return;
+    if (!active || this.loading || level < 1 || !Number.isInteger(level)) return;
+    const campaign = this.active
+      ? this.returning
+      : this.session.playing
+        ? this.host.current()
+        : undefined;
+    const unlocked = campaign
+      ? campaign.level + Number(campaign.completed)
+      : active.level + Number(active.version === 2 && !!active.chapterCompleted);
+    if (level >= unlocked) return;
     this.loading = true;
     try {
-      this.returning = this.session.playing ? this.host.current() : undefined;
       const entry = this.history.entry(level, active);
       if (level === 1) this.host.intro();
       await this.host.prepare(entry);
-      this.active = true;
-      this.host.replace(this.host.create(entry));
+      const next = this.host.create(entry);
       this.host.world().switch(level);
+      this.returning = campaign;
+      this.active = true;
+      this.host.replace(next);
       this.host.input().reset(0);
       this.session.start();
       this.host.ready();
@@ -59,7 +70,6 @@ export class ReplaySession {
         document.getElementById(id)!.hidden = true;
     } catch (error) {
       this.host.cancelIntro();
-      this.returning = undefined;
       console.error('Replay preparation failed', error);
       document.getElementById('notice')!.textContent = 'Nie udało się przygotować powtórki.';
     } finally {
@@ -67,6 +77,7 @@ export class ReplaySession {
     }
   }
   returnToCampaign() {
+    if (this.loading) return true;
     if (!this.active) return false;
     this.finish();
     document.getElementById('campaign-map')!.hidden = true;
@@ -107,13 +118,6 @@ export class ReplaySession {
         lives: campaign.lives,
         completed: campaign.completed,
       });
-    } else if (saved)
-      this.map.draw({
-        level: saved.level,
-        hp: saved.version === 2 ? (saved.hp ?? 100) : 100,
-        maxHp: saved.version === 2 ? saved.progression.maxHealth : 100,
-        lives: saved.lives,
-        completed: false,
-      });
+    } else if (saved) this.map.draw(savedMapState(saved));
   }
 }

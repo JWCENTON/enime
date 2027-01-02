@@ -23,6 +23,7 @@ for (const pilot of ['kai', 'nova']) {
     }
     const boss = b.threats.find((t) => t.bossPart === 'guardian');
     if (boss?.barrierHp) {
+      if (!shield) assert.equal(boss.barrierHp, 100);
       shield = true;
       assert.equal(boss.hp, boss.max);
     }

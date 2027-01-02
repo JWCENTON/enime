@@ -8,8 +8,9 @@ export class PilotShieldPresentation {
     new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
+      uniforms: { tint: { value: new THREE.Vector3(0.3, 0.85, 1) } },
       vertexShader: `varying vec3 n,p; varying vec2 v; void main(){v=uv;n=normalize(normalMatrix*normal);vec4 q=modelViewMatrix*vec4(position,1.);p=q.xyz;gl_Position=projectionMatrix*q;}`,
-      fragmentShader: `varying vec3 n,p; varying vec2 v;void main(){float rim=pow(1.-abs(dot(normalize(n),normalize(-p))),2.);vec2 q=v*vec2(36.,18.);q.x+=.5*mod(floor(q.y),2.);vec2 f=abs(fract(q)-.5);float hex=max(f.x*.866+f.y*.5,f.y);float cells=smoothstep(.42,.49,hex);gl_FragColor=vec4(.30,.85,1.,.07+.45*rim+.12*cells);}`,
+      fragmentShader: `uniform vec3 tint; varying vec3 n,p; varying vec2 v;void main(){float rim=pow(1.-abs(dot(normalize(n),normalize(-p))),2.);vec2 q=v*vec2(36.,18.);q.x+=.5*mod(floor(q.y),2.);vec2 f=abs(fract(q)-.5);float hex=max(f.x*.866+f.y*.5,f.y);float cells=smoothstep(.42,.49,hex);gl_FragColor=vec4(tint,.07+.45*rim+.12*cells);}`,
     }),
   );
   private readonly ring = new THREE.Mesh(
@@ -29,7 +30,11 @@ export class PilotShieldPresentation {
     this.shell.scale.set(1.08, 1.2, 1.28);
   }
   update(battle: GameplayView) {
-    const active = battle.level === 1 && battle.temporaryBoosts.shield;
+    const barrier = battle.level === 2 && battle.shield > 0;
+    const active = barrier || (battle.level <= 2 && battle.temporaryBoosts.shield);
+    const violet = barrier && !battle.temporaryBoosts.shield;
+    this.shell.material.uniforms.tint.value.set(violet ? 0.68 : 0.3, violet ? 0.3 : 0.85, 1);
+    this.ring.material.color.setHex(barrier ? 0xb272ff : 0x71dfff);
     this.shell.visible = this.ring.visible = active;
     if (!active) return;
     const foot = battle.world.toView(battle.routeDistanceMeters, battle.playerFoot);

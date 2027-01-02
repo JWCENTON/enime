@@ -87,6 +87,7 @@ export class CombatCoordinator {
         lane: frame.x,
         trackAfter: frame.sector?.trackAfter ?? 0.68,
         guardianLaser: isStarAvenue(frame.sector),
+        detonateOnRelease: isStarAvenue(frame.sector),
         lockedCharge: isWawelSlice(frame.sector),
         activeLimit: isWawelSlice(frame.sector)
           ? frame.routeDistanceMeters / frame.routeLengthMeters > 0.55

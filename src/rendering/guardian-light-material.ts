@@ -7,7 +7,12 @@ export function guardianLightMaterial(
   geometry: THREE.BufferGeometry,
   capacity: number,
 ) {
-  if (!name.startsWith('iskra-armored') || !['Amber', 'EyeCore'].includes(material.name))
+  const zadlo = name.startsWith('aleja-zadlo');
+  if (
+    zadlo
+      ? !['Plasma', 'Ion rail'].includes(material.name)
+      : !name.startsWith('iskra-armored') || !['Amber', 'EyeCore'].includes(material.name)
+  )
     return material;
   const owned = material.clone();
   geometry.setAttribute(
@@ -19,7 +24,9 @@ export function guardianLightMaterial(
       'attribute float guardianFlash; varying float vGuardianFlash;\n' +
       shader.vertexShader.replace(
         '#include <begin_vertex>',
-        '#include <begin_vertex>\nvGuardianFlash=guardianFlash*step(-0.19,position.y);',
+        zadlo
+          ? '#include <begin_vertex>\nvGuardianFlash=guardianFlash;'
+          : '#include <begin_vertex>\nvGuardianFlash=guardianFlash*step(-0.19,position.y);',
       );
     shader.fragmentShader =
       'varying float vGuardianFlash;\n' +
@@ -37,7 +44,7 @@ export function guardianLightMaterial(
           '#include <tonemapping_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(0.85,0.003,0.012),vGuardianFlash);',
         );
   };
-  owned.customProgramCacheKey = () => 'guardian-five-lights';
+  owned.customProgramCacheKey = () => (zadlo ? 'zadlo-lights' : 'guardian-five-lights');
   return owned;
 }
 

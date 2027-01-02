@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { ProjectileCombatSystem } from '../../src/systems/projectile-combat-system.ts';
 import { straightWorld } from '../../src/world/world-space.ts';
 import { RewardSystem } from '../../src/systems/reward-system.ts';
+import { avenue } from '../../src/config/star-avenue.ts';
 import { initialProgression } from '../../src/progression.ts';
 const world = straightWorld(100);
 for (const fps of [15, 30, 60, 120]) {
@@ -14,7 +15,7 @@ for (const fps of [15, 30, 60, 120]) {
     z: -10,
     hp: 170,
     max: 170,
-    barrierHp: 50,
+    barrierHp: avenue.shieldHp,
     headingYaw: 0,
   };
   const scout = { id: 2, kind: 'scout', x: 2.5, y: 2, z: -10, hp: 10 };
@@ -42,9 +43,9 @@ for (const fps of [15, 30, 60, 120]) {
   scout.x = 2.3;
   fire(2.4, 10, { explosive: true, electric: true });
   assert.equal(guardian.hp, 170);
-  assert.equal(guardian.barrierHp, 50);
+  assert.equal(guardian.barrierHp, 100);
   assert.equal(scout.hp, 0);
-  fire(0, 40, { penetration: 2 });
+  fire(0, 90, { penetration: 2 });
   assert.equal(guardian.barrierHp, 10);
   fire(0, 25, { penetration: 2, explosive: true });
   assert.equal(guardian.barrierHp, 0);

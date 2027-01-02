@@ -45,7 +45,20 @@ for (const route of ['012', '013', '014', '023', '024', '034', '123', '124', '13
       prior = phase;
     }
     const oldHp = b.hp;
+    const frozen =
+      s.remaining > 0 && s.remaining <= 1 / 60 + 1e-8
+        ? b.threats.filter((t) => t.pulseSuspended)
+        : [];
+    const oldBarrier = guard?.barrierHp,
+      oldHull = guard?.hp;
     b.step(1 / 60, x);
+    if (guard && (guard.hp < oldHull || guard.barrierHp < oldBarrier))
+      assert.ok(guard.guardianFlashUntil > guard.age);
+    if (frozen.length && !s.remaining) {
+      assert.ok(frozen.every((t) => t.resolution === 'SHOT_DOWN'));
+      assert.ok(b.hp >= oldHp);
+      console.log('pulse clear', route, frozen.length);
+    }
     assert.ok(b.threats.length <= avenue.maxThreats);
     assert.ok(!b.threats.some((t) => t.kind === 'missile'));
     if (s.remaining) assert.ok(b.hp >= oldHp, 'No damage during pulse');

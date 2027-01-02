@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.9.3 — HUSARZ 01
+
+- Integrate package 04 pilot-specific weapons and fitted armor, four tree species with LOD, and graded Aleja entry.
+- Detonate surviving frozen drones on pulse release, use a 100-point guardian shield, distinct shield/hull HUD and red hit flash.
+- Allow chained replays while retaining the campaign checkpoint and direct entry into Krakow from the Poland map.
+
 ## 0.9.9.2 - Aleja Gwiazd package 03
 
 - Integrate Bastion and Wing LOD sets, pilot-specific fitted plates, four revised pistols and the final-court skyline.

@@ -87,3 +87,7 @@ Stage 2 supersedes the earlier three-second pulse: any three plates activate six
 ## V0.9.9.2 Aleja production direction
 
 Preserve Stage 1 and existing campaign saves. Aleja uses owner-supplied Wing and Bastion LODs, pilot-specific fitted armor, revised pistols and skyline. Standard shots remain forward-only. A guardian shield absorbs the entire breaking shot and prevents indirect hull damage; one escort pair follows shield collapse. Opening a reward never grants equipment until physical pickup. Present the pickup instruction and confirmed effect from simulation state.
+
+## V0.9.9.3 — HUSARZ 01 Aleja direction
+
+Preserve Wawel, accepted menus and checkpoints. Use the owner-supplied HUSARZ pilot-specific fitted kits and weapons, instanced tree library and gradual court/promenade join. Shielded Zadlo has 100 shield HP and 170 hull HP; LED flash follows the simulation hit event. Surviving suspended drones resolve once through the common death lifecycle when the six-second pulse expires. The map permits direct Krakow entry and completed-sector replay chains while retaining the original campaign state. No Stage 3 development.

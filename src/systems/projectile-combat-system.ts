@@ -186,6 +186,7 @@ export class ProjectileCombatSystem {
     frame: ProjectileFrame,
     projectile: Projectile,
   ) {
+    if (frame.avenue && t.bossPart === 'guardian') t.guardianFlashUntil = t.age + lightFlashSeconds;
     if ((t.barrierHp ?? 0) > 0) {
       t.barrierHp = Math.max(0, (t.barrierHp ?? 0) - power);
       frame.effect(point, t.barrierHp === 0 ? 1.05 : 0.23, 'shield-block');
@@ -200,6 +201,11 @@ export class ProjectileCombatSystem {
           other !== t && other.archetype === 'shield' && other.hp > 0 && distance(other, t) < 3,
       );
     if (protectedByShield) t.hp += power * 0.3;
+    this.specialSplash(t, power, frame, projectile);
+    if (t.kind !== 'scout' || t.hp > 0 || projectile.explosive || projectile.electric) return;
+    this.scoutSplash(t, power, frame);
+  }
+  private specialSplash(t: Threat, power: number, frame: ProjectileFrame, projectile: Projectile) {
     if (projectile.explosive || projectile.electric) {
       const candidates = frame
         .nearby(t)
@@ -223,8 +229,6 @@ export class ProjectileCombatSystem {
         frame.effect(other);
       }
     }
-    if (t.kind !== 'scout' || t.hp > 0 || projectile.explosive || projectile.electric) return;
-    this.scoutSplash(t, power, frame);
   }
   private scoutSplash(t: Threat, power: number, frame: ProjectileFrame) {
     const nearby = frame

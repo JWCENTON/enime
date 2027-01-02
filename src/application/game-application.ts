@@ -30,6 +30,7 @@ import { qualityCaps, selectQuality, technicalQuality } from '../rendering/graph
 import { CameraController } from '../rendering/camera-controller';
 import { CharacterRenderer } from '../rendering/character-renderer';
 import { IllustratedCampaignMap } from '../ui/illustrated-campaign-map';
+import { savedMapState } from '../ui/campaign-map-state.ts';
 import { PilotTurntable } from '../ui/pilot-turntable';
 import { presentPilotSelection, presentResume } from '../ui/pilot-selection';
 import { HUDController } from '../ui/hud-controller';
@@ -227,16 +228,7 @@ export function startApplication() {
           });
           return;
         }
-        const saved = saves.saved;
-        const modern = saved?.version === 2 ? saved : undefined;
-        campaignMap.draw({
-          replayLevel,
-          level: saved?.level ?? 1,
-          hp: modern?.hp ?? 100,
-          maxHp: modern?.progression.maxHealth ?? 100,
-          lives: saved?.lives ?? 3,
-          completed: false,
-        });
+        campaignMap.draw(savedMapState(saves.saved, replayLevel));
       },
       restart: () => {
         battle.restart();

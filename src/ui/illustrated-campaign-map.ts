@@ -1,3 +1,4 @@
+import type { CampaignMapState } from './campaign-map-state.ts';
 import layout from '../../assets/menu/v098/maps/layout.json';
 import { campaignRegistry } from '../campaign/campaign-registry.ts';
 const maps = import.meta.glob('../../assets/menu/v098/maps/*.{webp,png}', {
@@ -14,14 +15,6 @@ type MapPoint = {
   routeId?: string;
   boss?: string | null;
 };
-interface CampaignMapState {
-  replayLevel?: number;
-  level: number;
-  hp: number;
-  maxHp: number;
-  lives: number;
-  completed: boolean;
-}
 /** Presentation of actual campaign progress on the supplied, authored map layouts. */
 export class IllustratedCampaignMap {
   private view = -1;
@@ -128,6 +121,10 @@ export class IllustratedCampaignMap {
       pin.title = point.name;
       pin.setAttribute('aria-label', point.name + ' ' + this.status(point));
       pin.addEventListener('click', () => {
+        if (view < 0 && point.id === 'krakow') {
+          this.open(this.activePage());
+          return;
+        }
         this.selected = point;
         this.update();
       });
@@ -144,7 +141,7 @@ export class IllustratedCampaignMap {
       this.state.level - 1 + Number(this.state.completed),
     );
     this.info.textContent = `${p.name} · ${state === 'done' ? 'Oczyszczony' : state === 'locked' ? 'Zablokowany' : 'Aktywny'} · ${completed}/${campaignRegistry.lastLevel} sektorów · HP ${Math.round(this.state.hp)}/${this.state.maxHp} · Życia ${this.state.lives}`;
-    this.action.disabled = state === 'locked' || (state === 'done' && !!this.state.replayLevel);
+    this.action.disabled = state === 'locked';
     this.action.textContent =
       this.view < 0
         ? 'Zobacz Kraków'

@@ -109,6 +109,9 @@ export class EffectsRenderer {
       battle.world.toView(battle.routeDistanceMeters, point);
     this.bolt.count = this.trail.count = Math.min(512, count);
     this.lifted = this.maxLift = 0;
+    const multi = battle.level === 2 && battle.progression.projectileCount > 1;
+    const bodyWidth = multi ? 0.043 : 0.075,
+      trailWidth = multi ? 0.052 : 0.12;
     const surface = (x: number, z: number) => battle.world.surfaceHeight(x, z);
     for (let i = 0; i < this.bolt.count; i++) {
       const b = battle.bolts[i],
@@ -121,25 +124,15 @@ export class EffectsRenderer {
       this.dummy.position.set(p.x, p.y + lift, p.z);
       this.direction.set(v.x, v.y, v.z).normalize();
       this.dummy.quaternion.setFromUnitVectors(this.forward, this.direction);
-      this.dummy.scale.set(0.075, 0.075, projectileGeometry.bodyLength);
+      this.dummy.scale.set(bodyWidth, bodyWidth, projectileGeometry.bodyLength);
       this.dummy.updateMatrix();
       this.bolt.setMatrixAt(i, this.dummy.matrix);
-      this.boltColor.setHex(
-        b.electric
-          ? 0xcd9cff
-          : b.explosive
-            ? 0xffc46a
-            : (b.penetration ?? 0) > 0
-              ? 0x93d8ff
-              : battle.pilot === 'nova' && battle.level === 1
-                ? 0xc49fff
-                : 0xb8ffff,
-      );
+      this.boltColor.setHex(this.projectileColor(b, battle));
       this.bolt.setColorAt(i, this.boltColor);
       this.trail.setColorAt(i, this.boltColor);
       const tail = project(add(b, scale(velocity, -projectileGeometry.trailDelay)));
       this.dummy.position.set(tail.x, tail.y + lift, tail.z);
-      this.dummy.scale.set(0.12, 0.12, projectileGeometry.trailLength);
+      this.dummy.scale.set(trailWidth, trailWidth, projectileGeometry.trailLength);
       this.dummy.updateMatrix();
       this.trail.setMatrixAt(i, this.dummy.matrix);
       if (diagnostics)
@@ -170,6 +163,12 @@ export class EffectsRenderer {
     }
     this.debugLines.geometry.setDrawRange(0, diagnostics ? lineCount * 2 : 0);
     this.debugLines.geometry.attributes.position.needsUpdate = true;
+  }
+  private projectileColor(b: GameplayView['bolts'][number], battle: GameplayView) {
+    if (b.electric) return 0xcd9cff;
+    if (b.explosive) return 0xffc46a;
+    if ((b.penetration ?? 0) > 0) return 0x93d8ff;
+    return battle.pilot === 'nova' && battle.level <= 2 ? 0xc49fff : 0xb8ffff;
   }
   private updateExplosions(battle: GameplayView) {
     const burst = this.finale.burst;

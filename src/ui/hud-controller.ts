@@ -38,11 +38,14 @@ export class HUDController {
       'boss-name',
       battle.bossName.toUpperCase() + (shield > 0 ? ' · OSŁONA ' + Math.ceil(shield) : ''),
     );
+    this.element('boss-hud').classList.toggle('protected', shield > 0);
     this.width(
       'boss-health',
-      parts.length
-        ? (100 * parts.reduce((a, t) => a + t.hp, 0)) / parts.reduce((a, t) => a + t.max, 0)
-        : 0,
+      shield > 0
+        ? (100 * shield) / avenue.shieldHp
+        : parts.length
+          ? (100 * parts.reduce((a, t) => a + t.hp, 0)) / parts.reduce((a, t) => a + t.max, 0)
+          : 0,
     );
     this.text(
       'level',

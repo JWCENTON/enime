@@ -9,6 +9,7 @@ import type { Vec } from '../steering.ts';
 import { affectedByPulse } from '../systems/star-avenue.ts';
 export interface DroneFrame {
   pulse?: boolean;
+  detonateOnRelease?: boolean;
   guardianLaser?: boolean;
   player: Vec;
   previousPlayer: Vec;
@@ -37,8 +38,17 @@ export class DroneMovementSystem {
     const velocity = scale(subtract(player, previousPlayer), 1 / dt);
     const previous = new Map<number, Vec & { headingYaw?: number }>();
     const slots = new AttackSlots(frame.activeLimit, threats);
+    let released = false;
     for (const t of threats) {
       if (!this.isActive(t)) continue;
+      if (frame.detonateOnRelease && !frame.pulse && t.pulseSuspended && affectedByPulse(t)) {
+        // Normal death resolution owns the explosion. Never let a released drone hit the pilot.
+        t.pulseSuspended = undefined;
+        t.laser = undefined;
+        t.hp = 0;
+        released = true;
+        continue;
+      }
       previous.set(t.id, { x: t.x, y: t.y, z: t.z, headingYaw: t.headingYaw });
       this.advanceThreat(t, dt, frame, velocity, slots);
     }
@@ -47,11 +57,13 @@ export class DroneMovementSystem {
         ? threats.filter((t) => !affectedByPulse(t))
         : frame.lockedCharge
           ? threats.filter((t) => !t.environmentFlight && !t.arrivalRemaining)
-          : threats,
+          : released
+            ? threats.filter((t) => t.hp > 0)
+            : threats,
       dt,
     );
     for (const t of threats)
-      if (!(frame.pulse && affectedByPulse(t)))
+      if (t.hp > 0 && !(frame.pulse && affectedByPulse(t)))
         this.resolveEnvironment(t, world, previous.get(t.id), dt, effect, frame.lockedCharge);
     this.grid.rebuild(threats);
     return previous;

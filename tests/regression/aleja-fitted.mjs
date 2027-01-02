@@ -30,6 +30,7 @@ const load = async (name) => {
 };
 const assets = new Map();
 for (const name of ['pistol', 'reinforced-pistol', 'dual-pistol', 'triple-pistol']) {
+  assets.set('aleja-nova-weapon-' + name, await load('aleja-nova-weapon-' + name));
   assets.set('aleja-weapon-' + name, await load('aleja-weapon-' + name));
 }
 let maximum = 0;
@@ -48,7 +49,7 @@ for (const pilot of ['kai', 'nova']) {
     assert.equal(rig.scene.getObjectByName(part.name).visible, false);
   armor.update(rig.scene, kit, true, 1);
   const weapon = new WeaponAssemblySystem();
-  weapon.attach(rig.scene);
+  weapon.attach(rig.scene, pilot);
   for (const [tier, count] of [
     [1, 1],
     [2, 1],
@@ -59,6 +60,7 @@ for (const pilot of ['kai', 'nova']) {
     progression.weaponLevel = tier;
     progression.projectileCount = count;
     weapon.update(progression, 2, assets, 0, false);
+    assert.equal(weapon.current.startsWith('aleja-nova-'), pilot === 'nova');
     const bolts = new WeaponSystem().fire(
       1,
       { x: 0, y: 0, z: 0 },

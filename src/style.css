@@ -818,3 +818,10 @@ button {
   color: #a9ffce;
   background: none;
 }
+
+#boss-hud.protected {
+  background: #0b3256ed;
+}
+#boss-hud.protected #boss-health {
+  background: #51cfff;
+}

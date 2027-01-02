@@ -86,3 +86,7 @@ The owner-supplied Stage2-02 package supplies 14 original ENIME GLBs (4,825,532 
 ## V0.9.9.2 — Aleja package 03
 
 All 13 owner-supplied GLBs originate from `references/ENIME-Stage2-03/ENIME-Stage2-03/models/`, supplied as original ENIME production work with owner authorization for commercial integration. Source: local package, author: ENIME owner-supplied original asset team; no external license or third-party source declared. Exact copies, SHA-256 verified. Four replacement pistols; two pilot-specific plate kits; Bastion and Wing each with three LODs; final-court horizon. The supplied repeatable Blender generator is versioned at `tools/blender/aleja02/build.py`. Reference PNGs are inspection material only.
+
+## V0.9.9.3 — HUSARZ 01
+
+The eleven original owner-supplied GLBs originate in `references/ENIME-Stage2-04/ENIME-Stage2-04/models/`, supplied for ENIME commercial integration. Author: owner-supplied original asset team; no external source or license declared. The approved files are byte-identical copies. Two fitted pilot armor kits, eight pilot-specific weapon variants, and one tree library containing four species and two LODs each. Source Blender generator: `tools/blender/husarz/build.py`, run after `aleja02/build.py` when regenerating. Reference renders remain outside the game bundle.

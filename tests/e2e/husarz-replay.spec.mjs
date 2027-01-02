@@ -45,7 +45,7 @@ async function replay(page, level) {
     level,
     { timeout: 60000 },
   );
-  if (await page.locator('#skip-intro').isVisible()) await page.click('#skip-intro');
+  // The intro can finish during a click action on software-rendered CI. Wait for readiness.
   await page.locator('#sector-intro').waitFor({ state: 'hidden', timeout: 60000 });
 }
 for (const [level, fromMenu, chain] of [
@@ -56,7 +56,8 @@ for (const [level, fromMenu, chain] of [
   test(`HUSARZ direct Krakow and replay chain from ${fromMenu ? 'menu' : 'active'} sector ${level}`, async ({
     page,
   }) => {
-    test.setTimeout(300000);
+    // Each replay prepares a real world; keep individual readiness deadlines bounded.
+    test.setTimeout(90000 + chain.length * 90000);
     await page.goto('/');
     await page.evaluate((value) => localStorage.setItem('enime-mech-v1', value), save(level));
     await page.reload();

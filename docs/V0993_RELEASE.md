@@ -63,3 +63,5 @@ Mean simulation/rendering submission times were 0.679/6.550 ms and 0.696/6.230 m
 - `artifacts/v0.9.9.3/production-transfer.json`, `assets.json`, `quality-release.log` and local browser logs.
 
 Commercial visual acceptance belongs to the owner. Physical-phone performance remains unverified. No production deployment or Stage 3 development was performed.
+
+CI follow-up: the initial source run completed 61/64 browser cases. Two new replay scenarios attempted to click the optional intro skip button after its timed fade had already begun; the third exhausted its aggregate timeout on the software runner. Replay tests now wait for the natural intro readiness as earlier replay tests do, with a per-replay aggregate time budget and individual readiness deadlines. All three corrected scenarios passed locally in 53.8 seconds. Save, navigation and rapid-click assertions remain intact. The separate mission intro tests still exercise the skip button.

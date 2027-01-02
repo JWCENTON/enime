@@ -1,3 +1,11 @@
+# Active task — V0.9.9.1 Aleja Gwiazd (baseline 674472c)
+
+- [x] Read LOCAL-ALEJA-02.md and PANCERZ.md; clean develop baseline; patch check passes.
+- [x] Apply patch; integrate 14 GLBs (including architecture replacement), exact baked court texture, generator and export path. Re-bake byte-identical.
+- [x] Six-second pulse and arrival, 14 cap, no missiles, revised rewards including repair for damaged checkpoints, new weapon mounts (both rigs max 1.65 cm error), shared armor kit V plates, ŻĄDŁO laser ports and finale. All ten combinations and 12 extra seeded trials completed.
+- [x] Local quality PASS; 57/59 initial browser cases, both timeouts recovered in 16/16 targeted suite; all 14 transitions. Final simulation and authored muzzle/armor tests, both pilots normal full recordings including explosion, 12/14 hardware benchmark and production transfer complete.
+- [x] Source commit 8d563e1 pushed; GitHub source Quality succeeded. Release documentation and compact evidence prepared; final remote and CI verification recorded in delivery report.
+
 # Active task — V0.9.9 Stage 2 / Aleja Gwiazd (base a5d0328)
 
 - [x] Read LOCAL-ALEJA-01.md, inspect approved reference, check and apply ALEJA-01.patch. Preserve krk-02 and Stage 1.

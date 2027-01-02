@@ -94,3 +94,7 @@ See V0987_RELEASE.md for actual Wawel geometry, gameplay, performance and verifi
 ## V0.9.9
 
 Aleja Gwiazd has a validated continuous entry from Wawel, original offline architecture, dedicated terrain, shared riverside modules, and optional three-of-five star pulse. Full normal-speed Wawel and Aleja gameplay was recorded. Local quality and targeted browser regression passed. See V099_RELEASE.md for actual evidence, performance variance, remaining art fidelity and CI details.
+
+## V0.9.9.1
+
+Stage 2 package 02 is integrated and physically playable with the new six-second event, reward/weapon models, visible V armor, laser-only Zadlo, and offline court bake. All ten combinations and no-star route tested. Normal portrait recordings and hardware benchmark evidence are in V0991_RELEASE.md. Existing Stage 1 characterization and sectors 3–16 match baseline.

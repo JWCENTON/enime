@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { scenarioSimulation } from '../fixtures-simulation.mjs';
 import { geographicWorld } from '../../src/world/geography.ts';
-import { avenue } from '../../src/config/star-avenue.ts';
+import { avenue, zadloPort } from '../../src/config/star-avenue.ts';
 const first = scenarioSimulation('kai', 42, 'HARD', undefined, geographicWorld);
 for (const route of ['012', '013', '014', '023', '024', '034', '123', '124', '134', '234', '-']) {
   const b = scenarioSimulation('kai', 42, 'HARD', { ...first.save(), level: 2 }, geographicWorld);
@@ -9,6 +9,7 @@ for (const route of ['012', '013', '014', '023', '024', '034', '123', '124', '13
     b.barriers.map((t) => t.reward),
     ['rate', 'armor', 'damage', 'health', 'double', 'shield'],
   );
+  const laserPorts = [];
   let max = 0,
     laser = 0,
     wave = 0,
@@ -33,11 +34,21 @@ for (const route of ['012', '013', '014', '023', '024', '034', '123', '124', '13
       if (phase === 'WARNING') laser++;
       if (phase === 'PULSE' && prior !== 'PULSE') {
         assert.equal(prior, 'WARNING');
+        const left = zadloPort(guard, guard.headingYaw ?? 0, false);
+        const right = zadloPort(guard, guard.headingYaw ?? 0, true);
+        const origin = guard.laser.origin;
+        const offset = (p) => Math.hypot(p.x - origin.x, p.y - origin.y, p.z - origin.z);
+        assert.ok(Math.min(offset(left), offset(right)) < 0.001);
+        laserPorts.push(offset(left) < offset(right) ? 'L' : 'R');
         shots++;
       }
       prior = phase;
     }
+    const oldHp = b.hp;
     b.step(1 / 60, x);
+    assert.ok(b.threats.length <= avenue.maxThreats);
+    assert.ok(!b.threats.some((t) => t.kind === 'missile'));
+    if (s.remaining) assert.ok(b.hp >= oldHp, 'No damage during pulse');
     if (s.remaining) {
       if (!pulse) wave = b.threats.length;
       pulse++;
@@ -62,5 +73,6 @@ for (const route of ['012', '013', '014', '023', '024', '034', '123', '124', '13
   assert.ok(route === '-' ? arrival === 0 : arrival > 0 && arrival <= 5);
   assert.ok(max <= avenue.maxThreats);
   assert.ok(shots > 0);
+  for (let i = 1; i < laserPorts.length; i++) assert.notEqual(laserPorts[i], laserPorts[i - 1]);
   assert.ok(b.completed);
 }

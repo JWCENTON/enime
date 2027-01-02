@@ -93,3 +93,7 @@ The near tower has a closed roof and an appropriate capped connector; the final 
 ## V0.9.9
 
 Remaining limitations: the painted Aleja reference has richer glazing, reflected lighting, foliage and skyline than the actual scene. The plaza is still architecturally sparse. Thirteen legacy geographic boundary gaps remain outside this release; physical mobile performance and exact GPU memory remain unverified. Fresh production loading is 22.77 MB for Stage 2 after asset selection optimization, exceeding the historical 15 MB target. The measured hardware frame-time spikes still require investigation.
+
+## V0.9.9.1
+
+Aleja visual art still has simplified distant facades, foliage/horizon and glass reflections compared with the owner reference. Fresh production loading increased to 23.56 MB (3.51% above V0.9.9); long rendering spikes persist on Intel UHD 620 despite p99 near 16.8 ms. Physical-phone and GPU byte-level memory measurements remain unverified. Inherited thirteen geographic boundary gaps are outside this release.

@@ -91,3 +91,7 @@ The active tower asset has explicit upward roof faces and outward gable winding.
 ## V0.9.9
 
 The second sector reuses the established WorldManager and AssetManager. The offline buildings are grouped by material; detailed static architecture, plant LOD and quay geometries remain candidates for further art polish. The new stage-specific asset list avoids loading unrelated legacy models. Remaining global resource eviction, thirteen geographic gaps, exact GPU bytes and physical mobile profiling are inherited debt.
+
+## V0.9.9.1
+
+Stage 2 new presentation uses shared lifetime ownership and no new dynamic light sources. Map and simulation remain separate. Remaining art and performance debt includes distant scene fidelity, renderer preparation spikes, global cache eviction and physical-device profiling. The first rear armor variant remains only the existing human scale and should be expanded by configuration in future releases.

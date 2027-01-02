@@ -79,3 +79,7 @@ Keep the final court dimensions and terminal route frame shared by geometry and 
 ## V0.9.9 Aleja Gwiazd
 
 Stage 2 uses the same metric origin as Wawel and starts at its exact endpoint. Preserve route ID krk-02, the original checkpoint schema, existing RAVEN guardian and approved Stage 1 behavior. Five route-keyed stars permit an optional three-second freeze after any three are collected. Only ordinary eligible drones are suspended, including attack eligibility; player firing continues and the freeze grants no immunity from unrelated threats. The sector can be cleared without stars. Use shared world, rendering and asset components and offline generation; the reference image is design guidance, not a runtime texture.
+
+## V0.9.9.1
+
+Stage 2 supersedes the earlier three-second pulse: any three plates activate six seconds and one visible approaching reinforcement group after 0.35 s; a separate five-drone formation is scheduled at 124 m. Cap 14. Do not grant contact damage during suspension; arrival presentation gates damage eligibility. Zadlo replaces RAVEN in krk-02 only, using authored alternating laser ports and no missiles. Stage 2 uses the supplied reward and pistol variants and the existing rig/armor-kit modules, with first rear V plates at the first physical armor upgrade. Keep Stage 1 and other sectors unchanged. The court bake is reproduced offline and owned by the sector renderer.

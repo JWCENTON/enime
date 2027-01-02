@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.9.1 - Aleja Gwiazd package 02
+
+- Integrate Zadlo, laser-only guardian, four pistols, six reward icons, rear armor plates and baked court lighting.
+- Extend the star freeze to six seconds, add visible reinforcement arrivals and cap active threats at 14.
+- Retain previous save and Wawel behavior; see `docs/V0991_RELEASE.md`.
+
 ## 0.9.9 — Aleja Gwiazd
 
 - Continue physically from Wawel along a 217.57 m riverside route through mapped and artistically graded terrain.

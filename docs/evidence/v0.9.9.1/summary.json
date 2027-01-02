@@ -1,0 +1,307 @@
+{
+  "source": "8d563e16caec69785e7d8f15d746f545d8e412cc",
+  "benchmarks": [
+    {
+      "name": "BENCHMARK_012-MEDIUM",
+      "population": 12,
+      "profile": "MEDIUM",
+      "variant": "aleja",
+      "warmupMs": 5000,
+      "durationMs": 60016.2,
+      "frames": 3493,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "max": 733.4000000000015,
+      "fps": 58.2009524095161,
+      "onePercentLow": 14.607069821793713,
+      "long33": 8,
+      "long50": 5,
+      "long100": 4,
+      "enemies": {
+        "min": 10,
+        "max": 12,
+        "mean": 11.983109075293443
+      },
+      "visible": {
+        "min": 5,
+        "max": 12,
+        "mean": 10.34239908388205
+      },
+      "simulation": {
+        "min": 0,
+        "max": 7.800000011920929,
+        "mean": 0.7514743773789793
+      },
+      "rendering": {
+        "min": 3.5999999940395355,
+        "max": 342,
+        "mean": 6.980217577699191
+      },
+      "drawCalls": {
+        "min": 51,
+        "max": 121,
+        "mean": 83.41425708559977
+      },
+      "triangles": {
+        "min": 161446,
+        "max": 256695,
+        "mean": 199454.14085313483
+      },
+      "geometry": {
+        "min": 236,
+        "max": 498,
+        "mean": 316.99685084454626
+      },
+      "textures": {
+        "min": 24,
+        "max": 33,
+        "mean": 27.196679072430577
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 1.1336959633552819
+      },
+      "explosions": {
+        "min": 0,
+        "max": 3,
+        "mean": 0.5416547380475236
+      },
+      "heap": 142837555,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "BENCHMARK_014-MEDIUM",
+      "population": 14,
+      "profile": "MEDIUM",
+      "variant": "aleja",
+      "warmupMs": 5000,
+      "durationMs": 60016.2,
+      "frames": 3545,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.899999999999636,
+      "max": 383.20000000000437,
+      "fps": 59.06738513934571,
+      "onePercentLow": 23.26483132997285,
+      "long33": 8,
+      "long50": 5,
+      "long100": 3,
+      "enemies": {
+        "min": 12,
+        "max": 14,
+        "mean": 13.980535966149507
+      },
+      "visible": {
+        "min": 6,
+        "max": 14,
+        "mean": 11.972919605077575
+      },
+      "simulation": {
+        "min": 0,
+        "max": 7.699999988079071,
+        "mean": 0.7655007053581717
+      },
+      "rendering": {
+        "min": 3.4000000059604645,
+        "max": 110.59999999403954,
+        "mean": 6.832947813867682
+      },
+      "drawCalls": {
+        "min": 48,
+        "max": 122,
+        "mean": 81.95260930888576
+      },
+      "triangles": {
+        "min": 162358,
+        "max": 261744,
+        "mean": 200587.77771509168
+      },
+      "geometry": {
+        "min": 236,
+        "max": 498,
+        "mean": 328.5444287729196
+      },
+      "textures": {
+        "min": 24,
+        "max": 33,
+        "mean": 27.60169252468265
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 0.9148095909732017
+      },
+      "explosions": {
+        "min": 0,
+        "max": 3,
+        "mean": 0.5675599435825106
+      },
+      "heap": 142984595,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    }
+  ],
+  "transfer": [
+    {
+      "level": 1,
+      "total": 22529970,
+      "glb": 12111216,
+      "heap": 62499619
+    },
+    {
+      "level": 2,
+      "total": 23564995,
+      "glb": 15623424,
+      "heap": 84416485
+    }
+  ],
+  "recordings": [
+    {
+      "name": "release-390",
+      "elapsed": 110509.90000000596,
+      "frames": 6417,
+      "minHp": 67.57800000000005,
+      "maxEnemies": 13,
+      "final": {
+        "elapsed": 110336.50000002384,
+        "time": 108.8999999999951,
+        "distance": 217.5710790559219,
+        "hp": 92.57800000000005,
+        "lives": 3,
+        "stars": {
+          "count": 3,
+          "next": -1,
+          "remaining": 0
+        },
+        "enemies": 0,
+        "visible": 0,
+        "frameMs": 16.69999999999709,
+        "drawCalls": 42,
+        "triangles": 131102,
+        "state": "SECTOR_COMPLETED"
+      },
+      "errors": []
+    },
+    {
+      "name": "release-430",
+      "elapsed": 109414.90000000596,
+      "frames": 6313,
+      "minHp": 72.21900000000004,
+      "maxEnemies": 13,
+      "final": {
+        "elapsed": 109217.59999999404,
+        "time": 108.8999999999951,
+        "distance": 217.5710790559219,
+        "hp": 97.21900000000004,
+        "lives": 3,
+        "stars": {
+          "count": 3,
+          "next": -1,
+          "remaining": 0
+        },
+        "enemies": 0,
+        "visible": 0,
+        "frameMs": 16.69999999999709,
+        "drawCalls": 42,
+        "triangles": 131654,
+        "state": "SECTOR_COMPLETED"
+      },
+      "errors": []
+    },
+    {
+      "name": "finale-390",
+      "elapsed": 111466.09999999404,
+      "frames": 6565,
+      "minHp": 65.19800000000005,
+      "maxEnemies": 13,
+      "final": {
+        "elapsed": 111340.19999998211,
+        "time": 108.8999999999951,
+        "distance": 217.5710790559219,
+        "hp": 90.19800000000005,
+        "lives": 3,
+        "stars": {
+          "count": 3,
+          "next": -1,
+          "remaining": 0
+        },
+        "enemies": 0,
+        "visible": 0,
+        "frameMs": 16.59999999999127,
+        "drawCalls": 37,
+        "triangles": 130562,
+        "state": "SECTOR_COMPLETED"
+      },
+      "errors": []
+    },
+    {
+      "name": "finale-430",
+      "elapsed": 113190,
+      "frames": 3792,
+      "minHp": 79.22000000000004,
+      "maxEnemies": 14,
+      "final": {
+        "elapsed": 112949.89999998212,
+        "time": 110.24999999999503,
+        "distance": 217.5710790559219,
+        "hp": 104.22000000000004,
+        "lives": 3,
+        "stars": {
+          "count": 3,
+          "next": -1,
+          "remaining": 0
+        },
+        "enemies": 0,
+        "visible": 0,
+        "frameMs": 16.80000000000291,
+        "drawCalls": 38,
+        "triangles": 131402,
+        "state": "SECTOR_COMPLETED"
+      },
+      "errors": []
+    },
+    {
+      "name": "aleja-nova-430",
+      "elapsed": 110150.90000000596,
+      "frames": 6323,
+      "minHp": 81.98000000000002,
+      "maxEnemies": 14,
+      "final": {
+        "elapsed": 109927.60000000596,
+        "time": 108.59999999999512,
+        "distance": 217.5710790559219,
+        "hp": 106.98000000000002,
+        "lives": 3,
+        "stars": {
+          "count": 3,
+          "next": -1,
+          "remaining": 0
+        },
+        "enemies": 0,
+        "visible": 0,
+        "frameMs": 16.59999999999127,
+        "drawCalls": 32,
+        "triangles": 129134,
+        "state": "SECTOR_COMPLETED"
+      },
+      "errors": []
+    }
+  ],
+  "simulations": {
+    "allCombinations": 11,
+    "additionalSeedRuns": 12,
+    "completed": 23
+  },
+  "maximumMuzzleErrorMeters": 0.0165
+}

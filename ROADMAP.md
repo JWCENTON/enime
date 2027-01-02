@@ -1,5 +1,9 @@
 # Roadmap
 
+## V0.9.9.1
+
+Aleja Gwiazd package 02, guardian model and laser attacks, authored reward and weapon variants, six-second impulse, baked court lighting and first rear armor silhouette. Further sectors remain outside scope.
+
 ## V0.9.9
 
 Aleja Gwiazd, the second sector of Krakow. Optional three-of-five star pulse, riverside geographical continuity, existing guardian and checkpoints. Owner visual acceptance, physical-phone performance and the remaining thirteen geographical connections are open. Further sectors remain outside this release.

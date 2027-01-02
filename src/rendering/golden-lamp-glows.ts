@@ -4,7 +4,7 @@ import poolUrl from '../../assets/environment/golden-hour/pool.png?url';
 import { wawelProps } from '../world/wawel-props';
 import type { WorldSpace } from '../world/world-space';
 /** Static instanced lamp glow and ground pools; no per-lamp lights. */
-export function goldenLampGlows(world: WorldSpace, placements = wawelProps) {
+export function goldenLampGlows(world: WorldSpace, placements = wawelProps, bakedPools = false) {
   const group = new THREE.Group(),
     lamps = placements.filter((p) => p.kind === 'lamp');
   const create = (url: string, opacity: number) => {
@@ -35,7 +35,7 @@ export function goldenLampGlows(world: WorldSpace, placements = wawelProps) {
     return new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), material, lamps.length);
   };
   const halos = create(haloUrl, 0.72),
-    pools = create(poolUrl, 0.68),
+    pools = bakedPools ? undefined : create(poolUrl, 0.68),
     dummy = new THREE.Object3D();
   lamps.forEach((p, i) => {
     dummy.position.set(p.x, p.y + 3.02, p.z);
@@ -43,6 +43,7 @@ export function goldenLampGlows(world: WorldSpace, placements = wawelProps) {
     dummy.scale.set(1.65, 1.65, 1);
     dummy.updateMatrix();
     halos.setMatrixAt(i, dummy.matrix);
+    if (!pools) return;
     const center = world.at(p.distance),
       direction = world.forward(p.distance);
     const side = Math.sign((p.x - center.x) * -direction.z + (p.z - center.z) * direction.x);
@@ -54,7 +55,10 @@ export function goldenLampGlows(world: WorldSpace, placements = wawelProps) {
     pools.setMatrixAt(i, dummy.matrix);
   });
   halos.computeBoundingSphere();
-  pools.computeBoundingSphere();
-  group.add(halos, pools);
+  group.add(halos);
+  if (pools) {
+    pools.computeBoundingSphere();
+    group.add(pools);
+  }
   return group;
 }

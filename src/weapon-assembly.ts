@@ -21,7 +21,9 @@ export class WeaponAssemblySystem {
   }
   update(p: ProgressionView, level: number, assets: Map<string, GLTF>, dt: number, fire: boolean) {
     if (!this.player) return;
-    const name = weaponModel(p, level);
+    const model = weaponModel(p, level);
+    const variant = 'aleja-' + model;
+    const name = level === 2 && assets.has(variant) ? variant : model;
     if (name !== this.name) {
       const asset = assets.get(name);
       if (!asset) return;

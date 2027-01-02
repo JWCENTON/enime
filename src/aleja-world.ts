@@ -1,3 +1,4 @@
+import courtLight from '../assets/textures/aleja-court.png?url';
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import {
@@ -29,6 +30,7 @@ function smoothstep(a: number, b: number, x: number) {
 /** A continuous stone surface shares the same graded terrain as simulation. */
 function promenade(world: WorldSpace) {
   const positions: number[] = [],
+    lighting: number[] = [],
     uv: number[] = [],
     indices: number[] = [];
   const start = 18.5,
@@ -43,6 +45,7 @@ function promenade(world: WorldSpace) {
       const p = world.route.world(d, half * ((2 * j) / columns - 1), 0);
       positions.push(p.x, world.ground(p.x, p.z) + alejaRoadRise + 0.04, p.z);
       uv.push(p.x / 4.2, p.z / 4.2);
+      lighting.push(0.5 + (half * ((2 * j) / columns - 1)) / 20, d / 256);
       if (i < rows && j < columns) {
         const a = i * (columns + 1) + j,
           b = a + columns + 1;
@@ -53,9 +56,17 @@ function promenade(world: WorldSpace) {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geometry.setAttribute('uv1', new THREE.Float32BufferAttribute(lighting, 2));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
+  const baked = new THREE.TextureLoader().load(courtLight);
+  baked.flipY = false;
+  baked.channel = 1;
+  baked.colorSpace = THREE.SRGBColorSpace;
   const material = new THREE.MeshStandardMaterial({
+    emissive: 0xffffff,
+    emissiveMap: baked,
+    emissiveIntensity: 0.84,
     ...wawelSurface('concrete_pavement_02'),
     color: 0xb6bdc9,
     roughness: 0.72,
@@ -212,7 +223,7 @@ export function* buildAlejaSector(
   );
   group.add(
     boulevard.group,
-    goldenLampGlows(world, alejaProps),
+    goldenLampGlows(world, alejaProps, true),
     treeShadows(
       world,
       alejaProps

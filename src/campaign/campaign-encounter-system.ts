@@ -1,3 +1,4 @@
+import { isStarAvenue } from '../config/star-avenue.ts';
 import { isWawelSlice } from '../config/stage-one.ts';
 import { archetypes, campaignWaveArchetype } from '../config/enemy-archetypes.ts';
 import { SectorGuardianController } from './sector-guardian-controller.ts';
@@ -61,7 +62,7 @@ export class CampaignEncounterSystem {
     this.tutorialCount = 0;
     this.missile = this.heavy = this.boss = false;
     this.bossController.reset(level);
-    this.guardian.reset(level, isWawelSlice(this.sector));
+    this.guardian.reset(level, isWawelSlice(this.sector), isStarAvenue(this.sector));
   }
   // Scenario setup consumes historical schedule entries before timed measurement begins.
   primeScenario(time: number) {

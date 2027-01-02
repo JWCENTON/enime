@@ -1,6 +1,7 @@
 import type { Threat } from '../ascension-types.ts';
 
 const baseNames = [
+  'aleja-zadlo',
   'iskra',
   'iskra-armored',
   'scout-drone',
@@ -21,21 +22,24 @@ export function droneRenderName(
   wawel = false,
   aleja = false,
 ) {
-  const base =
-    aleja && ordinaryScout(threat)
-      ? 'iskra'
-      : wawel && threat.kind !== 'missile'
-        ? threat.kind === 'heavy'
-          ? 'iskra-armored'
-          : 'iskra'
-        : threat.archetype && threat.archetype !== 'scout' && threat.archetype !== 'heavy'
-          ? 'drone-' + threat.archetype
-          : threat.kind === 'scout'
-            ? 'scout-drone'
-            : threat.kind === 'heavy'
-              ? 'heavy-drone'
-              : 'missile';
-  return detail === 0 ? base : `${base}-lod${detail}`;
+  const base = renderBase(threat, wawel, aleja);
+  return detail === 0 ? base : base + '-lod' + detail;
+}
+function renderBase(threat: Readonly<Threat>, wawel: boolean, aleja: boolean) {
+  if (aleja && threat.bossPart === 'guardian') return 'aleja-zadlo';
+  return aleja && ordinaryScout(threat)
+    ? 'iskra'
+    : wawel && threat.kind !== 'missile'
+      ? threat.kind === 'heavy'
+        ? 'iskra-armored'
+        : 'iskra'
+      : threat.archetype && threat.archetype !== 'scout' && threat.archetype !== 'heavy'
+        ? 'drone-' + threat.archetype
+        : threat.kind === 'scout'
+          ? 'scout-drone'
+          : threat.kind === 'heavy'
+            ? 'heavy-drone'
+            : 'missile';
 }
 
 function ordinaryScout(threat: Readonly<Threat>) {

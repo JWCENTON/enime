@@ -60,9 +60,9 @@ export function encounterSchedule(sector: Sector): Event[] {
 function alejaSchedule(sector: Sector): Event[] {
   const speed = TRAVEL_SPEED_METERS_PER_SECOND;
   const choices: readonly [number, Upgrade, Upgrade][] = [
-    [28, sector.left, 'repair'],
-    [57, 'rate', 'repair'],
-    [173, 'damage', 'shield'],
+    [28, 'rate', 'armor'],
+    [57, 'damage', 'health'],
+    [173, 'double', 'shield'],
   ];
   const events: Event[] = choices.map(([d, left, right], i) => ({
     at: (d - 12.5) / speed,
@@ -72,12 +72,12 @@ function alejaSchedule(sector: Sector): Event[] {
   }));
   // Waves approach physically from 34 m ahead. The staggered groups cover both
   // the earliest third-plate acquisition and the latest possible acquisition.
-  for (const [index, distance] of [5, 23, 42, 60, 78, 94, 111, 124, 145, 164, 188].entries())
+  for (const [index, distance] of [5, 23, 42, 60, 78, 94, 101, 124, 149, 164, 188].entries())
     events.push({
       at: distance / speed,
       kind: 'wave',
-      formation: formations[index % formations.length],
-      count: index < 3 ? 3 : 4,
+      formation: distance === 124 ? 'chevron' : formations[index % formations.length],
+      count: distance === 124 ? 5 : index < 3 ? 3 : 4,
       spacing: 1.55,
     });
   events.push({ at: 155 / speed, kind: 'heavy' });

@@ -27,12 +27,44 @@ def outward_edges(pts):
         normal=(sign*dz/length,-sign*dx/length)
         yield a,b,length,normal,math.atan2(-dz,dx)
 
+def square_front(left,right,length,normal,rot,base,h,count):
+    # Art-directed limestone shopfronts on the mapped facades looking into the arena.
+    bay=length/count
+    def add(t,y,out,width,depth,ht,mat):
+        x=left[0]+(right[0]-left[0])*t+normal[0]*out
+        z=left[1]+(right[1]-left[1])*t+normal[1]*out
+        detail_box('Powisle',xyz(x,z,base+y),(width,depth,ht),mat,rot)
+    for y,thick,mat in [(0.15,.42,slate),(3.36,.21,limestone),(3.6,.08,frame),(h-.42,.15,limestone)]:
+        add(.5,y,.16,length,.5,thick,mat)
+    for n in range(count):
+        t=(n+.5)/count
+        add(t,1.58,.11,bay-.32,.29,2.68,frame)
+        add(t,1.58,.27,bay-.53,.06,2.38,light if n%3 else window)
+        for k in (-1,1):
+            add(t+k*.208/count,1.56,.32,.052,.09,2.46,frame)
+        add(t,2.15,.32,bay-.36,.1,.09,frame)
+        add(t,2.87,.55,bay-.07,1.28,.13,patina if n%4 else slate)
+        add(t,2.75,1.15,bay-.07,.095,.17,patina if n%4 else slate)
+        add(t,2.65,1.15,bay-.07,.1,.032,light)
+        add(n/count,1.7,.21,.23,.55,3.3,limestone)
+        if n%3==1:
+            add(t,3.86,.52,bay-.18,1.06,.14,limestone)
+            add(t,4.7,1.02,bay-.24,.055,.06,frame)
+            for k in range(9):
+                add(t+(k-4)*.1/count,4.29,1.02,.035,.04,.8,frame)
+        for floor in range(1,min(5,int(h/3))):
+            add(t,floor*3+2.55,.18,1.47,.36,.13,limestone)
+            add(t,floor*3+2.12,.255,1.06,.05,.058,frame)
+            if floor==1:add(t,floor*3+2.73,.14,.29,.33,.32,limestone)
+
 def facade_detail(b,pts,base,h):
     near=min(math.dist(p,q) for p in pts for q in scene_data['points'][::5])<68
     for edge,a in enumerate(outward_edges(pts)):
         left,right,length,normal,rot=a
         count=max(1,int(length/2.5))
-        for floor in range(0,min(6,max(1,int(h/3)))):
+        frontage=b['id'] in ('139578493','139578544') and length>4 and normal[0]*.78+normal[1]*.62>.3
+        if frontage:square_front(left,right,length,normal,rot,base,h,count)
+        for floor in range(1 if frontage else 0,min(6,max(1,int(h/3)))):
             y=base+1.15+floor*3
             if y+1.35>base+h-.35:continue
             for i in range(count):
@@ -71,7 +103,7 @@ for b in scene_data['buildings']:
     if h>5:roof('Slate roof '+b['id'],pts,base+h,min(3.2,h*.2),slate)
     facade_detail(b,pts,base,h)
 for mat,(verts,faces) in details.items():mesh('Batched Aleja facade details',verts,faces,mat)
-for mat in [limestone,slate,frame,window,light,roof_green,*paint]:
+for mat in [limestone,patina,slate,frame,window,light,roof_green,*paint]:
     objects=[o for o in bpy.context.scene.objects if o.type=='MESH' and o.data.materials and o.data.materials[0]==mat]
     if not objects:continue
     bpy.ops.object.select_all(action='DESELECT')

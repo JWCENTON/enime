@@ -20,6 +20,7 @@ export interface ProjectileFrame {
   barriers: Barrier[];
   level: number;
   wawel?: boolean;
+  avenue?: boolean;
   nearby: (point: Vec) => Threat[];
   effect: (point: Vec, size?: number, kind?: CombatEffectKind) => void;
   obstacle?: (x: number, y: number, z: number, radius: number) => boolean;
@@ -99,6 +100,7 @@ export class ProjectileCombatSystem {
         t.hp > 0 &&
         !t.resolution &&
         !t.environmentFlight &&
+        !t.arrivalRemaining &&
         (!frame.wawel ||
           t.kind === 'missile' ||
           iskraCombatActive(t, frame.world.surfaceHeight(t.x, t.z)));
@@ -114,7 +116,9 @@ export class ProjectileCombatSystem {
           ? { x: 0.83, y: 0.65, z: 1.04 }
           : frame.wawel && t.kind === 'scout'
             ? { x: 0.605, y: 0.32, z: 0.48 }
-            : projectileHull(t.kind, t.archetype),
+            : frame.avenue && t.bossPart === 'guardian'
+              ? { x: 2.17, y: 0.65, z: 1.48 }
+              : projectileHull(t.kind, t.archetype),
         yaw,
         alive,
         stopOnHit: guarded,
@@ -197,6 +201,7 @@ export class ProjectileCombatSystem {
             other.hp > 0 &&
             !other.resolution &&
             !other.environmentFlight &&
+            (!frame.avenue || !other.arrivalRemaining) &&
             (!frame.wawel || !armoredGuardian(other, frame.level)) &&
             (!frame.wawel ||
               iskraCombatActive(other, frame.world.surfaceHeight(other.x, other.z))) &&
@@ -219,6 +224,7 @@ export class ProjectileCombatSystem {
           other.hp > 0 &&
           !other.resolution &&
           !other.environmentFlight &&
+          (!frame.avenue || !other.arrivalRemaining) &&
           distance(other, t) <= combatConfig.scoutSplashRadius &&
           (!frame.wawel ||
             (iskraCombatActive(other, frame.world.surfaceHeight(other.x, other.z)) &&

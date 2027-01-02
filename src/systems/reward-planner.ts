@@ -1,3 +1,4 @@
+import { isStarAvenue } from '../config/star-avenue.ts';
 import { capsuleHealth } from '../config/reward-durability.ts';
 import {
   applyReward,
@@ -31,7 +32,9 @@ export function planRewardPairs(
     for (const event of new EncounterDirector(sector).advance(sector.duration)) {
       if (event.kind !== 'choice') continue;
       const pair = validPair(
-        event.offers,
+        isStarAvenue(sector) && entryHealth !== undefined && entryHealth < progression.maxHealth
+          ? event.offers.map((reward) => (reward === 'health' ? 'repair' : reward))
+          : event.offers,
         (r) =>
           (r !== 'repair' || entryHealth === undefined || entryHealth < progression.maxHealth) &&
           canReward(reserved, r, level, registry),

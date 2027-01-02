@@ -1,3 +1,4 @@
+import { isStarAvenue } from '../config/star-avenue';
 import { usesWalkingPilot } from '../config/pilot-presentation';
 import { RouteOrientationController } from './route-orientation-controller';
 import type { GameplayView } from './gameplay-view.ts';
@@ -74,9 +75,16 @@ export class CharacterRenderer {
     this.mixer?.update(paused ? 0 : dt);
     this.locomotion.apply(this.player);
     this.armor.update(
-      Math.max(previewArmor, battle.progression.armorLevel, battle.stage === 2 ? 2 : 0),
+      Math.max(
+        previewArmor,
+        battle.progression.armorLevel,
+        battle.stage === 2 || (isStarAvenue(battle.sector) && battle.progression.armorLevel > 0)
+          ? 2
+          : 0,
+      ),
       1,
       dt,
+      isStarAvenue(battle.sector),
     );
     this.weapon.update(
       battle.progression,

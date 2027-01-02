@@ -23,6 +23,7 @@ export class SectorRuntime {
   private configLevel = 0;
   private configValue?: Readonly<ReturnType<typeof levelConfig>>;
   private readonly avenue = new StarAvenue();
+  private pulseWaveSent = false;
   private activeLevel = 1;
   constructor(seed: number, registry: CampaignRegistry, factory?: WorldFactory) {
     this.registry = registry;
@@ -53,6 +54,7 @@ export class SectorRuntime {
   begin(level: number) {
     this.activeLevel = level;
     this.avenue.reset();
+    this.pulseWaveSent = false;
     this.entrySeedValue = this.seed;
     this.worldValue = this.factory(level);
   }
@@ -105,6 +107,26 @@ export class SectorRuntime {
   }
   advance(time: number, dt: number, difficulty: number, spawn: SpawnThreat) {
     if (this.encounterSource) this.encounterSource();
-    else this.encounters.advance(time, dt, difficulty, spawn, () => this.random());
+    else {
+      const remaining = this.stars?.remaining ?? 0;
+      if (
+        !this.pulseWaveSent &&
+        remaining > 0 &&
+        remaining <= avenue.seconds - avenue.reinforcementDelay + 1e-9
+      ) {
+        this.pulseWaveSent = true;
+        for (const lane of [-3, -1.5, 0, 1.5, 3]) {
+          const threat = spawn(
+            'scout',
+            -24 - Math.abs(lane) * 1.25,
+            lane,
+            1.6 + Math.abs(lane) * 0.3,
+            'scout',
+          );
+          if (threat) threat.arrivalRemaining = avenue.arrivalSeconds;
+        }
+      }
+      this.encounters.advance(time, dt, difficulty, spawn, () => this.random());
+    }
   }
 }

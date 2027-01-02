@@ -9,6 +9,7 @@ import type { Vec } from '../steering.ts';
 import { affectedByPulse } from '../systems/star-avenue.ts';
 export interface DroneFrame {
   pulse?: boolean;
+  guardianLaser?: boolean;
   player: Vec;
   previousPlayer: Vec;
   forward: Vec;
@@ -69,6 +70,7 @@ export class DroneMovementSystem {
       dot(subtract(t, player), forward),
       distance(t, player),
     );
+    if (frame.guardianLaser && this.advanceArrival(t, dt)) return;
     if (frame.pulse && affectedByPulse(t)) {
       this.suspendAttack(t);
       return;
@@ -77,10 +79,7 @@ export class DroneMovementSystem {
       t.pulseSuspended = undefined;
       t.headingYaw = undefined;
     }
-    if (t.arrivalRemaining && t.arrivalRemaining > 0) {
-      t.arrivalRemaining = Math.max(0, t.arrivalRemaining - dt);
-      return;
-    }
+    if (this.advanceArrival(t, dt)) return;
     if (t.environmentFlight) {
       t.age += dt;
       t.x += t.environmentFlight.x * dt;
@@ -108,6 +107,11 @@ export class DroneMovementSystem {
     });
     if (wasApproaching && t.state === 'TRACK') slots.reserve(t);
   }
+  private advanceArrival(t: Threat, dt: number) {
+    if (!t.arrivalRemaining || t.arrivalRemaining <= 0) return false;
+    t.arrivalRemaining = Math.max(0, t.arrivalRemaining - dt);
+    return true;
+  }
   private suspendAttack(t: Threat) {
     t.readable = t.telegraph = 0;
     t.headingYaw ??= Math.atan2(t.vx, t.vz);
@@ -118,7 +122,7 @@ export class DroneMovementSystem {
     if (t.state === 'INTERCEPT' || t.state === 'ATTACK_TELEGRAPH') t.state = 'TRACK';
   }
   private holdLaser(t: Threat, frame: DroneFrame, readable: boolean, dt: number) {
-    if (!frame.lockedCharge) return false;
+    if (!frame.lockedCharge && !(frame.guardianLaser && t.bossPart === 'guardian')) return false;
     if (t.laser?.phase !== 'WARNING') {
       if (t.bossPart || readable)
         t.headingYaw = Math.atan2(frame.player.x - t.x, frame.player.z - t.z);

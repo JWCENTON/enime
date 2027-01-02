@@ -15,11 +15,11 @@ assert.equal(s.next, 2);
 for (const p of avenue.plates.slice(2))
   s.advance(0.1, p.distance - 2, p.lane, p.distance + 2, p.lane);
 assert.equal(s.count, 3);
-assert.equal(s.remaining, 3);
+assert.equal(s.remaining, 6);
 assert.equal(s.next, -1);
 s.advance(0, 185, 0, 185, 0);
-assert.equal(s.remaining, 3);
-s.advance(4, 185, 0, 186, 0);
+assert.equal(s.remaining, 6);
+s.advance(6, 185, 0, 186, 0);
 assert.equal(s.remaining, 0);
 s.reset();
 assert.equal(s.count, 0);
@@ -56,13 +56,13 @@ for (const fps of [15, 30, 60, 120]) {
   }
   assert.equal(b.stars.count, 3);
   assert.equal(marker.visible, false);
-  assert.equal(b.stars.remaining, 3);
+  assert.equal(b.stars.remaining, 6);
   const t = d.spawnThreat('scout', -12, -3, 1.8);
   assert.ok(t);
   const pos = [t.x, t.y, t.z];
   b.step(1 / fps, 0);
   assert.deepEqual([t.x, t.y, t.z], pos);
-  for (let i = 0; i < fps * 4; i++) b.step(1 / fps, 0);
+  for (let i = 0; i < fps * 6 - 1; i++) b.step(1 / fps, 0);
   assert.equal(b.stars.remaining, 0);
   assert.equal(b.restart(), true);
   assert.equal(b.lives, 2);
@@ -89,7 +89,7 @@ for (let a = 0; a < 3; a++)
         state.advance(0.1, p.distance - 2, lane, p.distance + 2, lane);
       }
       assert.equal(state.count, 3);
-      assert.ok(state.remaining > 2.7);
+      assert.ok(state.remaining > 5.7);
       assert.equal(state.next, -1);
       for (const i of [a, b, c]) assert.ok(state.collected(i));
     }

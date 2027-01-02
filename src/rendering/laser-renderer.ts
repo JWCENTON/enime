@@ -151,7 +151,7 @@ export class LaserRenderer {
   }
   private finalFlash(battle: GameplayView, finishingHit: boolean) {
     const dead = battle.guardianDefeat;
-    if (dead && finishingHit)
+    if (dead && finishingHit && battle.level === 1)
       this.flashLights(battle, dead, Math.atan2(dead.eye.x - dead.x, dead.eye.z - dead.z));
   }
   private scenicSalvo(battle: GameplayView) {

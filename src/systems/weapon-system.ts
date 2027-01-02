@@ -6,6 +6,8 @@ import {
   weaponDefinitions,
   weaponMount,
   walkingWeaponMount,
+  alejaMuzzleLengths,
+  alejaWeaponMount,
   type WeaponDefinition,
 } from '../config/weapons.ts';
 import { AimController } from '../physics/aim-controller.ts';
@@ -41,7 +43,11 @@ export class WeaponSystem {
     walking = false,
   ): Projectile[] {
     const size = progression.physicalHeight / 1.7;
-    const mount = walking ? walkingWeaponMount : { ...weaponMount, lateral: 0 };
+    const mount = walking
+      ? level === 2
+        ? alejaWeaponMount
+        : walkingWeaponMount
+      : { ...weaponMount, lateral: 0 };
     const base = add(
       add(
         add(foot, { x: 0, y: mount.height * size, z: 0 }),
@@ -61,10 +67,15 @@ export class WeaponSystem {
     const weapon = selectWeapon(progression, level, this.definitions);
     const pattern = (weapon.firePattern ?? standardFirePattern)(progression);
     return Array.from({ length: pattern.count }, (_, i) => {
-      const offset = pattern.offset(i) * size;
+      const offset = pattern.offset(i) * size * (level === 2 ? 0.077 / weaponMount.spacing : 1);
       const origin = add(
         add(base, scale(right, offset)),
-        scale(direction, weapon.muzzleLength * size),
+        scale(
+          direction,
+          (level === 2
+            ? (alejaMuzzleLengths[weapon.model] ?? weapon.muzzleLength)
+            : weapon.muzzleLength) * size,
+        ),
       );
       const spread = pattern.spread(i);
       const velocity = scale(

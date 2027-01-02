@@ -11,7 +11,7 @@ export function missionAssets(urls: Record<string, string>, level: number, pilot
       if (level === 2) return alejaAsset(boulevard, name, pilot);
       return (
         !boulevard &&
-        name !== 'aleja-architecture-v099' &&
+        !name.startsWith('aleja-') &&
         !name.startsWith('wawel-') &&
         !name.startsWith('iskra') &&
         !name.endsWith('-v097') &&
@@ -38,13 +38,13 @@ function stageOneAsset(boulevard: boolean, name: string, pilot: Pilot) {
 
 function alejaAsset(boulevard: boolean, name: string, pilot: Pilot) {
   return (
-    name === 'aleja-architecture-v099' ||
+    name.startsWith('aleja-') ||
+    /^crack-[123]$/.test(name) ||
     name === 'wawel-v09810' ||
     name === pilot + '-walk' ||
     name === pilot + '-armor-kit' ||
     /^(iskra|heavy-drone|drone-flanker|missile)(-lod[12])?$/.test(name) ||
     name.startsWith('weapon-') ||
-    name === 'choice-capsule' ||
     (boulevard &&
       /^(bench|bin|golden-lamp|flower-trough|river-launch|wisla-post|wisla-balustrade-240|green04|plac05|wawel02)(-low)?$/.test(
         name,

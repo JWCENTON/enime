@@ -7,7 +7,10 @@ import { add, dot, scale, subtract } from '../physics/vector.ts';
 import type { WorldSpace } from '../world/world-space.ts';
 import { affectedByPulse } from './star-avenue.ts';
 
+import { isStarAvenue, zadloPort } from '../config/star-avenue.ts';
+import type { Sector } from '../campaign/encounter-types.ts';
 interface LaserFrame {
+  sector?: Sector;
   pulse?: boolean;
   playerCenter: Vec;
   forward: Vec;
@@ -29,6 +32,7 @@ export class IskraLaserSystem {
       (t) => t.hp > 0 && !t.resolution && t.laser?.phase === 'WARNING',
     );
     for (const threat of frame.threats) {
+      if (isStarAvenue(frame.sector) && threat.bossPart !== 'guardian') continue;
       if (frame.pulse && affectedByPulse(threat)) {
         threat.laser = undefined;
         this.cycles.delete(threat);
@@ -80,12 +84,9 @@ export class IskraLaserSystem {
     if (this.finishPulse(t)) return;
     const clear = this.eligible(t, frame, state);
     const yaw = t.headingYaw ?? Math.atan2(frame.playerCenter.x - t.x, frame.playerCenter.z - t.z);
-    const origin = iskraAnchor(
-      t,
-      yaw,
-      heavy,
-      heavy ? (state.side ? 'Laser_R' : 'Laser_L') : 'Laser_C',
-    );
+    const origin = isStarAvenue(frame.sector)
+      ? zadloPort(t, yaw, state.side)
+      : iskraAnchor(t, yaw, heavy, heavy ? (state.side ? 'Laser_R' : 'Laser_L') : 'Laser_C');
     const travel = Math.min(frame.routeLengthMeters - frame.routeDistanceMeters, 2.2 * warning);
     const target = add(frame.playerCenter, scale(frame.forward, travel));
     const pulse = state.cycle.tick(t.age, origin, target, clear, (_a, b) =>

@@ -1,13 +1,22 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import type { GameplayView } from './gameplay-view';
-import { isWawelSlice } from '../config/stage-one.ts';
+import { usesWalkingPilot } from '../config/pilot-presentation.ts';
 import type { Reward } from '../progression';
 import type { Barrier } from '../ascension-types';
 import glowAtlas from '../../assets/textures/capsule-glow-v0983.json' with { type: 'json' };
 import { CapsuleFractures } from './capsule-fractures.ts';
 
 const icons: Partial<Record<Reward, string>> = {
+  double: 'aleja-twin',
+  rate: 'aleja-rate',
+  armor: 'aleja-armor',
+  shield: 'aleja-shield',
+  damage: 'aleja-power',
+  repair: 'aleja-repair',
+  health: 'aleja-repair',
+  pierce: 'aleja-power',
+  explosive: 'aleja-power',
   'boost-shield': 'shield',
   'boost-rate': 'burst',
   'boost-double': 'double',
@@ -61,8 +70,18 @@ export class WawelCapsuleRenderer {
     return asset.scene.clone(true);
   }
   private illuminate(icon: THREE.Object3D, reward: Reward) {
-    const color =
-      reward === 'boost-shield' ? 0x54f1ed : reward === 'boost-rate' ? 0xbe86ff : 0xffb84f;
+    const colors: Partial<Record<Reward, number>> = {
+      repair: 0x42ff9c,
+      health: 0x42ff9c,
+      shield: 0x38afff,
+      armor: 0x5cf6ef,
+      rate: 0xb088ff,
+      damage: 0xff7848,
+      double: 0xffd564,
+      'boost-shield': 0x54f1ed,
+      'boost-rate': 0xbe86ff,
+    };
+    const color = colors[reward] ?? 0xffb84f;
     let material = this.rewardMaterials.get(reward);
     let glow = this.glowMaterials.get(reward);
     if (!material) {
@@ -125,7 +144,7 @@ export class WawelCapsuleRenderer {
     return { group, glass, cracks, icon: display, barrier, opened: barrier.unlocked };
   }
   update(battle: GameplayView, time: number) {
-    if (!isWawelSlice(battle.sector)) {
+    if (!usesWalkingPilot(battle.sector)) {
       if (this.models.size) this.clear();
       return;
     }
@@ -135,11 +154,7 @@ export class WawelCapsuleRenderer {
     for (const barrier of battle.barriers) {
       if (!icons[barrier.reward]) continue;
       active.add(barrier.id);
-      let model = this.models.get(barrier.id);
-      if (!model) {
-        model = this.create(barrier);
-        this.models.set(barrier.id, model);
-      }
+      const model = this.modelFor(barrier);
       if (barrier.unlocked && !model.opened) {
         this.fractures.breakAt({ x: barrier.x, y: barrier.y, z: barrier.z }, battle.time);
         model.opened = true;
@@ -163,6 +178,14 @@ export class WawelCapsuleRenderer {
         this.models.delete(id);
       }
     this.fractures.update(battle);
+  }
+  private modelFor(barrier: Readonly<Barrier>) {
+    const prior = this.models.get(barrier.id);
+    if (prior?.barrier === barrier) return prior;
+    prior?.group.removeFromParent();
+    const model = this.create(barrier);
+    this.models.set(barrier.id, model);
+    return model;
   }
   private retire(model: Capsule, battle: GameplayView) {
     const b = model.barrier;

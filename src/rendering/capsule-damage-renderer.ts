@@ -1,3 +1,4 @@
+import { isStarAvenue } from '../config/star-avenue.ts';
 import { isWawelSlice } from '../config/stage-one';
 import * as THREE from 'three';
 import type { GameplayView } from './gameplay-view.ts';
@@ -18,7 +19,7 @@ export class CapsuleDamageRenderer {
   }
   update(battle: GameplayView) {
     this.cracks.count = 0;
-    if (isWawelSlice(battle.sector)) return;
+    if (isWawelSlice(battle.sector) || isStarAvenue(battle.sector)) return;
     for (const capsule of battle.barriers) {
       if (capsule.unlocked || capsule.hp >= capsule.max) continue;
       const severity = Math.min(6, Math.ceil(6 * (1 - capsule.hp / capsule.max)));

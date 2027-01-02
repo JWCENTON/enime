@@ -1,3 +1,4 @@
+import { isStarAvenue } from '../config/star-avenue.ts';
 import { isWawelSlice, stageOne } from '../config/stage-one.ts';
 import { usesWalkingPilot } from '../config/pilot-presentation.ts';
 import { exitFlight } from '../ai/drone-ai.ts';
@@ -85,6 +86,7 @@ export class CombatCoordinator {
         routeDistance: frame.routeDistanceMeters,
         lane: frame.x,
         trackAfter: frame.sector?.trackAfter ?? 0.68,
+        guardianLaser: isStarAvenue(frame.sector),
         lockedCharge: isWawelSlice(frame.sector),
         activeLimit: isWawelSlice(frame.sector)
           ? frame.routeDistanceMeters / frame.routeLengthMeters > 0.55
@@ -103,7 +105,7 @@ export class CombatCoordinator {
     );
   }
   releaseDronePayloads(frame: CombatFrame) {
-    if (isWawelSlice(frame.sector) || frame.pulse) return;
+    if (isWawelSlice(frame.sector) || isStarAvenue(frame.sector) || frame.pulse) return;
     dispatchDronePayloads(
       frame.threats,
       {
@@ -150,6 +152,7 @@ export class CombatCoordinator {
       threats: frame.threats,
       barriers: frame.barriers,
       level: frame.level,
+      avenue: isStarAvenue(frame.sector),
       wawel: isWawelSlice(frame.sector),
       nearby: (p) => this.droneMovement.nearby(p),
       effect: (point, size, kind) => frame.effect(point, size, false, kind),
@@ -195,7 +198,7 @@ export class CombatCoordinator {
     previousPlayer: Vec,
     difficulty: number,
   ) {
-    if (isWawelSlice(frame.sector))
+    if (isWawelSlice(frame.sector) || isStarAvenue(frame.sector))
       this.lasers.advance(frame, (t) => {
         const damage = frame.takeDamage((t.bossPart ? 10 : 4) * difficulty);
         this.stats.impact(t, damage.health, damage.shield);

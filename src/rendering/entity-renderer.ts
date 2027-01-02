@@ -1,4 +1,5 @@
 import { iskraCombatActive, iskraArrivalSeconds } from '../config/iskra';
+import { usesWalkingPilot } from '../config/pilot-presentation';
 import { isWawelSlice } from '../config/stage-one';
 import { isStarAvenue } from '../config/star-avenue';
 import type { GameplayView } from './gameplay-view.ts';
@@ -110,6 +111,7 @@ export class EntityRenderer {
   }
 
   private combatActive(battle: GameplayView, t: Threat) {
+    if (isStarAvenue(battle.sector) && t.arrivalRemaining) return false;
     return (
       !isWawelSlice(battle.sector) ||
       t.kind === 'missile' ||
@@ -320,7 +322,7 @@ export class EntityRenderer {
   private updateCapsules(battle: GameplayView) {
     this.batches.draw(
       'choice-capsule',
-      (isWawelSlice(battle.sector) ? [] : battle.barriers)
+      (usesWalkingPilot(battle.sector) ? [] : battle.barriers)
         .filter((t) => !t.unlocked)
         .map((t) => ({ x: t.x, y: t.y - 1.08, z: t.z, scale: 1 })),
       battle.world,
@@ -353,9 +355,9 @@ export class EntityRenderer {
         t.distanceMeters < battle.routeDistanceMeters + 29,
     )?.pair;
     for (const t of battle.barriers) {
-      if (!isWawelSlice(battle.sector)) active.add(t.id);
+      if (!usesWalkingPilot(battle.sector)) active.add(t.id);
       const p = battle.world.toView(battle.routeDistanceMeters, t);
-      if (!isWawelSlice(battle.sector)) {
+      if (!usesWalkingPilot(battle.sector)) {
         let model = this.rewards.get(t.id);
         if (!model) {
           model = this.rewardCache.acquire(t.reward);

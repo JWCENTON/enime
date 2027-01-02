@@ -22,3 +22,17 @@ All files are exact owner-supplied originals under `assets/models/`. Procedural 
 | aleja-weapon-reinforced-pistol | 420 | 33884 |
 | aleja-weapon-dual-pistol | 528 | 41128 |
 | aleja-weapon-triple-pistol | 636 | 48340 |
+
+## V0.9.9.3 owner-supplied HUSARZ models
+
+All eleven production GLBs are exact owner-supplied files. See ASSET_LICENSES.md and V0993_RELEASE.md. The weapons and armor use original procedural materials, geometry and named socket/joint anchors; no embedded animation clips. Existing WalkFire animation, socket flash presentation and rotor systems animate them at runtime.
+
+| Assets | Triangles per model |
+| --- | ---: |
+| KAI/NOVA fitted plates | 2472 |
+| KAI/NOVA pistol and reinforced pistol | 1756 |
+| KAI/NOVA dual pistol | 2160 |
+| KAI/NOVA triple pistol | 2564 |
+| Lipa, Klon, Topola, Kasztan high detail | 7068 |
+| Each corresponding low detail | 860 |
+| Shared tree library total | 31712 |

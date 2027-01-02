@@ -3,8 +3,8 @@
 - [x] Clean develop; read LOCAL, inspect reference renders and patch check passed.
 - [x] Integrate all eleven byte-identical GLBs, entry geometry, eight tree modules, pilot-specific weapons and effects; strict/lint/format/build passed on integrated source.
 - [x] Pulse release clears 3–9 frozen units in ten paths without damage; two-phase guardian, 100 shield HP, hit flashes, escorts, both pilot socket fits, shield colors and manifest pass. Three real replay chains pass after correcting the test to compare semantic save state on resume; byte identity during replays verified.
-- [ ] Full quality, regression, Playwright, recordings, benchmark and transfer.
-- [ ] Release documentation, commits, develop push, SHA and CI.
+- [x] Full quality, 64/64 Playwright including 14 boundaries, both normal-speed pilot recordings, replay chain, decoded visual review, matching comparisons, final 12/14 sustained hardware benchmark and production transfer complete.
+- [x] Source synchronized; release documentation, additional regression tests and compact evidence prepared. Final SHA and both CI results verified in the delivery report.
 
 # Active task — V0.9.9.2 Aleja Gwiazd (baseline d7fee23)
 

@@ -416,3 +416,7 @@ Sustained desktop Intel UHD 620 measurements in Aleja: 58.85 FPS (12 scouts), 59
 Final-code repeats under measured background OneDrive CPU contention: 18.04/33.69 FPS and 24.96/33.49 FPS (12/14 scouts). All three benchmark sets are retained; reliable sustained 60 FPS under concurrent load is unverified. No quality, resolution, simulation workload or system synchronization settings were altered.
 
 After measured synchronization load subsided, the final-code quiet repeat recovered to 58.87 and 58.15 FPS, p95 16.9/16.8 ms, p99 17.1/33.3 ms, max 533.3/366.6 ms. Raw samples are under artifacts/v0.9.9.2/benchmark-quiet; all four benchmark sets are retained.
+
+## V0.9.9.3
+
+HUSARZ 01 quiet-host sustained 12/14-drone benchmark: 58.18/59.27 FPS (3492/3557 frames), p95 and p99 16.8 ms, maximum 733.3/333.4 ms. Actual 60.016-second elapsed frames, 5-second warm-up, MEDIUM, 390×844 DPR 1, Intel UHD 620 D3D11. Mean geometry increased to approximately 225k triangles with the new tree library. Stage 2 fresh transfer is 25.51/25.57 MB for KAI/NOVA; Stage 1 GLB transfer remained unchanged. See V0993_RELEASE.md and local raw benchmark files.

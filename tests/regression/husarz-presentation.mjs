@@ -51,3 +51,66 @@ for (const name of ['Lipa', 'Klon', 'Topola', 'Kasztan'])
 console.log(
   'PASS: blue/violet/both/depleted shell, actual selected pilot manifest, Stage 1 isolation and eight tree modules',
 );
+import { scenarioSimulation, scenario } from '../fixtures-simulation.mjs';
+import { geographicWorld } from '../../src/world/geography.ts';
+const base = scenarioSimulation('kai', 42, 'HARD', undefined, geographicWorld);
+const pulse = scenarioSimulation('kai', 42, 'HARD', { ...base.save(), level: 2 }, geographicWorld);
+const access = scenario(pulse);
+access.setEncounterSource(() => {});
+access.configureScenario({ threats: [], bolts: [], distance: 90 });
+const frozen = [-2.5, 0, 2.5].map((lane) => {
+  const t = access.spawnThreat('scout', -20, lane, 1.8, 'scout');
+  assert.ok(t);
+  t.pulseSuspended = true;
+  t.arrivalRemaining = undefined;
+  return t;
+});
+const before = {
+  hp: pulse.hp,
+  kills: pulse.kills,
+  shotDown: pulse.resolutions.SHOT_DOWN,
+  bursts: pulse.bursts.length,
+};
+pulse.step(1 / 60, 0);
+assert.equal(pulse.hp, before.hp);
+assert.equal(pulse.kills - before.kills, 3);
+assert.equal(pulse.resolutions.SHOT_DOWN - before.shotDown, 3);
+assert.equal(pulse.bursts.length - before.bursts, 3);
+assert(frozen.every((t) => t.resolution === 'SHOT_DOWN'));
+pulse.step(1 / 60, 0);
+assert.equal(pulse.kills - before.kills, 3);
+assert.equal(pulse.resolutions.SHOT_DOWN - before.shotDown, 3);
+console.log(
+  'PASS: three suspended threats release into exactly three one-time deaths, explosions and eliminations; no player damage',
+);
+const dualSave = base.save();
+dualSave.progression.shieldLevel = 30;
+dualSave.shield = 30;
+const dual = scenarioSimulation('kai', 42, 'HARD', dualSave, geographicWorld);
+const dualAccess = scenario(dual);
+dualAccess.setEncounterSource(() => {});
+dualAccess.configureScenario({ distance: 40, threats: [], bolts: [], shield: 30 });
+const boost = dual.barriers.find((t) => t.reward === 'boost-shield');
+assert.ok(dualAccess.collectReward({ ...boost, hp: 0, unlocked: true }));
+for (let n = 0; n < 2; n++) {
+  dualAccess.configureScenario({ threats: [], bolts: [] });
+  const t = dualAccess.spawnThreat('scout', -12, 0, 1.5, 'scout');
+  t.hp = t.max = 10000;
+  t.arrivalRemaining = undefined;
+  Object.assign(t, dual.world.offset(dual.routeDistanceMeters, 0, 1.5, 10));
+  const priorBoost = dual.temporaryBoosts.shield,
+    priorShield = dual.shield;
+  for (
+    let i = 0;
+    i < 600 && dual.temporaryBoosts.shield === priorBoost && dual.shield === priorShield;
+    i++
+  )
+    dual.step(1 / 60, 0);
+  assert.equal(dual.temporaryBoosts.shield, false);
+  if (n === 0) assert.equal(dual.shield, 30);
+  else assert.ok(dual.shield < 30);
+  assert.equal(dual.hp, 100);
+}
+console.log(
+  'PASS: first real laser consumes only one-hit protection; next laser consumes barrier without health loss',
+);

@@ -56,3 +56,46 @@ try {
 } finally {
   globalThis.document = previous;
 }
+const original = globalThis.document;
+try {
+  globalThis.document = { getElementById: () => ({ hidden: false }) };
+  const noop = () => {};
+  const live = { level: 4, hp: 71, lives: 2, completed: false };
+  const saved = { version: 2, level: 3, hp: 100, lives: 3 };
+  let current = live;
+  const replay = new ReplaySession(
+    {
+      current: () => current,
+      replace: (v) => {
+        current = v;
+      },
+      saved: () => saved,
+      prepare: async () => {},
+      create: (v) => v,
+      world: () => ({ switch: noop }),
+      input: () => ({ reset: noop }),
+      intro: noop,
+      ready: noop,
+      cancelIntro: noop,
+    },
+    { entry: (level) => ({ level }) },
+    { playing: true, start: noop, pause: noop, resume: noop, closeModal: noop, openModal: noop },
+    { draw: noop },
+  );
+  await replay.begin(3);
+  assert.equal(
+    current.level,
+    3,
+    'live sector 4 unlocks replay 3 even if persisted checkpoint lags',
+  );
+  await replay.begin(4);
+  assert.equal(current.level, 3, 'active sector cannot be replayed as complete');
+  replay.returnToCampaign();
+  assert.equal(current, live);
+  assert.deepEqual(saved, { version: 2, level: 3, hp: 100, lives: 3 });
+  console.log(
+    'PASS: live progress takes precedence over stale saved level, original campaign restored',
+  );
+} finally {
+  globalThis.document = original;
+}

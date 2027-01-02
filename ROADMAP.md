@@ -90,3 +90,7 @@ Implemented the shared entry presentation, campaign-authoritative replay return,
 ## V0.9.8.7
 
 Wawel source masonry correction, shoreline/vegetation cleanup, earlier Dragon encounter and unobstructed guardian court entry. Existing menu, equipment and campaign remain in scope. Verification and outstanding production art work are recorded in docs/V0987_RELEASE.md. V0.9.9 remains outside this release.
+
+## V0.9.9.3 HUSARZ 01
+
+Use owner-provided pilot-specific weapons and fitted armor, shared instanced tree LODs and the graded entry court. Pulse release, shield state and guardian attack presentation use existing simulation and lifecycle boundaries. Replay navigation supports direct Krakow entry and completed-sector chains without altering the originating campaign.

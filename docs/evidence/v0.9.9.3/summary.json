@@ -1,0 +1,464 @@
+{
+  "source": "10d50528921b9228c1efdf2363d46ec801956726",
+  "assets": [
+    {
+      "name": "aleja-kai-plates.glb",
+      "bytes": 77356,
+      "sha256": "CD5DAA99E3155AB296B2FBC62E0A9DF49F4A4E40832A1C224F5AFB09E97CE9E3",
+      "exact": true
+    },
+    {
+      "name": "aleja-nova-plates.glb",
+      "bytes": 77364,
+      "sha256": "F4EFC7547DF2D00AE921A0494752B77164AA807B1644543858A1822C3280A65C",
+      "exact": true
+    },
+    {
+      "name": "aleja-nova-weapon-dual-pistol.glb",
+      "bytes": 79856,
+      "sha256": "069E4C2481FED59CA694EDDCDC2583B3D3771D63D0A6594E391DEE67B62811D0",
+      "exact": true
+    },
+    {
+      "name": "aleja-nova-weapon-pistol.glb",
+      "bytes": 62844,
+      "sha256": "B6313186719E82A597C92453F7818B50340700E83EDF56E4D5C0150805D273AA",
+      "exact": true
+    },
+    {
+      "name": "aleja-nova-weapon-reinforced-pistol.glb",
+      "bytes": 62844,
+      "sha256": "AE14C62CB8AE23FA9A6853AC01D6E4217F544D4BA3794CC5AB9BDD8C81340580",
+      "exact": true
+    },
+    {
+      "name": "aleja-nova-weapon-triple-pistol.glb",
+      "bytes": 96832,
+      "sha256": "39168473072EED24512EED836B16C12367BD8C9754096D65F2ACECF4C26F8790",
+      "exact": true
+    },
+    {
+      "name": "aleja-trees.glb",
+      "bytes": 1736184,
+      "sha256": "578F9C339057F30C26D971BB9820572D01C4FCB65075257764B84734EBF38AC7",
+      "exact": true
+    },
+    {
+      "name": "aleja-weapon-dual-pistol.glb",
+      "bytes": 79872,
+      "sha256": "1CB517A0725FD1A0500C303962D314EF3F7FF43F3E7FCF65D2365F802B880CD5",
+      "exact": true
+    },
+    {
+      "name": "aleja-weapon-pistol.glb",
+      "bytes": 62856,
+      "sha256": "5C3EDF0D418F98E7ABFE1FD025C1BC3709CB8215B0BA1AE3CBB916774009C509",
+      "exact": true
+    },
+    {
+      "name": "aleja-weapon-reinforced-pistol.glb",
+      "bytes": 62860,
+      "sha256": "D560BB0B412FF7ADC5C477BA48E5F48EBADD234FA61F2AE221B4F5E8C4891068",
+      "exact": true
+    },
+    {
+      "name": "aleja-weapon-triple-pistol.glb",
+      "bytes": 96852,
+      "sha256": "0D668BB417A975847057D3468DE71E08A5B3637B96336354C2A1EC62949FB4F1",
+      "exact": true
+    }
+  ],
+  "generator": {
+    "blender": "5.3.1",
+    "outputs": 11,
+    "matchingTriangleMeshNodeCounts": true,
+    "productionFilesExact": true
+  },
+  "recordings": [
+    {
+      "width": 390,
+      "height": 844,
+      "pilot": "kai",
+      "input": "keyboard",
+      "elapsedMs": 108254.39999997616,
+      "time": 105.66666666666195,
+      "hp": 120,
+      "lives": 3,
+      "claimed": 3,
+      "weapon": "aleja-weapon-dual-pistol",
+      "projectileResolutions": {
+        "DRONE_HIT": 70,
+        "CAPSULE_HIT": 13,
+        "BUILDING_HIT": 83,
+        "TERRAIN_HIT": 0,
+        "RANGE_EXPIRED": 35,
+        "PIERCING_CONTINUE": 0
+      },
+      "guardSeconds": 6.766666666666282,
+      "phaseLabel": "ŻĄDŁO · OSŁONA 100",
+      "pulse": {
+        "time": 53.83333333333156,
+        "before": 8,
+        "after": 0,
+        "frames": 60,
+        "p95": 16.799999999995634,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291
+      },
+      "warmGameplay": {
+        "frames": 5539,
+        "p95": 16.799999999999272,
+        "p99": 16.80000000000291,
+        "triangles": 214204.0095685142,
+        "drawCalls": 88.1115724860083
+      },
+      "heap": 184630149,
+      "completion": "SECTOR_COMPLETED",
+      "errors": [],
+      "video": "artifacts/v0.9.9.3/final/videos/finale-390.webm"
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "pilot": "nova",
+      "input": "CDP touch",
+      "elapsedMs": 108362.10000002384,
+      "time": 105.9333333333286,
+      "hp": 120,
+      "lives": 3,
+      "claimed": 3,
+      "weapon": "aleja-nova-weapon-dual-pistol",
+      "projectileResolutions": {
+        "DRONE_HIT": 78,
+        "CAPSULE_HIT": 14,
+        "BUILDING_HIT": 88,
+        "TERRAIN_HIT": 0,
+        "RANGE_EXPIRED": 59,
+        "PIERCING_CONTINUE": 0
+      },
+      "guardSeconds": 7.0333333333329335,
+      "phaseLabel": "ŻĄDŁO · OSŁONA 100",
+      "pulse": {
+        "time": 53.83333333333156,
+        "before": 8,
+        "after": 0,
+        "frames": 59,
+        "p95": 16.700000000004366,
+        "p99": 16.80000000000291,
+        "max": 16.80000000000291
+      },
+      "warmGameplay": {
+        "frames": 5530,
+        "p95": 16.80000000000109,
+        "p99": 16.80000000000291,
+        "triangles": 214367.4636528029,
+        "drawCalls": 82.62350813743218
+      },
+      "heap": 173334992,
+      "completion": "SECTOR_COMPLETED",
+      "errors": [],
+      "video": "artifacts/v0.9.9.3/final/videos/finale-430.webm"
+    }
+  ],
+  "transfer": [
+    {
+      "level": 1,
+      "pilot": "kai",
+      "heap": 70740081,
+      "total": 22532298,
+      "glb": 12111216,
+      "package04": []
+    },
+    {
+      "level": 2,
+      "pilot": "kai",
+      "heap": 91733155,
+      "total": 25509823,
+      "glb": 17565924,
+      "package04": [
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-kai-plates-Da-roWOQ.glb",
+          "encoded": 77356,
+          "transfer": 77656,
+          "decoded": 77356
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-trees-Xucfc5Ft.glb",
+          "encoded": 1736184,
+          "transfer": 1736484,
+          "decoded": 1736184
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-weapon-dual-pistol-IoG0onrA.glb",
+          "encoded": 79872,
+          "transfer": 80172,
+          "decoded": 79872
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-weapon-pistol-e_M06NPG.glb",
+          "encoded": 62856,
+          "transfer": 63156,
+          "decoded": 62856
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-weapon-reinforced-pistol-CSc5XdKl.glb",
+          "encoded": 62860,
+          "transfer": 63160,
+          "decoded": 62860
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-weapon-triple-pistol-BWngbLg4.glb",
+          "encoded": 96852,
+          "transfer": 97152,
+          "decoded": 96852
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "pilot": "nova",
+      "heap": 87750117,
+      "total": 25571799,
+      "glb": 17586096,
+      "package04": [
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-nova-plates-BqHG4rWD.glb",
+          "encoded": 77364,
+          "transfer": 77664,
+          "decoded": 77364
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-nova-weapon-dual-pistol-CPR_7wOd.glb",
+          "encoded": 79856,
+          "transfer": 80156,
+          "decoded": 79856
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-nova-weapon-pistol-B0EOXle6.glb",
+          "encoded": 62844,
+          "transfer": 63144,
+          "decoded": 62844
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-nova-weapon-reinforced-pistol-BSfM4s7q.glb",
+          "encoded": 62844,
+          "transfer": 63144,
+          "decoded": 62844
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-nova-weapon-triple-pistol-CbOfqeQT.glb",
+          "encoded": 96832,
+          "transfer": 97132,
+          "decoded": 96832
+        },
+        {
+          "name": "http://127.0.0.1:4173/assets/aleja-trees-Xucfc5Ft.glb",
+          "encoded": 1736184,
+          "transfer": 1736484,
+          "decoded": 1736184
+        }
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "level": 1,
+      "unchanged": true
+    },
+    {
+      "level": 2,
+      "unchanged": true
+    },
+    {
+      "level": 3,
+      "unchanged": true
+    },
+    {
+      "level": 1,
+      "unchanged": true
+    },
+    {
+      "level": 3,
+      "unchanged": true
+    },
+    {
+      "level": 2,
+      "unchanged": true
+    },
+    {
+      "level": 4,
+      "unchanged": true
+    }
+  ],
+  "quality": "PASS",
+  "pulseTrials": [
+    9,
+    8,
+    4,
+    8,
+    4,
+    3,
+    8,
+    4,
+    3,
+    3
+  ],
+  "playwright": {
+    "passed": 64,
+    "failed": 0,
+    "minutes": 8.8,
+    "sectorBoundaries": 14
+  },
+  "benchmarks": [
+    {
+      "name": "BENCHMARK_012-MEDIUM",
+      "population": 12,
+      "profile": "MEDIUM",
+      "variant": "aleja",
+      "warmupMs": 5000,
+      "durationMs": 60016.299999999996,
+      "frames": 3492,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "max": 733.3000000000029,
+      "fps": 58.184193294155094,
+      "onePercentLow": 14.557251590899313,
+      "long33": 11,
+      "long50": 4,
+      "long100": 3,
+      "enemies": {
+        "min": 10,
+        "max": 12,
+        "mean": 11.97709049255441
+      },
+      "visible": {
+        "min": 6,
+        "max": 12,
+        "mean": 10.95103092783505
+      },
+      "simulation": {
+        "min": 0,
+        "max": 6.5,
+        "mean": 0.6792955326187379
+      },
+      "rendering": {
+        "min": 3.199999988079071,
+        "max": 333.60000002384186,
+        "mean": 6.549942726241627
+      },
+      "drawCalls": {
+        "min": 50,
+        "max": 125,
+        "mean": 85.08018327605957
+      },
+      "triangles": {
+        "min": 168252,
+        "max": 293677,
+        "mean": 225390.66008018327
+      },
+      "geometry": {
+        "min": 154,
+        "max": 527,
+        "mean": 269.7832187857961
+      },
+      "textures": {
+        "min": 24,
+        "max": 33,
+        "mean": 27.168384879725085
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 1.5103092783505154
+      },
+      "explosions": {
+        "min": 0,
+        "max": 4,
+        "mean": 0.7889461626575028
+      },
+      "heap": 157357920,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "BENCHMARK_014-MEDIUM",
+      "population": 14,
+      "profile": "MEDIUM",
+      "variant": "aleja",
+      "warmupMs": 5000,
+      "durationMs": 60016.2,
+      "frames": 3557,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "max": 333.40000000000146,
+      "fps": 59.26733115392178,
+      "onePercentLow": 26.84163435729054,
+      "long33": 6,
+      "long50": 4,
+      "long100": 3,
+      "enemies": {
+        "min": 12,
+        "max": 14,
+        "mean": 13.975822322181614
+      },
+      "visible": {
+        "min": 8,
+        "max": 14,
+        "mean": 12.247118358166995
+      },
+      "simulation": {
+        "min": 0,
+        "max": 4.599999964237213,
+        "mean": 0.6959797583974946
+      },
+      "rendering": {
+        "min": 2.900000035762787,
+        "max": 126.90000003576279,
+        "mean": 6.229547371397134
+      },
+      "drawCalls": {
+        "min": 47,
+        "max": 125,
+        "mean": 82.61400056227157
+      },
+      "triangles": {
+        "min": 164120,
+        "max": 296833,
+        "mean": 225228.16980601632
+      },
+      "geometry": {
+        "min": 155,
+        "max": 527,
+        "mean": 286.77790272701714
+      },
+      "textures": {
+        "min": 24,
+        "max": 33,
+        "mean": 27.59207197076188
+      },
+      "projectiles": {
+        "min": 0,
+        "max": 4,
+        "mean": 1.3061568737700309
+      },
+      "explosions": {
+        "min": 0,
+        "max": 5,
+        "mean": 0.8147315153219005
+      },
+      "heap": 155094944,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "buffer": [
+        390,
+        844
+      ]
+    }
+  ]
+}
